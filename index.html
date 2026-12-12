@@ -310,4 +310,29 @@ schoolScreen42=function(html){
  const repeat=root.querySelector('#schoolRepeat42');if(repeat)repeat.setAttribute('aria-label','Réécouter la consigne');
  return root;
 };
+</script><style>
+.house43{background:linear-gradient(#fff4d8,#f5d6bd);border-radius:24px;padding:12px;color:#563c30;min-height:65vh}.house43 .houseChoices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.house43 button{min-height:64px;min-width:80px;touch-action:manipulation}.house43 .houseTarget{display:block;margin:12px auto;width:min(75%,360px);min-height:130px;font-size:64px;background:#fff9e8;border:3px dashed #bb805b}.house43 .houseItem{font-size:48px;display:flex;flex-direction:column;align-items:center}.house43 .houseItem small{font-size:16px}.house43 .selected43{outline:4px solid #ca8730}.house43 .houseItem{touch-action:none}.house43 .houseStatus{min-height:2em;text-align:center}
+</style><script>
+const houseSteps43=[
+['Verse la farine dans le saladier.','farine','🥣','saladier'],
+['Ajoute les œufs dans le saladier.','œufs','🥣','saladier'],
+['Ajoute le lait dans le saladier.','lait','🥣','saladier'],
+['Mélange la pâte avec le fouet.','fouet','🥣','saladier'],
+['Verse la pâte dans le moule.','pâte','🍮','moule'],
+['Place le moule dans le four avec un adulte.','moule','♨️','four'],
+['Décore le gâteau refroidi avec les fraises.','fraises','🎂','gâteau']
+];
+const houseObjects43={'farine':'🌾','œufs':'🥚','lait':'🥛','fouet':'🥄','pâte':'🥣','moule':'🍮','fraises':'🍓','pomme':'🍎','cuillère':'🥄','carotte':'🥕'};
+const housePhrases43=[...houseSteps43.map(x=>x[0]),'Choisis un objet puis touche la destination.','Essaie encore !','Bravo, ton gâteau est prêt !','Choisis une activité.'];
+function houseMenu43(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']]);}
+const houseVehicles43=vehicules3;
+vehicules3=houseMenu43;
+const houseWorld43=worlds3.find(x=>x[2]==='vehicules3()');if(houseWorld43){houseWorld43[0]='Ma petite maison';houseWorld43[1]='🏠'}
+const houseHome43=home;home=function(){houseHome43();let b=m.querySelector('[aria-label="Véhicules"]');if(b){b.setAttribute('aria-label','Ma petite maison');b.textContent='🏠 Ma petite maison';b.style.background='#fff4d8';}};
+function houseCake43(i){if(locked)return;if(i>=houseSteps43.length){show('<div class="house43"><h2>Bravo, ton gâteau est prêt !</h2><div style="font-size:100px;text-align:center">🎂</div><button onclick="houseCake43(0)">Rejouer</button><button onclick="houseMenu43()">Retour</button></div>');say(housePhrases43[9]);return}
+let [phrase,answer,emoji,target]=houseSteps43[i];show('<div class="house43"><button onclick="houseMenu43()">Retour</button><h2>Prépare un gâteau</h2><p>Étape '+(i+1)+' / '+houseSteps43.length+'</p><button id="houseRepeat43"></button><button class="houseTarget" id="houseTarget43"></button><div class="houseChoices" id="houseChoices43"></div><p class="houseStatus" id="houseStatus43" aria-live="polite"></p></div>');
+let dest=document.getElementById('houseTarget43'),choices=document.getElementById('houseChoices43'),status=document.getElementById('houseStatus43'),selected=null,finished=false;dest.textContent=emoji;dest.setAttribute('aria-label',target);let repeat=document.getElementById('houseRepeat43');repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
+function choose(b){if(finished)return;selected=b;for(let x of choices.children)x.classList.toggle('selected43',x===b)}
+function drop(){if(finished||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}finished=true;status.textContent='Bravo !';dest.textContent=i===6?'🎂':emoji+' ✓';for(let b of choices.children)b.disabled=true;let next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseCake43(i+1);status.after(next);say('Bravo !')}
+dest.onclick=drop;for(let item of shuffle([answer,...['pomme','cuillère','carotte'].filter(x=>x!==answer).slice(0,2)])){let b=document.createElement('button');b.className='houseItem';b.dataset.item=item;b.textContent=houseObjects43[item];let label=document.createElement('small');label.textContent=item;b.append(label);b.onclick=()=>choose(b);let start=null;b.onpointerdown=e=>{start=[e.clientX,e.clientY];choose(b);b.setPointerCapture?.(e.pointerId)};b.onpointerup=e=>{if(!start)return;let rect=dest.getBoundingClientRect();if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)drop();start=null};b.onpointercancel=()=>{start=null};choices.append(b)}say(phrase)}
 </script></html>
