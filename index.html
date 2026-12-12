@@ -395,4 +395,29 @@ function houseArloGame46(i=0){
  say(phrase)
 }
 houseMenu43=function(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🧺','Je fais la lessive','houseLaundry44(0)'],['👶','Je m’occupe de bébé','houseBabyGame45(0)'],['🐕','Je m’occupe d’Arlo','houseArloGame46(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']])};vehicules3=houseMenu43;
+</script><script>
+const houseRoom47=[
+['Range les cubes dans le coffre à jouets.','cubes','🧱','coffre','🧰','room_blocks','room_toybox_empty','room_toybox_full'],
+['Range les livres sur l’étagère.','livres','📚','étagère','🗄️','room_books','room_shelf_empty','room_shelf_full'],
+['Range les vêtements dans le placard.','vêtements','👕','placard','🚪','room_clothes','room_closet_open','room_closet_full'],
+['Pose la peluche sur le lit.','peluche','🧸','lit','🛏️','room_teddy','room_bed_empty','room_bed_teddy'],
+['Mets les chaussettes sales dans le panier.','chaussettes','🧦','panier','🧺','room_socks','basket_empty','basket_full']];
+housePhrases43.push(...houseRoom47.map(x=>x[0]),'Bravo, ta chambre est bien rangée !');
+function houseRoomGame47(i=0){
+ if(locked)return;
+ if(i>=houseRoom47.length){show('<div class="house43"><h2>Bravo, ta chambre est bien rangée !</h2><button onclick="houseRoomGame47()">Rejouer</button><button onclick="houseMenu43()">Retour</button></div>');say('Bravo, ta chambre est bien rangée !');return}
+ const [phrase,answer,icon,target,targetIcon]=houseRoom47[i];
+ show('<div class="house43" id="room47"><button onclick="houseMenu43()">Retour</button><h2>Je range ma chambre</h2><p>Étape '+(i+1)+' / '+houseRoom47.length+'</p><button id="roomRepeat47"></button><button class="houseTarget"></button><div class="houseChoices"></div><p class="houseStatus" aria-live="polite"></p></div>');
+ const root=document.getElementById('room47');if(!root)return;
+ const dest=root.querySelector('.houseTarget'),choices=root.querySelector('.houseChoices'),status=root.querySelector('.houseStatus'),repeat=root.querySelector('#roomRepeat47');
+ let selected=null,done=false;dest.textContent=targetIcon;dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
+ function choose(b){if(done)return;selected=b;for(const x of choices.children)x.classList.toggle('selected43',x===b)}
+ function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;dest.textContent=targetIcon+' ✓';status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseRoomGame47(i+1);status.after(next);say('Bravo !')}
+ dest.onclick=drop;
+ for(const row of shuffle([houseRoom47[i],...houseRoom47.filter((_,j)=>j!==i).slice(0,2)])){
+ const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];b.textContent=row[2];const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
+ b.onpointerdown=e=>{choose(b);b.setPointerCapture?.(e.pointerId)};b.onpointerup=e=>{const rect=dest.getBoundingClientRect();if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)drop()};b.onpointercancel=()=>{selected=null;for(const x of choices.children)x.classList.remove('selected43')};choices.append(b)}
+ say(phrase)
+}
+houseMenu43=function(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🧺','Je fais la lessive','houseLaundry44(0)'],['👶','Je m’occupe de bébé','houseBabyGame45(0)'],['🐕','Je m’occupe d’Arlo','houseArloGame46(0)'],['🧸','Je range ma chambre','houseRoomGame47(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']])};vehicules3=houseMenu43;
 </script></html>
