@@ -295,4 +295,19 @@ const schoolScreenFallback52=schoolScreen42;schoolScreen42=function(html){let ro
 const schoolScreen53=schoolScreen42;schoolScreen42=function(html){let root=schoolScreen53(html);if(!root)return root;let title=root.querySelector('h2')?.textContent,mode=schoolModes42.indexOf(title),keys=['couleurs','formes','chiffres','grandeurs','associations','associations','tri_suites','tri_suites'],u=schoolAssets52['decor_'+keys[mode]];if(u)root.style.backgroundImage='linear-gradient(#fff6,#fff6),url("'+u+'")';return root};</script><style>.school42 .schoolCount{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:620px;margin:12px auto}.school42 .schoolProgress54{display:flex;justify-content:center;gap:8px;margin:8px}.school42 .schoolProgress54 span{width:18px;height:18px;border:2px solid #fff;border-radius:50%;background:#c9d6df}.school42 .schoolProgress54 .done54{background:#efb632}.school42 .schoolGrid button:focus-visible{outline:4px solid #287de0}.school42 .schoolGrid button{touch-action:manipulation}.school42 .schoolFeedback{min-height:1.5em}</style><script>
 const schoolPhrases54=['Bienvenue à la petite école ! Choisis un jeu.','Choisis un niveau.','Combien y a-t-il de balles ?','Touche le plus grand.','Touche le plus petit.','Trouve exactement le même objet.','Trouve celui qui est différent.','Quel objet vient ensuite ?','Trouve un objet de la même couleur.','Trouve un objet de la même forme.','Essaie encore !','Bravo !','Bravo, tu as terminé !',...schoolColors42.map(x=>'Touche la couleur '+x[0]+'.'),...schoolShapes42.map(x=>'Trouve '+x[0]+'.')];
 const schoolScreen54=schoolScreen42;schoolScreen42=function(html){let root=schoolScreen54(html);if(!root)return root;let p=[...root.querySelectorAll('p')].find(x=>/^[⭐☆]{5}$/u.test(x.textContent));if(p){let n=[...p.textContent].filter(x=>x==='⭐').length;p.className='schoolProgress54';p.setAttribute('aria-label',n+' sur 5');p.innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(i<n?'done54':'')+'" aria-hidden="true"></span>').join('')}return root};
+</script><style>
+.school42 .schoolToy img{display:block;max-width:100%;object-fit:contain}
+.school42 .schoolMenu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.school42 .schoolGrid button[data-answer]{min-width:88px;min-height:88px}
+@media(max-width:480px){.school42{padding:8px}.school42 .schoolGrid{gap:8px}.school42 .schoolMenu button{width:calc(50% - 8px);min-width:0}.school42 .schoolMenu small{font-size:14px}.school42 .schoolGrid button[data-answer]{min-width:72px;min-height:72px}}
+@media(prefers-reduced-motion:reduce){.school42 *{animation:none!important;transition:none!important}}
+</style><script>
+const schoolScreen55=schoolScreen42;
+schoolScreen42=function(html){
+ const root=schoolScreen55(html);if(!root)return root;
+ const progress=root.querySelector('.schoolProgress54');
+ if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','5');progress.setAttribute('aria-valuenow',String(progress.querySelectorAll('.done54').length));}
+ const repeat=root.querySelector('#schoolRepeat42');if(repeat)repeat.setAttribute('aria-label','Réécouter la consigne');
+ return root;
+};
 </script></html>
