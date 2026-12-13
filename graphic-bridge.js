@@ -505,10 +505,10 @@ function summary(pack,items){
  for(const [slot,ids] of Object.entries(knownGroups(pack))){const hits=ids.filter(id=>keys.has(id));if(!hits.length)missing.push(slot);else hits.forEach(id=>matched.add(id))}
  return {inventory:'partiel',knownSlots:Object.keys(knownGroups(pack)).length,matchedResources:[...matched],missingKnownSlots:missing};
 }
-const mounted=new Map(),sources=new Map();
+const mounted=new Map(),sources=new Map(),originals=new WeakMap();
 function attach(markup,pack,id,kind='image'){
  const keys=candidates(pack,id);if(!keys.length)return markup;
- const attr=' data-graphic-pack="'+pack+'" data-graphic-ids="'+keys.join(',')+'"';
+ const attr=' data-graphic-pack="'+pack+'" data-graphic-slot="'+id+'" data-graphic-ids="'+keys.join(',')+'"';
  if(kind==='school')return '<span style="display:contents" data-graphic-kind="school"'+attr+'>'+markup+'</span>';
  return markup.replace(/<img\b/, '<img'+attr).replace(/ src="undefined"/,'');
 }
@@ -519,10 +519,11 @@ function release(node){
 }
 function mount(node){
  if(mounted.has(node))return;
- const pack=node.dataset.graphicPack,ids=node.dataset.graphicIds?.split(',')||[],key=pack+':'+ids.join(',');
+ const pack=node.dataset.graphicPack,slot=node.dataset.graphicSlot,ids=node.dataset.graphicIds?.split(',')||[],key=pack+':'+slot+':'+ids.join(',');
+ if(!originals.has(node))originals.set(node,{html:node.dataset.graphicKind==='school'?node.innerHTML:null,src:node.getAttribute('src'),transparent:node.hasAttribute('data-transparent50')});
  if(!ids.length)return;
  let entry=sources.get(key);
- if(!entry){entry={key,refs:0,promise:G.GraphicLibrary.resolve(pack,ids).then(result=>result&&result.blob.type.startsWith('image/')?{id:result.id,url:URL.createObjectURL(result.blob),type:result.blob.type}:null)};sources.set(key,entry)}
+ if(!entry){entry={key,refs:0,promise:G.GraphicLibrary.resolveSlot(pack,slot,ids).then(result=>result&&result.blob.type.startsWith('image/')?{id:result.id,url:URL.createObjectURL(result.blob),type:result.blob.type}:null)};sources.set(key,entry)}
  entry.refs++;mounted.set(node,entry);
  entry.promise.then(result=>{
   if(!result||!node.isConnected||mounted.get(node)!==entry)return;
@@ -535,7 +536,7 @@ function mount(node){
 function scan(root){for(const node of [...mounted.keys()])if(!node.isConnected)release(node);for(const node of root.querySelectorAll('[data-graphic-pack]'))mount(node)}
 function start(root){
  const observer=new MutationObserver(()=>scan(root));observer.observe(root,{childList:true,subtree:true});
- G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()])release(node);scan(root)});
+ G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved}}scan(root)});
  scan(root);return observer;
 }
 G.GraphicBridge=Object.freeze({aliases,candidates,knownGroups,summary,attach,start});
