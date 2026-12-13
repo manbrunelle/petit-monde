@@ -1338,6 +1338,102 @@
         "balance_masse": [
           "ecole_balance_masse",
           "balance_masse"
+        ],
+        "logique_dentifrice": [
+          "ecole_logique_dentifrice",
+          "logique_dentifrice"
+        ],
+        "logique_brosse": [
+          "ecole_logique_brosse",
+          "logique_brosse"
+        ],
+        "logique_crayon": [
+          "ecole_logique_crayon",
+          "logique_crayon"
+        ],
+        "logique_papier": [
+          "ecole_logique_papier",
+          "logique_papier"
+        ],
+        "logique_chaussure": [
+          "ecole_logique_chaussure",
+          "logique_chaussure"
+        ],
+        "logique_chaussette": [
+          "ecole_logique_chaussette",
+          "logique_chaussette"
+        ],
+        "logique_cle": [
+          "ecole_logique_cle",
+          "logique_cle"
+        ],
+        "logique_serrure": [
+          "ecole_logique_serrure",
+          "logique_serrure"
+        ],
+        "logique_arrosoir": [
+          "ecole_logique_arrosoir",
+          "logique_arrosoir"
+        ],
+        "logique_plante": [
+          "ecole_logique_plante",
+          "logique_plante"
+        ],
+        "logique_cuillere": [
+          "ecole_logique_cuillere",
+          "logique_cuillere"
+        ],
+        "logique_bol": [
+          "ecole_logique_bol",
+          "logique_bol"
+        ],
+        "logique_pomme": [
+          "ecole_logique_pomme",
+          "logique_pomme"
+        ],
+        "logique_poire": [
+          "ecole_logique_poire",
+          "logique_poire"
+        ],
+        "logique_banane": [
+          "ecole_logique_banane",
+          "logique_banane"
+        ],
+        "logique_voiture": [
+          "ecole_logique_voiture",
+          "logique_voiture"
+        ],
+        "logique_bus": [
+          "ecole_logique_bus",
+          "logique_bus"
+        ],
+        "logique_train": [
+          "ecole_logique_train",
+          "logique_train"
+        ],
+        "logique_chat": [
+          "ecole_logique_chat",
+          "logique_chat"
+        ],
+        "logique_chien": [
+          "ecole_logique_chien",
+          "logique_chien"
+        ],
+        "logique_lapin": [
+          "ecole_logique_lapin",
+          "logique_lapin"
+        ],
+        "logique_chapeau": [
+          "ecole_logique_chapeau",
+          "logique_chapeau"
+        ],
+        "logique_manteau": [
+          "ecole_logique_manteau",
+          "logique_manteau"
+        ],
+        "logique_livre": [
+          "ecole_logique_livre",
+          "logique_livre"
         ]
       }
     },
