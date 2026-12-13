@@ -20,3 +20,11 @@ test('archive deflate',async()=>{const [e]=await L.zipEntries(fixture('ecole_tes
 test('rejet traversée',async()=>assert.rejects(L.zipEntries(fixture('../secret.png')),/dangereux/));
 test('rejet CRC incorrect',async()=>{const [e]=await L.zipEntries(fixture('ferme_test.png',Buffer.from('abc'),0,0));await assert.rejects(e.read(),/endommagé/)});
 test('rejet ZIP tronqué',async()=>assert.rejects(L.zipEntries(new Blob(['abc'])),/Taille/));
+
+test('dimensions avant décodage PNG, JPEG, WebP',()=>{
+ const png=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(png);png.writeUInt32BE(13,8);png.write('IHDR',12);png.writeUInt32BE(512,16);png.writeUInt32BE(512,20);
+ const jpeg=Buffer.from([255,216,255,192,0,8,8,2,0,2,0,1]);
+ const webp=Buffer.alloc(30);webp.write('RIFF',0);webp.writeUInt32LE(22,4);webp.write('WEBPVP8X',8);webp.writeUInt32LE(10,16);webp.set([255,1,0,255,1,0],24);
+ for(const [b,t] of [[png,'image/png'],[jpeg,'image/jpeg'],[webp,'image/webp']])assert.deepEqual(L.imageDimensions(b,t),[512,512]);
+ assert.throws(()=>L.checkDimensions(9000,9000),/excessives/);
+});
