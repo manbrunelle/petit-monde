@@ -1,0 +1,9 @@
+# Format ZIP v1 (premier lot, non validé)
+
+Onze identifiants : commun, ferme, ecole, marin, maison, atelier, musique, histoires, parc, parents, saison. Noms préfixés, sans accent. ZIP standard, méthodes stockage/deflate, noms UTF-8. 12 000 entrées max, 32 Mio par fichier, 768 Mio total décompressé; ZIP64/fractionné/chiffré refusés. Chemins relatifs sûrs. CRC32 et SHA-256. PNG/WebP/JPEG décodés; MP3/M4A/OGG/WAV signature seulement. SVG non accepté avant validation sécurisée. JSON/CSV/MD autres que manifeste détectés mais non exploités.
+
+Exemple `manifest.json` :
+```json
+{"schemaVersion":1,"pack":"ferme","version":"1.0","assets":[{"id":"ferme_vache_adulte","path":"ferme_vache_adulte.png","width":512,"height":512}]}
+```
+Les chemins sont relatifs au manifeste. Un manifeste global peut définir pack sur chaque entrée. Les noms préfixés sont reconnus sans manifeste; anciennes correspondances limitées. Les ressources inconnues dans un emplacement explicitement choisi sont signalées non associées. Aucune association à une activité n'est encore garantie. Import partiel : anciens fichiers conservés, nouvelles ressources valides ajoutées, incompatibles rapportées. Les rapports restent locaux. Conserver les ZIP originaux.
