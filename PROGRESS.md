@@ -65,3 +65,6 @@ CI 49161098175 : 49/49 (13 Node, 36 Chromium), premier lot validé. Huit activit
 
 ## Ferme — premiers décors et animations intégrés
 CI 49161479492 : 51/51 (13 Node, 38 Chromium), huit activités validées. Décors locaux raccordés au menu à boutons, alimentation, tri, comptage, culture, poulailler, routines, promenade; repli ancien fond conservé. Déclencheurs de spritesheets dans alimentation/tri, comptage, culture, œufs, routines et promenade. Pas de hotspot déduit d'un décor inconnu. Ressources et manifeste réels non vérifiés, animations non déclarées ignorées. Tests en cours, main inchangée.
+
+## Ferme — audit initial
+Contrôle de la photo tablette : 32 ressources communes classées, 148 ferme classées, 52 fichiers associés au registre initial, 8 références manquantes selon la bêta installée. Les archives réelles ne sont pas accessibles au développeur; aucun contrôle des fichiers individuels. Correctifs : repli visible des 31 animaux (également alimentation), vocabulaire poney adulte/taureau, retour imagier, feedback nommé, déplacement du fantôme de glisser-déposer dans le jeu, nettoyage à perte de capture, mélange Fisher-Yates, limite de fin de synthèse vocale. Interface parents distingue pack enregistré, emplacements repérés et absence de manifeste d'animation. Tests ajoutés. Main inchangée.
