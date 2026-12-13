@@ -2317,6 +2317,50 @@
           "marin_coquille_saint_jacques_adulte",
           "marin_coquille_saint_jacques",
           "a24"
+        ],
+        "habitat_rochers": [
+          "marin_habitat_rochers",
+          "habitat_rochers"
+        ],
+        "habitat_sable": [
+          "marin_habitat_sable",
+          "habitat_sable"
+        ],
+        "habitat_herbier": [
+          "marin_habitat_herbier",
+          "habitat_herbier"
+        ],
+        "habitat_anemone": [
+          "marin_habitat_anemone",
+          "habitat_anemone"
+        ],
+        "habitat_pleine_eau": [
+          "marin_habitat_pleine_eau",
+          "habitat_pleine_eau"
+        ],
+        "habitat_polaire": [
+          "marin_habitat_polaire",
+          "habitat_polaire"
+        ],
+        "aliment_poissons": [
+          "marin_aliment_poissons",
+          "aliment_poissons"
+        ],
+        "aliment_crustaces": [
+          "marin_aliment_crustaces",
+          "aliment_crustaces"
+        ],
+        "aliment_algues": [
+          "marin_aliment_algues",
+          "aliment_algues"
+        ],
+        "aliment_plancton": [
+          "marin_aliment_plancton",
+          "aliment_plancton"
+        ],
+        "aliment_coquillages": [
+          "marin_aliment_coquillages",
+          "aliment_coquillages"
         ]
       }
     },
