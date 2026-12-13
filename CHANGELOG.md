@@ -54,3 +54,5 @@
 - École (branche isolée non publiée) : 10 couleurs, 8 formes, imagiers et tri par couleur/forme, 80 combinaisons graphiques. Contrôle génératif réussi; tests navigateur à exécuter.
 
 - École non publiée : mélanges de peinture, nuances, encastrement et reproduction de modèles. CI propre à la branche école.
+
+- École non publiée : tracés guidés de huit formes, découverte de six solides et association de cinq objets. Validation du lot 2 : 61/61.
