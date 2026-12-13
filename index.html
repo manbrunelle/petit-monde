@@ -310,7 +310,7 @@ function farmMealNext(water){
  const p=farmFoodPlanNext(water),label=i=>i===10?'eau':foodNames43[i],article=p.food===10?'de l’eau':foodArticle411[p.food];
  playFarm43('À table !','Donne '+article+' '+farmArticle411(names41[p.animal],'à')+'.',0,p.choices.map(i=>({key:'food'+i,label:label(i)})),[{key:'a'+p.animal,label:names41[p.animal]}],j=>p.choices[j]===p.food,()=>farmMealNext(water));
 }
-garden41=function(){let ids=shuffle41([...shuffle41(Array.from({length:10},(_,i)=>i)).slice(0,3),...shuffle41(Array.from({length:10},(_,i)=>i+10)).slice(0,3)]);playFarm43('Le petit potager','Range les fruits et les légumes comme en cuisine, dans les bons paniers.',2,ids.map(i=>({key:'produce'+i,label:produceNames43[i]})),[{key:'basket0',label:'Fruits'},{key:'basket1',label:'Légumes'}],(j,k)=>(ids[j]<10?0:1)===k,garden41)};
+garden41=function(){let ids=shuffle41([...shuffle41(Array.from({length:10},(_,i)=>i)).slice(0,3),...shuffle41(Array.from({length:10},(_,i)=>i+10)).slice(0,3)]);playFarm43('Le petit potager','Range les fruits et les légumes comme en cuisine, dans les bons paniers.',2,ids.map(i=>({key:'produce'+i,label:produceNames43[i]})),[{key:'basket0',label:'Fruits'},{key:'basket1',label:'Légumes'}],(j,k)=>(ids[j]<10?0:1)===k,gardenSortNext)};
 </script><style>.farmScene44{position:relative;height:65vh;background-size:cover;background-position:center;border-radius:20px;overflow:hidden}.farmScene44 button{position:absolute;width:15%;height:28%;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}.farmScene44 img{width:100%;height:100%;object-fit:contain;pointer-events:none}.farmGlow44{filter:drop-shadow(0 0 10px gold);animation:pulse44 .8s infinite alternate}@keyframes pulse44{to{transform:scale(1.12)}}.farmBaby44 img{height:25vh;object-fit:contain}</style><script>
 // Les trois derniers animaux figurent déjà dans names41.
 const pairs44=[[0,2],[3,28],[4,27],[5,6],[7,8],[9,26],[10,25],[12,14],[15,16],[17,30],[18,22],[19,29],[20,23],[21,24]];
@@ -446,7 +446,83 @@ if(window.GraphicLibrary&&window.GraphicBridge){
  };
  GraphicBridge.start(m);
 }
+</script><script>
+// A complete, untimed growing cycle, with an explicit seasonal explanation.
+const gardenCropsNext=[
+ {id:'carotte',name:'carottes',produce:'produce10',seasons:[0,1,2],note:'La carotte pousse sous la terre.'},
+ {id:'radis',name:'radis',produce:'produce19',seasons:[0,1,2],note:'Le radis pousse sous la terre.'},
+ {id:'tomate',name:'tomates',produce:'produce11',seasons:[1],note:'La tomate pousse sur une plante.'},
+ {id:'fraise',name:'fraises',produce:'produce2',seasons:[0,1],note:'Les fraises poussent près du sol.'},
+ {id:'potiron',name:'potirons',produce:'produce18',seasons:[2],note:'Le potiron grandit sur une tige rampante.'}
+];
+const gardenSeasonsNext=['Printemps','Été','Automne','Hiver'];
+const gardenStagesNext=['La terre est prête.','Les graines sont plantées.','Les graines sont arrosées.','Les plantes ont poussé.','La récolte est terminée.'];
+const gardenStepsNext=['Planter','Arroser','Faire pousser','Récolter'];
+function gardenAdvanceNext(stage,action){return Number.isInteger(stage)&&stage>=0&&stage<4&&gardenStepsNext[stage]===action?stage+1:stage}
+function gardenVisualNext(key,emoji,label){
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><text x="80" y="95" text-anchor="middle" font-size="76">'+emoji+'</text><text x="80" y="137" text-anchor="middle" font-size="17" fill="#654325">'+label+'</text></svg>';
+ const html='<img alt="" draggable="false" src="data:image/svg+xml,'+encodeURIComponent(svg)+'">';
+ return window.GraphicBridge?GraphicBridge.attach(html,'ferme',key):html;
+}
+const gardenSortNext=garden41;
+function gardenMenuNext(){
+ farmScreen41('Le petit potager','<div class="familyMenu48"><button id="gardenSortNext">Trier les fruits et légumes</button><button id="gardenGrowNext">Planter et récolter</button><button id="gardenSeasonNext">Découvrir les saisons</button></div>');
+ document.getElementById('gardenSortNext').onclick=gardenSortNext;
+ document.getElementById('gardenGrowNext').onclick=gardenChooseNext;
+ document.getElementById('gardenSeasonNext').onclick=gardenSeasonMenuNext;
+}
+function gardenChooseNext(){
+ farmScreen41('Que veux-tu faire pousser ?','<div class="gardenCropsNext">'+gardenCropsNext.map(x=>'<button data-crop-next="'+x.id+'">'+image43(x.produce)+'<span>'+x.name+'</span></button>').join('')+'</div><button id="gardenBackNext">Retour au potager</button>');
+ m.querySelectorAll('[data-crop-next]').forEach(b=>b.onclick=()=>gardenGrowNext(b.dataset.cropNext));
+ document.getElementById('gardenBackNext').onclick=gardenMenuNext;
+}
+function gardenGrowNext(id){
+ const crop=gardenCropsNext.find(x=>x.id===id);if(!crop)return;
+ let stage=0;
+ farmScreen41('Cultive tes '+crop.name,'<div id="gardenCycleNext" class="gardenCycleNext"><p id="gardenInstructionNext" aria-live="polite"></p><div id="gardenPlotNext" class="gardenPlotNext"></div><div class="gardenToolsNext">'+gardenStepsNext.map((s,i)=>'<button data-garden-action="'+i+'">'+gardenVisualNext(['outil_graines','outil_arrosoir','outil_soleil','outil_panier'][i],['🌰','💧','☀️','🧺'][i],s)+'<span>'+s+'</span></button>').join('')+'</div><p id="gardenMessageNext" role="status"></p><button id="gardenRepeatNext">Écouter</button><button id="gardenChooseAgainNext">Choisir une autre plante</button></div>');
+ const root=document.getElementById('gardenCycleNext'),plot=document.getElementById('gardenPlotNext'),instruction=document.getElementById('gardenInstructionNext'),message=document.getElementById('gardenMessageNext'),tools=[...root.querySelectorAll('[data-garden-action]')];
+ const prompts=['Plante les graines dans la terre.','Arrose les graines avec de l’eau.','Imagine que plusieurs semaines passent, avec de la lumière et de l’eau.','Récolte les '+crop.name+'.'];
+ const icons=['🟫','🌰','🌱','🌿','🧺'],labels=['Terre','Graines','Jeune pousse','Plante adulte','Récolte'];
+ function draw(){
+  root.dataset.stage=String(stage);
+  instruction.textContent=stage===4?'Bravo ! Tu as récolté des '+crop.name+'. '+crop.note:prompts[stage];
+  const key='culture_'+crop.id+'_'+['terre','graine','pousse','adulte','recolte'][stage];
+  plot.innerHTML='<div class="gardenPlantNext">'+gardenVisualNext(key,icons[stage],labels[stage])+'</div>'+(stage>=3?'<div class="gardenProduceNext">'+image43(crop.produce)+'</div>':'')+'<p>'+gardenStagesNext[stage]+'</p>';
+  tools.forEach((b,i)=>{b.disabled=stage===4;b.classList.toggle('gardenSuggestedNext',stage===i);b.setAttribute('aria-pressed',String(stage===i))});
+  if(stage===4){message.textContent='Dans un vrai potager, il faut du temps, de l’eau, de la lumière et des soins.';document.getElementById('gardenChooseAgainNext').textContent='Cultiver une autre plante'}
+ }
+ function act(i){
+  if(!root.isConnected||stage===4)return;
+  const next=gardenAdvanceNext(stage,gardenStepsNext[i]);
+  if(next===stage){message.textContent='Pas encore ! '+prompts[stage];say(message.textContent);return}
+  stage=next;message.textContent='';draw();say(instruction.textContent);
+ }
+ tools.forEach((b,i)=>b.onclick=()=>act(i));
+ document.getElementById('gardenRepeatNext').onclick=()=>say(instruction.textContent);
+ document.getElementById('gardenChooseAgainNext').onclick=gardenChooseNext;
+ draw();say(instruction.textContent);
+}
+function gardenSeasonMenuNext(){
+ farmScreen41('Au fil des saisons','<p>Choisis une saison pour découvrir quelques récoltes possibles.</p><div class="gardenCropsNext">'+gardenSeasonsNext.map((s,i)=>'<button data-garden-season="'+i+'">'+['🌷','☀️','🍂','❄️'][i]+' '+s+'</button>').join('')+'</div><div id="gardenSeasonResultNext" aria-live="polite"></div><button id="gardenSeasonBackNext">Retour au potager</button>');
+ const result=document.getElementById('gardenSeasonResultNext');
+ m.querySelectorAll('[data-garden-season]').forEach(b=>b.onclick=()=>{
+  const season=Number(b.dataset.gardenSeason),crops=gardenCropsNext.filter(c=>c.seasons.includes(season));
+  const intro=season===3?'En hiver, certaines plantes poussent lentement et on prépare aussi le potager.':'On peut notamment récolter : '+crops.map(c=>c.name).join(', ')+'.';
+  result.innerHTML='<h3>'+gardenSeasonsNext[season]+'</h3><p>'+intro+'</p><div class="gardenCropsNext">'+crops.map(c=>'<div>'+image43(c.produce)+'<span>'+c.name+'</span></div>').join('')+'</div><p>Les récoltes varient selon le climat, la variété et la date de plantation.</p>';say(intro)
+ });
+ document.getElementById('gardenSeasonBackNext').onclick=gardenMenuNext;
+}
+garden41=gardenMenuNext;
 </script><style>
+.gardenCropsNext,.gardenToolsNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.gardenCropsNext button,.gardenCropsNext>div,.gardenToolsNext button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:110px;width:clamp(110px,21vw,220px);min-height:84px;padding:8px}
+.gardenCropsNext img,.gardenToolsNext img{width:100%;height:clamp(60px,12vh,115px);object-fit:contain}
+.gardenCycleNext{background:#fffae8;border-radius:20px;padding:12px;text-align:center}
+.gardenPlotNext{background:linear-gradient(#c9e8a7 0 35%,#a97444 35%);border-radius:18px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;min-height:140px;padding:8px;gap:8px}
+.gardenPlotNext p{flex-basis:100%;background:#fff8df;border-radius:10px;padding:6px;margin:0}
+.gardenPlantNext img,.gardenProduceNext img{height:clamp(90px,22vh,200px);width:clamp(100px,24vw,240px);object-fit:contain}
+.gardenToolsNext .gardenSuggestedNext{outline:3px solid #589550;outline-offset:2px}
+.gardenToolsNext button:disabled{opacity:.55}
 .garden50 .farmTargets43{gap:16px;align-items:stretch}
 .garden50 .target43{width:clamp(145px,36vw,340px);min-height:120px;background:#fff8df!important;border:2px solid #d6aa70!important;border-radius:20px!important}
 .garden50 .target43 img{height:clamp(85px,24vh,210px);width:100%;object-fit:contain}
