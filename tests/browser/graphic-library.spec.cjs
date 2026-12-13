@@ -333,3 +333,26 @@ test('nettoyage des versions orphelines : packs présents et restaurables conser
  expect(await size(page,'ecole','ecole_rond')).toBe(png(20).length);
  expect(await page.evaluate(()=>GraphicLibrary.cleanupAssets())).toBe(0);
 });
+
+test('nouveaux packs seuls : accès réel aux galeries ferme et mer depuis accueil',async({page})=>{
+ await open(page);await install(page,zip([['ferme_vache_adulte.png',png(10)],['marin_poulpe_adulte.png',png(20)]]));
+ await page.evaluate(()=>home());await page.getByRole('button',{name:'La ferme',exact:true}).click();
+ await page.getByRole('button',{name:'Les animaux',exact:true}).click();
+ await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]').first()).toBeVisible();
+ await page.getByRole('button',{name:'Retour à la ferme'}).click();await expect(page.getByRole('button',{name:'Le potager'})).toBeVisible();
+ await page.evaluate(()=>home());await page.getByRole('button',{name:'Le monde marin',exact:true}).click();
+ await page.getByRole('button',{name:'Animaux marins',exact:true}).click();
+ await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]').first()).toBeVisible();
+ await page.getByRole('button',{name:'Retour',exact:true}).click();await expect(page.getByRole('button',{name:'Cherche et compte'})).toBeVisible();
+});
+test('non-régression : huit menus historiques, école et comptage ferme',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);
+ for(const name of ['Mon atelier','Le monde marin','La ferme','La petite école','La musique','Les véhicules','Les histoires','Le parc des jeux']){
+  await page.evaluate(()=>home());await page.getByRole('button',{name,exact:true}).click();
+  await expect(page.locator('#m')).not.toBeEmpty();
+ }
+ await page.evaluate(()=>learn());await page.locator('[data-school="0"]').click();await page.locator('[data-level="1"]').click();
+ await expect(page.locator('[data-answer]').first()).toBeVisible();
+ const rules=await page.evaluate(()=>{let errors=[];for(let n=1;n<=5;n++)for(const g of scenes44)for(let i=0;i<10;i++){let p=countPlan47(g,n);const other=p.animals.filter(a=>a!==p.target);if(p.animals.length!==4*n||p.animals.filter(a=>a===p.target).length!==n||!adultCount47[p.target]||other.some(a=>!adultCount47[a]||family47(a)===family47(p.target))||new Set(other.map(family47)).size<3)errors.push({n,target:p.target})}return errors});
+ expect(rules).toEqual([]);expect(errors).toEqual([]);
+});
