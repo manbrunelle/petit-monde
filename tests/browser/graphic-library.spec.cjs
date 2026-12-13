@@ -1368,3 +1368,34 @@ test('maison : appareils et paiements imaginaires, 6000 plans et registre comple
  await page.evaluate(()=>houseKitchenMenuNext());await page.locator('#houseAppliancesNext').click();await expect(page.locator('[data-house-appliance="four_ouvert"] [data-graphic-resolved="maison_four_ouvert"]')).toBeVisible();await page.locator('[data-house-appliance="four_ouvert"]').click();await expect(page.locator('#houseApplianceNoteNext')).toContainText('adulte');await page.evaluate(()=>houseShopMenuNext());await page.locator('#houseMoneyBookNext').click();await expect(page.locator('[data-house-money="carte_bancaire"] [data-graphic-resolved="maison_carte_bancaire"]')).toBeVisible();await page.locator('[data-house-money="carte_bancaire"]').click();await expect(page.locator('#houseMoneyNoteNext')).toContainText('imaginaires');
  const r=await page.evaluate(()=>{let bad=0,total=0;for(let i=0;i<2000;i++){for(let j=0;j<2;j++){const p=houseSuitcasePlanNext(j);total++;if(new Set(p.items).size!==p.items.length||p.targets.some(k=>!p.items.includes(k)))bad++}const p=houseSeasonPlanNext();total++;if(p.length!==4||new Set(p).size!==4||p.some(x=>x<0||x>3))bad++}return {bad,total,slots:GraphicBridge.aliases.maison}});expect(r.bad).toBe(0);expect(r.total).toBe(6000);expect(Object.keys(r.slots)).toHaveLength(146);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='maison').slots);
 });
+
+test('audit maison : onze menus, retours contextuels, consignes vocales et deux formats',async({page})=>{
+ await open(page);await page.evaluate(()=>{window.houseAuditSpoken=[];say=t=>window.houseAuditSpoken.push(String(t))});
+ const ids=['houseKitchenNext','houseShopNext','houseBabyNext','houseArloNext','houseHygieneNext','houseCleaningNext','houseTidyNext','houseRoutineNext','houseGardenNext','houseSuitcaseNext','housePartyNext'];
+ for(const viewport of [{width:800,height:450},{width:390,height:844}]){
+  await page.setViewportSize(viewport);await page.evaluate(()=>houseMenuNext());
+  for(const id of ids){await page.locator('#'+id).click();await expect(page.locator('.houseBackNext')).toBeVisible();await expect(page.locator('.houseInstructionNext')).toBeVisible();
+   const layout=await page.locator('#houseRootNext').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,minHeight:Math.min(...[...el.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled).map(b=>b.getBoundingClientRect().height)),broken:[...el.querySelectorAll('img')].filter(x=>x.complete&&x.naturalWidth===0).length}));
+   expect(layout.scroll,id).toBeLessThanOrEqual(layout.width+2);expect(layout.minHeight,id).toBeGreaterThanOrEqual(44);expect(layout.broken).toBe(0);
+   await page.locator('.houseInstructionNext').click();expect(await page.evaluate(()=>window.houseAuditSpoken.at(-1))).not.toBe('');
+   await page.locator('.nav39').click();await expect(page.locator('#'+id)).toBeVisible();
+  }
+ }
+ await page.locator('#houseVehiclesNext').click();await expect(page.locator('#houseRootNext')).toHaveCount(0);
+});
+test('audit maison : ressources exactes mutualisées et fonctionnement hors connexion',async({page,context})=>{
+ await open(page);
+ await install(page,zip([['maison_menu_jardin.png',png()],['maison_decor_terrasse.png',png()],['maison_pot_fleurs.png',png()],['maison_valise_ouverte.png',png()]]),'maison');
+ await install(page,zip([['ferme_graines.png',png()],['ferme_tomate_croissance.png',png()],['ferme_tomate_fruits.png',png()]]),'ferme');
+ await install(page,zip([['ecole_brosse_dents.png',png()],['ecole_dentifrice.png',png()],['ecole_chaussure.png',png()],['ecole_chaussette.png',png()]]),'ecole');
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
+ await page.evaluate(()=>houseGardenMenuNext());await expect(page.locator('#houseRootNext')).toHaveAttribute('data-graphic-resolved','maison_decor_terrasse');await page.locator('#housePlantNext').click();
+ await page.locator('[data-house-plant-choice="terreau"]').click();await expect(page.locator('[data-house-plant-choice="graines"] [data-graphic-resolved="ferme_graines"]')).toBeVisible();await page.locator('[data-house-plant-choice="graines"]').click();await page.locator('[data-house-plant-choice="arrosoir"]').click();await expect(page.locator('#housePlantArtNext [data-graphic-resolved="ferme_tomate_croissance"]')).toBeVisible();await page.locator('[data-house-plant-choice="pot_fleurs"]').click();await expect(page.locator('#housePlantArtNext [data-graphic-resolved="ferme_tomate_fruits"]')).toBeVisible();
+ await page.evaluate(()=>houseCareBookNext('hygiene',2));await expect(page.locator('[data-house-care-art="brosse_dents"] [data-graphic-resolved="ecole_brosse_dents"]')).toBeVisible();await expect(page.locator('[data-house-care-art="dentifrice"] [data-graphic-resolved="ecole_dentifrice"]')).toBeVisible();
+ await page.evaluate(()=>houseSuitcaseGameNext(0));await expect(page.locator('#houseSuitcaseArtNext [data-graphic-resolved="maison_valise_ouverte"]')).toBeVisible();await expect(page.locator('[data-house-suitcase-item="chaussure"] [data-graphic-resolved="ecole_chaussure"]')).toBeVisible();
+});
+test('audit maison : catalogue, registre et inventaire vocal unique',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>({house:GraphicBridge.knownGroups('maison'),school:GraphicBridge.knownGroups('ecole'),farm:GraphicBridge.knownGroups('ferme'),missing:Object.values(houseCareCataloguesNext).flat().filter(k=>!houseItemByKeyNext[k])}));const req=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs;for(const [key,id] of [['house','maison'],['school','ecole'],['farm','ferme']])expect(r[key]).toEqual(req.find(p=>p.id===id).slots);expect(Object.keys(r.house)).toHaveLength(146);expect(r.missing).toEqual([]);
+ const rows=fs.readFileSync(path.join(root,'VOICE_RECORDINGS.csv'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('"maison_'));expect(rows.filter(l=>l.endsWith('"a_enregistrer"'))).toHaveLength(453);expect(rows.filter(l=>l.endsWith('"dynamique_tts"'))).toHaveLength(10);expect(new Set(rows.map(l=>l.split(',')[0])).size).toBe(rows.length);
+});
