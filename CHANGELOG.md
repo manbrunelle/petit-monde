@@ -34,3 +34,5 @@
 - Ferme : donner à manger / à boire, illustrations de secours, paniers reliés au registre, cibles de tri agrandies. Validation en cours.
 
 - Ferme : jeu sonore avec fichiers importés localement, niveaux exacts, exclusion des doublons et de la paire mouton/chèvre, lecture réelle et arrêt lors de navigation; noms de fichiers explicites normalisés. Tests à relever.
+
+- Validation du lot sonore sur fixtures. Potager : cycle interactif de cinq cultures, saisons, conservation du tri, 29 slots graphiques supplémentaires. Tests en cours.
