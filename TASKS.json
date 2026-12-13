@@ -373,14 +373,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Alphabet, deux écritures, initiales et prénom local; tests 2cf9e2a148e2efbdde5f924dd9226585bcd23469 à relever."
+    ],
+    "commit_associe": "6ccb8a9d511de4c2e389648933010ffe129fd58a"
   },
   {
     "id": "school-time",
