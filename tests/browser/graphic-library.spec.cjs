@@ -345,9 +345,9 @@ test('nouveaux packs seuls : accès réel aux galeries ferme et mer depuis accue
  await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]').first()).toBeVisible();
  await page.locator('.nav39').click();await expect(page.getByRole('button',{name:'Cherche et compte'})).toBeVisible();
 });
-test('non-régression : huit menus historiques, école et comptage ferme',async({page})=>{
+test('non-régression : huit univers, véhicules accessibles, école et comptage ferme',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);
- for(const name of ['Mon atelier','Le monde marin','La ferme','La petite école','La musique','Les véhicules','Les histoires','Le parc des jeux']){
+ for(const name of ['Mon atelier','Le monde marin','La ferme','La petite école','La musique','La maison','Les histoires','Le parc des jeux']){
   await page.evaluate(()=>home());await page.getByRole('button',{name,exact:true}).click();
   await expect(page.locator('#m')).not.toBeEmpty();
  }
@@ -1248,4 +1248,25 @@ test('migration bêta 3 vers bêta 4 : quatre packs, associations, préférences
  await page.evaluate(()=>marineDecorDetailNext(2));await expect(page.locator('#marineDecorViewNext')).toHaveAttribute('data-graphic-resolved','marin_decor_rochers');
  await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();
  await page.evaluate(()=>gallery41(0));await expect(page.locator('[data-discover45="0"] img')).toHaveAttribute('data-graphic-resolved','commun_test');
+});
+
+test('maison : entrée depuis accueil, cuisine, véhicules et ressources locales',async({page})=>{
+ await open(page);await install(page,zip([['maison_menu_cuisine.png',png()],['maison_decor_cuisine.png',png()],['maison_fouet.png',png()]]),'maison');
+ await page.evaluate(()=>home());await page.getByRole('button',{name:'La maison',exact:true}).click();
+ await expect(page.locator('#houseVehiclesNext')).toBeVisible();await expect(page.locator('#houseKitchenNext [data-graphic-resolved="maison_menu_cuisine"]')).toBeVisible();await page.locator('#houseKitchenNext').click();
+ await expect(page.locator('#houseRootNext')).toHaveAttribute('data-graphic-resolved','maison_decor_cuisine');await page.locator('#houseUtensilsNext').click();
+ await expect(page.locator('[data-house-item="fouet"] [data-graphic-resolved="maison_fouet"]')).toBeVisible();await page.locator('[data-house-item="fouet"]').click();await expect(page.locator('#houseItemNoteNext')).toContainText('mélanger');await page.locator('#houseItemMoreNext').click();await expect(page.locator('[data-house-item]')).toHaveCount(5);
+ await page.locator('.houseBackNext').click();await page.locator('.houseBackNext').click();await page.locator('#houseVehiclesNext').click();await expect(page.locator('#houseRootNext')).toHaveCount(0);
+});
+test('maison : ingrédients mutualisés, quatre recettes et choix réversibles',async({page})=>{
+ await open(page);await install(page,zip([['ferme_pomme.png',png()],['ferme_sac_farine.png',png()]]),'ferme');
+ await page.evaluate(()=>houseRecipeMenuNext());await expect(page.locator('[data-house-recipe]')).toHaveCount(4);await page.locator('[data-house-recipe="0"]').click();
+ await expect(page.locator('[data-house-ingredient="farine"] [data-graphic-resolved="ferme_sac_farine"]')).toBeVisible();
+ await page.evaluate(()=>houseRecipeSelectNext(0,{targets:houseRecipeDataNext[0].ingredients,items:[...houseRecipeDataNext[0].ingredients,'pomme','lait','pain']}));
+ await page.locator('[data-house-ingredient="pomme"]').click();await expect(page.locator('#houseRecipeScoreNext')).toHaveText('0 / 6');await page.locator('[data-house-ingredient="farine"]').click();await page.locator('[data-house-ingredient="farine"]').click();await expect(page.locator('#houseRecipeScoreNext')).toHaveText('0 / 6');
+ for(const k of ['farine','oeuf','sucre','beurre','chocolat','levure'])await page.locator('[data-house-ingredient="'+k+'"]').click();await expect(page.locator('#houseRecipeBeginNext')).toBeEnabled();await page.locator('#houseRecipeBeginNext').click();
+ for(let i=0;i<6;i++)await page.locator('#houseStepNext').click();await expect(page.locator('[data-house-recipe]')).toHaveCount(4);
+});
+test('maison : 4000 plans de recettes et registre graphique',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{let bad=0,total=0;for(let i=0;i<4;i++)for(let j=0;j<1000;j++){const p=houseRecipePlanNext(i);total++;if(new Set(p.items).size!==p.items.length||p.items.length!==p.targets.length+3||p.targets.some(k=>!p.items.includes(k)||!houseItemByKeyNext[k]))bad++}return {bad,total,slots:GraphicBridge.aliases.maison}});expect(r.bad).toBe(0);expect(r.total).toBe(4000);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='maison').slots);
 });
