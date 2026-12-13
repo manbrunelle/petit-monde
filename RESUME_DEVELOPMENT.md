@@ -94,3 +94,6 @@ Dernier SHA tests 092d5505880a9f51ca483b0bb9f3d4518769e750, relever CI push (13 
 
 ## École — reprise après logique lot 2
 Dernier SHA tests d791ea33fd8605a5cdb8ffb4b6107137bea54daf, CI 49165162839 à relever (13 Node + 60 Chromium). Lot précédent validé CI 49164761881, 71/71. Associations, intrus expliqués, suites et tri à deux critères codés, 8000 plans contrôlés sans erreur. Prochaine priorité : alphabet 26 lettres, correspondances majuscules/minuscules, prénom local, tracés de lettres, puis syllabes/rimes et langage. École reste sur refonte-ecole-lot1 non publiée. Main bêta 2 déployée, pas de changement. Automatisation en pause.
+
+## École — reprise après alphabet lot 1
+SHA tests 2cf9e2a148e2efbdde5f924dd9226585bcd23469, relever CI push (13 Node + 62 Chromium). Lot logique validé CI 49165162839, 73/73. Alphabet, majuscules/minuscules, initiales écrites et prénom local codés. Prochain lot : tracés lettres capitales avec traits distincts, discrimination auditive adaptée et syllabes/rimes; puis imagiers, émotions et phrases, temps et espace. Ne pas confondre écoute des mots avec phonèmes isolés. École reste sur refonte-ecole-lot1 non publiée; main bêta 2 déployée. Automatisation en pause.
