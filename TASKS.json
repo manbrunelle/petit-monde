@@ -296,9 +296,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Œufs, traite, cheval, pain; tests SHA 0ea6a7957793a7136119b02c0e61416d1b1cf36e à relever"
+      "Œufs, traite, cheval, pain; tests SHA 0ea6a7957793a7136119b02c0e61416d1b1cf36e à relever",
+      "CI 49161098175 : 49/49, lot 1 validé; lot 2 abris, promenade, cachettes et produits, CI du SHA 4519841f7ec39e4494c5d4819d9169748e55c373 à relever"
     ],
-    "commit_associe": "7423e623c6477dda1a6805135416df44bbc452f8"
+    "commit_associe": "1d57e76347bc29e65fc303eb2449b221124e2b88"
   },
   {
     "id": "school-colors",
