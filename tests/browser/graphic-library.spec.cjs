@@ -1046,3 +1046,28 @@ test('marin : plans habitats et aliments valides et registre graphique concordan
  const declared=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots;
  expect(result.bad).toBe(0);expect(result.food).toBe(9);expect(result.habitat).toBe(8);expect(result.slots).toEqual(declared);
 });
+
+test('marin Méditerranée : huit fiches, fichier exact du loup et jeu de reconnaissance',async({page})=>{
+ await open(page);await install(page,zip([['marin_loup_mer.png',png()],['marin_dorade.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineMediterraneanNext').click();await expect(page.locator('[data-marine-med]')).toHaveCount(8);
+ await expect(page.locator('[data-marine-med="7"] [data-graphic-resolved="marin_loup_mer"]')).toBeVisible();
+ await page.locator('[data-marine-med="0"]').click();await expect(page.locator('#marineLearnNext h2')).toHaveText('Dorade royale');await expect(page.locator('[data-graphic-resolved="marin_dorade"]')).toBeVisible();
+ await page.locator('#marineMedAnotherNext').click();await expect(page.locator('#marineLearnNext h2')).toHaveText('Sar commun');
+ await page.locator('.marineBackNext').click();await page.locator('#marineMedQuizNext').click();await expect(page.locator('[data-marine-new-choice]')).toHaveCount(3);
+ await page.evaluate(()=>marineMedGameNext({target:7,choices:[0,7,3],answer:1}));await page.locator('[data-marine-new-choice="0"]').click();await expect(page.locator('#marineNewAnotherNext')).toBeHidden();await page.locator('[data-marine-new-choice="1"]').click();await expect(page.locator('#marineNewFeedbackNext')).toContainText('Bravo');await expect(page.locator('#marineNewAnotherNext')).toBeVisible();
+});
+test('marin bébés : quinze associations, trois pages, deux images et quiz',async({page})=>{
+ await open(page);await install(page,zip([['marin_poulpe_adulte.png',png()],['marin_bebe_poulpe.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineBabiesNext').click();await page.locator('#marineBabyBookNext').click();
+ await expect(page.locator('[data-marine-baby]')).toHaveCount(5);await expect(page.locator('#marineBabyPrevNext')).toBeDisabled();
+ await page.locator('[data-marine-baby="0"]').click();await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await expect(page.locator('[data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
+ await page.locator('.marineBackNext').click();await page.locator('#marineBabyPageNext').click();await expect(page.locator('[data-marine-baby="5"]')).toBeVisible();await page.locator('#marineBabyPageNext').click();await expect(page.locator('[data-marine-baby="14"]')).toBeVisible();await expect(page.locator('#marineBabyPageNext')).toBeDisabled();
+ await page.locator('.marineBackNext').click();await page.locator('#marineBabyQuizNext').click();await page.evaluate(()=>marineBabyGameNext({target:0,choices:[1,0,2],answer:1}));
+ await page.locator('[data-marine-new-choice="1"]').click();await expect(page.locator('#marineNewFeedbackNext')).toContainText('œufs');await expect(page.locator('[data-marine-new-choice]:disabled')).toHaveCount(3);
+});
+test('marin croissance : trois cycles, ordre exact, recommencer et plans valides',async({page})=>{
+ await open(page);await page.evaluate(()=>marineBabyMenuNext());await page.locator('#marineBirthNext').click();await expect(page.locator('[data-marine-growth]')).toHaveCount(3);
+ for(let i=0;i<3;i++){await page.locator('[data-marine-growth="'+i+'"]').click();await page.locator('[data-marine-stage="2"]').click();await expect(page.locator('#marineGrowthProgressNext')).toHaveText('0 / 3');for(let s=0;s<3;s++)await page.locator('[data-marine-stage="'+s+'"]').click();await expect(page.locator('#marineGrowthProgressNext')).toHaveText('3 / 3');await expect(page.locator('#marineGrowthLineNext span')).toHaveCount(3);await page.locator('#marineGrowthRestartNext').click();await expect(page.locator('#marineGrowthProgressNext')).toHaveText('0 / 3');await page.locator('.marineBackNext').click()}
+ const v=await page.evaluate(()=>{let bad=0;const m=new Set(),b=new Set();for(let i=0;i<3000;i++)for(const [p,set] of [[marineMedPlanNext(),m],[marineBabyPlanNext(),b]]){set.add(p.target);if(p.choices[p.answer]!==p.target||new Set(p.choices).size!==3)bad++}return {bad,med:m.size,babies:b.size,slots:GraphicBridge.aliases.marin}});
+ expect(v.bad).toBe(0);expect(v.med).toBe(8);expect(v.babies).toBe(15);expect(v.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
+});
