@@ -74,3 +74,5 @@
 - École non publiée : calendrier local, jours, mois, saisons, météo observée et routines. Validation langage : 81/81.
 
 - École non publiée : huit repères spatiaux et parcours à flèches, longueur exacte garantie; 9000 parcours contrôlés. CI à relever.
+
+- Audit école non publié : correction des retours et flèche contextuelle, tracés cumulés et pictogrammes; premier inventaire vocal école, contrôle registre et tests d'affichage ajoutés.
