@@ -1,0 +1,155 @@
+/* Bibliothèque graphique : stockage local indépendant, format v1. */
+(function(G){
+'use strict';
+const PACKS=[
+['commun','Ressources communes','00_ressources_communes.zip'],
+['ferme','La ferme','01_ferme.zip'],
+['ecole','La petite école','02_petite_ecole.zip'],
+['marin','Le monde marin','03_monde_marin.zip'],
+['maison','Ma petite maison','04_ma_petite_maison.zip'],
+['atelier','Mon atelier créatif','05_atelier_creatif.zip'],
+['musique','La musique','06_musique.zip'],
+['histoires','Les histoires','07_histoires.zip'],
+['parc','Le parc des jeux','08_parc_des_jeux.zip'],
+['parents','Espace parents','09_espace_parents.zip'],
+['saison','Saisons et personnalisation','10_saisons_personnalisation.zip']];
+const ids=new Set(PACKS.map(p=>p[0])), MAX_FILE=32*1024*1024, MAX_TOTAL=768*1024*1024, MAX_ENTRIES=12000;
+const fail=s=>{throw new Error(s)};
+const pathOK=p=>typeof p==='string'&&p.length<=400&&!/[\x00-\x1f\\:]/.test(p)&&!p.startsWith('/')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
+const base=p=>p.split('/').pop(), stem=p=>base(p).replace(/\.[^.]+$/,'').toLowerCase();
+const validId=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,119}$/.test(s);
+const types={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',wav:'audio/wav'};
+const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0});
+function crc32(b){let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+async function zipEntries(file){
+ if(file.size<22||file.size>MAX_TOTAL)fail('Taille de ZIP non autorisée.');
+ const tail=new Uint8Array(await file.slice(Math.max(0,file.size-65557)).arrayBuffer()), d=new DataView(tail.buffer);
+ let end=-1;for(let i=tail.length-22;i>=0;i--)if(d.getUint32(i,true)===0x06054b50&&i+22+d.getUint16(i+20,true)===tail.length){end=i;break}
+ if(end<0)fail('Répertoire ZIP introuvable.');
+ const n=d.getUint16(end+10,true),len=d.getUint32(end+12,true),offset=d.getUint32(end+16,true);
+ if(d.getUint16(end+4,true)||d.getUint16(end+6,true)||n!==d.getUint16(end+8,true)||n>MAX_ENTRIES||len>16*1024*1024||offset+len>file.size-tail.length+end)fail('ZIP fractionné, ZIP64 ou répertoire invalide.');
+ const dir=new Uint8Array(await file.slice(offset,offset+len).arrayBuffer()),v=new DataView(dir.buffer),dec=new TextDecoder('utf-8',{fatal:true});
+ let pos=0,total=0;const out=[],seen=new Set();
+ for(let i=0;i<n;i++){
+  if(pos+46>len||v.getUint32(pos,true)!==0x02014b50)fail('Entrée ZIP invalide.');
+  const flags=v.getUint16(pos+8,true),method=v.getUint16(pos+10,true),crc=v.getUint32(pos+16,true),compressed=v.getUint32(pos+20,true),size=v.getUint32(pos+24,true),nl=v.getUint16(pos+28,true),el=v.getUint16(pos+30,true),cl=v.getUint16(pos+32,true),at=v.getUint32(pos+42,true);
+  if(pos+46+nl+el+cl>len||v.getUint16(pos+34,true)!==0)fail('Entrée ZIP tronquée.');
+  const path=dec.decode(dir.subarray(pos+46,pos+46+nl));pos+=46+nl+el+cl;
+  const folder=path.endsWith('/');
+  if(!pathOK(folder?path.slice(0,-1):path))fail('Chemin ZIP dangereux.');
+  if(folder)continue;
+  if(seen.has(path))fail('Chemin ZIP en double : '+path);seen.add(path);
+  if(flags&1||![0,8].includes(method)||size>MAX_FILE||compressed>MAX_FILE||at+30>offset||(total+=size)>MAX_TOTAL||size>Math.max(1024*1024,compressed*300))fail('Entrée ZIP non autorisée : '+path);
+  out.push({path,size,async read(){
+   const h=new DataView(await file.slice(at,at+30).arrayBuffer());
+   if(h.getUint32(0,true)!==0x04034b50||h.getUint16(8,true)!==method||h.getUint16(6,true)!==flags)fail('En-tête ZIP incohérent.');
+   const nameLength=h.getUint16(26,true),start=at+30+nameLength+h.getUint16(28,true);
+   if(start+compressed>offset||dec.decode(await file.slice(at+30,at+30+nameLength).arrayBuffer())!==path)fail('Données ZIP incohérentes.');
+   let stream=file.slice(start,start+compressed).stream();
+   if(method===8){if(!G.DecompressionStream)fail('Décompression indisponible sur ce navigateur.');stream=stream.pipeThrough(new DecompressionStream('deflate-raw'))}
+   const reader=stream.getReader(),bytes=new Uint8Array(size);let count=0;
+   try{while(true){const {done,value}=await reader.read();if(done)break;if(count+value.length>size)fail('Taille décompressée excessive.');bytes.set(value,count);count+=value.length}}finally{await reader.cancel().catch(()=>{});reader.releaseLock()}
+   if(count!==size||crc32(bytes)!==crc)fail('Fichier endommagé : '+path);
+   return bytes;
+  }});
+ }
+ if(pos!==len)fail('Répertoire ZIP incohérent.');return out;
+}
+function identify(path,selected,meta){
+ const key=stem(path),prefix=key.split('_')[0],parts=path.toLowerCase().split('/');
+ if(meta&&ids.has(meta.pack)&&validId(meta.id))return {pack:meta.pack,id:meta.id};
+ if(ids.has(prefix))return {pack:prefix,id:key};
+ if(selected==='ferme'&&/^(sprite\d+|a\d+|food\d+|produce\d+|basket\d+|d\d+|menu|vache|taureau|mouton|chevre|cheval|cochon|poule|coq|canard|oie|dinde|chat|chien|poussin|ane)$/.test(key))return {pack:selected,id:key};
+ if(selected==='ecole'&&/^(forme_|decor_|ballon|chiffre_)/.test(key))return {pack:selected,id:key};
+ if(selected&&ids.has(selected)&&validId(key))return {pack:selected,id:key,unmapped:true};
+ return null;
+}
+function openDB(){return new Promise((ok,no)=>{const q=indexedDB.open('giulia-graphic-library-v1',1);q.onupgradeneeded=()=>{q.result.createObjectStore('packs',{keyPath:'id'});q.result.createObjectStore('assets',{keyPath:'key'});q.result.createObjectStore('staging',{keyPath:'id'})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function op(store,mode,fn){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(store,mode);let q;try{q=fn(t.objectStore(store))}catch(e){t.abort();db.close();no(e);return}t.oncomplete=()=>{db.close();ok(q?.result)};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Stockage interrompu.'))}})}
+const get=(s,k)=>op(s,'readonly',o=>o.get(k)),all=s=>op(s,'readonly',o=>o.getAll()),put=(s,v)=>op(s,'readwrite',o=>o.put(v)),del=(s,k)=>op(s,'readwrite',o=>o.delete(k));
+async function commit(packs,stage){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(['packs','staging'],'readwrite');for(const p of packs)t.objectStore('packs').put(p);t.objectStore('staging').delete(stage);t.oncomplete=()=>{db.close();ok()};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Installation interrompue.'))}})}
+function hex(b){return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
+async function verify(bytes,type){
+ const blob=new Blob([bytes],{type});let width=null,height=null;
+ if(type.startsWith('image/')){
+  const a=bytes,signature=type==='image/png'?a.length>=24&&[137,80,78,71,13,10,26,10].every((x,i)=>a[i]===x):type==='image/jpeg'?a[0]===255&&a[1]===216:type==='image/webp'?String.fromCharCode(...a.slice(0,4))==='RIFF'&&String.fromCharCode(...a.slice(8,12))==='WEBP':false;
+  if(!signature)fail('Signature image incorrecte.');
+  // Limite la taille déclarée des PNG avant décodage.
+  if(type==='image/png'){const v=new DataView(a.buffer,a.byteOffset,a.byteLength);if(v.getUint32(16)>8192||v.getUint32(20)>8192||v.getUint32(16)*v.getUint32(20)>20000000)fail('Dimensions excessives.')}
+  const b=await createImageBitmap(blob);width=b.width;height=b.height;b.close();
+  if(!width||!height||width>8192||height>8192||width*height>20000000)fail('Dimensions excessives.');
+ }else{const a=bytes,s=(i,n)=>String.fromCharCode(...a.slice(i,i+n));const good=type==='audio/mpeg'?s(0,3)==='ID3'||(a[0]===255&&(a[1]&224)===224):type==='audio/mp4'?s(4,4)==='ftyp':type==='audio/ogg'?s(0,4)==='OggS':s(0,4)==='RIFF'&&s(8,4)==='WAVE';if(!good)fail('Signature audio incorrecte.')}
+ return {blob,width,height};
+}
+let busy=false;
+async function install(file,selected,onProgress=()=>{}){
+ if(busy)fail('Une installation est déjà en cours.');
+ busy=true;let stage=crypto.randomUUID(),written=[],report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],warnings:[]},changed=new Map(),old=new Map();
+ try{
+  const entries=await zipEntries(file),estimate=await navigator.storage?.estimate?.(),sum=entries.reduce((s,e)=>s+e.size,0);
+  if(estimate&&estimate.quota-estimate.usage<sum)fail('Espace de stockage insuffisant.');
+  for(const p of await all('packs'))old.set(p.id,p);
+  const manifestByPath=new Map(),versions={};
+  for(const e of entries.filter(e=>base(e.path)==='manifest.json')){
+   if(e.size>1024*1024)fail('Manifeste trop volumineux.');
+   const j=JSON.parse(new TextDecoder().decode(await e.read()));
+   if(j.schemaVersion!==1||!Array.isArray(j.assets)){report.warnings.push('Manifeste non reconnu : '+e.path);continue}
+   const prefix=e.path.slice(0,e.path.length-base(e.path).length);
+   if(ids.has(j.pack)&&typeof j.version==='string')versions[j.pack]=j.version.slice(0,80);
+   for(const a of j.assets){const pack=a.pack||j.pack;if(!pathOK(a.path)||!validId(a.id)||!ids.has(pack))fail('Correspondance invalide dans le manifeste.');const key=prefix+a.path;if(manifestByPath.has(key))fail('Correspondance en double : '+key);manifestByPath.set(key,{pack,id:a.id,width:a.width,height:a.height})}
+  }
+  await put('staging',{id:stage,at:report.at,keys:[]});
+  for(let i=0;i<entries.length;i++){
+   const e=entries[i];onProgress(i+1,entries.length,e.path);
+   const ext=base(e.path).split('.').pop().toLowerCase();
+   if(['json','csv','md'].includes(ext)){report.metadata.push(e.path);continue}
+   const a=identify(e.path,selected,manifestByPath.get(e.path));
+   if(!a||!types[ext]||(selected&&selected!==a.pack)){report.incompatible.push({path:e.path,reason:ext==='svg'?'SVG : validation sécurisée à ajouter':'Format ou univers non reconnu'});continue}
+   try{
+    const bytes=await e.read(),check=await verify(bytes,types[ext]),meta=manifestByPath.get(e.path);
+    if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
+    const hash=hex(await crypto.subtle.digest('SHA-256',bytes));
+    const prior=old.get(a.pack),p=changed.get(a.pack)||{id:a.pack,version:versions[a.pack]||prior?.version||'non renseignée',at:report.at,items:{...(prior?.items||{})},previous:prior?{version:prior.version,at:prior.at,items:prior.items}:null};
+    const former=p.items[a.id];
+    if(former&&former.hash===hash){report.duplicates.push(e.path);continue}
+    if(former&&former.source!==e.path&&report.installed.some(x=>x.pack===a.pack&&x.id===a.id)){if(ext!=='webp'||former.type==='image/webp'){report.incompatible.push({path:e.path,reason:'Identifiant en double'});continue}}
+    const key=stage+':'+a.pack+':'+a.id+':'+hash;
+    await put('assets',{key,blob:check.blob});written.push(key);
+    await put('staging',{id:stage,at:report.at,keys:[...written]});
+    p.items[a.id]={key,hash,source:e.path,type:types[ext],size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped};
+    changed.set(a.pack,p);report.installed.push({pack:a.pack,id:a.id,path:e.path});(a.unmapped?report.unmapped:report.recognized).push(e.path);
+   }catch(e2){if(e2.name==='QuotaExceededError'||e2.name==='AbortError')throw e2;report.incompatible.push({path:e.path,reason:e2.message})}
+  }
+  if(!changed.size)fail('Aucune nouvelle ressource valide. '+report.incompatible.length+' fichier(s) incompatible(s), '+report.duplicates.length+' doublon(s).');
+  if(report.incompatible.length)report.warnings.push('Installation partielle : les anciennes ressources valides sont conservées.');
+  for(const p of changed.values())p.report=report;
+  await commit([...changed.values()],stage);return report;
+ }catch(e){for(const key of written)await del('assets',key).catch(()=>{});await del('staging',stage).catch(()=>{});throw e}finally{busy=false}
+}
+async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items?.[id];return item?(await get('assets',item.key))?.blob||null:null}
+function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
+function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;return b}
+async function render(root,back){
+ root.replaceChildren();root.classList.add('graphic-library');root.append(el('h2','Bibliothèque graphique'),el('p','Les archives sont enregistrées uniquement sur cet appareil. Les anciennes bibliothèques restent intactes.'));
+ const status=el('p','Chargement…');status.setAttribute('role','status');root.append(status,button('Retour aux réglages',back));
+ const cards=el('div');root.append(cards);
+ const input=el('input');input.type='file';input.accept='.zip,application/zip';input.hidden=true;root.append(input);
+ let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
+ root.append(button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
+ async function refresh(){
+  cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
+  for(const [id,title,filename] of PACKS){
+   const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Installé partiellement — correspondances des activités à vérifier':'Non installé'));
+   card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' reconnues par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
+   card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
+   if(p){card.append(button('Exporter le rapport',()=>download(p.report,id+'-rapport.json')),button('Consulter les fichiers',async()=>{let list=card.querySelector('ul');if(list){list.remove();return}list=el('ul');for(const [k,v] of Object.entries(p.items))list.append(el('li',k+' — '+v.type+(v.width?' — '+v.width+' × '+v.height:'')));card.append(list)}))}
+   cards.append(card);
+  }
+  status.textContent='11 emplacements • '+packs.length+' packs présents. Les activités ne sont pas encore reliées à cette nouvelle bibliothèque.';
+ }
+ input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message}};
+ try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
+}
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,render,zipEntries,identify,crc32,pathOK});
+})(globalThis);
