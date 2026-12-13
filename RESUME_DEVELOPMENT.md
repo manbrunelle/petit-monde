@@ -138,3 +138,6 @@ Dernier SHA tests 9e9f84246564d56666f352b6f7c333961fc1b460, relever CI push (13 
 
 ## Monde marin — reprise après protection et tri
 Dernier SHA tests a675c67b94faf7e62290a48f91871506ab150d55, relever CI push (13 Node + 92 Chromium attendus). Lot précédent validé CI 49169618437, 101/101. Nettoyage virtuel en trois niveaux, 15 objets à trier, cinq écogestes, 21 slots ajoutés. Prochain lot : pêche artisanale sécurisée (gilet, adulte, respect des animaux, simulation non dangereuse, noms exacts de Giulia_plan.json), carnet de découvertes, audits pédagogique/graphique/technique et bêta suivante si validée. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
+
+## Monde marin — reprise après pêche artisanale
+Dernier SHA tests 63e5bf0908a58b43e7bb2ec532c4052256d19aff, relever CI push (13 Node + 96 Chromium attendus). Lot précédent validé CI 49169955926, 105/105. Imagier de 13 équipements, sécurité, journée possible en six étapes, paniers de poissons. Prochain lot : carnet de découvertes et photo virtuelle sans caméra, puis audits pédagogique/graphique/technique, couverture des ressources et noms exacts, migration hors ligne et bêta suivante si validée. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
