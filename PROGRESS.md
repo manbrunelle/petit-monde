@@ -77,3 +77,6 @@ Pendant la CI de bêta 2, ajout de 10 couleurs et 8 formes, imagiers parlés, tr
 
 ## École — lot 2
 Atelier enrichi de quatre activités : mélanges de peinture (six exemples de pigments, teintes indicatives), nuances du clair au foncé, encastrement de quatre formes, reproduction d'un modèle de quatre pièces. Sélection volontaire, retour sans pénalité. Tests navigateur ajoutés et workflow déclenché sur la branche école, sans publication.
+
+## École — lot 3
+CI 49163380697 : 61/61 (13 Node + 48 Chromium). Ajout de huit tracés guidés sur SVG, avec geste continu, reprise, effacement et alternative point par point; six solides en imagier, cinq associations aux objets. Onze slots graphiques supplémentaires. Tests lot 3 ajoutés; validation à relever. Solides représentés en perspective 2D (pas de rotation 3D interactive).
