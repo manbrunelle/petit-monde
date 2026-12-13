@@ -379,3 +379,18 @@ test('galerie ferme : les 31 animaux restent accessibles sur quatre pages',async
  expect(await page.evaluate(()=>({names:names41.length,unique:new Set(names41).size,facts:facts41.length,complete:facts41.every(f=>f.length===5)}))).toEqual({names:31,unique:31,facts:31,complete:true});
  await page.locator('#prev45').click();await expect(page.locator('[data-discover45="30"]')).toBeVisible();
 });
+
+test('ferme : nourriture, eau et paniers des nouveaux packs',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_aliment_eau.png',png(10)],['ferme_panier_fruits.png',png(20)],['ferme_panier_legumes.png',png(30)]]),'ferme');
+ const plans=await page.evaluate(()=>Array.from({length:100},(_,i)=>farmFoodPlanNext(i%2===0)));
+ for(let i=0;i<plans.length;i++){const p=plans[i];expect(p.choices).toHaveLength(3);expect(new Set(p.choices).size).toBe(3);expect(p.choices.filter(x=>x===p.food)).toHaveLength(1);expect(p.food===10).toBe(i%2===0)}
+ await page.evaluate(()=>feed41());await page.locator('#farmWaterNext').click();
+ const water=page.getByRole('button',{name:'eau',exact:true});await expect(water.locator('[data-graphic-resolved="ferme_aliment_eau"]')).toBeVisible();
+ await water.press('Enter');await page.locator('[data-target43="0"]').click();await expect(water).toBeHidden();
+ await page.evaluate(()=>garden41());
+ await expect(page.locator('[data-graphic-resolved="ferme_panier_fruits"]')).toBeVisible();await expect(page.locator('[data-graphic-resolved="ferme_panier_legumes"]')).toBeVisible();
+ const produce=page.locator('[data-item43]').first(),key=await produce.locator('img').getAttribute('data-graphic-slot'),correct=Number(key.slice(7))<10?0:1;
+ await produce.press('Enter');await page.locator('[data-target43="'+(1-correct)+'"]').click();await expect(produce).toBeVisible();
+ await page.locator('[data-target43="'+correct+'"]').click();await expect(produce).toBeHidden();
+});
