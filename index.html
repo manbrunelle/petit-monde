@@ -420,4 +420,24 @@ function houseRoomGame47(i=0){
  say(phrase)
 }
 houseMenu43=function(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🧺','Je fais la lessive','houseLaundry44(0)'],['👶','Je m’occupe de bébé','houseBabyGame45(0)'],['🐕','Je m’occupe d’Arlo','houseArloGame46(0)'],['🧸','Je range ma chambre','houseRoomGame47(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']])};vehicules3=houseMenu43;
+</script><script>
+const houseHygiene48=[["Mouille tes mains avec de l’eau.","eau","💧","mains","🤲","hygiene_water","hands_dry","hands_wet"],["Frotte tes mains avec du savon.","savon","🧼","mains","🤲","hygiene_soap","hands_wet","hands_soapy"],["Rince tes mains à l’eau.","eau","💧","mains","🤲","hygiene_water","hands_soapy","hands_clean"],["Sèche tes mains avec la serviette.","serviette","🧻","mains","🤲","hygiene_towel","hands_clean","hands_dried"],["Brosse tes dents avec ta brosse à dents et un adulte.","brosse à dents","🪥","dents","😁","hygiene_toothbrush","teeth_before","teeth_clean"],["Coiffe tes cheveux doucement.","brosse à cheveux","🪮","cheveux","👧","hygiene_hairbrush","hair_untidy","hair_combed"]];
+housePhrases43.push(...houseHygiene48.map(x=>x[0]),'Bravo, tu as bien pris soin de toi !');
+function houseHygieneGame48(i=0){
+ if(locked)return;
+ if(i>=houseHygiene48.length){show('<div class="house43"><h2>Bravo, tu as bien pris soin de toi !</h2><button onclick="houseHygieneGame48()">Rejouer</button><button onclick="houseMenu43()">Retour</button></div>');say('Bravo, tu as bien pris soin de toi !');return}
+ const [phrase,answer,icon,target,targetIcon]=houseHygiene48[i];
+ show('<div class="house43" id="hygiene48"><button onclick="houseMenu43()">Retour</button><h2>Je prends soin de moi</h2><p>Étape '+(i+1)+' / '+houseHygiene48.length+'</p><button id="hygieneRepeat48"></button><button class="houseTarget"></button><div class="houseChoices"></div><p class="houseStatus" aria-live="polite"></p></div>');
+ const root=document.getElementById('hygiene48');if(!root)return;
+ const dest=root.querySelector('.houseTarget'),choices=root.querySelector('.houseChoices'),status=root.querySelector('.houseStatus'),repeat=root.querySelector('#hygieneRepeat48');
+ let selected=null,done=false;dest.textContent=targetIcon;dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
+ function choose(b){if(done)return;selected=b;for(const x of choices.children)x.classList.toggle('selected43',x===b)}
+ function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;dest.textContent=targetIcon+' ✓';status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseHygieneGame48(i+1);status.after(next);say('Bravo !')}
+ dest.onclick=drop;
+ for(const row of shuffle([houseHygiene48[i],...Array.from(new Map(houseHygiene48.filter(x=>x[1]!==answer).map(x=>[x[1],x])).values()).slice(0,2)])){
+ const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];b.textContent=row[2];const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
+ b.onpointerdown=e=>{choose(b);b.setPointerCapture?.(e.pointerId)};b.onpointerup=e=>{const rect=dest.getBoundingClientRect();if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)drop()};b.onpointercancel=()=>{selected=null;for(const x of choices.children)x.classList.remove('selected43')};choices.append(b)}
+ say(phrase)
+}
+houseMenu43=function(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🧺','Je fais la lessive','houseLaundry44(0)'],['👶','Je m’occupe de bébé','houseBabyGame45(0)'],['🐕','Je m’occupe d’Arlo','houseArloGame46(0)'],['🧸','Je range ma chambre','houseRoomGame47(0)'],['🪥','Je prends soin de moi','houseHygieneGame48(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']])};vehicules3=houseMenu43;
 </script></html>
