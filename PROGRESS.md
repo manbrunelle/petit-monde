@@ -68,3 +68,6 @@ CI 49161479492 : 51/51 (13 Node, 38 Chromium), huit activités validées. Décor
 
 ## Ferme — audit initial
 Contrôle de la photo tablette : 32 ressources communes classées, 148 ferme classées, 52 fichiers associés au registre initial, 8 références manquantes selon la bêta installée. Les archives réelles ne sont pas accessibles au développeur; aucun contrôle des fichiers individuels. Correctifs : repli visible des 31 animaux (également alimentation), vocabulaire poney adulte/taureau, retour imagier, feedback nommé, déplacement du fantôme de glisser-déposer dans le jeu, nettoyage à perte de capture, mélange Fisher-Yates, limite de fin de synthèse vocale. Interface parents distingue pack enregistré, emplacements repérés et absence de manifeste d'animation. Tests ajoutés. Main inchangée.
+
+## Préparation 4.3.0-beta.2 — migration des packs locaux
+Version, modules et cache distincts préparés sur refonte-globale. Test de migration depuis le SHA réellement publié de bêta 1, avec 32 ressources communes et 148 ferme en WebP synthétique, vérification des fichiers avant/après, association manuelle, profil, préférence d'animation et relecture hors connexion. Ce test reproduit les nombres observés sur la photo, pas le contenu des archives réelles. Main non modifiée. CI finale à confirmer avant publication.
