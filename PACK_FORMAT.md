@@ -12,3 +12,6 @@ Le navigateur doit prendre en charge Web Locks, IndexedDB, Web Crypto, createIma
 
 ### Export et correspondances
 Le ZIP exporté par la bibliothèque contient un manifeste v1 et les fichiers actifs en mode stocké, CRC calculé par flux. Il ne contient pas les profils, dessins, comptines privées de l’ancienne DB ni autres données. Les alias initiaux sont dans graphic-bridge.js et ASSET_MAPPING.json; ASSET_REQUIREMENTS.json est incomplet. Les activités historiques peuvent lire certains PNG/WebP/JPEG importés via résolution d’alias; les anciens fichiers sont laissés en place. Restauration de la version précédente et suppression du seul pack sont prévues, avec confirmation dans l’interface parents. Test dédié à vérifier.
+
+## SVG statiques (lot du 13 décembre 2026)
+Prise en charge d’un sous-ensemble SVG statique : formes, tracés, groupes, dégradés locaux, titres et descriptions. Dimensions explicites en pixels obligatoires, limite 512 Kio, 4 000 nœuds, profondeur 32 et limites d’image habituelles. Refus des scripts, gestionnaires d’événements, styles CSS, images intégrées, références externes, foreignObject, use, animations SVG, DTD et entités. Les SVG non compatibles sont rapportés sans effacer le pack. Export ZIP SVG prévu. CI dédiée en attente de vérification.
