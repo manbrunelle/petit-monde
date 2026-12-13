@@ -2884,6 +2884,78 @@
         "salade_fruits": [
           "maison_salade_fruits",
           "salade_fruits"
+        ],
+        "serviette": [
+          "maison_serviette",
+          "serviette"
+        ],
+        "eponge": [
+          "maison_eponge",
+          "eponge"
+        ],
+        "chiffon": [
+          "maison_chiffon",
+          "chiffon"
+        ],
+        "gobelet": [
+          "maison_gobelet",
+          "gobelet"
+        ],
+        "yaourt": [
+          "maison_yaourt",
+          "yaourt"
+        ],
+        "paquet_pates": [
+          "maison_paquet_pates",
+          "paquet_pates"
+        ],
+        "boite_oeufs": [
+          "maison_boite_oeufs",
+          "boite_oeufs"
+        ],
+        "panier_courses_vide": [
+          "maison_panier_courses_vide",
+          "panier_courses_vide"
+        ],
+        "panier_courses_plein": [
+          "maison_panier_courses_plein",
+          "panier_courses_plein"
+        ],
+        "chariot": [
+          "maison_chariot",
+          "chariot"
+        ],
+        "sac_courses": [
+          "maison_sac_courses",
+          "sac_courses"
+        ],
+        "caisse_enregistreuse": [
+          "maison_caisse_enregistreuse",
+          "caisse_enregistreuse"
+        ],
+        "tapis_caisse": [
+          "maison_tapis_caisse",
+          "tapis_caisse"
+        ],
+        "piece": [
+          "maison_piece",
+          "piece"
+        ],
+        "menu_courses": [
+          "maison_menu_courses",
+          "menu_courses"
+        ],
+        "decor_supermarche": [
+          "maison_decor_supermarche",
+          "decor_supermarche"
+        ],
+        "decor_rayon_primeur": [
+          "maison_decor_rayon_primeur",
+          "decor_rayon_primeur"
+        ],
+        "decor_caisse": [
+          "maison_decor_caisse",
+          "decor_caisse"
         ]
       }
     },
