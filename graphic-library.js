@@ -18,7 +18,7 @@ const fail=s=>{throw new Error(s)};
 const pathOK=p=>typeof p==='string'&&p.length<=400&&!/[\x00-\x1f\\:]/.test(p)&&!p.startsWith('/')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..');
 const base=p=>p.split('/').pop(), stem=p=>base(p).replace(/\.[^.]+$/,'').toLowerCase();
 const validId=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9_-]{0,119}$/.test(s);
-const types={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',wav:'audio/wav'};
+const types={png:'image/png',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',mp3:'audio/mpeg',m4a:'audio/mp4',ogg:'audio/ogg',wav:'audio/wav'};
 const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0});
 function crc32(b){let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
 async function zipEntries(file){
@@ -95,9 +95,54 @@ function imageDimensions(a,type){
  }fail('Format image non reconnu.');
 }
 function checkDimensions(width,height){if(!width||!height||width>8192||height>8192||width*height>20000000)fail('Dimensions excessives.')}
+// Static SVG subset: no active content, external references, CSS or embedded images.
+function validateSVG(bytes){
+ if(bytes.length>512*1024)fail('SVG trop volumineux.');
+ const xml=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ if(/<!\s*(?:DOCTYPE|ENTITY)/i.test(xml)||/<\?(?!xml\s)/i.test(xml))fail('SVG : déclaration interdite.');
+ const ns='http://www.w3.org/2000/svg',doc=new DOMParser().parseFromString(xml,'image/svg+xml'),root=doc.documentElement;
+ if(doc.doctype||root.namespaceURI!==ns||root.localName!=='svg'||doc.getElementsByTagName('parsererror').length)fail('SVG invalide.');
+ const tags=new Set('svg g defs path rect circle ellipse line polyline polygon linearGradient radialGradient stop title desc'.split(' '));
+ const attrs=new Set('id width height viewBox preserveAspectRatio x y x1 y1 x2 y2 cx cy r rx ry fx fy fr d points transform fill stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset fill-rule clip-rule opacity fill-opacity stroke-opacity offset stop-color stop-opacity gradientUnits gradientTransform spreadMethod'.split(' '));
+ const paint=new Set(['fill','stroke','stop-color']),knownIds=new Map(),refs=[];
+ let count=0;
+ function visit(node,depth){
+  if(depth>32||++count>4000)fail('SVG trop complexe.');
+  if(node.nodeType===3||node.nodeType===4){if(node.textContent.trim()&&!['title','desc'].includes(node.parentNode.localName))fail('SVG : texte non autorisé.');return}
+  if(node.nodeType===8)return;
+  if(node.nodeType!==1||node.namespaceURI!==ns||!tags.has(node.localName)||(node.localName==='svg'&&node!==root))fail('SVG : élément interdit.');
+  for(const a of node.attributes){
+   if(a.name==='xmlns'&&node===root&&a.value===ns)continue;
+   if(a.namespaceURI||!attrs.has(a.name)||a.value.length>64000)fail('SVG : attribut interdit.');
+   const v=a.value.trim();
+   if(a.name==='id'){if(!/^[A-Za-z_][A-Za-z0-9_.-]{0,80}$/.test(v)||knownIds.has(v))fail('SVG : identifiant invalide.');knownIds.set(v,node.localName);continue}
+   if(paint.has(a.name)){
+    const ref=/^url\(#([A-Za-z_][A-Za-z0-9_.-]{0,80})\)$/.exec(v);
+    if(ref){refs.push(ref[1]);continue}
+    if(!/^(?:#[0-9a-f]{3,8}|[a-zA-Z]{1,32}|(?:rgb|rgba|hsl|hsla)\([0-9.,%+\- /]+\))$/.test(v))fail('SVG : couleur ou référence interdite.');
+   }else if(a.name==='d'){if(!/^[MmZzLlHhVvCcSsQqTtAa0-9eE+.,\s-]+$/.test(v))fail('SVG : tracé invalide.')}
+   else if(['transform','gradientTransform'].includes(a.name)){if(!/^(?:(?:matrix|translate|scale|rotate|skewX|skewY)\([0-9eE+.,\s-]+\)\s*)+$/.test(v))fail('SVG : transformation invalide.')}
+   else if(!/^[a-zA-Z0-9.,%+\-\s]+$/.test(v))fail('SVG : valeur interdite.');
+  }
+  for(const child of node.childNodes)visit(child,depth+1);
+ }
+ for(const node of doc.childNodes)if(node!==root&&node.nodeType!==8)fail('SVG : contenu externe à la racine.');
+ visit(root,0);
+ for(const id of refs)if(!['linearGradient','radialGradient'].includes(knownIds.get(id)))fail('SVG : référence locale invalide.');
+ const dim=s=>{if(!/^\d+(?:\.\d+)?(?:px)?$/.test(s||''))fail('SVG : largeur et hauteur en pixels obligatoires.');return Number(s.replace(/px$/,''))};
+ const width=dim(root.getAttribute('width')),height=dim(root.getAttribute('height'));checkDimensions(width,height);
+ return [width,height];
+}
+async function decodeSVG(blob){
+ const url=URL.createObjectURL(blob);
+ try{return await new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok([img.naturalWidth,img.naturalHeight]);img.onerror=()=>no(new Error('SVG impossible à décoder.'));img.src=url})}
+ finally{URL.revokeObjectURL(url)}
+}
 async function verify(bytes,type){
  const blob=new Blob([bytes],{type});let width=null,height=null;
- if(type.startsWith('image/')){
+ if(type==='image/svg+xml'){
+  const expected=validateSVG(bytes);[width,height]=await decodeSVG(blob);checkDimensions(width,height);if(width!==expected[0]||height!==expected[1])fail('SVG : dimensions incohérentes.');
+ }else if(type.startsWith('image/')){
   const a=bytes,signature=type==='image/png'?a.length>=24&&[137,80,78,71,13,10,26,10].every((x,i)=>a[i]===x):type==='image/jpeg'?a[0]===255&&a[1]===216:type==='image/webp'?String.fromCharCode(...a.slice(0,4))==='RIFF'&&String.fromCharCode(...a.slice(8,12))==='WEBP':false;
   if(!signature)fail('Signature image incorrecte.');
   const dimensions=imageDimensions(a,type);checkDimensions(...dimensions);
@@ -129,7 +174,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
    const ext=base(e.path).split('.').pop().toLowerCase();
    if(['json','csv','md'].includes(ext)){report.metadata.push(e.path);continue}
    const a=identify(e.path,selected,manifestByPath.get(e.path));
-   if(!a||!types[ext]||(selected&&selected!==a.pack)){report.incompatible.push({path:e.path,reason:ext==='svg'?'SVG : validation sécurisée à ajouter':'Format ou univers non reconnu'});continue}
+   if(!a||!types[ext]||(selected&&selected!==a.pack)){report.incompatible.push({path:e.path,reason:'Format ou univers non reconnu'});continue}
    try{
     const bytes=await e.read(),check=await verify(bytes,types[ext]),meta=manifestByPath.get(e.path);
     if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
@@ -195,7 +240,7 @@ async function deletePack(pack){return withWriteLock(async()=>{
  });
  G.dispatchEvent?.(new Event('graphiclibrarychange'));return true;
 })}
-const extensions={'image/png':'png','image/webp':'webp','image/jpeg':'jpg','audio/mpeg':'mp3','audio/mp4':'m4a','audio/ogg':'ogg','audio/wav':'wav'};
+const extensions={'image/png':'png','image/webp':'webp','image/svg+xml':'svg','image/jpeg':'jpg','audio/mpeg':'mp3','audio/mp4':'m4a','audio/ogg':'ogg','audio/wav':'wav'};
 async function blobCRC(blob){let c=0xffffffff;const reader=blob.stream().getReader();try{while(true){const {value,done}=await reader.read();if(done)break;for(const x of value)c=crcTable[(c^x)&255]^(c>>>8)}}finally{reader.releaseLock()}return (c^0xffffffff)>>>0}
 async function storedZIP(entries){
  const local=[],central=[],encoder=new TextEncoder();let offset=0,dirSize=0;
@@ -256,5 +301,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
