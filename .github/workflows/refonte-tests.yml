@@ -4,6 +4,7 @@ on:
     branches: [refonte-globale]
     paths:
       - 'graphic-library.js'
+      - 'graphic-bridge.js'
       - 'index.html'
       - 'sw.js'
       - 'tests/**'
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --check graphic-library.js
+      - run: node --check graphic-library.js && node --check graphic-bridge.js
       - run: node --test tests/graphic-library.test.cjs
   browser-tests:
     runs-on: ubuntu-24.04
