@@ -1746,6 +1746,142 @@
         "alphabet_zebre": [
           "ecole_alphabet_zebre",
           "alphabet_zebre"
+        ],
+        "langage_chat": [
+          "ecole_langage_chat",
+          "langage_chat"
+        ],
+        "langage_chapeau": [
+          "ecole_langage_chapeau",
+          "langage_chapeau"
+        ],
+        "langage_chocolat": [
+          "ecole_langage_chocolat",
+          "langage_chocolat"
+        ],
+        "langage_chien": [
+          "ecole_langage_chien",
+          "langage_chien"
+        ],
+        "langage_bateau": [
+          "ecole_langage_bateau",
+          "langage_bateau"
+        ],
+        "langage_ballon": [
+          "ecole_langage_ballon",
+          "langage_ballon"
+        ],
+        "langage_banane": [
+          "ecole_langage_banane",
+          "langage_banane"
+        ],
+        "langage_moto": [
+          "ecole_langage_moto",
+          "langage_moto"
+        ],
+        "langage_mouton": [
+          "ecole_langage_mouton",
+          "langage_mouton"
+        ],
+        "langage_maison": [
+          "ecole_langage_maison",
+          "langage_maison"
+        ],
+        "langage_lapin": [
+          "ecole_langage_lapin",
+          "langage_lapin"
+        ],
+        "langage_lune": [
+          "ecole_langage_lune",
+          "langage_lune"
+        ],
+        "langage_livre": [
+          "ecole_langage_livre",
+          "langage_livre"
+        ],
+        "langage_tortue": [
+          "ecole_langage_tortue",
+          "langage_tortue"
+        ],
+        "langage_tapis": [
+          "ecole_langage_tapis",
+          "langage_tapis"
+        ],
+        "langage_tomate": [
+          "ecole_langage_tomate",
+          "langage_tomate"
+        ],
+        "langage_souris": [
+          "ecole_langage_souris",
+          "langage_souris"
+        ],
+        "langage_soleil": [
+          "ecole_langage_soleil",
+          "langage_soleil"
+        ],
+        "langage_salade": [
+          "ecole_langage_salade",
+          "langage_salade"
+        ],
+        "langage_rat": [
+          "ecole_langage_rat",
+          "langage_rat"
+        ],
+        "langage_bras": [
+          "ecole_langage_bras",
+          "langage_bras"
+        ],
+        "langage_pluie": [
+          "ecole_langage_pluie",
+          "langage_pluie"
+        ],
+        "langage_nuit": [
+          "ecole_langage_nuit",
+          "langage_nuit"
+        ],
+        "langage_roi": [
+          "ecole_langage_roi",
+          "langage_roi"
+        ],
+        "langage_trois": [
+          "ecole_langage_trois",
+          "langage_trois"
+        ],
+        "langage_velo": [
+          "ecole_langage_velo",
+          "langage_velo"
+        ],
+        "langage_gateau": [
+          "ecole_langage_gateau",
+          "langage_gateau"
+        ],
+        "langage_cadeau": [
+          "ecole_langage_cadeau",
+          "langage_cadeau"
+        ],
+        "langage_panda": [
+          "ecole_langage_panda",
+          "langage_panda"
+        ],
+        "langage_koala": [
+          "ecole_langage_koala",
+          "langage_koala"
+        ],
+        "langage_elephant": [
+          "ecole_langage_elephant",
+          "langage_elephant"
+        ],
+        "langage_escargot": [
+          "ecole_langage_escargot",
+          "langage_escargot"
+        ],
+        "langage_ananas": [
+          "ecole_langage_ananas",
+          "langage_ananas"
+        ],
+        "langage_abricot": [
+          "ecole_langage_abricot",
+          "langage_abricot"
         ]
       }
     },
