@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "incomplet",
+  "aliases": {},
+  "activities": {},
+  "legacy": {
+    "farm": "farm-pack41",
+    "school": "school-pack52",
+    "sea": "sea-pack33"
+  }
+}
