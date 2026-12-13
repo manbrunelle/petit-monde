@@ -1633,7 +1633,73 @@ function schoolRoutineOrderNext(id){
  root.querySelectorAll('[data-routine-step]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const i=+b.dataset.routineStep;if(i!==stage){feedback.textContent='Regarde le modèle : '+p.steps[stage][1]+'.';say(feedback.textContent);return}const span=document.createElement('span');span.className='schoolPhrasePartNext';span.innerHTML=art(p.steps[i]);line.children[stage].replaceWith(span);b.disabled=true;stage++;line.dataset.stage=String(stage);feedback.textContent=stage===p.steps.length?'Bravo ! Tu as remis cette routine dans l’ordre.':'Bien joué !';say(feedback.textContent);if(stage===p.steps.length)schoolNumberReplayNext(feedback,()=>schoolRoutineOrderNext(id))});
  root.querySelector('#routineListenNext').onclick=()=>say(p.steps.map(x=>x[1]).join('. Puis, ')+'.');root.querySelector('#schoolReturnNext').onclick=schoolRoutineMenuNext;
 }
+
+const schoolSpaceDataNext=[
+ ['dessus','Au-dessus','Le ballon est au-dessus de la boîte.'],['dessous','En dessous','Le ballon est en dessous de la boîte.'],
+ ['dedans','Dedans','Le ballon est dans la boîte.'],['dehors','Dehors','Le ballon est à côté, à l’extérieur de la boîte.'],
+ ['gauche','À gauche','Le ballon est à gauche de la boîte, sur l’écran.'],['droite','À droite','Le ballon est à droite de la boîte, sur l’écran.'],
+ ['devant','Devant','Le ballon cache une partie de la boîte : il est devant.'],['derriere','Derrière','La boîte cache une partie du ballon : il est derrière.']
+];
+function schoolSpaceSceneNext(id){
+ // A fixed reference object makes the relative position explicit.
+ const box='<rect x="65" y="58" width="70" height="62" rx="6" fill="#e1ae6d" stroke="#855832" stroke-width="3"/><path d="M65 58 L80 44 H150 L135 58 M135 58 L150 44 V106 L135 120" fill="#f3ce95" stroke="#855832" stroke-width="3"/>';
+ const coords={dessus:[100,23],dessous:[100,145],dedans:[100,84],dehors:[167,142],gauche:[30,85],droite:[180,85],devant:[100,115],derriere:[130,52]};
+ const [x,y]=coords[id]||coords.dedans,ball='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#e76e56" stroke="#a34333" stroke-width="2"/><circle cx="'+(x-5)+'" cy="'+(y-5)+'" r="4" fill="#fbd2b9"/>';
+ const transparentBox='<path d="M65 58 V120 H135 V58 M65 58 L80 44 H150 L135 58 M135 58 L150 44 V106 L135 120" fill="none" stroke="#855832" stroke-width="3"/>';
+ const body=id==='derriere'?ball+box:id==='dedans'?box+ball+transparentBox:box+ball;
+ return '<svg class="schoolSpaceSceneNext" viewBox="0 0 210 170" aria-hidden="true"><rect width="210" height="170" rx="12" fill="#fff9e9"/>'+body+'</svg>';
+}
+function schoolSpaceMenuNext(){
+ const root=schoolScreen42('<h2>Où est le ballon ?</h2><p>Découvre les mots pour dire où se trouve un objet.</p><div class="schoolGrid schoolBookNext">'+schoolSpaceDataNext.map(x=>'<button data-space-book="'+x[0]+'">'+schoolSpaceSceneNext(x[0])+'<small>'+x[1]+'</small></button>').join('')+'</div><p id="spaceNoteNext" aria-live="polite"></p><button id="spaceQuizNext">Place le ballon</button><button id="schoolReturnNext">Menu du temps et de l’espace</button>');if(!root)return;
+ root.querySelectorAll('[data-space-book]').forEach(b=>b.onclick=()=>{const x=schoolSpaceDataNext.find(y=>y[0]===b.dataset.spaceBook);root.querySelector('#spaceNoteNext').textContent=x[2];say(x[2])});
+ root.querySelector('#spaceQuizNext').onclick=()=>schoolSpaceQuizNext();root.querySelector('#schoolReturnNext').onclick=schoolTimeMenuNext;
+}
+const schoolSpacePairsNext=[['dessus','dessous'],['dedans','dehors'],['gauche','droite'],['devant','derriere']];
+function schoolSpacePlanNext(r=Math.random){
+ const pair=schoolSpacePairsNext[Math.floor(r()*schoolSpacePairsNext.length)],target=pair[Math.floor(r()*2)];
+ return {target,options:schoolShuffle42(pair,r)};
+}
+function schoolSpaceQuizNext(forced=null){
+ const p=forced||schoolSpacePlanNext(),x=schoolSpaceDataNext.find(y=>y[0]===p.target);let done=false;
+ const root=schoolScreen42('<h2>Place le ballon</h2><p id="spacePromptNext">'+x[2]+'</p><button id="spaceListenNext">Écouter</button><div class="schoolGrid" id="spaceOptionsNext">'+p.options.map(id=>'<button data-space-choice="'+id+'" aria-label="'+schoolSpaceDataNext.find(y=>y[0]===id)[1]+'">'+schoolSpaceSceneNext(id)+'</button>').join('')+'</div><p id="spaceFeedbackNext" role="status"></p><button id="schoolReturnNext">Découvrir les positions</button>');if(!root)return;
+ const feedback=root.querySelector('#spaceFeedbackNext');
+ root.querySelectorAll('[data-space-choice]').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.spaceChoice!==p.target){feedback.textContent='Observe la boîte et le ballon, puis réécoute la consigne.';say(feedback.textContent);return}done=true;root.querySelectorAll('[data-space-choice]').forEach(y=>y.disabled=true);feedback.textContent='Bravo ! '+x[2];say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolSpaceQuizNext())});
+ root.querySelector('#spaceListenNext').onclick=()=>say(x[2]);root.querySelector('#schoolReturnNext').onclick=schoolSpaceMenuNext;say(x[2]);
+}
+const schoolRouteDirectionsNext={up:{dx:0,dy:-1,label:'En haut',arrow:'↑'},down:{dx:0,dy:1,label:'En bas',arrow:'↓'},left:{dx:-1,dy:0,label:'À gauche',arrow:'←'},right:{dx:1,dy:0,label:'À droite',arrow:'→'}};
+function schoolRoutePlanNext(level=0,r=Math.random){
+ const size=level===0?3:4,length=level===0?2:level===1?3:5;
+ const start={x:Math.floor(r()*size),y:Math.floor(r()*size)},path=[start],moves=[];
+ let pos=start;
+ for(let i=0;i<length;i++){
+  const available=Object.keys(schoolRouteDirectionsNext).filter(key=>{const d=schoolRouteDirectionsNext[key],x=pos.x+d.dx,y=pos.y+d.dy;return x>=0&&y>=0&&x<size&&y<size&&!path.some(p=>p.x===x&&p.y===y)});
+  if(!available.length)break;
+  const key=available[Math.floor(r()*available.length)],d=schoolRouteDirectionsNext[key];pos={x:pos.x+d.dx,y:pos.y+d.dy};path.push(pos);moves.push(key);
+ }
+ // A trapped path cannot occur before two moves; keep short valid paths.
+ return {size,start,path,moves,goal:pos};
+}
+function schoolRouteMenuNext(){
+ const root=schoolScreen42('<h2>Les petits parcours</h2><p>Déplace le personnage avec les flèches.</p><div class="schoolGrid"><button data-route-level="0">Découverte</button><button data-route-level="1">Je progresse</button><button data-route-level="2">Petit défi</button></div><button id="schoolReturnNext">Menu du temps et de l’espace</button>');if(!root)return;
+ root.querySelectorAll('[data-route-level]').forEach(b=>b.onclick=()=>schoolRouteGameNext(+b.dataset.routeLevel));root.querySelector('#schoolReturnNext').onclick=schoolTimeMenuNext;
+}
+function schoolRouteGameNext(level=0,forced=null){
+ const p=forced||schoolRoutePlanNext(level);let stage=0,done=false;
+ const root=schoolScreen42('<h2>Suis les flèches</h2><p>Suis la suite de flèches pour rejoindre l’étoile.</p><div class="schoolRouteInstructionsNext">'+p.moves.map((key,i)=>'<span data-route-instruction="'+i+'" aria-label="'+schoolRouteDirectionsNext[key].label+'">'+schoolRouteDirectionsNext[key].arrow+'</span>').join('')+'</div><div id="routeBoardNext" class="schoolRouteBoardNext"></div><div class="schoolGrid">'+Object.entries(schoolRouteDirectionsNext).map(([key,d])=>'<button data-route-move="'+key+'" aria-label="'+d.label+'"><strong>'+d.arrow+'</strong><small>'+d.label+'</small></button>').join('')+'</div><p id="routeFeedbackNext" role="status"></p><button id="routeListenNext">Écouter la prochaine flèche</button><button id="routeResetNext">Recommencer</button><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ const board=root.querySelector('#routeBoardNext'),feedback=root.querySelector('#routeFeedbackNext'),buttons=[...root.querySelectorAll('[data-route-move]')];
+ function draw(){
+  const pos=p.path[stage];board.style.setProperty('--route-size',p.size);board.dataset.stage=String(stage);
+  board.innerHTML=Array.from({length:p.size*p.size},(_,i)=>{const x=i%p.size,y=Math.floor(i/p.size),here=x===pos.x&&y===pos.y,goal=x===p.goal.x&&y===p.goal.y;return '<span data-route-cell="'+x+','+y+'" '+(here?'data-route-character="true"':'')+' '+(goal?'data-route-goal="true"':'')+'>'+(here?schoolTimeArtNext('parcours_personnage','🐻'):goal?'⭐':'')+'</span>'}).join('');
+  root.querySelectorAll('[data-route-instruction]').forEach((el,i)=>{el.classList.toggle('schoolRouteDoneNext',i<stage);el.classList.toggle('schoolRouteCurrentNext',i===stage)});
+  buttons.forEach(b=>b.disabled=done);root.querySelector('#routeListenNext').disabled=done;
+ }
+ buttons.forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.routeMove!==p.moves[stage]){feedback.textContent='Regarde la flèche suivante. '+schoolRouteDirectionsNext[p.moves[stage]].label+'.';say(feedback.textContent);return}stage++;done=stage===p.moves.length;draw();feedback.textContent=done?'Bravo ! Tu as rejoint l’étoile.':'Bien joué !';say(feedback.textContent);if(done)schoolNumberReplayNext(feedback,()=>schoolRouteGameNext(level))});
+ root.querySelector('#routeListenNext').onclick=()=>{if(!done)say(schoolRouteDirectionsNext[p.moves[stage]].label)};root.querySelector('#routeResetNext').onclick=()=>schoolRouteGameNext(level,p);root.querySelector('#schoolReturnNext').onclick=schoolRouteMenuNext;draw();
+}
+const schoolTimeBeforeSpace=schoolTimeMenuNext;
+schoolTimeMenuNext=function(){schoolTimeBeforeSpace();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;for(const [id,label,fn] of [['timeSpaceNext','Où est le ballon ?',schoolSpaceMenuNext],['timeRouteNext','Les petits parcours',schoolRouteMenuNext]]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}};
 </script><style>
+.schoolSpaceSceneNext{display:block;width:clamp(115px,26vw,210px);height:auto;margin:auto}.schoolRouteInstructionsNext{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px auto}.schoolRouteInstructionsNext span{font-size:clamp(26px,6vw,42px);border:2px solid #7998af;border-radius:8px;padding:4px 12px}.schoolRouteInstructionsNext .schoolRouteDoneNext{background:#d6efca;color:#397455}.schoolRouteInstructionsNext .schoolRouteCurrentNext{outline:3px solid #244e74}.schoolRouteBoardNext{display:grid;grid-template-columns:repeat(var(--route-size),1fr);gap:4px;width:min(78vw,48vh,320px);margin:10px auto;padding:6px;background:#d9ebec;border:2px solid #7998af;border-radius:12px}.schoolRouteBoardNext>span{display:grid;place-items:center;aspect-ratio:1;background:#fff9e9;border-radius:8px;font-size:clamp(22px,6vw,42px)}.schoolRouteBoardNext [data-route-goal]{background:#fce5a2}.schoolRouteBoardNext .schoolToy{width:90%;height:90%}.schoolRouteBoardNext .schoolEverydayEmojiNext{font-size:clamp(22px,6vw,42px)}.school42 [data-route-move]{display:flex;flex-direction:column;align-items:center}.school42 [data-route-move] strong{font-size:32px}
 .schoolCalendarCardNext{margin:12px auto;padding:16px;border:2px solid #7998af;border-radius:16px;background:#fff9e9}.schoolCalendarCardNext>strong{font-size:clamp(22px,5vw,42px)}.schoolCalendarWeekNext{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px auto;min-height:36px}.schoolCalendarWeekNext span{padding:8px;border:1px solid #7998af;border-radius:8px;background:#fff}.schoolCalendarWeekNext .schoolCalendarTodayNext{background:#d6efca;border:3px solid #398b56}.schoolTimeBookNext button{display:flex;flex-direction:column;align-items:center;gap:4px}.schoolTimeBookNext strong{font-size:clamp(24px,5vw,42px)}
 .schoolPhrasePartNext{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}.schoolPhrasePartNext .schoolToy{width:64px;height:64px}.schoolPhrasePartNext .schoolEverydayEmojiNext{font-size:44px}
 #oralExampleNext,#syllableWordNext,.schoolOralChoiceNext{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolOralChoiceNext>button{width:100%}.schoolSyllableDotNext{width:clamp(35px,8vw,60px);height:clamp(35px,8vw,60px);border-radius:50%;background:#79ba97;border:3px solid #397455}
