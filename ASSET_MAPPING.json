@@ -1,11 +1,516 @@
 {
   "schemaVersion": 1,
-  "status": "incomplet",
-  "aliases": {},
-  "activities": {},
+  "status": "correspondances_initiales_non_exhaustives",
+  "aliases": {
+    "ferme": {
+      "a0": [
+        "ferme_vache_adulte",
+        "ferme_vache",
+        "sprite0",
+        "a0"
+      ],
+      "a1": [
+        "ferme_taureau_adulte",
+        "ferme_taureau",
+        "sprite1",
+        "a1"
+      ],
+      "a2": [
+        "ferme_veau",
+        "sprite2",
+        "a2"
+      ],
+      "a3": [
+        "ferme_cochon_adulte",
+        "ferme_cochon",
+        "sprite3",
+        "a3"
+      ],
+      "a4": [
+        "ferme_sanglier_adulte",
+        "ferme_sanglier",
+        "sprite4",
+        "a4"
+      ],
+      "a5": [
+        "ferme_brebis",
+        "sprite5",
+        "a5"
+      ],
+      "a6": [
+        "ferme_agneau",
+        "sprite6",
+        "a6"
+      ],
+      "a7": [
+        "ferme_chevre_adulte",
+        "ferme_chevre",
+        "sprite7",
+        "a7"
+      ],
+      "a8": [
+        "ferme_chevreau",
+        "sprite8",
+        "a8"
+      ],
+      "a9": [
+        "ferme_ane_adulte",
+        "ferme_ane",
+        "sprite9",
+        "a9"
+      ],
+      "a10": [
+        "ferme_cheval_adulte",
+        "ferme_cheval",
+        "sprite10",
+        "a10"
+      ],
+      "a11": [
+        "ferme_poney",
+        "sprite11",
+        "a11"
+      ],
+      "a12": [
+        "ferme_poule",
+        "sprite12",
+        "a12"
+      ],
+      "a13": [
+        "ferme_coq",
+        "sprite13",
+        "a13"
+      ],
+      "a14": [
+        "ferme_poussin",
+        "sprite14",
+        "a14"
+      ],
+      "a15": [
+        "ferme_canard_adulte",
+        "ferme_canard",
+        "sprite15",
+        "a15"
+      ],
+      "a16": [
+        "ferme_caneton",
+        "sprite16",
+        "a16"
+      ],
+      "a17": [
+        "ferme_oie_adulte",
+        "ferme_oie",
+        "sprite17",
+        "a17"
+      ],
+      "a18": [
+        "ferme_dinde",
+        "sprite18",
+        "a18"
+      ],
+      "a19": [
+        "ferme_lapin_adulte",
+        "ferme_lapin",
+        "sprite19",
+        "a19"
+      ],
+      "a20": [
+        "ferme_chat_adulte",
+        "ferme_chat",
+        "sprite20",
+        "a20"
+      ],
+      "a21": [
+        "ferme_chien_adulte",
+        "ferme_chien",
+        "sprite21",
+        "a21"
+      ],
+      "a22": [
+        "ferme_dindonneau",
+        "sprite22",
+        "a22"
+      ],
+      "a23": [
+        "ferme_chaton",
+        "sprite23",
+        "a23"
+      ],
+      "a24": [
+        "ferme_chiot",
+        "sprite24",
+        "a24"
+      ],
+      "a25": [
+        "ferme_poulain",
+        "sprite25",
+        "a25"
+      ],
+      "a26": [
+        "ferme_anon",
+        "sprite26",
+        "a26"
+      ],
+      "a27": [
+        "ferme_marcassin",
+        "sprite27",
+        "a27"
+      ],
+      "a28": [
+        "ferme_porcelet",
+        "sprite28",
+        "a28"
+      ],
+      "a29": [
+        "ferme_lapereau",
+        "sprite29",
+        "a29"
+      ],
+      "a30": [
+        "ferme_oison",
+        "sprite30",
+        "a30"
+      ],
+      "food0": [
+        "ferme_aliment_foin",
+        "ferme_foin",
+        "ferme_food0",
+        "food0"
+      ],
+      "food1": [
+        "ferme_aliment_herbe",
+        "ferme_herbe",
+        "ferme_food1",
+        "food1"
+      ],
+      "food2": [
+        "ferme_aliment_graines",
+        "ferme_graines",
+        "ferme_food2",
+        "food2"
+      ],
+      "food3": [
+        "ferme_aliment_mais",
+        "ferme_mais",
+        "ferme_food3",
+        "food3"
+      ],
+      "food4": [
+        "ferme_aliment_ble",
+        "ferme_ble",
+        "ferme_food4",
+        "food4"
+      ],
+      "food5": [
+        "ferme_aliment_carotte",
+        "ferme_carotte",
+        "ferme_food5",
+        "food5"
+      ],
+      "food6": [
+        "ferme_aliment_pomme",
+        "ferme_pomme",
+        "ferme_food6",
+        "food6"
+      ],
+      "food7": [
+        "ferme_aliment_lait",
+        "ferme_lait",
+        "ferme_food7",
+        "food7"
+      ],
+      "food8": [
+        "ferme_aliment_poisson",
+        "ferme_poisson",
+        "ferme_food8",
+        "food8"
+      ],
+      "food9": [
+        "ferme_aliment_granules",
+        "ferme_granules",
+        "ferme_food9",
+        "food9"
+      ],
+      "produce0": [
+        "ferme_fruit_pomme",
+        "ferme_pomme",
+        "ferme_produce0",
+        "produce0"
+      ],
+      "produce1": [
+        "ferme_fruit_poire",
+        "ferme_poire",
+        "ferme_produce1",
+        "produce1"
+      ],
+      "produce2": [
+        "ferme_fruit_fraise",
+        "ferme_fraise",
+        "ferme_produce2",
+        "produce2"
+      ],
+      "produce3": [
+        "ferme_fruit_framboise",
+        "ferme_framboise",
+        "ferme_produce3",
+        "produce3"
+      ],
+      "produce4": [
+        "ferme_fruit_cerise",
+        "ferme_cerise",
+        "ferme_produce4",
+        "produce4"
+      ],
+      "produce5": [
+        "ferme_fruit_raisin",
+        "ferme_raisin",
+        "ferme_produce5",
+        "produce5"
+      ],
+      "produce6": [
+        "ferme_fruit_prune",
+        "ferme_prune",
+        "ferme_produce6",
+        "produce6"
+      ],
+      "produce7": [
+        "ferme_fruit_peche",
+        "ferme_peche",
+        "ferme_produce7",
+        "produce7"
+      ],
+      "produce8": [
+        "ferme_fruit_abricot",
+        "ferme_abricot",
+        "ferme_produce8",
+        "produce8"
+      ],
+      "produce9": [
+        "ferme_fruit_pasteque",
+        "ferme_pasteque",
+        "ferme_produce9",
+        "produce9"
+      ],
+      "produce10": [
+        "ferme_legume_carotte",
+        "ferme_carotte",
+        "ferme_produce10",
+        "produce10"
+      ],
+      "produce11": [
+        "ferme_legume_tomate",
+        "ferme_tomate",
+        "ferme_produce11",
+        "produce11"
+      ],
+      "produce12": [
+        "ferme_legume_salade",
+        "ferme_salade",
+        "ferme_produce12",
+        "produce12"
+      ],
+      "produce13": [
+        "ferme_legume_concombre",
+        "ferme_concombre",
+        "ferme_produce13",
+        "produce13"
+      ],
+      "produce14": [
+        "ferme_legume_courgette",
+        "ferme_courgette",
+        "ferme_produce14",
+        "produce14"
+      ],
+      "produce15": [
+        "ferme_legume_aubergine",
+        "ferme_aubergine",
+        "ferme_produce15",
+        "produce15"
+      ],
+      "produce16": [
+        "ferme_legume_poivron",
+        "ferme_poivron",
+        "ferme_produce16",
+        "produce16"
+      ],
+      "produce17": [
+        "ferme_legume_mais",
+        "ferme_mais",
+        "ferme_produce17",
+        "produce17"
+      ],
+      "produce18": [
+        "ferme_legume_potiron",
+        "ferme_potiron",
+        "ferme_produce18",
+        "produce18"
+      ],
+      "produce19": [
+        "ferme_legume_radis",
+        "ferme_radis",
+        "ferme_produce19",
+        "produce19"
+      ],
+      "basket0": [
+        "ferme_panier_fruits",
+        "ferme_basket0",
+        "basket0"
+      ],
+      "basket1": [
+        "ferme_panier_legumes",
+        "ferme_basket1",
+        "basket1"
+      ]
+    },
+    "marin": {
+      "a0": [
+        "marin_poulpe_adulte",
+        "marin_poulpe",
+        "a0"
+      ],
+      "a1": [
+        "marin_dauphin_adulte",
+        "marin_dauphin",
+        "a1"
+      ],
+      "a2": [
+        "marin_requin_adulte",
+        "marin_requin",
+        "a2"
+      ],
+      "a3": [
+        "marin_tortue_marine_adulte",
+        "marin_tortue_marine",
+        "a3"
+      ],
+      "a4": [
+        "marin_poisson_clown_adulte",
+        "marin_poisson_clown",
+        "a4"
+      ],
+      "a5": [
+        "marin_hippocampe_adulte",
+        "marin_hippocampe",
+        "a5"
+      ],
+      "a6": [
+        "marin_etoile_de_mer_adulte",
+        "marin_etoile_de_mer",
+        "a6"
+      ],
+      "a7": [
+        "marin_meduse_adulte",
+        "marin_meduse",
+        "a7"
+      ],
+      "a8": [
+        "marin_crabe_adulte",
+        "marin_crabe",
+        "a8"
+      ],
+      "a9": [
+        "marin_raie_adulte",
+        "marin_raie",
+        "a9"
+      ],
+      "a10": [
+        "marin_homard_adulte",
+        "marin_homard",
+        "a10"
+      ],
+      "a11": [
+        "marin_crevette_adulte",
+        "marin_crevette",
+        "a11"
+      ],
+      "a12": [
+        "marin_calmar_adulte",
+        "marin_calmar",
+        "a12"
+      ],
+      "a13": [
+        "marin_seiche_adulte",
+        "marin_seiche",
+        "a13"
+      ],
+      "a14": [
+        "marin_murene_adulte",
+        "marin_murene",
+        "a14"
+      ],
+      "a15": [
+        "marin_baleine_adulte",
+        "marin_baleine",
+        "a15"
+      ],
+      "a16": [
+        "marin_phoque_adulte",
+        "marin_phoque",
+        "a16"
+      ],
+      "a17": [
+        "marin_manchot_adulte",
+        "marin_manchot",
+        "a17"
+      ],
+      "a18": [
+        "marin_morse_adulte",
+        "marin_morse",
+        "a18"
+      ],
+      "a19": [
+        "marin_narval_adulte",
+        "marin_narval",
+        "a19"
+      ],
+      "a20": [
+        "marin_poisson_globe_adulte",
+        "marin_poisson_globe",
+        "a20"
+      ],
+      "a21": [
+        "marin_marlin_adulte",
+        "marin_marlin",
+        "a21"
+      ],
+      "a22": [
+        "marin_sardine_adulte",
+        "marin_sardine",
+        "a22"
+      ],
+      "a23": [
+        "marin_oursin_adulte",
+        "marin_oursin",
+        "a23"
+      ],
+      "a24": [
+        "marin_coquille_saint_jacques_adulte",
+        "marin_coquille_saint_jacques",
+        "a24"
+      ]
+    }
+  },
+  "school": {
+    "pattern": "ecole_<identifiant_ancien> puis <identifiant_ancien>"
+  },
+  "activities": {
+    "ferme": [
+      "gallery41",
+      "fact41",
+      "image43",
+      "farmPic41"
+    ],
+    "marin": [
+      "img33"
+    ],
+    "ecole": [
+      "schoolImage53",
+      "schoolToy42"
+    ]
+  },
   "legacy": {
     "farm": "farm-pack41",
     "school": "school-pack52",
     "sea": "sea-pack33"
-  }
+  },
+  "notes": "Ne pas faire correspondre les nouveaux menus aux anciennes zones tactiles à coordonnées fixes."
 }
