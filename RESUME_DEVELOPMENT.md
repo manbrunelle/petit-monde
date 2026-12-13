@@ -38,3 +38,6 @@ Dernier SHA de tests 44781659437df2e42d8fb7cabb4922fd69649d18, relever CI (12 No
 
 ## Reprise après suppression des doublons ferme
 Dernier SHA de tests 28796232df7465f4e532a387df3a315604548839. Vérifier CI (12 Node, 24 Chromium attendus). Run 49158351658 : 35/36, galeries ferme/mer et migration réussies; unique échec catalogue de 34 entrées à cause de trois doublons historiques, corrigé. Si la dernière CI est verte, comparer HEAD et SHA testé (documentation seule tolérée), vérifier main et backup, publier la bêta par avance rapide sans force depuis 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f, puis vérifier site public. Ne pas annoncer test des vrais ZIP ou tablette. Automatisation en pause.
+
+## Après livraison du code bêta
+CI 49158524759 réussie (36/36). Main avancée à e47ab29d862427f10197a0add82c6ec816fca667; sauvegarde originale intacte. Site public non vérifiable depuis les outils actuels. Prochaine action : vérifier déploiement et recueillir le diagnostic des vrais ZIP quand l'utilisatrice les importe; poursuivre sur refonte-globale avec audit puis ferme (activités pédagogiques, alimentation et cris, nouveaux décors). Ne pas publier les développements ultérieurs sans validation. Tâche automatique en pause.
