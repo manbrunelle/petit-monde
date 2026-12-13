@@ -59,3 +59,6 @@ CI 49160634957 : 44/44 tests réussis (13 Node, 31 Chromium), familles et retour
 
 ## Ferme — simulations, premier lot
 CI 49160841586 : 46/46 tests réussis (13 Node, 33 Chromium), comptage validé. Quatre activités ajoutées : collecte de cinq œufs dans huit nids, traite (observation avec adulte), soins du cheval, fabrication du pain (four par adulte). Les routines proposent des actions ordonnées et choix sonores, sans pénalité. Accès nouveau et ancien menu, 17 slots graphiques supplémentaires. Tests en cours, illustrations de secours temporaires, main inchangée.
+
+## Ferme — simulations, deuxième lot
+CI 49161098175 : 49/49 (13 Node, 36 Chromium), premier lot validé. Huit activités au total : ajout des abris (6 associations), promenade fictive avec adulte (4 lieux, aucune commande de conduite), cachettes (3 animaux uniques), produits (5 origines précises). 22 slots graphiques supplémentaires. Tests en cours, main inchangée. L’utilisatrice a indiqué avoir importé le ZIP univers 00; contenu non inspecté.
