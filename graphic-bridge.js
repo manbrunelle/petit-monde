@@ -608,7 +608,7 @@ function candidates(pack,id){
 }
 function knownGroups(pack){
  if(pack==='ecole'){
-  const colors=['rouge','bleu','jaune','vert','orange','violet'],shapes=['rond','carre','triangle','rectangle','etoile'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon'];
+  const colors=['rouge','bleu','jaune','vert','orange','violet','rose','marron','noir','blanc'],shapes=['rond','carre','triangle','rectangle','etoile','ovale','losange','coeur'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon'];
   return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
  }
  return aliases[pack]||{};
