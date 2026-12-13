@@ -33,7 +33,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "10 tests Node et 5 tests Chromium réussis, run 49115902566; import via UI, IndexedDB, données synthétiques, reprise et offline"
+      "10 tests Node et 5 tests Chromium réussis, run 49115902566; import via UI, IndexedDB, données synthétiques, reprise et offline",
+      "Dernière CI 49116330246 : 10 tests Node et 7 scénarios Chromium réussis"
     ],
     "commit_associe": "4f84ec2741336d53eb6563acaf756f4c11433e76"
   },
@@ -73,7 +74,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Export ZIP, restauration, suppression isolée, vérification, prévisualisation codés; test roundtrip ajouté, résultat à relever"
+      "Export ZIP, restauration, suppression isolée, vérification, prévisualisation codés; test roundtrip ajouté, résultat à relever",
+      "Run 49116330246 : export ZIP réimportable, contrôle, restauration et suppression isolée réussis sur Chromium"
     ],
     "commit_associe": "f6585a948b4bcd3aeb8f096b87cff330970980ae"
   },
