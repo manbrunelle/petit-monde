@@ -50,3 +50,6 @@ Dernier SHA fonctionnel 3778c0f64d498fafb69d87534b90fa3830d0b902 : relever CI av
 
 ## Ferme — reprise après culture du potager
 Dernier SHA de tests 4bc0e5dc7f3626ab82e1b727086343666df20f46. Relever CI (13 Node + 28 Chromium) avant de valider. CI du lot sonore 49159747448 verte, 39/39. Potager : cinq cultures, quatre actions, saisons et tri conservé; illustrations réelles non vérifiées et croissance stylisée. Prochaine priorité : familles, puis comptage jusqu’à 10 et simulations. Main reste 4.3.0-beta.1; nouveau numéro et cache avant prochaine publication. Automatisation en pause.
+
+## Ferme — reprise après lot familles
+Dernier SHA de tests f93f1a4b19dfdd2e14fe773d30fc782bc87eb0f1. Vérifier CI (13 Node, 31 Chromium attendus). CI 49160322658 : 40/41, cycle potager réussi et erreur de retour saisons corrigée dans nouveau lot. Familles : 14 fiches, reconstruction, choix parlés, association ancienne conservée; assets de sexe complémentaires non disponibles sur GitHub. Priorité suivante après validation : comptage jusqu’à 10, étoiles et absence de double comptage, puis simulations. Main reste 4.3.0-beta.1, préparer nouveau numéro et cache avant publication; migration baseline à SHA fixe. Automatisation en pause.
