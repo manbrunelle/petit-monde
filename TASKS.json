@@ -34,7 +34,8 @@
     ],
     "tests": [
       "10 tests Node et 5 tests Chromium réussis, run 49115902566; import via UI, IndexedDB, données synthétiques, reprise et offline",
-      "Dernière CI 49116330246 : 10 tests Node et 7 scénarios Chromium réussis"
+      "Dernière CI 49116330246 : 10 tests Node et 7 scénarios Chromium réussis",
+      "CI 49116591510 : 10 Node + 9 Chromium réussis, doublons et rapport d'erreur vérifiés"
     ],
     "commit_associe": "4f84ec2741336d53eb6563acaf756f4c11433e76"
   },
@@ -108,14 +109,16 @@
     "dependances": [
       "zip"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Migration depuis commit public 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f sur même origine, via bouton de mise à jour, bases synthétiques préservées, cache offline : succès CI 49116591510; vraie tablette et ZIP réels non testés"
+    ],
+    "commit_associe": "909aec83370165672502095ef397a17ae0298285"
   },
   {
     "id": "foundation",
