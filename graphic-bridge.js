@@ -815,119 +815,6 @@ const aliases={
       "ferme_food9",
       "food9"
     ],
-    "food10": ["ferme_aliment_eau","ferme_eau","ferme_abreuvoir","food10"],
-    "outil_graines": ["ferme_outil_graines","ferme_graines_a_planter","ferme_sachet_graines"],
-    "outil_arrosoir": ["ferme_outil_arrosoir","ferme_arrosoir"],
-    "outil_soleil": ["ferme_outil_soleil","ferme_soleil","commun_soleil"],
-    "outil_panier": ["ferme_outil_panier","ferme_panier_recolte","ferme_panier_legumes"],
-    "culture_carotte_terre": ["ferme_culture_carotte_terre","ferme_carotte_terre"],
-    "culture_carotte_graine": ["ferme_culture_carotte_graine","ferme_carotte_graine"],
-    "culture_carotte_pousse": ["ferme_culture_carotte_pousse","ferme_carotte_pousse"],
-    "culture_carotte_adulte": ["ferme_culture_carotte_adulte","ferme_carotte_adulte"],
-    "culture_carotte_recolte": ["ferme_culture_carotte_recolte","ferme_carotte_recolte"],
-    "culture_radis_terre": ["ferme_culture_radis_terre","ferme_radis_terre"],
-    "culture_radis_graine": ["ferme_culture_radis_graine","ferme_radis_graine"],
-    "culture_radis_pousse": ["ferme_culture_radis_pousse","ferme_radis_pousse"],
-    "culture_radis_adulte": ["ferme_culture_radis_adulte","ferme_radis_adulte"],
-    "culture_radis_recolte": ["ferme_culture_radis_recolte","ferme_radis_recolte"],
-    "culture_tomate_terre": ["ferme_culture_tomate_terre","ferme_tomate_terre"],
-    "culture_tomate_graine": ["ferme_culture_tomate_graine","ferme_tomate_graine"],
-    "culture_tomate_pousse": ["ferme_culture_tomate_pousse","ferme_tomate_pousse"],
-    "culture_tomate_adulte": ["ferme_culture_tomate_adulte","ferme_tomate_adulte"],
-    "culture_tomate_recolte": ["ferme_culture_tomate_recolte","ferme_tomate_recolte"],
-    "culture_fraise_terre": ["ferme_culture_fraise_terre","ferme_fraise_terre"],
-    "culture_fraise_graine": ["ferme_culture_fraise_graine","ferme_fraise_graine"],
-    "culture_fraise_pousse": ["ferme_culture_fraise_pousse","ferme_fraise_pousse"],
-    "culture_fraise_adulte": ["ferme_culture_fraise_adulte","ferme_fraise_adulte"],
-    "culture_fraise_recolte": ["ferme_culture_fraise_recolte","ferme_fraise_recolte"],
-    "culture_potiron_terre": ["ferme_culture_potiron_terre","ferme_potiron_terre"],
-    "culture_potiron_graine": ["ferme_culture_potiron_graine","ferme_potiron_graine"],
-    "culture_potiron_pousse": ["ferme_culture_potiron_pousse","ferme_potiron_pousse"],
-    "culture_potiron_adulte": ["ferme_culture_potiron_adulte","ferme_potiron_adulte"],
-    "culture_potiron_recolte": ["ferme_culture_potiron_recolte","ferme_potiron_recolte"],
-    "famille_cochons_male": ["ferme_famille_cochons_male","ferme_verrat"],
-    "famille_cochons_female": ["ferme_famille_cochons_female","ferme_truie"],
-    "famille_sangliers_male": ["ferme_famille_sangliers_male","ferme_sanglier"],
-    "famille_sangliers_female": ["ferme_famille_sangliers_female","ferme_laie"],
-    "famille_moutons_male": ["ferme_famille_moutons_male","ferme_belier"],
-    "famille_chevres_male": ["ferme_famille_chevres_male","ferme_bouc"],
-    "famille_anes_male": ["ferme_famille_anes_male","ferme_ane_male"],
-    "famille_anes_female": ["ferme_famille_anes_female","ferme_anesse"],
-    "famille_chevaux_male": ["ferme_famille_chevaux_male","ferme_etalon"],
-    "famille_chevaux_female": ["ferme_famille_chevaux_female","ferme_jument"],
-    "famille_canards_male": ["ferme_famille_canards_male","ferme_canard_male"],
-    "famille_canards_female": ["ferme_famille_canards_female","ferme_cane"],
-    "famille_oies_male": ["ferme_famille_oies_male","ferme_jars"],
-    "famille_dindes_male": ["ferme_famille_dindes_male","ferme_dindon"],
-    "famille_lapins_male": ["ferme_famille_lapins_male","ferme_lapin_male"],
-    "famille_lapins_female": ["ferme_famille_lapins_female","ferme_lapine"],
-    "famille_chats_male": ["ferme_famille_chats_male","ferme_chat_male"],
-    "famille_chats_female": ["ferme_famille_chats_female","ferme_chatte"],
-    "famille_chiens_male": ["ferme_famille_chiens_male","ferme_chien_male"],
-    "famille_chiens_female": ["ferme_famille_chiens_female","ferme_chienne"],
-    "simulation_oeuf": ["ferme_simulation_oeuf","ferme_oeuf"],
-    "simulation_seau_lait": ["ferme_simulation_seau_lait","ferme_seau_lait"],
-    "simulation_brosse": ["ferme_simulation_brosse","ferme_brosse"],
-    "simulation_pain": ["ferme_simulation_pain","ferme_pain"],
-    "simulation_panier_oeufs": ["ferme_simulation_panier_oeufs","ferme_panier_oeufs"],
-    "simulation_nid": ["ferme_simulation_nid","ferme_nid"],
-    "simulation_nid_vide": ["ferme_simulation_nid_vide","ferme_nid_vide"],
-    "simulation_mains_propres": ["ferme_simulation_mains_propres","ferme_mains_propres"],
-    "simulation_seau_propre": ["ferme_simulation_seau_propre","ferme_seau_propre"],
-    "simulation_traite": ["ferme_simulation_traite","ferme_traite"],
-    "simulation_approche_cheval": ["ferme_simulation_approche_cheval","ferme_approche_cheval"],
-    "simulation_foin": ["ferme_simulation_foin","ferme_foin","ferme_aliment_foin","food0"],
-    "simulation_eau": ["ferme_simulation_eau","ferme_eau","ferme_aliment_eau","food10"],
-    "simulation_ingredients_pain": ["ferme_simulation_ingredients_pain","ferme_ingredients_pain"],
-    "simulation_pate_pain": ["ferme_simulation_pate_pain","ferme_pate_pain"],
-    "simulation_levee_pain": ["ferme_simulation_levee_pain","ferme_levee_pain"],
-    "simulation_four_pain": ["ferme_simulation_four_pain","ferme_four_pain"],
-    "simulation_enclos": ["ferme_simulation_enclos","ferme_enclos"],
-    "simulation_tracteur": ["ferme_simulation_tracteur","ferme_tracteur"],
-    "simulation_poulailler": ["ferme_simulation_poulailler","ferme_poulailler"],
-    "simulation_etable": ["ferme_simulation_etable","ferme_etable"],
-    "simulation_ecurie": ["ferme_simulation_ecurie","ferme_ecurie"],
-    "simulation_bergerie": ["ferme_simulation_bergerie","ferme_bergerie"],
-    "simulation_porcherie": ["ferme_simulation_porcherie","ferme_porcherie"],
-    "simulation_clapier": ["ferme_simulation_clapier","ferme_clapier"],
-    "simulation_cour": ["ferme_simulation_cour","ferme_cour"],
-    "simulation_champ": ["ferme_simulation_champ","ferme_champ"],
-    "simulation_verger": ["ferme_simulation_verger","ferme_verger"],
-    "simulation_grange": ["ferme_simulation_grange","ferme_grange"],
-    "simulation_cachette_foin": ["ferme_simulation_cachette_foin","ferme_cachette_foin"],
-    "simulation_cachette_arbre": ["ferme_simulation_cachette_arbre","ferme_cachette_arbre"],
-    "simulation_cachette_porte": ["ferme_simulation_cachette_porte","ferme_cachette_porte"],
-    "simulation_cachette_haie": ["ferme_simulation_cachette_haie","ferme_cachette_haie"],
-    "simulation_cachette_barriere": ["ferme_simulation_cachette_barriere","ferme_cachette_barriere"],
-    "simulation_cachette_buisson": ["ferme_simulation_cachette_buisson","ferme_cachette_buisson"],
-    "simulation_lait": ["ferme_simulation_lait","ferme_lait"],
-    "simulation_laine": ["ferme_simulation_laine","ferme_laine"],
-    "simulation_fromage": ["ferme_simulation_fromage","ferme_fromage"],
-    "simulation_farine": ["ferme_simulation_farine","ferme_farine"],
-    "menu": ["ferme_menu","ferme_decor_menu","menu"],
-    "decor_potager": ["ferme_decor_potager","ferme_potager","d2"],
-    "decor_poulailler": ["ferme_decor_poulailler"],
-    "decor_etable": ["ferme_decor_etable"],
-    "decor_ecurie": ["ferme_decor_ecurie"],
-    "decor_boulangerie": ["ferme_decor_boulangerie"],
-    "decor_cour": ["ferme_decor_cour"],
-    "decor_champ": ["ferme_decor_champ"],
-    "decor_verger": ["ferme_decor_verger"],
-    "decor_grange": ["ferme_decor_grange"],
-    "d0": ["ferme_decor_d0","ferme_d0","d0"],
-    "d1": ["ferme_decor_d1","ferme_d1","d1"],
-    "d2": ["ferme_decor_d2","ferme_d2","d2"],
-    "d3": ["ferme_decor_d3","ferme_d3","d3"],
-    "d4": ["ferme_decor_d4","ferme_d4","d4"],
-    "d5": ["ferme_decor_d5","ferme_d5","d5"],
-    "d6": ["ferme_decor_d6","ferme_d6","d6"],
-    "d7": ["ferme_decor_d7","ferme_d7","d7"],
-    "d8": ["ferme_decor_d8","ferme_d8","d8"],
-    "d9": ["ferme_decor_d9","ferme_d9","d9"],
-    "d10": ["ferme_decor_d10","ferme_d10","d10"],
-    "d11": ["ferme_decor_d11","ferme_d11","d11"],
-    "d12": ["ferme_decor_d12","ferme_d12","d12"],
-    "d13": ["ferme_decor_d13","ferme_d13","d13"],
     "produce0": [
       "ferme_fruit_pomme",
       "ferme_pomme",
@@ -1057,6 +944,481 @@ const aliases={
       "ferme_panier_legumes",
       "ferme_basket1",
       "basket1"
+    ],
+    "food10": [
+      "ferme_aliment_eau",
+      "ferme_eau",
+      "ferme_abreuvoir",
+      "food10"
+    ],
+    "outil_graines": [
+      "ferme_outil_graines",
+      "ferme_graines_a_planter",
+      "ferme_sachet_graines",
+      "ferme_graines",
+      "ferme_graine"
+    ],
+    "outil_arrosoir": [
+      "ferme_outil_arrosoir",
+      "ferme_arrosoir"
+    ],
+    "outil_soleil": [
+      "ferme_outil_soleil",
+      "ferme_soleil",
+      "commun_soleil"
+    ],
+    "outil_panier": [
+      "ferme_outil_panier",
+      "ferme_panier_recolte",
+      "ferme_panier_legumes"
+    ],
+    "culture_carotte_terre": [
+      "ferme_culture_carotte_terre",
+      "ferme_carotte_terre"
+    ],
+    "culture_carotte_graine": [
+      "ferme_culture_carotte_graine",
+      "ferme_carotte_graine"
+    ],
+    "culture_carotte_pousse": [
+      "ferme_culture_carotte_pousse",
+      "ferme_carotte_pousse"
+    ],
+    "culture_carotte_adulte": [
+      "ferme_culture_carotte_adulte",
+      "ferme_carotte_adulte"
+    ],
+    "culture_carotte_recolte": [
+      "ferme_culture_carotte_recolte",
+      "ferme_carotte_recolte"
+    ],
+    "culture_radis_terre": [
+      "ferme_culture_radis_terre",
+      "ferme_radis_terre"
+    ],
+    "culture_radis_graine": [
+      "ferme_culture_radis_graine",
+      "ferme_radis_graine"
+    ],
+    "culture_radis_pousse": [
+      "ferme_culture_radis_pousse",
+      "ferme_radis_pousse"
+    ],
+    "culture_radis_adulte": [
+      "ferme_culture_radis_adulte",
+      "ferme_radis_adulte"
+    ],
+    "culture_radis_recolte": [
+      "ferme_culture_radis_recolte",
+      "ferme_radis_recolte"
+    ],
+    "culture_tomate_terre": [
+      "ferme_culture_tomate_terre",
+      "ferme_tomate_terre"
+    ],
+    "culture_tomate_graine": [
+      "ferme_culture_tomate_graine",
+      "ferme_tomate_graine"
+    ],
+    "culture_tomate_pousse": [
+      "ferme_culture_tomate_pousse",
+      "ferme_tomate_pousse",
+      "ferme_tomate_croissance"
+    ],
+    "culture_tomate_adulte": [
+      "ferme_culture_tomate_adulte",
+      "ferme_tomate_adulte",
+      "ferme_tomate_fruits"
+    ],
+    "culture_tomate_recolte": [
+      "ferme_culture_tomate_recolte",
+      "ferme_tomate_recolte"
+    ],
+    "culture_fraise_terre": [
+      "ferme_culture_fraise_terre",
+      "ferme_fraise_terre"
+    ],
+    "culture_fraise_graine": [
+      "ferme_culture_fraise_graine",
+      "ferme_fraise_graine"
+    ],
+    "culture_fraise_pousse": [
+      "ferme_culture_fraise_pousse",
+      "ferme_fraise_pousse"
+    ],
+    "culture_fraise_adulte": [
+      "ferme_culture_fraise_adulte",
+      "ferme_fraise_adulte"
+    ],
+    "culture_fraise_recolte": [
+      "ferme_culture_fraise_recolte",
+      "ferme_fraise_recolte"
+    ],
+    "culture_potiron_terre": [
+      "ferme_culture_potiron_terre",
+      "ferme_potiron_terre"
+    ],
+    "culture_potiron_graine": [
+      "ferme_culture_potiron_graine",
+      "ferme_potiron_graine"
+    ],
+    "culture_potiron_pousse": [
+      "ferme_culture_potiron_pousse",
+      "ferme_potiron_pousse"
+    ],
+    "culture_potiron_adulte": [
+      "ferme_culture_potiron_adulte",
+      "ferme_potiron_adulte"
+    ],
+    "culture_potiron_recolte": [
+      "ferme_culture_potiron_recolte",
+      "ferme_potiron_recolte"
+    ],
+    "famille_cochons_male": [
+      "ferme_famille_cochons_male",
+      "ferme_verrat"
+    ],
+    "famille_cochons_female": [
+      "ferme_famille_cochons_female",
+      "ferme_truie"
+    ],
+    "famille_sangliers_male": [
+      "ferme_famille_sangliers_male",
+      "ferme_sanglier"
+    ],
+    "famille_sangliers_female": [
+      "ferme_famille_sangliers_female",
+      "ferme_laie"
+    ],
+    "famille_moutons_male": [
+      "ferme_famille_moutons_male",
+      "ferme_belier"
+    ],
+    "famille_chevres_male": [
+      "ferme_famille_chevres_male",
+      "ferme_bouc"
+    ],
+    "famille_anes_male": [
+      "ferme_famille_anes_male",
+      "ferme_ane_male"
+    ],
+    "famille_anes_female": [
+      "ferme_famille_anes_female",
+      "ferme_anesse"
+    ],
+    "famille_chevaux_male": [
+      "ferme_famille_chevaux_male",
+      "ferme_etalon"
+    ],
+    "famille_chevaux_female": [
+      "ferme_famille_chevaux_female",
+      "ferme_jument"
+    ],
+    "famille_canards_male": [
+      "ferme_famille_canards_male",
+      "ferme_canard_male"
+    ],
+    "famille_canards_female": [
+      "ferme_famille_canards_female",
+      "ferme_cane"
+    ],
+    "famille_oies_male": [
+      "ferme_famille_oies_male",
+      "ferme_jars"
+    ],
+    "famille_dindes_male": [
+      "ferme_famille_dindes_male",
+      "ferme_dindon"
+    ],
+    "famille_lapins_male": [
+      "ferme_famille_lapins_male",
+      "ferme_lapin_male"
+    ],
+    "famille_lapins_female": [
+      "ferme_famille_lapins_female",
+      "ferme_lapine"
+    ],
+    "famille_chats_male": [
+      "ferme_famille_chats_male",
+      "ferme_chat_male"
+    ],
+    "famille_chats_female": [
+      "ferme_famille_chats_female",
+      "ferme_chatte"
+    ],
+    "famille_chiens_male": [
+      "ferme_famille_chiens_male",
+      "ferme_chien_male"
+    ],
+    "famille_chiens_female": [
+      "ferme_famille_chiens_female",
+      "ferme_chienne"
+    ],
+    "simulation_oeuf": [
+      "ferme_simulation_oeuf",
+      "ferme_oeuf"
+    ],
+    "simulation_seau_lait": [
+      "ferme_simulation_seau_lait",
+      "ferme_seau_lait"
+    ],
+    "simulation_brosse": [
+      "ferme_simulation_brosse",
+      "ferme_brosse"
+    ],
+    "simulation_pain": [
+      "ferme_simulation_pain",
+      "ferme_pain"
+    ],
+    "simulation_panier_oeufs": [
+      "ferme_simulation_panier_oeufs",
+      "ferme_panier_oeufs"
+    ],
+    "simulation_nid": [
+      "ferme_simulation_nid",
+      "ferme_nid"
+    ],
+    "simulation_nid_vide": [
+      "ferme_simulation_nid_vide",
+      "ferme_nid_vide"
+    ],
+    "simulation_mains_propres": [
+      "ferme_simulation_mains_propres",
+      "ferme_mains_propres"
+    ],
+    "simulation_seau_propre": [
+      "ferme_simulation_seau_propre",
+      "ferme_seau_propre"
+    ],
+    "simulation_traite": [
+      "ferme_simulation_traite",
+      "ferme_traite"
+    ],
+    "simulation_approche_cheval": [
+      "ferme_simulation_approche_cheval",
+      "ferme_approche_cheval"
+    ],
+    "simulation_foin": [
+      "ferme_simulation_foin",
+      "ferme_foin",
+      "ferme_aliment_foin",
+      "food0"
+    ],
+    "simulation_eau": [
+      "ferme_simulation_eau",
+      "ferme_eau",
+      "ferme_aliment_eau",
+      "food10"
+    ],
+    "simulation_ingredients_pain": [
+      "ferme_simulation_ingredients_pain",
+      "ferme_ingredients_pain"
+    ],
+    "simulation_pate_pain": [
+      "ferme_simulation_pate_pain",
+      "ferme_pate_pain"
+    ],
+    "simulation_levee_pain": [
+      "ferme_simulation_levee_pain",
+      "ferme_levee_pain"
+    ],
+    "simulation_four_pain": [
+      "ferme_simulation_four_pain",
+      "ferme_four_pain"
+    ],
+    "simulation_enclos": [
+      "ferme_simulation_enclos",
+      "ferme_enclos"
+    ],
+    "simulation_tracteur": [
+      "ferme_simulation_tracteur",
+      "ferme_tracteur"
+    ],
+    "simulation_poulailler": [
+      "ferme_simulation_poulailler",
+      "ferme_poulailler"
+    ],
+    "simulation_etable": [
+      "ferme_simulation_etable",
+      "ferme_etable"
+    ],
+    "simulation_ecurie": [
+      "ferme_simulation_ecurie",
+      "ferme_ecurie"
+    ],
+    "simulation_bergerie": [
+      "ferme_simulation_bergerie",
+      "ferme_bergerie"
+    ],
+    "simulation_porcherie": [
+      "ferme_simulation_porcherie",
+      "ferme_porcherie"
+    ],
+    "simulation_clapier": [
+      "ferme_simulation_clapier",
+      "ferme_clapier"
+    ],
+    "simulation_cour": [
+      "ferme_simulation_cour",
+      "ferme_cour"
+    ],
+    "simulation_champ": [
+      "ferme_simulation_champ",
+      "ferme_champ"
+    ],
+    "simulation_verger": [
+      "ferme_simulation_verger",
+      "ferme_verger"
+    ],
+    "simulation_grange": [
+      "ferme_simulation_grange",
+      "ferme_grange"
+    ],
+    "simulation_cachette_foin": [
+      "ferme_simulation_cachette_foin",
+      "ferme_cachette_foin"
+    ],
+    "simulation_cachette_arbre": [
+      "ferme_simulation_cachette_arbre",
+      "ferme_cachette_arbre"
+    ],
+    "simulation_cachette_porte": [
+      "ferme_simulation_cachette_porte",
+      "ferme_cachette_porte"
+    ],
+    "simulation_cachette_haie": [
+      "ferme_simulation_cachette_haie",
+      "ferme_cachette_haie"
+    ],
+    "simulation_cachette_barriere": [
+      "ferme_simulation_cachette_barriere",
+      "ferme_cachette_barriere"
+    ],
+    "simulation_cachette_buisson": [
+      "ferme_simulation_cachette_buisson",
+      "ferme_cachette_buisson"
+    ],
+    "simulation_lait": [
+      "ferme_simulation_lait",
+      "ferme_lait",
+      "ferme_bouteille_lait"
+    ],
+    "simulation_laine": [
+      "ferme_simulation_laine",
+      "ferme_laine"
+    ],
+    "simulation_fromage": [
+      "ferme_simulation_fromage",
+      "ferme_fromage"
+    ],
+    "simulation_farine": [
+      "ferme_simulation_farine",
+      "ferme_farine",
+      "ferme_sac_farine"
+    ],
+    "menu": [
+      "ferme_menu",
+      "ferme_decor_menu",
+      "menu"
+    ],
+    "decor_potager": [
+      "ferme_decor_potager",
+      "ferme_potager",
+      "d2"
+    ],
+    "decor_poulailler": [
+      "ferme_decor_poulailler"
+    ],
+    "decor_etable": [
+      "ferme_decor_etable"
+    ],
+    "decor_ecurie": [
+      "ferme_decor_ecurie"
+    ],
+    "decor_boulangerie": [
+      "ferme_decor_boulangerie"
+    ],
+    "decor_cour": [
+      "ferme_decor_cour"
+    ],
+    "decor_champ": [
+      "ferme_decor_champ"
+    ],
+    "decor_verger": [
+      "ferme_decor_verger"
+    ],
+    "decor_grange": [
+      "ferme_decor_grange"
+    ],
+    "d0": [
+      "ferme_decor_d0",
+      "ferme_d0",
+      "d0"
+    ],
+    "d1": [
+      "ferme_decor_d1",
+      "ferme_d1",
+      "d1"
+    ],
+    "d2": [
+      "ferme_decor_d2",
+      "ferme_d2",
+      "d2"
+    ],
+    "d3": [
+      "ferme_decor_d3",
+      "ferme_d3",
+      "d3"
+    ],
+    "d4": [
+      "ferme_decor_d4",
+      "ferme_d4",
+      "d4"
+    ],
+    "d5": [
+      "ferme_decor_d5",
+      "ferme_d5",
+      "d5"
+    ],
+    "d6": [
+      "ferme_decor_d6",
+      "ferme_d6",
+      "d6"
+    ],
+    "d7": [
+      "ferme_decor_d7",
+      "ferme_d7",
+      "d7"
+    ],
+    "d8": [
+      "ferme_decor_d8",
+      "ferme_d8",
+      "d8"
+    ],
+    "d9": [
+      "ferme_decor_d9",
+      "ferme_d9",
+      "d9"
+    ],
+    "d10": [
+      "ferme_decor_d10",
+      "ferme_d10",
+      "d10"
+    ],
+    "d11": [
+      "ferme_decor_d11",
+      "ferme_d11",
+      "d11"
+    ],
+    "d12": [
+      "ferme_decor_d12",
+      "ferme_d12",
+      "d12"
+    ],
+    "d13": [
+      "ferme_decor_d13",
+      "ferme_d13",
+      "d13"
     ]
   },
   "marin": {
@@ -1646,7 +2008,7 @@ const aliases={
 };
 function candidates(pack,id){
  if(!/^[a-z0-9_]+$/.test(id))return [];
- if(pack==='ecole')return ['ecole_'+id,id];
+ if(pack==='ecole')return ['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[])];
  return aliases[pack]?.[id]||[pack+'_'+id,id];
 }
 function knownGroups(pack){
