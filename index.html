@@ -230,7 +230,61 @@ loadFarm41().catch(()=>{});
 </script><script>
 let farmAudio42=null;
 const farmShow42=show;show=function(html){if(farmAudio42){farmAudio42.pause();farmAudio42=null}farmShow42(html)};
-function soundRound49(level){let pool=[[0,'vache'],[5,'mouton'],[7,'chevre'],[10,'cheval'],[3,'cochon'],[12,'poule'],[13,'coq'],[15,'canard'],[17,'oie'],[18,'dinde'],[20,'chat'],[21,'chien'],[14,'poussin'],[9,'ane']].filter(p=>farmArt41[p[1]+'.mp3']);if(pool.length<4){farmScreen41('Les cris des animaux','<p>Le pack sonore doit être installé.</p>');return}let p=shuffle41(pool)[0],birds=[12,13,14,18,15,17],kind=x=>birds.includes(x[0])?'bird':[0,5,7].includes(x[0])?'ruminant':[9,10].includes(x[0])?'equine':String(x[0]);let candidates=pool.filter(x=>x!==p),distinct=candidates.filter(x=>kind(x)!==kind(p));let choices;if(level===4){choices=shuffle41(candidates.filter(x=>kind(x)===kind(p))).concat(shuffle41(distinct))}else{let seen=new Set([kind(p)]);choices=shuffle41(distinct).filter(x=>{let k=kind(x);if(seen.has(k))return false;seen.add(k);return true})}let usedBleat49=[5,7].includes(p[0]);choices=choices.filter(x=>{if(![5,7].includes(x[0]))return true;if(usedBleat49)return false;usedBleat49=true;return true});let opts=shuffle41([p,...choices.slice(0,level-1)]);farmScreen41('Qui fait ce bruit ?','<button id="listen42" aria-label="Écouter le cri">🔊 Écouter le cri</button><div class="farmSound49" style="--choices:'+level+'">'+opts.map((x,j)=>'<button data-sound42="'+j+'">'+farmPic41(x[0])+'</button>').join('')+'</div>');const cries49={0:'La vache meugle',5:'Le mouton bêle',7:'La chèvre bêle',10:'Le cheval hennit',3:'Le cochon grogne',12:'La poule caquette',13:'Le coq chante',15:'Le canard cancane',17:'L’oie cacarde',18:'La dinde glougloute',20:'Le chat miaule',21:'Le chien aboie',14:'Le poussin pépie',9:'L’âne brait'};let buttons=[...m.querySelectorAll('[data-sound42]')],done=false,busy=false,hint,glow;const listen=document.getElementById('listen42');const alive=()=>listen.isConnected;function stop(){clearTimeout(hint);clearTimeout(glow);speechSynthesis.cancel();if(farmAudio42)farmAudio42.pause()}function audio(x,next){if(!alive())return;let a=new Audio(farmArt41[x[1]+'.mp3']);farmAudio42=a;let ended=false;function finish(){if(ended)return;ended=true;clearTimeout(timer);a.pause();if(alive())next?.()}let timer=setTimeout(finish,15000);a.onended=finish;a.onerror=finish;a.play().catch(finish)}function speak(phrase,next){let ended=false;function finish(){if(ended)return;ended=true;clearTimeout(timer);if(alive())next()}let timer=setTimeout(finish,10000);try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(phrase);u.lang='fr-FR';u.rate=.88;let v=voice36();if(v)u.voice=v;u.onend=finish;u.onerror=finish;speechSynthesis.speak(u)}catch(e){finish()}}function arm(){clearTimeout(hint);clearTimeout(glow);hint=setTimeout(()=>{if(alive()&&!busy&&!done&&(!farmAudio42||farmAudio42.paused))say('Écoute encore le cri.')},5000);glow=setTimeout(()=>{if(alive()&&!busy&&!done)buttons[opts.indexOf(p)].style.outline='5px solid gold'},10000)}function play(){if(done||busy)return;stop();audio(p);arm()}listen.onclick=play;buttons.forEach((b,j)=>b.onclick=()=>{if(done||busy)return;stop();busy=true;listen.disabled=true;buttons.forEach(x=>{x.disabled=true;x.style.outline=''});let x=opts[j],correct=x===p;done=correct;b.style.outline=correct?'5px solid #65b96c':'5px solid #e8b75b';let phrase=(correct?'Bravo ! ':'Raté ! Écoute. ')+cries49[x[0]]+' !';speak(phrase,()=>audio(x,()=>{if(correct){setTimeout(()=>{if(alive())soundRound49(level)},700)}else{speak('Écoute encore le cri à reconnaître.',()=>{busy=false;listen.disabled=false;buttons.forEach(y=>{y.disabled=false;y.style.outline=''});play()})}}))});play()}
+// Real recordings only; ambiguous or duplicate recordings never share a question.
+const farmCrySpeciesNext=[[0,'vache'],[5,'mouton'],[7,'chevre'],[10,'cheval'],[3,'cochon'],[12,'poule'],[13,'coq'],[15,'canard'],[17,'oie'],[18,'dinde'],[20,'chat'],[21,'chien'],[14,'poussin'],[9,'ane']];
+const farmCryWordsNext={0:'La vache meugle',5:'Le mouton bêle',7:'La chèvre bêle',10:'Le cheval hennit',3:'Le cochon grogne',12:'La poule caquette',13:'Le coq chante',15:'Le canard cancane',17:'L’oie cacarde',18:'La dinde glougloute',20:'Le chat miaule',21:'Le chien aboie',14:'Le poussin pépie',9:'L’âne brait'};
+function farmCryAliasesNext(name){return ['ferme_cri_'+name,'ferme_son_'+name,'ferme_audio_'+name,'ferme_bruit_'+name,'cri_'+name,'son_'+name,'bruit_'+name,name,...(name==='vache'?['bovin','bruit_bovin']:name==='cochon'?['porcin','porcins','bruit_porcin','bruit_porcins']:[])]}
+async function farmCryPoolNext(){
+ const result=[];
+ for(const [id,name] of farmCrySpeciesNext){
+  let hit=null;
+  if(window.GraphicLibrary)for(const key of farmCryAliasesNext(name)){try{const v=await GraphicLibrary.resolve('ferme',[key]);if(v?.blob.type.startsWith('audio/')){hit=v;break}}catch(e){}}
+  if(hit){result.push({id,name,blob:hit.blob,hash:hit.metadata?.hash||null,source:hit.id});continue}
+  const old=farmArt41[name+'.mp3'];if(old)result.push({id,name,url:old,hash:old,source:'ancien pack'});
+ }
+ return result;
+}
+function farmCryPlanNext(pool,level){
+ if(![2,3,4].includes(level))return null;
+ const kind=x=>[5,7].includes(x.id)?'bleat':[12,13,14,18,15,17].includes(x.id)?'bird':[9,10].includes(x.id)?'equine':String(x.id);
+ const conflict=(a,b)=>a.id===b.id||kind(a)==='bleat'&&kind(b)==='bleat'||!!a.hash&&a.hash===b.hash;
+ for(const target of shuffle41(pool)){
+  const chosen=[target],other=shuffle41(pool.filter(x=>!conflict(x,target)));
+  if(level===4)other.sort((a,b)=>Number(kind(b)===kind(target))-Number(kind(a)===kind(target)));
+  for(const x of other){if(chosen.some(y=>conflict(x,y)||level<4&&kind(x)===kind(y)))continue;chosen.push(x);if(chosen.length===level)return {target,choices:shuffle41(chosen)}}
+ }
+ return null;
+}
+let farmCrySessionNext=0,farmCryStopNext=null;
+function stopFarmCryNext(){farmCrySessionNext++;farmCryStopNext?.();farmCryStopNext=null}
+function playFarmCryNext(record,alive,onFinish=()=>{}){
+ let url=record.url,owned=false;if(record.blob){url=URL.createObjectURL(record.blob);owned=true}
+ const player=new Audio(url);farmAudio42=player;let finished=false,timer;
+ const release=()=>{if(finished)return false;finished=true;clearTimeout(timer);player.onended=player.onerror=null;player.pause();player.removeAttribute('src');player.load();if(owned)URL.revokeObjectURL(url);if(farmAudio42===player)farmAudio42=null;return true};
+ const stop=()=>release();farmCryStopNext?.();farmCryStopNext=stop;
+ const end=ok=>{if(!release())return;if(farmCryStopNext===stop)farmCryStopNext=null;if(alive())onFinish(ok)};
+ player.onended=()=>end(true);player.onerror=()=>end(false);timer=setTimeout(()=>end(false),15000);player.play().catch(()=>end(false));
+}
+async function soundRound49(level){
+ farmScreen41('Qui fait ce bruit ?','<p id="cryLoadingNext">Recherche des enregistrements locaux…</p>');
+ const loading=document.getElementById('cryLoadingNext'),pool=await farmCryPoolNext();if(!loading?.isConnected)return;
+ const plan=farmCryPlanNext(pool,level);
+ if(!plan){farmScreen41('Qui fait ce bruit ?','<p>Il manque des cris suffisamment différents pour ce niveau. Demande à un adulte d’ajouter des enregistrements.</p><button id="cryOtherNext">Choisir un autre niveau</button>');document.getElementById('cryOtherNext').onclick=sound41;return}
+ const {target,choices}=plan;
+ farmScreen41('Qui fait ce bruit ?','<button id="listen42" aria-label="Écouter le cri">🔊 Écouter le cri</button><p id="cryFeedbackNext" aria-live="polite"></p><div class="farmSound49" style="--choices:'+level+'">'+choices.map((x,j)=>'<button data-sound42="'+j+'" aria-label="'+names41[x.id]+'">'+farmPic41(x.id)+'</button>').join('')+'</div>');
+ const listen=document.getElementById('listen42'),feedback=document.getElementById('cryFeedbackNext'),buttons=[...m.querySelectorAll('[data-sound42]')],session=farmCrySessionNext,alive=()=>listen.isConnected&&session===farmCrySessionNext;
+ let busy=false,heard=false,done=false;
+ const enable=on=>buttons.forEach(b=>b.disabled=!on);
+ enable(false);
+ function play(){if(!alive()||busy||done)return;busy=true;enable(false);listen.disabled=true;feedback.textContent='Écoute bien…';playFarmCryNext(target,alive,ok=>{busy=false;heard=ok;listen.disabled=false;enable(ok);feedback.textContent=ok?'Quel animal as-tu entendu ?':'Son illisible. Réessaie ou demande à un adulte de vérifier le fichier.'})}
+ listen.onclick=play;
+ buttons.forEach((b,j)=>b.onclick=()=>{if(!alive()||busy||!heard||done)return;busy=true;listen.disabled=true;enable(false);const x=choices[j],correct=x.id===target.id;done=correct;feedback.textContent=(correct?'Bravo ! ':'Écoute bien. ')+farmCryWordsNext[x.id]+'.';say(feedback.textContent);b.style.outline=correct?'4px solid #65b96c':'4px solid #e8b75b';
+ const replay=document.createElement('button');replay.textContent='Écouter '+names41[x.id].toLowerCase();feedback.after(replay);
+ const next=document.createElement('button');next.textContent=correct?'Un autre cri':'Réécouter le cri à trouver';replay.after(next);
+ replay.onclick=()=>{replay.disabled=true;next.disabled=true;speechSynthesis.cancel();playFarmCryNext(x,alive,()=>{replay.disabled=false;next.disabled=false})};
+ next.onclick=()=>{if(correct){soundRound49(level);return}replay.remove();next.remove();busy=false;heard=false;b.style.outline='';play()};
+ });
+}
 
 
 sound41=function(){farmScreen41('Qui fait ce bruit ?','<div class="familyMenu48"><button data-soundlevel49="2">Facile · 2 animaux</button><button data-soundlevel49="3">Moyen · 3 animaux</button><button data-soundlevel49="4">Difficile · 4 animaux</button></div>');m.querySelectorAll('[data-soundlevel49]').forEach(b=>b.onclick=()=>soundRound49(+b.dataset.soundlevel49))};
@@ -271,7 +325,8 @@ const sounds45={0:'vache',1:'vache',2:'vache',3:'cochon',4:'cochon',5:'mouton',6
 let reading45=0;
 gallery41=function(page=0){const pages=Math.max(1,Math.ceil(names41.length/10));page=Number.isInteger(page)?Math.max(0,Math.min(pages-1,page)):0;let ids=Array.from({length:names41.length},(_,i)=>i).slice(page*10,page*10+10);farmScreen41('Les animaux de la ferme','<div class="farmGallery45">'+ids.map(i=>'<button data-discover45="'+i+'">'+farmPic41(i)+names41[i]+'</button>').join('')+'</div><button id="prev45">Précédent</button><button id="next45">Suivant</button>');m.querySelectorAll('[data-discover45]').forEach(b=>b.onclick=()=>fact41(+b.dataset.discover45));document.getElementById('prev45').onclick=()=>gallery41((page+pages-1)%pages);document.getElementById('next45').onclick=()=>gallery41((page+1)%pages)};
 fact41=function(i){let audio=sounds45[i]&&farmArt41[sounds45[i]+'.mp3'];farmScreen41(names41[i],'<div id="discovery45" class="farmDiscovery45"><div>'+farmPic41(i)+(audio?'<button id="cry45">Écouter son cri</button>':'')+'</div><section>'+facts41[i].map((x,j)=>'<button data-fact45="'+j+'">'+(j+1)+'. '+x+'</button>').join('')+'</section></div><button id="read45">Tout écouter</button><button id="back45">Retour aux animaux</button>');let root=document.getElementById('discovery45'),bs=[...root.querySelectorAll('[data-fact45]')];function stop(){reading45++;speechSynthesis.cancel();if(farmAudio42){farmAudio42.pause();farmAudio42=null}}function highlight(j){bs.forEach((b,k)=>b.classList.toggle('active45',j===k))}function readOne(j){stop();highlight(j);say(facts41[i][j])}function readAll(){stop();let token=reading45;function step(j){if(token!==reading45||!root.isConnected)return;if(j>=facts41[i].length){highlight(-1);return}highlight(j);let u=new SpeechSynthesisUtterance(facts41[i][j]);u.lang='fr-FR';u.rate=.88;let voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.name===localStorage.getItem('voice36'))||voices.find(v=>v.localService&&v.lang.startsWith('fr'))||voices.find(v=>v.lang.startsWith('fr'))||null;u.onend=()=>setTimeout(()=>step(j+1),450);u.onerror=()=>{if(token===reading45)highlight(-1)};speechSynthesis.speak(u)}step(0)}bs.forEach((b,j)=>b.onclick=()=>readOne(j));document.getElementById('read45').onclick=readAll;document.getElementById('back45').onclick=()=>{stop();gallery41(Math.floor(i/10))};if(audio)document.getElementById('cry45').onclick=()=>{stop();highlight(-1);farmAudio42=new Audio(audio);farmAudio42.play().catch(()=>{})};readAll()};
-const show45=show;show=function(html){reading45++;if(m.querySelector('#discovery45'))speechSynthesis.cancel();show45(html)};
+const show45=show;show=function(html){stopFarmCryNext();reading45++;if(m.querySelector('#discovery45'))speechSynthesis.cancel();show45(html)};
+window.addEventListener('pagehide',stopFarmCryNext);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFarmCryNext()});
 </script><style>.game38:has(.farmShell46){background:linear-gradient(145deg,#fff1ce,#d9edb7);padding:4px 10px}.farmShell46 h2{margin:2px 0 6px;text-align:center;color:#654325}.farmShell46 button{color:#654325}.farmShell46 .farm41 button,.farmShell46 .farmGallery45 button{background:#fff7dc!important;border:3px solid #fff!important;box-shadow:0 4px 0 #bda26d!important}.farmShell46 .farm41 img,.farmGallery45 img{border-radius:12px}.farmScene44 button img{border-radius:0;box-shadow:none}.farmShell46 [hidden]{display:none!important}.farmShell46 #farmBack41{display:none}.farmShell46 .farmPlay43{min-height:55vh}.farmShell46 .farmBaby44 img{height:22vh}.farmShell46 .farmDiscovery45 img{max-height:48vh}</style><script>
 const navFarm46=new MutationObserver(()=>{let root=m.querySelector('.farmShell46'),nav=m.querySelector('.nav39');if(root&&nav)nav.onclick=()=>ferme3()});navFarm46.observe(m,{childList:true,subtree:true});
 </script><script>
