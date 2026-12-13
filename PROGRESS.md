@@ -119,3 +119,6 @@ CI 49167242166 : 13 Node + 72 Chromium réussis, 1 échec navigateur (retour cal
 
 ## École — audit technique et candidat bêta 3
 CI 49167650336 : 89/89 (13 Node + 76 Chromium), retours et tracés cumulés corrigés, contrôles structurels portrait/paysage réussis. Candidat 4.3.0-beta.3 préparé sur branche école, version du shell, des modules, SW et version.json alignée. Test de migration depuis la bêta 2 publiée ajouté : 32 ressources communes, 148 ferme, 4 école fictives, association et préférences, vérification hors ligne et rendu de ressources locales. CI à relever; aucune publication.
+
+## Bêta 3 — publication et monde marin, lot 1
+CI 49168084345 : 90/90 (13 Node + 77 Chromium), migration des 184 ressources synthétiques réussie. Main avancée sans force au SHA 346490e294ef64863292558a1c82267728c4d864; Pages 49168349246 : build, deploy et report-build-status réussis. Branche isolée refonte-marin-lot1 créée depuis ce SHA. Huit groupes des 25 espèces historiques, deux imagiers et jeux de classification/respiration (22 espèces pour le choix air/branchies), écoute et correction douce, illustrations locales avec repli. Aucun média réel ou tablette vérifié. 6000 plans générés sans erreur, 48 scripts compilés. CI 49168627096 en attente de résultat.
