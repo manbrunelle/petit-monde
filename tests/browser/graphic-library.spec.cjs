@@ -337,11 +337,11 @@ test('nettoyage des versions orphelines : packs présents et restaurables conser
 test('nouveaux packs seuls : accès réel aux galeries ferme et mer depuis accueil',async({page})=>{
  await open(page);await install(page,zip([['ferme_vache_adulte.png',png(10)],['marin_poulpe_adulte.png',png(20)]]));
  await page.evaluate(()=>home());await page.getByRole('button',{name:'La ferme',exact:true}).click();
- await page.getByRole('button',{name:'Les animaux',exact:true}).click();
+ await page.getByRole('button',{name:/Les animaux$/}).click();
  await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]').first()).toBeVisible();
  await page.getByRole('button',{name:'Retour à la ferme'}).click();await expect(page.getByRole('button',{name:'Le potager'})).toBeVisible();
  await page.evaluate(()=>home());await page.getByRole('button',{name:'Le monde marin',exact:true}).click();
- await page.getByRole('button',{name:'Animaux marins',exact:true}).click();
+ await page.getByRole('button',{name:/Animaux marins$/}).click();
  await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]').first()).toBeVisible();
  await page.getByRole('button',{name:'Retour',exact:true}).click();await expect(page.getByRole('button',{name:'Cherche et compte'})).toBeVisible();
 });
