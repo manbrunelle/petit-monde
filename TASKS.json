@@ -56,9 +56,10 @@
     ],
     "tests": [
       "Contrôles raster, verrou et stage orphelin validés par tests Chromium; SVG et limites restantes",
-      "CI 49156461275 : deux scénarios SVG réussis sur Chromium, dont 14 variantes interdites rejetées; SVG statiques stricts uniquement"
+      "CI 49156461275 : deux scénarios SVG réussis sur Chromium, dont 14 variantes interdites rejetées; SVG statiques stricts uniquement",
+      "Collecte des blobs non référencés préserve versions actuelle et précédente, test CI 49157775070 en cours"
     ],
-    "commit_associe": "087479cb5d033ed87e796ecdf485385c9267bb15"
+    "commit_associe": "f9359cea2cc0496a5399b0729de1900e5e99179f"
   },
   {
     "id": "zip-management",
@@ -102,9 +103,10 @@
       "Alias 31 ferme/25 mer, école et aliments; rendu synthétique de 3 composants validé run 49116127138; manques du registre initial seulement",
       "Associations manuelles inter-packs, persistance, aperçu, export JSON et fallback codés; deux scénarios Chromium ajoutés, run 49156637311 à vérifier",
       "Run 49156637311 : 12/13 Chromium; libellé de sélecteur corrigé; métadonnées et priorité d’alias codées, CI 49157032248 à relever",
-      "CI 49157032248 : association manuelle et métadonnées validées; réimport JSON local codé, test du SHA 9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d à relever"
+      "CI 49157032248 : association manuelle et métadonnées validées; réimport JSON local codé, test du SHA 9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d à relever",
+      "CI 49157352935 : réimport JSON validé; diagnostic de résolution et export CSV codés, tests en cours CI 49157775070"
     ],
-    "commit_associe": "9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d"
+    "commit_associe": "4e60513330697dfb273aa47d40f4ef3d80f111ff"
   },
   {
     "id": "beta",
@@ -122,9 +124,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Migration depuis commit public 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f sur même origine, via bouton de mise à jour, bases synthétiques préservées, cache offline : succès CI 49116591510; vraie tablette et ZIP réels non testés"
+      "Migration depuis commit public 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f sur même origine, via bouton de mise à jour, bases synthétiques préservées, cache offline : succès CI 49116591510; vraie tablette et ZIP réels non testés",
+      "Accès ferme/mer sans ancien pack, quatre scénarios diagnostic, nettoyage, navigation et comptage ajoutés; CI 49157775070 en cours"
     ],
-    "commit_associe": "909aec83370165672502095ef397a17ae0298285"
+    "commit_associe": "fa7cbe80dc99e49025556cbcef7cf1cb68025c7a"
   },
   {
     "id": "foundation",
