@@ -83,3 +83,6 @@ CI 49163380697 : 61/61 (13 Node + 48 Chromium). Ajout de huit tracés guidés su
 
 ## École — nombres, lot 1
 CI 49163668990 : 63/63 tests (13 Node + 50 Chromium), tracés et solides validés. Imagier des nombres 0–20, comptage individuel (zéro compris), panier réversible et ordre croissant, niveaux 0–5, 0–10, 0–20. Affichage en cadres de dix, retour volontaire et 21 slots graphiques. Tests ajoutés, résultats à relever. Comparaisons, tracés de chiffres, boulier et calcul restent à développer.
+
+## École — nombres, lot 2
+CI 49163973776 : logs 13 Node réussis et 53 Chromium réussis, job navigateur annulé après les résultats par la concurrence; revalidation dans la suite suivante. Ajout de comparaisons de quantités (plus, moins, autant), boulier à 5/10/20 perles avec gestes réversibles, additions et soustractions manipulées, zéro compris. Contrôle génératif exécuté : 6 000 comparaisons et 12 000 calculs, aucune erreur. Tests navigateur ajoutés. Tracés des chiffres restent à développer. Pages bêta 2 déploiement réussi précédemment.
