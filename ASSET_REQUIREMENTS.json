@@ -2361,6 +2361,100 @@
         "aliment_coquillages": [
           "marin_aliment_coquillages",
           "aliment_coquillages"
+        ],
+        "dorade": [
+          "marin_dorade",
+          "dorade"
+        ],
+        "sar": [
+          "marin_sar",
+          "sar"
+        ],
+        "rouget": [
+          "marin_rouget",
+          "rouget"
+        ],
+        "pageot": [
+          "marin_pageot",
+          "pageot"
+        ],
+        "pagre": [
+          "marin_pagre",
+          "pagre"
+        ],
+        "saupe": [
+          "marin_saupe",
+          "saupe"
+        ],
+        "langouste": [
+          "marin_langouste",
+          "langouste"
+        ],
+        "loup_mer": [
+          "marin_loup_mer",
+          "loup_mer",
+          "marin_loup_de_mer",
+          "loup_de_mer"
+        ],
+        "bebe_poulpe": [
+          "marin_bebe_poulpe",
+          "bebe_poulpe"
+        ],
+        "bebe_dauphin": [
+          "marin_bebe_dauphin",
+          "bebe_dauphin"
+        ],
+        "bebe_requin": [
+          "marin_bebe_requin",
+          "bebe_requin"
+        ],
+        "bebe_tortue": [
+          "marin_bebe_tortue",
+          "bebe_tortue"
+        ],
+        "bebe_poisson_clown": [
+          "marin_bebe_poisson_clown",
+          "bebe_poisson_clown"
+        ],
+        "bebe_hippocampe": [
+          "marin_bebe_hippocampe",
+          "bebe_hippocampe"
+        ],
+        "jeune_meduse": [
+          "marin_jeune_meduse",
+          "jeune_meduse"
+        ],
+        "jeune_crabe": [
+          "marin_jeune_crabe",
+          "jeune_crabe"
+        ],
+        "jeune_raie": [
+          "marin_jeune_raie",
+          "jeune_raie"
+        ],
+        "jeune_homard": [
+          "marin_jeune_homard",
+          "jeune_homard"
+        ],
+        "jeune_calmar": [
+          "marin_jeune_calmar",
+          "jeune_calmar"
+        ],
+        "baleineau": [
+          "marin_baleineau",
+          "baleineau"
+        ],
+        "bebe_phoque": [
+          "marin_bebe_phoque",
+          "bebe_phoque"
+        ],
+        "poussin_manchot": [
+          "marin_poussin_manchot",
+          "poussin_manchot"
+        ],
+        "bebe_morse": [
+          "marin_bebe_morse",
+          "bebe_morse"
         ]
       }
     },
