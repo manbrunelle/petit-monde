@@ -26,3 +26,6 @@ Dernier commit fonctionnel e90bb4eb257199f5183b49e2e2a089844bbeeac2. Relever CI 
 
 ## Reprise après validation animations et réimport des associations
 Run 49157251033 : 29/29 tests réussis. Dernier commit de tests : 9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d; vérifier CI avant toute annonce de validation du réimport. Prochaine tâche : rapport détaillé des associations effectives (locales, déclarées, mutualisées, manquantes), diagnostic actualisé, puis tests de non-régression navigation/activités et cache PWA. Préparer bêta après validation; main inchangée. L’intégration du moteur dans les jeux reste à faire. Automatisation en pause.
+
+## Reprise après diagnostic et navigation
+Dernier commit de tests fa7cbe80dc99e49025556cbcef7cf1cb68025c7a. Vérifier CI de ce SHA (12 Node et 22 Chromium attendus), corriger si besoin. CI précédente 49157352935 : 30/30 réussis. Diagnostic et nettoyage des anciennes versions codés, accès ferme/mer sans ancien pack corrigé. Ensuite : audit des défauts de rendu/navigation, test de mise à jour et mode avion avec dernière version, compatibilité ZIP avec formats réels et préparation d'une bêta import utilisable sur même origine. Ne pas publier sans résultats CI. L'inventaire des activités et la refonte des univers restent partiels. Automatisation en pause.
