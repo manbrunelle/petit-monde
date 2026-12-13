@@ -30,3 +30,6 @@ Les nouveaux slots du potager acceptent notamment `ferme_carotte_graine`, `ferme
 
 ### Familles de la ferme
 Slots complémentaires pour les adultes dont le sexe n’est pas explicitement représenté dans les 31 images historiques. Exemples : `ferme_famille_chevaux_male` ou `ferme_etalon`, `ferme_famille_chevaux_female` ou `ferme_jument`. Les slots sont répertoriés dans ASSET_MAPPING.json. Sans ressource dédiée, le rôle est nommé et représenté par un pictogramme de secours; une image générique ne doit pas servir à enseigner une différence de sexe.
+
+### Simulations de la ferme
+17 slots complémentaires `simulation_*`, avec alias `ferme_simulation_*` et `ferme_*` (ex. `ferme_oeuf`, `ferme_nid`, `ferme_brosse`, `ferme_pain`). Foin et eau réutilisent aussi les ressources d’alimentation. Inventaire dans ASSET_MAPPING.json; pas de confirmation que ces illustrations sont présentes dans les archives réelles.
