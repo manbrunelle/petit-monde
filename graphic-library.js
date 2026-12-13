@@ -386,7 +386,7 @@ function spriteFrame(spec,index,width,height){
  const w=width/spec.columns,h=height/spec.rows;
  return {x:index%spec.columns*w,y:Math.floor(index/spec.columns)*h,width:w,height:h};
 }
-function scheduleAnimations(){if(!animationRAF&&activeAnimations.size)animationRAF=requestAnimationFrame(tickAnimations)}
+function scheduleAnimations(){if(!animationRAF&&!document.hidden&&[...activeAnimations].some(h=>h.visible))animationRAF=requestAnimationFrame(tickAnimations)}
 function tickAnimations(now){
  animationRAF=0;
  for(const h of [...activeAnimations]){
@@ -431,7 +431,7 @@ async function mountAnimation(container,pack,id,options={}){
   dispose(){if(disposed)return;h.stop(false);disposed=true;observer?.disconnect();animationHandles.delete(h);image.close();canvas.remove()}
  };
  container.append(canvas);animationHandles.add(h);watchAnimationRemoval();h.draw(0);canvas.dataset.playing='false';
- if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{h.visible=entries[0]?.isIntersecting??false;if(!h.visible)h.last=null});observer.observe(canvas)}
+ if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{h.visible=entries[0]?.isIntersecting??false;if(!h.visible)h.last=null;else scheduleAnimations()});observer.observe(canvas)}
  if(spec.trigger==='touch'&&!options.manualOnly)canvas.addEventListener('click',()=>h.trigger('touch'));
  if(!options.manualOnly&&spec.trigger==='loop')h.play();
  return h;
@@ -439,8 +439,9 @@ async function mountAnimation(container,pack,id,options={}){
 function stopAnimations(){for(const h of [...animationHandles])h.dispose()}
 function animationStats(){return {mounted:animationHandles.size,playing:activeAnimations.size}}
 if(typeof document!=='undefined'){
- document.addEventListener('visibilitychange',()=>{for(const h of activeAnimations)h.last=null});
+ document.addEventListener('visibilitychange',()=>{for(const h of activeAnimations)h.last=null;if(document.hidden&&animationRAF){cancelAnimationFrame(animationRAF);animationRAF=0}else scheduleAnimations()});
  G.addEventListener('pagehide',stopAnimations);
+ G.addEventListener('graphiclibrarychange',stopAnimations);
  G.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(reducedMotion())for(const h of [...activeAnimations])h.stop(true)});
 }
 function animationPanel(card,pack,records,status){
