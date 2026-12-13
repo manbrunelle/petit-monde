@@ -33,3 +33,5 @@ Moteur de spritesheets validé par CI 49157251033 (29 tests réussis au total). 
 Réimport associations validé CI 49157352935 (30/30 tests). Diagnostic actualisé des associations, sources différées, ressources partagées, export CSV/JSON; collecte des blobs sans référence en conservant la version actuelle et précédente; menus ferme/mer accessibles sans ancien fond à zones fixes. Quatre scénarios supplémentaires ajoutés, CI en attente. Main intacte, aucun ZIP réel ni tablette testés.
 
 Candidat 4.3.0-beta.1 préparé sur refonte-globale. Dernière suite précédente : 33/34, un contrôle du Retour à la ferme utilisait un bouton historique masqué, scénario corrigé. Cache complet par version et attente de confirmation du service worker ajoutés, suite de tests étendue. Publication non effectuée tant que CI candidate non validée. Les ZIP réels et la tablette restent à tester.
+
+Candidat bêta : 34/35 tests réussis, dont migration et cache offline. Ancienne garde de galerie marine supprimée pour accepter les nouveaux packs, pagination ferme corrigée pour le 31e animal. Test supplémentaire ajouté; suite à relever. La publication reste suspendue à la validation complète.
