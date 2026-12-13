@@ -11,3 +11,6 @@ Version de travail 4.3.0-integration.2. Dernier commit fonctionnel : 4f84ec27413
 CI du dernier code fonctionnel : run 49116330246 réussi (10 Node, 7 Chromium). Prochaine priorité : test de migration PWA depuis la version publique réelle sur même origine et maintien des données synthétiques dans anciennes DB, puis compléter les correspondances/configuration et préparer bêta après critères.
 
 CI 49116591510 réussie (10+9), migration publique simulée vérifiée. Dernier commit de tests : 909aec83370165672502095ef397a17ae0298285. Prochaine action concrète : SVG sécurisé avec tests malveillants et compatibilité des métadonnées, mapping manuel local et raccordement des menus; audit non-régression des activités et options de publication bêta compatible avec la version installée. Les critères ne sont pas tous remplis; ne pas annoncer une version définitive ou test réel sur tablette.
+
+## Reprise après ajout SVG
+Dernier commit de tests : 087479cb5d033ed87e796ecdf485385c9267bb15. Run 49156461275 à vérifier, corriger si nécessaire. Sous-ensemble SVG statique strict; limites documentées dans PACK_FORMAT.md. Étape suivante : associations manuelles par slot existant, multi-univers, fallback automatique, persistance locale, tests d’interface et de rendu. Main préservée; bêta non publiée.
