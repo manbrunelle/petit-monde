@@ -52,3 +52,5 @@
 - Candidat 4.3.0-beta.2 : ferme enrichie, cache versionné distinct, test de migration depuis bêta 1 avec 32 + 148 ressources locales WebP fictives. Publication suspendue jusqu'à validation des tests.
 
 - École (branche isolée non publiée) : 10 couleurs, 8 formes, imagiers et tri par couleur/forme, 80 combinaisons graphiques. Contrôle génératif réussi; tests navigateur à exécuter.
+
+- École non publiée : mélanges de peinture, nuances, encastrement et reproduction de modèles. CI propre à la branche école.
