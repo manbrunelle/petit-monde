@@ -80,3 +80,6 @@ Atelier enrichi de quatre activités : mélanges de peinture (six exemples de pi
 
 ## École — lot 3
 CI 49163380697 : 61/61 (13 Node + 48 Chromium). Ajout de huit tracés guidés sur SVG, avec geste continu, reprise, effacement et alternative point par point; six solides en imagier, cinq associations aux objets. Onze slots graphiques supplémentaires. Tests lot 3 ajoutés; validation à relever. Solides représentés en perspective 2D (pas de rotation 3D interactive).
+
+## École — nombres, lot 1
+CI 49163668990 : 63/63 tests (13 Node + 50 Chromium), tracés et solides validés. Imagier des nombres 0–20, comptage individuel (zéro compris), panier réversible et ordre croissant, niveaux 0–5, 0–10, 0–20. Affichage en cadres de dix, retour volontaire et 21 slots graphiques. Tests ajoutés, résultats à relever. Comparaisons, tracés de chiffres, boulier et calcul restent à développer.
