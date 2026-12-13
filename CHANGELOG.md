@@ -32,3 +32,5 @@
 
 ## Développement après bêta 4.3.0-beta.1 (non publié)
 - Ferme : donner à manger / à boire, illustrations de secours, paniers reliés au registre, cibles de tri agrandies. Validation en cours.
+
+- Ferme : jeu sonore avec fichiers importés localement, niveaux exacts, exclusion des doublons et de la paire mouton/chèvre, lecture réelle et arrêt lors de navigation; noms de fichiers explicites normalisés. Tests à relever.
