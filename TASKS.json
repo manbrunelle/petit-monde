@@ -55,9 +55,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Contrôles raster, verrou et stage orphelin validés par tests Chromium; SVG et limites restantes"
+      "Contrôles raster, verrou et stage orphelin validés par tests Chromium; SVG et limites restantes",
+      "CI 49156461275 : deux scénarios SVG réussis sur Chromium, dont 14 variantes interdites rejetées; SVG statiques stricts uniquement"
     ],
-    "commit_associe": "d3eed2302826412890cc74a857f09389be9f9f13"
+    "commit_associe": "087479cb5d033ed87e796ecdf485385c9267bb15"
   },
   {
     "id": "zip-management",
@@ -96,9 +97,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Alias 31 ferme/25 mer, école et aliments; rendu synthétique de 3 composants validé run 49116127138; manques du registre initial seulement"
+      "Alias 31 ferme/25 mer, école et aliments; rendu synthétique de 3 composants validé run 49116127138; manques du registre initial seulement",
+      "Associations manuelles inter-packs, persistance, aperçu, export JSON et fallback codés; deux scénarios Chromium ajoutés, run 49156637311 à vérifier"
     ],
-    "commit_associe": "4f84ec2741336d53eb6563acaf756f4c11433e76"
+    "commit_associe": "01ea0166394d0c4fdf1d937d3112c1cf300e3eb2"
   },
   {
     "id": "beta",
