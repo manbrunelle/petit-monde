@@ -88,3 +88,6 @@ SHA de tests 0e8ee848e8255c9875eb9023db721c44feca00a2, relever CI push (13 Node 
 
 ## École — reprise après nombres lot 2
 SHA tests a394c20f9ef00d30547bfcedb0e026c9571de1c3, CI 49164206502 à relever (13 Node + 56 Chromium). Lot 1 logs 66 réussites mais clôture navigateur cancelled, nouvelle suite reprend le tout. Comparaisons, boulier, calcul visuel addition/soustraction codés, 18 000 plans contrôlés sans erreur. Prochaine priorité : tracés des chiffres 0–9 avec gestes guidés, puis grandeurs et logique. École reste sur refonte-ecole-lot1, non publiée. Pages bêta 2 confirmée par jobs 49163049668; aucun changement main par les lots école. Automatisation en pause.
+
+## École — reprise après chiffres et grandeurs
+Dernier SHA tests 092d5505880a9f51ca483b0bb9f3d4518769e750, relever CI push (13 Node + 58 Chromium). CI précédente 49164206502 validée 69/69. Tracés chiffres 0–9, ordre des tailles et balance codés; tracé du 4 en deux traits. Prochaine priorité : associations, intrus expliqués, suites, tri à deux critères, puis alphabet et langage. École reste sur refonte-ecole-lot1 non publiée. Main bêta 2 déployée, pas de changement. Automatisation en pause.
