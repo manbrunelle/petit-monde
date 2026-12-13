@@ -2455,6 +2455,66 @@
         "bebe_morse": [
           "marin_bebe_morse",
           "bebe_morse"
+        ],
+        "decor_recif": [
+          "marin_decor_recif",
+          "decor_recif"
+        ],
+        "decor_sable": [
+          "marin_decor_sable",
+          "decor_sable"
+        ],
+        "decor_rochers": [
+          "marin_decor_rochers",
+          "decor_rochers"
+        ],
+        "decor_posidonie": [
+          "marin_decor_posidonie",
+          "decor_posidonie"
+        ],
+        "decor_grotte": [
+          "marin_decor_grotte",
+          "decor_grotte"
+        ],
+        "decor_surface": [
+          "marin_decor_surface",
+          "decor_surface"
+        ],
+        "decor_haute_mer": [
+          "marin_decor_haute_mer",
+          "decor_haute_mer"
+        ],
+        "decor_banquise": [
+          "marin_decor_banquise",
+          "decor_banquise"
+        ],
+        "decor_mediterranee": [
+          "marin_decor_mediterranee",
+          "decor_mediterranee"
+        ],
+        "decor_etang_thau": [
+          "marin_decor_etang_thau",
+          "decor_etang_thau"
+        ],
+        "decor_port_sete": [
+          "marin_decor_port_sete",
+          "decor_port_sete"
+        ],
+        "decor_plage": [
+          "marin_decor_plage",
+          "decor_plage"
+        ],
+        "decor_nurserie": [
+          "marin_decor_nurserie",
+          "decor_nurserie"
+        ],
+        "decor_fond_propre": [
+          "marin_decor_fond_propre",
+          "decor_fond_propre"
+        ],
+        "decor_fond_pollue": [
+          "marin_decor_fond_pollue",
+          "decor_fond_pollue"
         ]
       }
     },
