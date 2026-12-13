@@ -381,9 +381,10 @@
     ],
     "tests": [
       "Alphabet, deux écritures, initiales et prénom local; tests 2cf9e2a148e2efbdde5f924dd9226585bcd23469 à relever.",
-      "26 capitales, sons initiaux, rimes et syllabes; tests 57adcffe239b4a62d7cbe8e81b8c1ebe45ba99b0 à relever."
+      "26 capitales, sons initiaux, rimes et syllabes; tests 57adcffe239b4a62d7cbe8e81b8c1ebe45ba99b0 à relever.",
+      "CI 49166248782 : 78/78. Six imagiers, six ressentis et six phrases; tests d0ce5e3345b19fbd5384c4b15eba48389366f823 à relever."
     ],
-    "commit_associe": "892a093d96688690c8d5ad2a9253945b47a3d5bb"
+    "commit_associe": "f6b3e5e75a8b0ec5c029b81bd5e054b5eab3a000"
   },
   {
     "id": "school-time",
