@@ -154,3 +154,42 @@ test('migration depuis main 4.2.0-beta.2 sur la même origine, sans perte des an
  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.GraphicLibrary);
  expect(await size(page,'ferme','ferme_veau')).toBe(png().length);expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Profil de test');
 });
+
+
+test('SVG statique : import, rendu, export et réimport',async({page})=>{
+ await open(page);
+ const src=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g"><stop offset="0%" stop-color="#ff0000"/><stop offset="100%" stop-color="#ffaa00"/></linearGradient></defs><rect width="64" height="64" rx="8" fill="url(#g)"/></svg>');
+ const result=await install(page,zip([['commun_etoile.svg',src]]),'commun');
+ expect(result.installed).toHaveLength(1);
+ const info=await page.evaluate(async()=>{const blob=await GraphicLibrary.asset('commun','commun_etoile'),url=URL.createObjectURL(blob);try{const img=new Image();img.src=url;await img.decode();return [blob.type,img.naturalWidth,img.naturalHeight]}finally{URL.revokeObjectURL(url)}});
+ expect(info).toEqual(['image/svg+xml',64,64]);
+ const exported=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.exportPack('commun')).arrayBuffer())));
+ await page.evaluate(()=>GraphicLibrary.deletePack('commun'));
+ expect((await install(page,Buffer.from(exported),'commun')).installed).toHaveLength(1);
+ expect(await size(page,'commun','commun_etoile')).toBe(src.length);
+});
+test('SVG malveillants ou non pris en charge : rejet sans perte',async({page})=>{
+ await open(page);await install(page,zip([['commun_test.png',png()]]),'commun');
+ const wrap=s=>'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'+s+'</svg>';
+ const bad=[
+ wrap('<script>alert(1)</script>'),
+ wrap('<rect width="10" height="10" onload="alert(1)"/>'),
+ wrap('<image href="https://example.invalid/a.png"/>'),
+ wrap('<foreignObject><p>test</p></foreignObject>'),
+ wrap('<style>rect{fill:url(https://example.invalid/a)}</style>'),
+ wrap('<rect width="10" height="10" fill="url(https://example.invalid/a)"/>'),
+ wrap('<rect width="10" height="10" fill="url(&#35;absent)"/>'),
+ wrap('<use href="#a"/>'),
+ '<!DOCTYPE svg [<!ENTITY x "test">]>'+wrap('<title>&x;</title>'),
+ '<?xml-stylesheet href="https://example.invalid/style.css"?>'+wrap('<rect/>'),
+ '<svg xmlns="http://www.w3.org/2000/svg" width="9000" height="9000"><rect/></svg>',
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect/></svg>',
+ wrap('<rect style="fill:red"/>'),
+ wrap('<animate attributeName="x" values="0;1"/>')
+ ];
+ const result=await install(page,zip([...bad.map((s,i)=>['commun_bad'+i+'.svg',Buffer.from(s)]),['commun_ok.png',png(10)]]),'commun');
+ expect(result.incompatible).toHaveLength(bad.length);
+ expect(result.installed).toHaveLength(1);
+ expect(await size(page,'commun','commun_test')).toBe(png().length);
+ for(let i=0;i<bad.length;i++)expect(await size(page,'commun','commun_bad'+i)).toBeNull();
+});
