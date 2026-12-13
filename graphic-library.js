@@ -134,7 +134,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     const bytes=await e.read(),check=await verify(bytes,types[ext]),meta=manifestByPath.get(e.path);
     if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
     const hash=hex(await crypto.subtle.digest('SHA-256',bytes));
-    const prior=old.get(a.pack),p=changed.get(a.pack)||{id:a.pack,version:versions[a.pack]||prior?.version||'non renseignée',at:report.at,items:{...(prior?.items||{})},previous:prior?{version:prior.version,at:prior.at,items:prior.items}:null};
+    const prior=old.get(a.pack),p=changed.get(a.pack)||{id:a.pack,version:versions[a.pack]||prior?.version||'non renseignée',at:report.at,items:{...(prior?.items||{})},previous:prior?{version:prior.version,at:prior.at,items:prior.items,report:prior.report}:null};
     const former=Object.hasOwn(p.items,a.id)?p.items[a.id]:null;
     if(former&&former.hash===hash){report.duplicates.push(e.path);continue}
     if(former&&former.source!==e.path&&report.installed.some(x=>x.pack===a.pack&&x.id===a.id)){if(ext!=='webp'||former.type==='image/webp'){report.incompatible.push({path:e.path,reason:'Identifiant en double'});continue}}
@@ -161,7 +161,70 @@ async function resolve(pack,candidates){
  for(const id of candidates){if(!validId(id)||!Object.hasOwn(p.items,id))continue;const item=p.items[id],stored=await get('assets',item.key);if(stored?.blob)return {id,blob:stored.blob,metadata:item}}
  return null;
 }
-function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function withWriteLock(fn){
+ if(!navigator.locks?.request)fail('Verrouillage local indisponible sur ce navigateur.');
+ return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une opération est en cours dans un autre onglet.');return fn()});
+}
+async function verifyPack(pack){return withWriteLock(async()=>{
+ if(!ids.has(pack))fail('Pack inconnu.');
+ const p=await get('packs',pack);if(!p)fail('Pack non installé.');
+ const report={pack,at:new Date().toISOString(),verified:[],missing:[],damaged:[]};
+ for(const [id,item] of Object.entries(p.items)){
+  try{const b=(await get('assets',item.key))?.blob;if(!b){report.missing.push(id);continue}
+   const bytes=new Uint8Array(await b.arrayBuffer());if(hex(await crypto.subtle.digest('SHA-256',bytes))!==item.hash)fail('Empreinte incorrecte.');
+   await verify(bytes,item.type);report.verified.push(id);
+  }catch(e){report.damaged.push({id,reason:e.message})}
+ }
+ return report;
+})}
+async function restorePack(pack){return withWriteLock(async()=>{
+ if(!ids.has(pack))fail('Pack inconnu.');
+ const p=await get('packs',pack);if(!p?.previous)fail('Aucune version précédente.');
+ for(const item of Object.values(p.previous.items))if(!(await get('assets',item.key))?.blob)fail('Version précédente incomplète.');
+ const previous={version:p.version,at:p.at,items:p.items,report:p.report};
+ await put('packs',{id:pack,...p.previous,previous});G.dispatchEvent?.(new Event('graphiclibrarychange'));return true;
+})}
+async function deletePack(pack){return withWriteLock(async()=>{
+ if(!ids.has(pack))fail('Pack inconnu.');
+ const packs=await all('packs'),keep=new Set();
+ for(const p of packs.filter(p=>p.id!==pack))for(const items of [p.items,p.previous?.items||{}])for(const i of Object.values(items))keep.add(i.key);
+ const db=await openDB();await new Promise((ok,no)=>{
+  const t=db.transaction(['packs','assets'],'readwrite'),a=t.objectStore('assets');t.objectStore('packs').delete(pack);
+  const q=a.openKeyCursor();q.onsuccess=()=>{const cursor=q.result;if(!cursor)return;const key=cursor.primaryKey;if(typeof key==='string'&&key.split(':')[1]===pack&&!keep.has(key))a.delete(key);cursor.continue()};
+  t.oncomplete=()=>{db.close();ok()};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Suppression interrompue.'))};
+ });
+ G.dispatchEvent?.(new Event('graphiclibrarychange'));return true;
+})}
+const extensions={'image/png':'png','image/webp':'webp','image/jpeg':'jpg','audio/mpeg':'mp3','audio/mp4':'m4a','audio/ogg':'ogg','audio/wav':'wav'};
+async function blobCRC(blob){let c=0xffffffff;const reader=blob.stream().getReader();try{while(true){const {value,done}=await reader.read();if(done)break;for(const x of value)c=crcTable[(c^x)&255]^(c>>>8)}}finally{reader.releaseLock()}return (c^0xffffffff)>>>0}
+async function storedZIP(entries){
+ const local=[],central=[],encoder=new TextEncoder();let offset=0,dirSize=0;
+ if(entries.length>MAX_ENTRIES)fail('Trop de fichiers à exporter.');
+ for(const [path,blob] of entries){
+  if(!pathOK(path)||blob.size>MAX_FILE||offset+blob.size>MAX_TOTAL)fail('Export trop volumineux.');
+  const name=encoder.encode(path),crc=await blobCRC(blob),a=new Uint8Array(30),b=new Uint8Array(46),av=new DataView(a.buffer),bv=new DataView(b.buffer);
+  av.setUint32(0,0x04034b50,true);av.setUint16(4,20,true);av.setUint16(6,0x800,true);av.setUint32(14,crc,true);av.setUint32(18,blob.size,true);av.setUint32(22,blob.size,true);av.setUint16(26,name.length,true);
+  bv.setUint32(0,0x02014b50,true);bv.setUint16(4,20,true);bv.setUint16(6,20,true);bv.setUint16(8,0x800,true);bv.setUint32(16,crc,true);bv.setUint32(20,blob.size,true);bv.setUint32(24,blob.size,true);bv.setUint16(28,name.length,true);bv.setUint32(42,offset,true);
+  local.push(a,name,blob);central.push(b,name);offset+=a.length+name.length+blob.size;dirSize+=b.length+name.length;
+ }
+ const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,dirSize,true);v.setUint32(16,offset,true);
+ if(offset+dirSize+end.length>MAX_TOTAL)fail('Export trop volumineux.');
+ return new Blob([...local,...central,end],{type:'application/zip'});
+}
+async function exportPack(pack){return withWriteLock(async()=>{
+ if(!ids.has(pack))fail('Pack inconnu.');
+ const p=await get('packs',pack);if(!p)fail('Pack non installé.');
+ const assets=[],entries=[];
+ for(const [id,item] of Object.entries(p.items)){
+  const ext=extensions[item.type];if(!validId(id)||!ext)fail('Ressource incompatible avec l’export.');
+  const path=id+'.'+ext,blob=(await get('assets',item.key))?.blob;if(!blob)fail('Ressource absente : '+id);
+  assets.push({id,path,width:item.width,height:item.height});entries.push([path,blob]);
+ }
+ entries.unshift(['manifest.json',new Blob([JSON.stringify({schemaVersion:1,pack,version:p.version,assets},null,2)],{type:'application/json'})]);
+ return storedZIP(entries);
+})}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function download(data,name){downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name)}
 function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
 function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;return b}
 async function render(root,back){
@@ -177,7 +240,14 @@ async function render(root,back){
    const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Installé partiellement — correspondances des activités à vérifier':'Non installé'));
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' reconnues par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
-   if(p){card.append(button('Exporter le rapport',()=>download(p.report,id+'-rapport.json')),button('Consulter les fichiers',async()=>{let list=card.querySelector('ul');if(list){list.remove();return}list=el('ul');for(const [k,v] of Object.entries(p.items))list.append(el('li',k+' — '+v.type+(v.width?' — '+v.width+' × '+v.height:'')));card.append(list)}))}
+   if(p){
+    card.append(button('Exporter le rapport',()=>download(p.report||{},id+'-rapport.json')),
+     button('Vérifier les fichiers',async()=>{try{status.textContent='Vérification en cours…';const v=await verifyPack(id);status.textContent=v.verified.length+' vérifiés, '+v.missing.length+' absents, '+v.damaged.length+' endommagés.';root.append(button('Exporter la vérification',()=>download(v,id+'-verification.json')))}catch(e){status.textContent=e.message}}),
+     button('Exporter le pack installé',async()=>{try{status.textContent='Préparation du ZIP…';downloadBlob(await exportPack(id),filename);status.textContent='Export demandé : '+filename}catch(e){status.textContent=e.message}}),
+     button('Consulter les fichiers',async()=>{let list=card.querySelector('ul');if(list){list.remove();return}list=el('ul');for(const [k,v] of Object.entries(p.items)){const item=el('li',k+' — '+v.type+(v.width?' — '+v.width+' × '+v.height:''));if(v.type.startsWith('image/'))item.append(button('Afficher',async()=>{try{const old=item.querySelector('img');if(old){old.remove();return}const b=await asset(id,k);if(!b)fail('Illustration absente.');const img=el('img');img.alt=k;img.style.cssText='display:block;max-width:180px;max-height:140px;object-fit:contain';const url=URL.createObjectURL(b);img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;item.append(img)}catch(e){status.textContent=e.message}}));list.append(item)}card.append(list)}));
+    if(p.previous)card.append(button('Restaurer la version précédente',async()=>{if(!confirm('Restaurer uniquement ce pack ?'))return;try{await restorePack(id);await refresh();status.textContent='Version précédente restaurée.'}catch(e){status.textContent=e.message}}));
+    card.append(button('Supprimer ce pack',async()=>{if(!confirm('Supprimer uniquement le pack '+title+' et sa version précédente ? Les autres données restent intactes.'))return;try{await deletePack(id);await refresh();status.textContent='Pack supprimé.'}catch(e){status.textContent=e.message}}));
+   }
    cards.append(card);
   }
   status.textContent='11 emplacements • '+packs.length+' packs présents. Les activités ne sont pas encore reliées à cette nouvelle bibliothèque.';
@@ -185,5 +255,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
 })(globalThis);
