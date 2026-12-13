@@ -441,6 +441,15 @@ function houseHygieneGame48(i=0){
 }
 houseMenu43=function(){if(locked)return;menu('Ma petite maison',[['🍰','Prépare un gâteau','houseCake43(0)'],['🧺','Je fais la lessive','houseLaundry44(0)'],['👶','Je m’occupe de bébé','houseBabyGame45(0)'],['🐕','Je m’occupe d’Arlo','houseArloGame46(0)'],['🧸','Je range ma chambre','houseRoomGame47(0)'],['🪥','Je prends soin de moi','houseHygieneGame48(0)'],['🚗','Anciens jeux de véhicules','houseVehicles43()'],['🏠','Accueil','home()']])};vehicules3=houseMenu43;
 </script><script>
+function houseSprite51(el,key,fallback,label){
+ el.textContent=fallback;
+ if(!/^[a-z0-9_]+$/.test(key||''))return;
+ const img=document.createElement('img');
+ img.alt='';img.style.cssText='width:min(100%,150px);height:110px;object-fit:contain;pointer-events:none';
+ img.onload=()=>{if(el.isConnected&&el.dataset.sprite51===key){el.textContent='';el.append(img)}};
+ el.dataset.sprite51=key;
+ img.src='assets/maison/'+key+'.png';
+}
 const houseShopping49=[["Prends le panier pour faire les courses.","panier","🧺","entrée du magasin","🏪","shop_basket_empty","shop_entrance","shop_basket_ready"],["Mets la pomme dans le panier.","pomme","🍎","panier","🧺","shop_apple","shop_basket_ready","shop_basket_apple"],["Ajoute le lait dans le panier.","lait","🥛","panier","🧺","shop_milk","shop_basket_apple","shop_basket_milk"],["Ajoute le pain dans le panier.","pain","🥖","panier","🧺","shop_bread","shop_basket_milk","shop_basket_full"],["Pose le panier sur le tapis de la caisse.","courses","🧺","caisse","🛒","shop_basket_full","shop_checkout_empty","shop_checkout_loaded"],["Donne la carte à la caisse avec un adulte.","carte","💳","caisse","🛒","shop_card","shop_checkout_loaded","shop_checkout_paid"],["Range le lait dans le réfrigérateur.","lait","🥛","réfrigérateur","🧊","shop_milk","shop_fridge_open","shop_fridge_milk"],["Range le pain dans la boîte à pain.","pain","🥖","boîte à pain","🍞","shop_bread","shop_breadbox_empty","shop_breadbox_full"]];
 housePhrases43.push(...houseShopping49.map(x=>x[0]),'Bravo, tu as fait les courses !');
 function houseShoppingGame49(i=0){
@@ -450,12 +459,12 @@ function houseShoppingGame49(i=0){
  show('<div class="house43" id="shopping49"><button onclick="houseMenu43()">Retour</button><h2>Je fais les courses</h2><p>Étape '+(i+1)+' / '+houseShopping49.length+'</p><button id="shoppingRepeat49"></button><button class="houseTarget"></button><div class="houseChoices"></div><p class="houseStatus" aria-live="polite"></p></div>');
  const root=document.getElementById('shopping49');if(!root)return;
  const dest=root.querySelector('.houseTarget'),choices=root.querySelector('.houseChoices'),status=root.querySelector('.houseStatus'),repeat=root.querySelector('#shoppingRepeat49');
- let selected=null,done=false;dest.textContent=targetIcon;dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
+ let selected=null,done=false;houseSprite51(dest,houseShopping49[i][6],targetIcon,target);dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
  function choose(b){if(done)return;selected=b;for(const x of choices.children)x.classList.toggle('selected43',x===b)}
- function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;dest.textContent=targetIcon+' ✓';status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseShoppingGame49(i+1);status.after(next);say('Bravo !')}
+ function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;houseSprite51(dest,houseShopping49[i][7],targetIcon+' ✓',target);status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseShoppingGame49(i+1);status.after(next);say('Bravo !')}
  dest.onclick=drop;
  for(const row of shuffle([houseShopping49[i],...Array.from(new Map(houseShopping49.filter(x=>x[1]!==answer).map(x=>[x[1],x])).values()).slice(0,2)])){
- const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];b.textContent=row[2];const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
+ const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];const visual=document.createElement('span');visual.style.display='block';b.append(visual);houseSprite51(visual,row[5],row[2],row[1]);const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
  b.onpointerdown=e=>{choose(b);b.setPointerCapture?.(e.pointerId)};b.onpointerup=e=>{const rect=dest.getBoundingClientRect();if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)drop()};b.onpointercancel=()=>{selected=null;for(const x of choices.children)x.classList.remove('selected43')};choices.append(b)}
  say(phrase)
 }
@@ -470,12 +479,12 @@ function houseRoutineGame50(i=0){
  show('<div class="house43" id="routine50"><button onclick="houseMenu43()">Retour</button><h2>Ma journée</h2><p>Étape '+(i+1)+' / '+houseRoutine50.length+'</p><button id="routineRepeat50"></button><button class="houseTarget"></button><div class="houseChoices"></div><p class="houseStatus" aria-live="polite"></p></div>');
  const root=document.getElementById('routine50');if(!root)return;
  const dest=root.querySelector('.houseTarget'),choices=root.querySelector('.houseChoices'),status=root.querySelector('.houseStatus'),repeat=root.querySelector('#routineRepeat50');
- let selected=null,done=false;dest.textContent=targetIcon;dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
+ let selected=null,done=false;houseSprite51(dest,houseRoutine50[i][6],targetIcon,target);dest.setAttribute('aria-label',target);repeat.textContent=phrase;repeat.onclick=()=>say(phrase);
  function choose(b){if(done)return;selected=b;for(const x of choices.children)x.classList.toggle('selected43',x===b)}
- function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;dest.textContent=targetIcon+' ✓';status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseRoutineGame50(i+1);status.after(next);say('Bravo !')}
+ function drop(){if(done||!selected)return;if(selected.dataset.item!==answer){status.textContent='Essaie encore !';say(status.textContent);return}done=true;houseSprite51(dest,houseRoutine50[i][7],targetIcon+' ✓',target);status.textContent='Bravo !';for(const b of choices.children)b.disabled=true;const next=document.createElement('button');next.textContent='Suivant';next.onclick=()=>houseRoutineGame50(i+1);status.after(next);say('Bravo !')}
  dest.onclick=drop;
  for(const row of shuffle([houseRoutine50[i],...Array.from(new Map(houseRoutine50.filter(x=>x[1]!==answer).map(x=>[x[1],x])).values()).slice(0,2)])){
- const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];b.textContent=row[2];const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
+ const b=document.createElement('button');b.className='houseItem';b.dataset.item=row[1];const visual=document.createElement('span');visual.style.display='block';b.append(visual);houseSprite51(visual,row[5],row[2],row[1]);const label=document.createElement('small');label.textContent=row[1];b.append(label);b.onclick=()=>choose(b);
  b.onpointerdown=e=>{choose(b);b.setPointerCapture?.(e.pointerId)};b.onpointerup=e=>{const rect=dest.getBoundingClientRect();if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom)drop()};b.onpointercancel=()=>{selected=null;for(const x of choices.children)x.classList.remove('selected43')};choices.append(b)}
  say(phrase)
 }
