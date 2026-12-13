@@ -613,3 +613,25 @@ test('migration bêta 1 vers bêta 2 : 32 + 148 ressources WebP et associations 
  await page.evaluate(()=>gardenGrowNext('carotte'));await page.locator('[data-garden-action="0"]').click();await expect(page.locator('[data-graphic-resolved="ferme_carotte_graine"]')).toBeVisible();
  await page.evaluate(()=>gallery41(0));await expect(page.locator('[data-discover45="0"] img')).toHaveAttribute('data-graphic-resolved','commun_test');
 });
+
+test('école : dix couleurs, huit formes et jeux historiques conservés',async({page})=>{
+ await open(page);await install(page,zip([['ecole_forme_coeur_bleu.png',png(10)],['ecole_forme_rond_rose.png',png(20)]]),'ecole');
+ await page.evaluate(()=>learn());await expect(page.locator('[data-school]')).toHaveCount(8);await page.locator('#schoolWorkshopNext').click();
+ await page.locator('#schoolPaletteNext').click();await expect(page.locator('[data-school-book]')).toHaveCount(10);await expect(page.locator('[data-graphic-resolved="ecole_forme_rond_rose"]')).toBeVisible();
+ await page.locator('[data-school-book="9"]').click();await expect(page.locator('#schoolBookLabelNext')).toHaveText('blanc');
+ await page.locator('#schoolReturnNext').click();await page.locator('#schoolShapeBookNext').click();await expect(page.locator('[data-school-book]')).toHaveCount(8);await expect(page.locator('[data-graphic-resolved="ecole_forme_coeur_bleu"]')).toBeVisible();
+ const rules=await page.evaluate(()=>{let errors=[];for(let i=0;i<100;i++)for(const mode of [0,1])for(const l of [1,2,3]){const p=schoolQuestion42(mode,l);if(p.options.length!==l+1||!p.options.includes(p.target)||new Set(p.options).size!==l+1)errors.push(i)}return errors});expect(rules).toEqual([]);
+});
+test('école : tri de six objets par couleur puis par forme, sans double comptage',async({page})=>{
+ await open(page);
+ for(const kind of ['color','shape']){
+  await page.evaluate(k=>schoolSortNext(k),kind);
+  const items=page.locator('[data-school-item]'),bins=page.locator('[data-school-bin]');await expect(items).toHaveCount(6);await expect(bins).toHaveCount(3);
+  for(let i=0;i<6;i++){
+   const item=items.nth(i),group=Number((await item.getAttribute('data-school-item')).split('-')[0]);await item.click();
+   await bins.nth((group+1)%3).click();await expect(page.locator('#schoolSortProgressNext')).toHaveText(i+' / 6');
+   await bins.nth(group).click();await expect(item).toBeDisabled();await expect(page.locator('#schoolSortProgressNext')).toHaveText((i+1)+' / 6');
+  }
+  await expect(page.locator('#schoolSortAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();await expect(page.locator('#schoolPaletteNext')).toBeVisible();
+ }
+});
