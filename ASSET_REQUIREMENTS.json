@@ -1434,6 +1434,318 @@
         "logique_livre": [
           "ecole_logique_livre",
           "logique_livre"
+        ],
+        "lettre_a_majuscule": [
+          "ecole_lettre_a_majuscule",
+          "lettre_a_majuscule"
+        ],
+        "lettre_a_minuscule": [
+          "ecole_lettre_a_minuscule",
+          "lettre_a_minuscule"
+        ],
+        "lettre_b_majuscule": [
+          "ecole_lettre_b_majuscule",
+          "lettre_b_majuscule"
+        ],
+        "lettre_b_minuscule": [
+          "ecole_lettre_b_minuscule",
+          "lettre_b_minuscule"
+        ],
+        "lettre_c_majuscule": [
+          "ecole_lettre_c_majuscule",
+          "lettre_c_majuscule"
+        ],
+        "lettre_c_minuscule": [
+          "ecole_lettre_c_minuscule",
+          "lettre_c_minuscule"
+        ],
+        "lettre_d_majuscule": [
+          "ecole_lettre_d_majuscule",
+          "lettre_d_majuscule"
+        ],
+        "lettre_d_minuscule": [
+          "ecole_lettre_d_minuscule",
+          "lettre_d_minuscule"
+        ],
+        "lettre_e_majuscule": [
+          "ecole_lettre_e_majuscule",
+          "lettre_e_majuscule"
+        ],
+        "lettre_e_minuscule": [
+          "ecole_lettre_e_minuscule",
+          "lettre_e_minuscule"
+        ],
+        "lettre_f_majuscule": [
+          "ecole_lettre_f_majuscule",
+          "lettre_f_majuscule"
+        ],
+        "lettre_f_minuscule": [
+          "ecole_lettre_f_minuscule",
+          "lettre_f_minuscule"
+        ],
+        "lettre_g_majuscule": [
+          "ecole_lettre_g_majuscule",
+          "lettre_g_majuscule"
+        ],
+        "lettre_g_minuscule": [
+          "ecole_lettre_g_minuscule",
+          "lettre_g_minuscule"
+        ],
+        "lettre_h_majuscule": [
+          "ecole_lettre_h_majuscule",
+          "lettre_h_majuscule"
+        ],
+        "lettre_h_minuscule": [
+          "ecole_lettre_h_minuscule",
+          "lettre_h_minuscule"
+        ],
+        "lettre_i_majuscule": [
+          "ecole_lettre_i_majuscule",
+          "lettre_i_majuscule"
+        ],
+        "lettre_i_minuscule": [
+          "ecole_lettre_i_minuscule",
+          "lettre_i_minuscule"
+        ],
+        "lettre_j_majuscule": [
+          "ecole_lettre_j_majuscule",
+          "lettre_j_majuscule"
+        ],
+        "lettre_j_minuscule": [
+          "ecole_lettre_j_minuscule",
+          "lettre_j_minuscule"
+        ],
+        "lettre_k_majuscule": [
+          "ecole_lettre_k_majuscule",
+          "lettre_k_majuscule"
+        ],
+        "lettre_k_minuscule": [
+          "ecole_lettre_k_minuscule",
+          "lettre_k_minuscule"
+        ],
+        "lettre_l_majuscule": [
+          "ecole_lettre_l_majuscule",
+          "lettre_l_majuscule"
+        ],
+        "lettre_l_minuscule": [
+          "ecole_lettre_l_minuscule",
+          "lettre_l_minuscule"
+        ],
+        "lettre_m_majuscule": [
+          "ecole_lettre_m_majuscule",
+          "lettre_m_majuscule"
+        ],
+        "lettre_m_minuscule": [
+          "ecole_lettre_m_minuscule",
+          "lettre_m_minuscule"
+        ],
+        "lettre_n_majuscule": [
+          "ecole_lettre_n_majuscule",
+          "lettre_n_majuscule"
+        ],
+        "lettre_n_minuscule": [
+          "ecole_lettre_n_minuscule",
+          "lettre_n_minuscule"
+        ],
+        "lettre_o_majuscule": [
+          "ecole_lettre_o_majuscule",
+          "lettre_o_majuscule"
+        ],
+        "lettre_o_minuscule": [
+          "ecole_lettre_o_minuscule",
+          "lettre_o_minuscule"
+        ],
+        "lettre_p_majuscule": [
+          "ecole_lettre_p_majuscule",
+          "lettre_p_majuscule"
+        ],
+        "lettre_p_minuscule": [
+          "ecole_lettre_p_minuscule",
+          "lettre_p_minuscule"
+        ],
+        "lettre_q_majuscule": [
+          "ecole_lettre_q_majuscule",
+          "lettre_q_majuscule"
+        ],
+        "lettre_q_minuscule": [
+          "ecole_lettre_q_minuscule",
+          "lettre_q_minuscule"
+        ],
+        "lettre_r_majuscule": [
+          "ecole_lettre_r_majuscule",
+          "lettre_r_majuscule"
+        ],
+        "lettre_r_minuscule": [
+          "ecole_lettre_r_minuscule",
+          "lettre_r_minuscule"
+        ],
+        "lettre_s_majuscule": [
+          "ecole_lettre_s_majuscule",
+          "lettre_s_majuscule"
+        ],
+        "lettre_s_minuscule": [
+          "ecole_lettre_s_minuscule",
+          "lettre_s_minuscule"
+        ],
+        "lettre_t_majuscule": [
+          "ecole_lettre_t_majuscule",
+          "lettre_t_majuscule"
+        ],
+        "lettre_t_minuscule": [
+          "ecole_lettre_t_minuscule",
+          "lettre_t_minuscule"
+        ],
+        "lettre_u_majuscule": [
+          "ecole_lettre_u_majuscule",
+          "lettre_u_majuscule"
+        ],
+        "lettre_u_minuscule": [
+          "ecole_lettre_u_minuscule",
+          "lettre_u_minuscule"
+        ],
+        "lettre_v_majuscule": [
+          "ecole_lettre_v_majuscule",
+          "lettre_v_majuscule"
+        ],
+        "lettre_v_minuscule": [
+          "ecole_lettre_v_minuscule",
+          "lettre_v_minuscule"
+        ],
+        "lettre_w_majuscule": [
+          "ecole_lettre_w_majuscule",
+          "lettre_w_majuscule"
+        ],
+        "lettre_w_minuscule": [
+          "ecole_lettre_w_minuscule",
+          "lettre_w_minuscule"
+        ],
+        "lettre_x_majuscule": [
+          "ecole_lettre_x_majuscule",
+          "lettre_x_majuscule"
+        ],
+        "lettre_x_minuscule": [
+          "ecole_lettre_x_minuscule",
+          "lettre_x_minuscule"
+        ],
+        "lettre_y_majuscule": [
+          "ecole_lettre_y_majuscule",
+          "lettre_y_majuscule"
+        ],
+        "lettre_y_minuscule": [
+          "ecole_lettre_y_minuscule",
+          "lettre_y_minuscule"
+        ],
+        "lettre_z_majuscule": [
+          "ecole_lettre_z_majuscule",
+          "lettre_z_majuscule"
+        ],
+        "lettre_z_minuscule": [
+          "ecole_lettre_z_minuscule",
+          "lettre_z_minuscule"
+        ],
+        "alphabet_abricot": [
+          "ecole_alphabet_abricot",
+          "alphabet_abricot"
+        ],
+        "alphabet_ballon": [
+          "ecole_alphabet_ballon",
+          "alphabet_ballon"
+        ],
+        "alphabet_chat": [
+          "ecole_alphabet_chat",
+          "alphabet_chat"
+        ],
+        "alphabet_dauphin": [
+          "ecole_alphabet_dauphin",
+          "alphabet_dauphin"
+        ],
+        "alphabet_escargot": [
+          "ecole_alphabet_escargot",
+          "alphabet_escargot"
+        ],
+        "alphabet_fleur": [
+          "ecole_alphabet_fleur",
+          "alphabet_fleur"
+        ],
+        "alphabet_gare": [
+          "ecole_alphabet_gare",
+          "alphabet_gare"
+        ],
+        "alphabet_hibou": [
+          "ecole_alphabet_hibou",
+          "alphabet_hibou"
+        ],
+        "alphabet_image": [
+          "ecole_alphabet_image",
+          "alphabet_image"
+        ],
+        "alphabet_jupe": [
+          "ecole_alphabet_jupe",
+          "alphabet_jupe"
+        ],
+        "alphabet_kiwi": [
+          "ecole_alphabet_kiwi",
+          "alphabet_kiwi"
+        ],
+        "alphabet_lapin": [
+          "ecole_alphabet_lapin",
+          "alphabet_lapin"
+        ],
+        "alphabet_mouton": [
+          "ecole_alphabet_mouton",
+          "alphabet_mouton"
+        ],
+        "alphabet_nuage": [
+          "ecole_alphabet_nuage",
+          "alphabet_nuage"
+        ],
+        "alphabet_orange": [
+          "ecole_alphabet_orange",
+          "alphabet_orange"
+        ],
+        "alphabet_pomme": [
+          "ecole_alphabet_pomme",
+          "alphabet_pomme"
+        ],
+        "alphabet_quille": [
+          "ecole_alphabet_quille",
+          "alphabet_quille"
+        ],
+        "alphabet_robot": [
+          "ecole_alphabet_robot",
+          "alphabet_robot"
+        ],
+        "alphabet_soleil": [
+          "ecole_alphabet_soleil",
+          "alphabet_soleil"
+        ],
+        "alphabet_tortue": [
+          "ecole_alphabet_tortue",
+          "alphabet_tortue"
+        ],
+        "alphabet_usine": [
+          "ecole_alphabet_usine",
+          "alphabet_usine"
+        ],
+        "alphabet_velo": [
+          "ecole_alphabet_velo",
+          "alphabet_velo"
+        ],
+        "alphabet_wagon": [
+          "ecole_alphabet_wagon",
+          "alphabet_wagon"
+        ],
+        "alphabet_xylophone": [
+          "ecole_alphabet_xylophone",
+          "alphabet_xylophone"
+        ],
+        "alphabet_yaourt": [
+          "ecole_alphabet_yaourt",
+          "alphabet_yaourt"
+        ],
+        "alphabet_zebre": [
+          "ecole_alphabet_zebre",
+          "alphabet_zebre"
         ]
       }
     },
