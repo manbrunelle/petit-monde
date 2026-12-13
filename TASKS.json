@@ -77,9 +77,10 @@
     ],
     "tests": [
       "Export ZIP, restauration, suppression isolée, vérification, prévisualisation codés; test roundtrip ajouté, résultat à relever",
-      "Run 49116330246 : export ZIP réimportable, contrôle, restauration et suppression isolée réussis sur Chromium"
+      "Run 49116330246 : export ZIP réimportable, contrôle, restauration et suppression isolée réussis sur Chromium",
+      "Métadonnées v1, export/restauration et rapport animations manquantes codés, CI 49157032248 en cours"
     ],
-    "commit_associe": "f6585a948b4bcd3aeb8f096b87cff330970980ae"
+    "commit_associe": "58055cbe29f0036b28e7662fb51514d19a41ea1e"
   },
   {
     "id": "mapping",
@@ -98,9 +99,10 @@
     ],
     "tests": [
       "Alias 31 ferme/25 mer, école et aliments; rendu synthétique de 3 composants validé run 49116127138; manques du registre initial seulement",
-      "Associations manuelles inter-packs, persistance, aperçu, export JSON et fallback codés; deux scénarios Chromium ajoutés, run 49156637311 à vérifier"
+      "Associations manuelles inter-packs, persistance, aperçu, export JSON et fallback codés; deux scénarios Chromium ajoutés, run 49156637311 à vérifier",
+      "Run 49156637311 : 12/13 Chromium; libellé de sélecteur corrigé; métadonnées et priorité d’alias codées, CI 49157032248 à relever"
     ],
-    "commit_associe": "01ea0166394d0c4fdf1d937d3112c1cf300e3eb2"
+    "commit_associe": "58055cbe29f0036b28e7662fb51514d19a41ea1e"
   },
   {
     "id": "beta",
