@@ -1353,7 +1353,7 @@ const schoolLearnBeforeLanguage=learn;
 learn=function(){schoolLearnBeforeLanguage();const grid=document.querySelector('#schoolRoot42 .schoolMenu');if(!grid)return;const b=document.createElement('button');b.id='schoolLanguageNext';b.innerHTML='<span class="schoolLetterGlyphNext">Aa</span><small>Les lettres et les mots</small>';b.onclick=schoolLanguageMenuNext;grid.append(b)};
 function schoolLanguageMenuNext(){
  const root=schoolScreen42('<h2>Les lettres et les mots</h2><p>Découvre les lettres, écoute les mots et joue avec ton prénom.</p><div class="schoolGrid"><button id="letterBookNext">Découvrir l’alphabet</button><button id="letterPairNext">Majuscules et minuscules</button><button id="letterInitialNext">La première lettre des mots</button><button id="letterNameNext">Reconstruire mon prénom</button></div><button id="schoolReturnNext">Menu de l’école</button>');if(!root)return;
- root.querySelector('#letterBookNext').onclick=schoolLetterMenuNext;root.querySelector('#letterPairNext').onclick=()=>schoolLetterPairGameNext(0);root.querySelector('#letterInitialNext').onclick=schoolInitialGameNext;root.querySelector('#letterNameNext').onclick=schoolNameGameNext;root.querySelector('#schoolReturnNext').onclick=learn;
+ root.querySelector('#letterBookNext').onclick=schoolLetterMenuNext;root.querySelector('#letterPairNext').onclick=()=>schoolLetterPairGameNext(0);root.querySelector('#letterInitialNext').onclick=()=>schoolInitialGameNext();root.querySelector('#letterNameNext').onclick=schoolNameGameNext;root.querySelector('#schoolReturnNext').onclick=learn;
 }
 function schoolLetterMenuNext(){
  const root=schoolScreen42('<h2>L’alphabet</h2><p>Touche une lettre pour la découvrir.</p><div class="schoolGrid schoolAlphabetNext">'+schoolAlphabetNext.map((l,i)=>'<button data-letter-book="'+i+'" aria-label="Lettre '+l+'">'+schoolLetterArtNext(l)+'</button>').join('')+'</div><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
@@ -1380,7 +1380,7 @@ function schoolInitialGameNext(forced=null){
  const p=forced||schoolLetterPlanNext(),i=schoolAlphabetNext.indexOf(p.target),x=schoolLetterExamplesNext[i];let done=false;
  const root=schoolScreen42('<h2>La première lettre</h2><p>Écoute le mot et regarde comment il s’écrit. Quelle est sa première lettre ?</p><div id="letterInitialWordNext">'+schoolLetterExampleArtNext(i)+'<strong>'+x[0]+'</strong></div><div class="schoolGrid">'+p.options.map(l=>'<button data-initial-choice="'+l+'">'+schoolLetterArtNext(l)+'</button>').join('')+'</div><p id="letterFeedbackNext" role="status"></p><button id="letterListenNext">Écouter le mot</button><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
  const feedback=root.querySelector('#letterFeedbackNext');
- root.querySelectorAll('[data-initial-choice]').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.initialChoice!==p.target){feedback.textContent='Regarde le début du mot '+x[0]+'.';say(feedback.textContent);return}done=true;root.querySelectorAll('[data-initial-choice]').forEach(y=>y.disabled=true);feedback.textContent='Bravo ! '+x[0]+' commence par la lettre '+p.target+'.';say(feedback.textContent);schoolNumberReplayNext(feedback,schoolInitialGameNext)});
+ root.querySelectorAll('[data-initial-choice]').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.initialChoice!==p.target){feedback.textContent='Regarde le début du mot '+x[0]+'.';say(feedback.textContent);return}done=true;root.querySelectorAll('[data-initial-choice]').forEach(y=>y.disabled=true);feedback.textContent='Bravo ! '+x[0]+' commence par la lettre '+p.target+'.';say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolInitialGameNext())});
  root.querySelector('#letterListenNext').onclick=()=>say(x[0]);root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;say(x[0]);
 }
 // No personal name is embedded in the repository or persisted by this game.
@@ -1445,7 +1445,7 @@ const schoolRhymeDataNext=[
  {word:'roi',answer:'trois',others:['lapin','moto'],note:'Roi et trois se terminent par le son oi.'}
 ];
 const schoolSyllableDataNext=[
- ['chat',['chat']],['moto',['mo','to']],['bateau',['ba','teau']],['ballon',['ba','llon']],['panda',['pan','da']],['vélo',['vé','lo']],['cadeau',['ca','deau']],['banane',['ba','nane']],['chocolat',['cho','co','lat']],['éléphant',['é','lé','phant']],['escargot',['es','car','got']],['ananas',['a','na','nas']]
+ ['chat',['chat']],['moto',['mo','to']],['bateau',['ba','teau']],['ballon',['ba','lon']],['panda',['pan','da']],['vélo',['vé','lo']],['cadeau',['ca','deau']],['banane',['ba','nane']],['chocolat',['cho','co','lat']],['éléphant',['é','lé','phant']],['escargot',['es','car','got']],['ananas',['a','na','nas']]
 ];
 function schoolSoundArtNext(word){const key='langage_'+word.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return schoolImage53(key,'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+schoolSoundWordsNext[word]+'</span>')}
 function schoolOralQuizNext(kind){
