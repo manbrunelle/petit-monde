@@ -1007,3 +1007,22 @@ test('migration bêta 2 vers bêta 3 : packs locaux, préférences et école hor
  await page.evaluate(()=>schoolRouteGameNext(0));await expect(page.locator('[data-graphic-resolved="ecole_temps_parcours_personnage"]')).toBeVisible();
  await page.evaluate(()=>gallery41(0));await expect(page.locator('[data-discover45="0"] img')).toHaveAttribute('data-graphic-resolved','commun_test');
 });
+
+test('marin : huit familles, 25 espèces et illustration locale',async({page})=>{
+ await open(page);await install(page,zip([['marin_poulpe_adulte.png',png()]]),'marin');
+ await page.evaluate(()=>mer3());await page.locator('#marineDiscoveryNext').click();await page.locator('#marineFamiliesNext').click();
+ await expect(page.locator('[data-marine-group]')).toHaveCount(8);
+ await page.locator('[data-marine-group="2"]').click();await expect(page.locator('[data-marine-fact]')).toHaveCount(4);await expect(page.locator('[data-marine-fact="0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();
+ await page.locator('.marineBackNext').click();await page.locator('#marineGroupQuizNext').click();await expect(page.locator('[data-marine-choice]')).toHaveCount(3);
+ const counts=await page.evaluate(()=>{const ids=marineGroupsNext.flatMap(g=>g[2]);let bad=0;for(let i=0;i<3000;i++){const p=marinePlanNext('group'),g=marineGroupsNext.find(g=>g[2].includes(p.id));if(new Set(p.choices).size!==3||p.choices[p.answer]!==g[0])bad++}return {ids:ids.length,unique:new Set(ids).size,bad}});
+ expect(counts).toEqual({ids:25,unique:25,bad:0});
+});
+test('marin : respiration, correction douce, réponse unique et retour',async({page})=>{
+ await open(page);await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineBreathingNext').click();await page.locator('#marineBreathQuizNext').click();
+ await page.evaluate(()=>marineQuizNext('breath',{id:1,choices:['De l’air','Des branchies'],answer:0}));
+ await page.locator('[data-marine-choice="1"]').click();await expect(page.locator('#marineFeedbackNext')).toHaveText('Essaie une autre réponse.');await expect(page.locator('#marineAnotherNext')).toBeHidden();
+ await page.locator('[data-marine-choice="0"]').click();await expect(page.locator('#marineFeedbackNext')).toContainText('Bravo');await expect(page.locator('#marineAnotherNext')).toBeVisible();
+ await expect(page.locator('[data-marine-choice]:disabled')).toHaveCount(2);
+ await page.locator('.marineBackNext').click();await expect(page.locator('#marineBreathQuizNext')).toBeVisible();
+ const bad=await page.evaluate(()=>{let n=0;for(let i=0;i<3000;i++){const p=marinePlanNext('breath');if(p.answer!==(marineAirNext.includes(p.id)?0:1)||[6,7,23].includes(p.id))n++}return n});expect(bad).toBe(0);
+});
