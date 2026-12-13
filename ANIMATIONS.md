@@ -4,3 +4,6 @@ Non développé. Prévoir registre états, spritesheets, durée, boucle, arrêt 
 
 ## Déclarations v1
 `animations.json` est maintenant analysé et stocké. Voir PACK_FORMAT.md pour les champs et limites. Une planche est signalée compatible si ses dimensions sont divisibles par colonnes/lignes et le média est une image. Cette vérification ne constitue pas un test de lecture ni de qualité graphique. Le moteur de rendu, déclencheurs, réduction et arrêt hors écran restent à développer.
+
+## Moteur de spritesheets (intégration)
+`GraphicLibrary.mountAnimation(container,pack,id,options)` retourne une promesse de handle `{canvas,play,stop,trigger,dispose}`; la planche est lue depuis IndexedDB. `trigger('touch'|'success'|'action'|'loop'|'manual')` déclenche selon le manifeste; `manual` force une lecture volontaire, sauf réduction du mouvement. Ordre des cellules : gauche à droite, puis haut en bas. Canvas à dimensions bornées, une seule boucle rAF, au maximum 6 lectures et 12 montages. Arrêt lors du retrait DOM, changement de pack ou pagehide; suspension hors écran/document caché. Respect de prefers-reduced-motion et préférence locale dans bibliothèque. Aperçu parents avec lire/arrêter. Pas encore raccordé aux scénarios pédagogiques ni aux animations CSS des jeux. Tests ajoutés, résultats du dernier SHA à confirmer.
