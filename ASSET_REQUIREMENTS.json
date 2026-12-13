@@ -732,6 +732,110 @@
         "simulation_farine": [
           "ferme_simulation_farine",
           "ferme_farine"
+        ],
+        "menu": [
+          "ferme_menu",
+          "ferme_decor_menu",
+          "menu"
+        ],
+        "decor_potager": [
+          "ferme_decor_potager",
+          "ferme_potager",
+          "d2"
+        ],
+        "decor_poulailler": [
+          "ferme_decor_poulailler"
+        ],
+        "decor_etable": [
+          "ferme_decor_etable"
+        ],
+        "decor_ecurie": [
+          "ferme_decor_ecurie"
+        ],
+        "decor_boulangerie": [
+          "ferme_decor_boulangerie"
+        ],
+        "decor_cour": [
+          "ferme_decor_cour"
+        ],
+        "decor_champ": [
+          "ferme_decor_champ"
+        ],
+        "decor_verger": [
+          "ferme_decor_verger"
+        ],
+        "decor_grange": [
+          "ferme_decor_grange"
+        ],
+        "d0": [
+          "ferme_decor_d0",
+          "ferme_d0",
+          "d0"
+        ],
+        "d1": [
+          "ferme_decor_d1",
+          "ferme_d1",
+          "d1"
+        ],
+        "d2": [
+          "ferme_decor_d2",
+          "ferme_d2",
+          "d2"
+        ],
+        "d3": [
+          "ferme_decor_d3",
+          "ferme_d3",
+          "d3"
+        ],
+        "d4": [
+          "ferme_decor_d4",
+          "ferme_d4",
+          "d4"
+        ],
+        "d5": [
+          "ferme_decor_d5",
+          "ferme_d5",
+          "d5"
+        ],
+        "d6": [
+          "ferme_decor_d6",
+          "ferme_d6",
+          "d6"
+        ],
+        "d7": [
+          "ferme_decor_d7",
+          "ferme_d7",
+          "d7"
+        ],
+        "d8": [
+          "ferme_decor_d8",
+          "ferme_d8",
+          "d8"
+        ],
+        "d9": [
+          "ferme_decor_d9",
+          "ferme_d9",
+          "d9"
+        ],
+        "d10": [
+          "ferme_decor_d10",
+          "ferme_d10",
+          "d10"
+        ],
+        "d11": [
+          "ferme_decor_d11",
+          "ferme_d11",
+          "d11"
+        ],
+        "d12": [
+          "ferme_decor_d12",
+          "ferme_d12",
+          "d12"
+        ],
+        "d13": [
+          "ferme_decor_d13",
+          "ferme_d13",
+          "d13"
         ]
       }
     },
