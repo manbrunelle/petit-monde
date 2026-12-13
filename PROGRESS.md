@@ -35,3 +35,5 @@ Réimport associations validé CI 49157352935 (30/30 tests). Diagnostic actualis
 Candidat 4.3.0-beta.1 préparé sur refonte-globale. Dernière suite précédente : 33/34, un contrôle du Retour à la ferme utilisait un bouton historique masqué, scénario corrigé. Cache complet par version et attente de confirmation du service worker ajoutés, suite de tests étendue. Publication non effectuée tant que CI candidate non validée. Les ZIP réels et la tablette restent à tester.
 
 Candidat bêta : 34/35 tests réussis, dont migration et cache offline. Ancienne garde de galerie marine supprimée pour accepter les nouveaux packs, pagination ferme corrigée pour le 31e animal. Test supplémentaire ajouté; suite à relever. La publication reste suspendue à la validation complète.
+
+35/36 tests réussis au run 49158351658, dont les galeries ferme/mer et la migration. Trois noms dupliqués dans la ferme corrigés sans supprimer de fiches ni modifier les identifiants 0–30. Contrôle renforcé de l'unicité et des cinq faits par animal. Candidat toujours non publié, en attente de CI.
