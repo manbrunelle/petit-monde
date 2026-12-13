@@ -89,3 +89,6 @@ CI 49163973776 : logs 13 Node réussis et 53 Chromium réussis, job navigateur a
 
 ## École — chiffres et grandeurs, lot 3
 CI 49164206502 : 69/69 (13 Node + 56 Chromium), calculs et conservation des données validés. Tracés des chiffres 0–9 avec moteur commun aux formes, 4 en deux traits successifs, classement de quatre tailles et balance réversible avec masses identiques. Deux tests navigateur ajoutés. Les autres jeux de logique et les lettres restent à compléter.
+
+## École — logique, lot 2
+CI 49164761881 : 71/71 (13 Node + 58 Chromium). Ajout de six associations du quotidien, quatre intrus avec explications et passage volontaire, trois types de suites répétitives, tri de huit objets à deux critères en quatre boîtes. 24 slots graphiques supplémentaires. Contrôle génératif exécuté : 6000 suites + 2000 tris sans erreur. Deux tests navigateur ajoutés; CI suivante à relever. Illustrations définitives non vérifiées.
