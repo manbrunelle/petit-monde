@@ -1334,6 +1334,10 @@
         "chiffre_20": [
           "ecole_chiffre_20",
           "chiffre_20"
+        ],
+        "balance_masse": [
+          "ecole_balance_masse",
+          "balance_masse"
         ]
       }
     },
