@@ -263,6 +263,23 @@ async function setMapping(targetPack,slot,sourcePack,sourceId){
   localStorage.setItem(mappingKey,JSON.stringify(rows));G.dispatchEvent?.(new Event('graphiclibrarychange'));return rows;
  });
 }
+async function importMappings(data){
+ return withWriteLock(async()=>{
+  if(!data||data.schemaVersion!==1||!Array.isArray(data.associations)||data.associations.length>2000)fail('Fichier de correspondances invalide.');
+  const rows=new Map(mappings().map(x=>[x.targetPack+':'+x.slot,x])),seen=new Set(),pending=[];
+  for(const x of data.associations){
+   if(!x||!ids.has(x.targetPack)||!ids.has(x.sourcePack)||!validId(x.slot)||!validId(x.sourceId)||!Object.hasOwn(G.GraphicBridge?.knownGroups(x.targetPack)||{},x.slot))fail('Correspondance invalide.');
+   const key=x.targetPack+':'+x.slot;if(seen.has(key))fail('Correspondance en double.');seen.add(key);
+   const p=await get('packs',x.sourcePack),item=p?.items&&Object.hasOwn(p.items,x.sourceId)?p.items[x.sourceId]:null;
+   if(item&&!item.type.startsWith('image/'))fail('La ressource associée n’est pas une illustration.');
+   if(!item||!(await get('assets',item.key))?.blob)pending.push(key);
+   rows.set(key,{targetPack:x.targetPack,slot:x.slot,sourcePack:x.sourcePack,sourceId:x.sourceId});
+  }
+  if(rows.size>2000)fail('Limite de correspondances atteinte.');
+  localStorage.setItem(mappingKey,JSON.stringify([...rows.values()]));
+  G.dispatchEvent?.(new Event('graphiclibrarychange'));return {imported:seen.size,pending};
+ });
+}
 async function resolveSlot(pack,slot,candidates){
  let override=null;try{override=mappings().find(x=>x.targetPack===pack&&x.slot===slot)}catch(e){}
  if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
@@ -460,8 +477,10 @@ async function render(root,back){
  const motion=el('label',' Réduire les animations');const toggle=el('input');toggle.type='checkbox';toggle.checked=localStorage.getItem(motionKey)==='1';toggle.onchange=()=>setReducedMotion(toggle.checked);motion.prepend(toggle);root.append(motion);
  const cards=el('div');root.append(cards);
  const input=el('input');input.type='file';input.accept='.zip,application/zip';input.hidden=true;root.append(input);
+ const mappingInput=el('input');mappingInput.type='file';mappingInput.accept='.json,application/json';mappingInput.hidden=true;root.append(mappingInput);
+ mappingInput.onchange=async()=>{const f=mappingInput.files[0];if(!f)return;try{if(f.size>512*1024)fail('Fichier de correspondances trop volumineux.');const data=JSON.parse(await f.text());if(!confirm('Fusionner ces associations avec les correspondances locales ? Les emplacements présents dans le fichier seront mis à jour.'))return;const report=await importMappings(data);await refresh();status.textContent=report.imported+' associations importées, '+report.pending.length+' sources manquantes.'}catch(e){status.textContent=e.message}finally{mappingInput.value=''}};
  let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
- root.append(button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
+ root.append(button('Importer des associations manuelles',()=>mappingInput.click()),button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
  async function refresh(){
   cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
   for(const [id,title,filename] of PACKS){
@@ -487,5 +506,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
