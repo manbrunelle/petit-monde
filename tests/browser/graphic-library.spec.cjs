@@ -140,10 +140,10 @@ test('migration depuis main 4.2.0-beta.2 sur la même origine, sans perte des an
  },[...png()]);
  serveRoot=root;
  await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();
- await expect(page.locator('#status403')).toContainText('4.3.0-integration.2');
+ await expect(page.locator('#status403')).toContainText('4.3.0-beta.1');
  await page.getByRole('button',{name:'Installer la mise à jour'}).click();
  await page.waitForFunction(()=>!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-integration.2')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
+ await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-beta.1')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
  await page.waitForFunction(()=>!!farmArt41['sprite0.png']&&!!art33['a0.png']&&!!schoolAssets52.forme_rond_rouge);
  const oldData=await page.evaluate(async()=>{
   async function get(dbName,store,key){return new Promise((ok,no)=>{const q=indexedDB.open(dbName,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).get(key);a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)})}
@@ -339,11 +339,11 @@ test('nouveaux packs seuls : accès réel aux galeries ferme et mer depuis accue
  await page.evaluate(()=>home());await page.getByRole('button',{name:'La ferme',exact:true}).click();
  await page.getByRole('button',{name:/Les animaux$/}).click();
  await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]').first()).toBeVisible();
- await page.getByRole('button',{name:'Retour à la ferme'}).click();await expect(page.getByRole('button',{name:'Le potager'})).toBeVisible();
+ await page.locator('.nav39').click();await expect(page.getByRole('button',{name:'Le potager'})).toBeVisible();
  await page.evaluate(()=>home());await page.getByRole('button',{name:'Le monde marin',exact:true}).click();
  await page.getByRole('button',{name:/Animaux marins$/}).click();
  await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]').first()).toBeVisible();
- await page.getByRole('button',{name:'Retour',exact:true}).click();await expect(page.getByRole('button',{name:'Cherche et compte'})).toBeVisible();
+ await page.locator('.nav39').click();await expect(page.getByRole('button',{name:'Cherche et compte'})).toBeVisible();
 });
 test('non-régression : huit menus historiques, école et comptage ferme',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);
@@ -355,4 +355,18 @@ test('non-régression : huit menus historiques, école et comptage ferme',async(
  await expect(page.locator('[data-answer]').first()).toBeVisible();
  const rules=await page.evaluate(()=>{let errors=[];for(let n=1;n<=5;n++)for(const g of scenes44)for(let i=0;i<10;i++){let p=countPlan47(g,n);const other=p.animals.filter(a=>a!==p.target);if(p.animals.length!==4*n||p.animals.filter(a=>a===p.target).length!==n||!adultCount47[p.target]||other.some(a=>!adultCount47[a]||family47(a)===family47(p.target))||new Set(other.map(family47)).size<3)errors.push({n,target:p.target})}return errors});
  expect(rules).toEqual([]);expect(errors).toEqual([]);
+});
+
+test('cache bêta : shell et modules versionnés disponibles hors connexion',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const data=await page.evaluate(async()=>{
+  const keys=await caches.keys(),cache=await caches.open('petit-monde-v4.3.0-beta.1');
+  return {keys,files:(await cache.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search),version:await new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>{c.port1.close();ok(e.data.version)};navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'},[c.port2])})};
+ });
+ expect(data.version).toBe('4.3.0-beta.1');expect(data.files).toContain('/graphic-library.js?v=4.3.0-beta.1');expect(data.files).toContain('/graphic-bridge.js?v=4.3.0-beta.1');
+ await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary&&!!window.GraphicBridge);
+ expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png(10).length);
+ await page.evaluate(()=>{home()});await page.getByRole('button',{name:'La ferme',exact:true}).click();await page.getByRole('button',{name:/Les animaux$/}).click();
+ await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]').first()).toBeVisible();
 });
