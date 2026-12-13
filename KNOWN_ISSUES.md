@@ -17,3 +17,5 @@ Candidat 4.3.0-beta.1 : les tests diagnostic et nettoyage sont réussis sur fixt
 CI 49158111232 valide migration et cache, un défaut d'accès galerie mer avec nouveaux packs seuls identifié et corrigé. Pagination ferme corrigée; tests à relever. Pas de publication tant que la suite échoue. Les contenus réels et la tablette n'ont pas été vérifiés.
 
 Run 49158351658 : accès aux galeries ferme/mer corrigé et validé; dernier échec dû à trois doublons historiques de noms, supprimés. Suite renforcée en attente; tablette et ZIP réels non testés.
+
+- Photo tablette : packs 00 et 01 présents, mais le registre bêta est partiel; 148 ressources classées dans ferme ne prouvent pas 148 illustrations utilisables. Les 8 références connues manquantes sont celles de l'ancien registre, et leur nombre peut évoluer avec les nouveaux slots. Les manifestes réels ne sont pas disponibles. L'absence de déclaration d'animations ne prouve pas l'absence de spritesheets. Rendus et correspondances doivent être vérifiés. Ne pas supprimer ni réimporter les packs pour un simple changement de registre.
