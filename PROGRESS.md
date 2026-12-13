@@ -42,3 +42,5 @@ Bêta 4.3.0-beta.1 validée par 36/36 tests automatisés et code placé sur main
 
 ## Ferme — lot alimentation et potager
 Bêta 4.3.0-beta.1 sur main, déploiement public non confirmé (version.json inaccessible via outil web). Sur refonte-globale : alimentation et eau séparées, trois choix distincts par consigne, paniers reliés à la bibliothèque, illustrations de secours temporaires pour les aliments et le potager, cibles agrandies, respect du mouvement réduit pour l'effet de dépôt. Test ajouté. Aucun nouveau changement sur main.
+
+Déploiement Pages du SHA e47ab29d862427f10197a0add82c6ec816fca667 retrouvé via événement dynamic : run 49158805826, build et report-build-status réussis, job deploy en cours au contrôle. L'utilisatrice ne voit pas encore la version sur tablette. Ne pas changer le code de production tant que ce déploiement n'est pas terminé.
