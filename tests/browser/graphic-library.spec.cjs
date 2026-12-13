@@ -932,3 +932,27 @@ test('école temps : deux routines à reconstruire sans imposer une habitude fam
   await expect(page.locator('#numberAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();
  }
 });
+
+test('école espace : huit positions, consignes et réponses sans pénalité',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolTimeMenuNext());await page.locator('#timeSpaceNext').click();await expect(page.locator('[data-space-book]')).toHaveCount(8);
+ await page.locator('[data-space-book="derriere"]').click();await expect(page.locator('#spaceNoteNext')).toContainText('cache une partie du ballon');
+ for(const pair of [['dessus','dessous'],['dedans','dehors'],['gauche','droite'],['devant','derriere']]){
+  for(const target of pair){
+   await page.evaluate(p=>schoolSpaceQuizNext(p),{target,options:pair});
+   await expect(page.locator('[data-space-choice]')).toHaveCount(2);
+   await page.locator('[data-space-choice]:not([data-space-choice="'+target+'"])').click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
+   await page.locator('[data-space-choice="'+target+'"]').click();await expect(page.locator('#numberAgainNext')).toBeVisible();
+  }
+ }
+});
+test('école parcours : déplacement, mauvaise flèche, reprise, arrivée et plans valides',async({page})=>{
+ await open(page);await install(page,zip([['ecole_temps_parcours_personnage.png',png(10)]]),'ecole');
+ await page.evaluate(()=>schoolTimeMenuNext());await page.locator('#timeRouteNext').click();await expect(page.locator('[data-route-level]')).toHaveCount(3);
+ const p={size:3,start:{x:0,y:0},path:[{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:2,y:1}],moves:['right','down','right'],goal:{x:2,y:1}};
+ await page.evaluate(p=>schoolRouteGameNext(1,p),p);const board=page.locator('#routeBoardNext');await expect(board.locator('[data-route-cell]')).toHaveCount(9);await expect(board.locator('[data-graphic-resolved="ecole_temps_parcours_personnage"]')).toBeVisible();
+ await page.locator('[data-route-move="left"]').click();await expect(board).toHaveAttribute('data-stage','0');
+ await page.locator('[data-route-move="right"]').click();await expect(board).toHaveAttribute('data-stage','1');await page.locator('#routeResetNext').click();await expect(board).toHaveAttribute('data-stage','0');
+ for(let i=0;i<p.moves.length;i++){await page.locator('[data-route-move="'+p.moves[i]+'"]').click();await expect(board).toHaveAttribute('data-stage',String(i+1));await expect(board.locator('[data-route-character]')).toHaveAttribute('data-route-cell',p.path[i+1].x+','+p.path[i+1].y)}
+ await expect(board.locator('[data-route-character][data-route-goal]')).toHaveCount(1);await expect(page.locator('#numberAgainNext')).toBeVisible();
+ const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<1000;i++)for(let level=0;level<3;level++){const p=schoolRoutePlanNext(level);if(p.moves.length<2||p.path.length!==p.moves.length+1||new Set(p.path.map(x=>x.x+','+x.y)).size!==p.path.length||p.path.some(x=>x.x<0||x.y<0||x.x>=p.size||x.y>=p.size))e++;for(let j=0;j<p.moves.length;j++){const d=schoolRouteDirectionsNext[p.moves[j]];if(p.path[j+1].x-p.path[j].x!==d.dx||p.path[j+1].y-p.path[j].y!==d.dy)e++}}return e});expect(errors).toBe(0);
+});
