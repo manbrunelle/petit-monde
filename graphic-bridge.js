@@ -474,6 +474,8 @@ const aliases={
     ]
   },
   "marin": {
+    "carnet_exploration": ["marin_carnet_exploration","carnet_exploration"],
+    "appareil_photo_etanche": ["marin_appareil_photo_etanche","appareil_photo_etanche"],
     "bateau_peche": ["marin_bateau_peche","bateau_peche"],
     "gilet_sauvetage": ["marin_gilet_sauvetage","gilet_sauvetage"],
     "bottes": ["marin_bottes","bottes"],
