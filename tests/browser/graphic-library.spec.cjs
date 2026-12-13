@@ -767,3 +767,38 @@ test('école : grandeurs, quatre tailles et balance réversible',async({page})=>
  await expect(beam).toHaveAttribute('data-state','right');await page.locator('#logicBalanceCheckNext').click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
  await page.locator('#logicMassRemoveNext').click();await expect(beam).toHaveAttribute('data-state','equal');await page.locator('#logicBalanceCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();await expect(page.locator('#logicMassAddNext')).toBeDisabled();
 });
+
+test('école logique : six associations et quatre intrus, explications et suite volontaire',async({page})=>{
+ await open(page);await install(page,zip([['ecole_logique_crayon.png',png(10)]]),'ecole');
+ for(const kind of ['pairs','odd']){
+  await page.evaluate(k=>schoolEverydayQuizNext(k),kind);
+  const root=page.locator('#schoolRoot42'),next=root.locator('#everydayContinueNext'),feedback=root.locator('#everydayFeedbackNext');
+  for(let i=0;i<(kind==='pairs'?6:4);i++){
+   const prompt=await root.locator('#everydayPromptNext').textContent();
+   const data=await page.evaluate(({kind,prompt})=>{if(kind==='odd'){const x=schoolOddDataNext.find(y=>y.prompt===prompt);return {answer:x.answer,note:x.note}}const x=schoolLogicPairDataNext.find(y=>prompt==='Quel objet va avec '+schoolEverydayNext[y[0]][0].toLowerCase()+' ?');return {answer:x[1],note:x[3]}},{kind,prompt});
+   await expect(next).toBeDisabled();await root.locator('[data-everyday-choice]:not([data-everyday-choice="'+data.answer+'"])').first().click();await expect(next).toBeDisabled();
+   await root.locator('[data-everyday-choice="'+data.answer+'"]').click();await expect(feedback).toHaveText(data.note);await expect(root).toHaveAttribute('data-round',String(i));await next.click();
+  }
+  await expect(root.locator('#numberAgainNext')).toBeVisible();
+ }
+});
+test('école logique : suites à deux ou trois symboles, répétitions et tri à deux critères',async({page})=>{
+ await open(page);
+ for(const level of [0,1,2]){
+  await page.evaluate(l=>schoolSequenceBuildNext(l),level);const root=page.locator('#schoolRoot42'),line=root.locator('#logicSequenceBuiltNext');
+  const keys=await root.locator('#logicSequenceRefNext > span').evaluateAll(nodes=>nodes.map(n=>n.dataset.graphicSlot));
+  for(let i=0;i<keys.length/2;i++){
+   const match=root.locator('[data-sequence-piece]').filter({has:page.locator('[data-graphic-slot="'+keys[i]+'"]')});
+   await expect(match).toHaveCount(1);await match.click();await expect(line).toHaveAttribute('data-stage',String(i+1));
+  }
+  await expect(root.locator('#numberAgainNext')).toBeVisible();
+ }
+ await page.evaluate(()=>schoolDoubleSortNext());const root=page.locator('#schoolRoot42'),items=root.locator('[data-double-item]');
+ await expect(items).toHaveCount(8);await expect(root.locator('[data-double-bin]')).toHaveCount(4);
+ for(let i=0;i<8;i++){
+  const item=items.nth(i),id=Number((await item.getAttribute('data-double-item')).split('-')[0]);await item.click();
+  await root.locator('[data-double-bin="'+(id^1)+'"]').click();await expect(root.locator('#doubleSortProgressNext')).toHaveText(i+' / 8');
+  await root.locator('[data-double-bin="'+id+'"]').click();await expect(item).toBeDisabled();await expect(root.locator('#doubleSortProgressNext')).toHaveText((i+1)+' / 8');
+ }
+ await expect(root.locator('#numberAgainNext')).toBeVisible();
+});
