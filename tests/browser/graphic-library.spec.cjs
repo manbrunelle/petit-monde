@@ -394,3 +394,19 @@ test('ferme : nourriture, eau et paniers des nouveaux packs',async({page})=>{
  await produce.press('Enter');await page.locator('[data-target43="'+(1-correct)+'"]').click();await expect(produce).toBeVisible();
  await page.locator('[data-target43="'+correct+'"]').click();await expect(produce).toBeHidden();
 });
+
+function cryWavNext(freq){
+ const n=1600, b=Buffer.alloc(44+2*n);b.write('RIFF',0);b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(16000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(2*n,40);
+ for(let i=0;i<n;i++)b.writeInt16LE(Math.round(1000*Math.sin(2*Math.PI*freq*i/8000)),44+2*i);return b;
+}
+test('cris ferme : ZIP audio local, exclusions, niveaux exacts et lecture réelle',async({page})=>{
+ await open(page);
+ const entries=[['ferme_cri_vache.wav',cryWavNext(200)],['ferme_cri_mouton.wav',cryWavNext(300)],['ferme_cri_chevre.wav',cryWavNext(400)],['ferme_cri_chien.wav',cryWavNext(500)],['ferme_cri_chat.wav',cryWavNext(600)],['ferme_cri_cochon.wav',cryWavNext(600)]];
+ const report=await install(page,zip(entries),'ferme');expect(report.installed).toHaveLength(6);
+ const results=await page.evaluate(async()=>{const p=await farmCryPoolNext(),errors=[];for(let i=0;i<100;i++)for(const n of [2,3,4]){const plan=farmCryPlanNext(p,n);if(!plan||plan.choices.length!==n||!plan.choices.includes(plan.target)||plan.choices.filter(x=>[5,7].includes(x.id)).length>1||new Set(plan.choices.map(x=>x.hash)).size!==n)errors.push(n)}return {count:p.length,errors,insufficient:farmCryPlanNext(p.filter(x=>[5,7].includes(x.id)),2)}});
+ expect(results).toEqual({count:6,errors:[],insufficient:null});
+ await page.evaluate(()=>soundRound49(4));await expect(page.locator('[data-sound42]')).toHaveCount(4);await expect(page.locator('[data-sound42]').first()).toBeDisabled();
+ await page.locator('#listen42').click();await expect(page.locator('#cryFeedbackNext')).toHaveText('Quel animal as-tu entendu ?');await expect(page.locator('[data-sound42]').first()).toBeEnabled();
+ await page.evaluate(()=>fact41(0));await expect(page.locator('#cry45')).toBeVisible();await page.locator('#cry45').click();await page.evaluate(()=>home());expect(await page.evaluate(()=>farmAudio42===null)).toBe(true);
+ await page.evaluate(()=>fact41(2));await expect(page.locator('#cry45')).toHaveCount(0);
+});
