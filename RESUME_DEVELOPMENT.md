@@ -20,3 +20,6 @@ SVG validé par CI 49156461275. Dernier commit de tests : 01ea0166394d0c4fdf1d93
 
 ## Reprise après métadonnées v1
 Dernier commit fonctionnel 58055cbe29f0036b28e7662fb51514d19a41ea1e. Vérifier la CI de ce SHA (11 tests Node et 15 scénarios Chromium attendus), corriger si nécessaire. Échec précédent 49156637311 sur libellé Illustration corrigé, pas encore revalidé. Métadonnées v1 lues et exportées, alias déclarés branchés, animations décrites mais pas jouées. Prochaine action : moteur de lecture de spritesheets avec arrêt lors de navigation, réduction des animations, aperçu en espace parents et tests. Mettre à jour rapports. Automatisation en pause; ne pas modifier main avant bêta validée.
+
+## Reprise après moteur d’animation
+Dernier commit fonctionnel e90bb4eb257199f5183b49e2e2a089844bbeeac2. Relever CI (12 tests Node et 17 scénarios Chromium attendus), corriger si besoin. CI précédente 49157032248 réussie. Moteur spritesheets utilisable en aperçu parents et API, pas encore dans les jeux. Étape suivante : compléter les rapports de correspondance et import des associations manuelles, audit des activités existantes, tests visuels et de non-régression, préparation bêta. Version publique inchangée, tâche automatique en pause. Aucune tablette ni ZIP réels testés.
