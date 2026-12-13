@@ -60,3 +60,5 @@
 - École non publiée : imagier 0–20, comptage unique, panier réversible, ordre croissant et cadres de dix. Lot tracés/solides validé : 63/63.
 
 - École non publiée : comparaison des quantités, boulier réversible, additions et soustractions visuelles jusqu’à 20. Contrôle génératif 18 000 plans sans erreur; CI à confirmer.
+
+- École non publiée : tracés des chiffres, classement des tailles et balance interactive. Validation calculs : 69/69.
