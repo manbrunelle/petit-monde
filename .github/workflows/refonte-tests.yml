@@ -29,6 +29,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f
+          path: baseline-main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
