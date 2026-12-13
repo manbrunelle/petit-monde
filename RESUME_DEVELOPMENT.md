@@ -47,3 +47,6 @@ Dernier SHA de tests 08b82b55e319353c3522658b313a67d22c24def1. Relever CI (12 No
 
 ## Ferme — reprise après raccordement des cris
 Dernier SHA fonctionnel 3778c0f64d498fafb69d87534b90fa3830d0b902 : relever CI avant validation (13 Node + 26 Chromium). Lot précédent 49159047519 : 37/37. Déploiement bêta 49158805826 réussi, utilisatrice confirme mise à jour. Nouveau jeu sonore et lecture des fiches en cours de validation, aucune attribution des noms génériques bovin/porcins. Ensuite plantation/croissance/récolte, familles et comptage avancé. Ne pas publier sur main avant validation; prévoir numéro de version et cache distincts au prochain déploiement, et adapter tests de migration à un SHA baseline fixe si nécessaire. Automatisation en pause.
+
+## Ferme — reprise après culture du potager
+Dernier SHA de tests 4bc0e5dc7f3626ab82e1b727086343666df20f46. Relever CI (13 Node + 28 Chromium) avant de valider. CI du lot sonore 49159747448 verte, 39/39. Potager : cinq cultures, quatre actions, saisons et tri conservé; illustrations réelles non vérifiées et croissance stylisée. Prochaine priorité : familles, puis comptage jusqu’à 10 et simulations. Main reste 4.3.0-beta.1; nouveau numéro et cache avant prochaine publication. Automatisation en pause.
