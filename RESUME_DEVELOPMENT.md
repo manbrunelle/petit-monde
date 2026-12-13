@@ -23,3 +23,6 @@ Dernier commit fonctionnel 58055cbe29f0036b28e7662fb51514d19a41ea1e. Vérifier l
 
 ## Reprise après moteur d’animation
 Dernier commit fonctionnel e90bb4eb257199f5183b49e2e2a089844bbeeac2. Relever CI (12 tests Node et 17 scénarios Chromium attendus), corriger si besoin. CI précédente 49157032248 réussie. Moteur spritesheets utilisable en aperçu parents et API, pas encore dans les jeux. Étape suivante : compléter les rapports de correspondance et import des associations manuelles, audit des activités existantes, tests visuels et de non-régression, préparation bêta. Version publique inchangée, tâche automatique en pause. Aucune tablette ni ZIP réels testés.
+
+## Reprise après validation animations et réimport des associations
+Run 49157251033 : 29/29 tests réussis. Dernier commit de tests : 9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d; vérifier CI avant toute annonce de validation du réimport. Prochaine tâche : rapport détaillé des associations effectives (locales, déclarées, mutualisées, manquantes), diagnostic actualisé, puis tests de non-régression navigation/activités et cache PWA. Préparer bêta après validation; main inchangée. L’intégration du moteur dans les jeux reste à faire. Automatisation en pause.
