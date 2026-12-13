@@ -1,1 +1,4 @@
-{"version":"4.3.0-beta.1","news":"Bibliothèque graphique : onze packs, import local, associations, aperçu et diagnostic. Bêta de test."}
+{
+  "version": "4.3.0-beta.2",
+  "news": "Ferme enrichie : familles, comptage jusqu’à 10, potager, cris, huit activités, décors et diagnostic des packs. Mise à jour sans réimport des ressources locales."
+}
