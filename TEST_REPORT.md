@@ -19,3 +19,6 @@
 - Dernier run 49116330246, commit 4f84ec2741336d53eb6563acaf756f4c11433e76 : succès confirmé dans les logs, 10/10 tests Node et 7/7 scénarios Chromium. Le 7e scénario vérifie export ZIP réimportable, contrôle, restauration et suppression isolée. Le run intermédiaire 49116254318 a été annulé par la concurrence CI, remplacé par cette suite complète réussie. La migration depuis la version publique et les ZIP réels restent non testés.
 
 - Run 49116591510, commit 909aec83370165672502095ef397a17ae0298285 : 10/10 Node et 9/9 Chromium, aucun test ignoré. Nouveau scénario : véritable commit main pré-refonte (98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f) servi sur la même origine, mise à jour via bouton parents, ancienne DB ferme/mer/école/audio et prénom synthétiques conservés et lus, nouveau pack persistant après rechargement hors ligne. Doublons et diagnostic d'erreur avec inventaire partiel également réussis. Les contenus réels de la tablette ne sont pas accessibles et n'ont pas été testés.
+
+## SVG — 13 décembre 2026
+Commits 70fe584a8236708ad234b6004330183c7d58ebd9 (code), 087479cb5d033ed87e796ecdf485385c9267bb15 (tests). Deux scénarios Chromium ajoutés : import/rendu/export/réimport SVG statique; rejet de 14 variantes interdites avec conservation des ressources précédentes. Run 49156461275 déclenché, résultat non encore vérifié.
