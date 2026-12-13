@@ -1141,7 +1141,63 @@ function schoolNumberOrderNext(level=0){
  root.querySelectorAll('[data-order-number]').forEach(b=>b.onclick=()=>{if(stage===p.sequence.length||b.disabled)return;const n=+b.dataset.orderNumber;if(n!==p.sequence[stage]){feedback.textContent='Cherche le plus petit nombre qui reste.';say(feedback.textContent);return}line.children[stage].outerHTML=schoolNumberArtNext(n);b.disabled=true;stage++;line.dataset.stage=String(stage);feedback.textContent=stage===p.sequence.length?'Bravo ! Les nombres sont dans l’ordre.':'Bien joué !';say(feedback.textContent);if(stage===p.sequence.length)schoolNumberReplayNext(feedback,()=>schoolNumberOrderNext(level))});
  root.querySelector('#schoolReturnNext').onclick=()=>schoolNumberLevelsNext('order');
 }
+
+const schoolNumberMenuBefore2=schoolNumberMenuNext;
+schoolNumberMenuNext=function(){
+ schoolNumberMenuBefore2();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;
+ for(const [id,label,fn] of [
+ ['numberCompareNext','Comparer les quantités',()=>schoolMathLevelsNext('compare')],
+ ['numberAbacusNext','Jouer avec le boulier',()=>schoolMathLevelsNext('abacus')],
+ ['numberAddGameNext','Mes premières additions',()=>schoolMathLevelsNext('add')],
+ ['numberSubGameNext','Mes premières soustractions',()=>schoolMathLevelsNext('subtract')]
+ ]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}
+};
+function schoolMathLevelsNext(kind){
+ const root=schoolScreen42('<h2>Choisis un niveau</h2><p>Tu peux prendre ton temps.</p><div class="schoolGrid">'+schoolNumberRangesNext.map(([lo,hi],i)=>'<button data-math-level="'+i+'">'+lo+' à '+hi+'</button>').join('')+'</div><button id="schoolReturnNext">Menu des nombres</button>');if(!root)return;
+ root.querySelectorAll('[data-math-level]').forEach(b=>b.onclick=()=>{const l=+b.dataset.mathLevel;if(kind==='compare')schoolCompareNext(l);else if(kind==='abacus')schoolAbacusNext(l);else schoolArithmeticNext(kind,l)});
+ root.querySelector('#schoolReturnNext').onclick=schoolNumberMenuNext;
+}
+function schoolComparePlanNext(level,r=Math.random){
+ const hi=schoolNumberRangesNext[level]?.[1]??5,a=Math.floor(r()*(hi+1));let b=a;
+ if(r()<.7){const x=Math.floor(r()*hi);b=x>=a?x+1:x}
+ return {a,b,answer:a===b?'equal':a>b?'left':'right'};
+}
+function schoolCompareNext(level=0,forced=null){
+ const p=forced||schoolComparePlanNext(level);let done=false;
+ const root=schoolScreen42('<h2>Compare les quantités</h2><p>Quel côté a le plus d’objets ? Ou y en a-t-il autant ?</p><div class="schoolCompareNext">'+['a','b'].map((k,i)=>'<section data-compare-side="'+k+'"><strong>'+['À gauche','À droite'][i]+'</strong>'+schoolTenFramesNext(p[k])+'</section>').join('')+'</div><div class="schoolGrid"><button data-compare-answer="left">À gauche</button><button data-compare-answer="equal">Autant des deux côtés</button><button data-compare-answer="right">À droite</button></div><p id="numberFeedbackNext" role="status"></p><button id="mathListenNext">Écouter</button><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ const feedback=root.querySelector('#numberFeedbackNext');root.querySelectorAll('[data-compare-answer]').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.compareAnswer!==p.answer){feedback.textContent='Observe les deux groupes. Tu peux les compter.';say(feedback.textContent);return}done=true;root.querySelectorAll('[data-compare-answer]').forEach(x=>x.disabled=true);feedback.textContent='Bravo ! '+p.a+(p.answer==='equal'?' est égal à ':p.answer==='left'?' est plus grand que ':' est plus petit que ')+p.b+'.';say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolCompareNext(level))});
+ root.querySelector('#mathListenNext').onclick=()=>say('Quel côté a le plus d’objets ? Ou y en a-t-il autant ?');root.querySelector('#schoolReturnNext').onclick=()=>schoolMathLevelsNext('compare');
+}
+function schoolAbacusNext(level=0,forced=null){
+ const hi=schoolNumberRangesNext[level]?.[1]??5,target=Number.isInteger(forced)&&forced>=0&&forced<=hi?forced:Math.floor(Math.random()*(hi+1));let count=0,done=false;
+ const root=schoolScreen42('<h2>Mon boulier</h2><p>Déplace les perles pour obtenir '+target+'. Touche une perle pour la déplacer, ou utilise les boutons.</p><div>'+schoolNumberArtNext(target)+'</div><div id="abacusBoardNext" class="schoolAbacusNext"></div><p id="abacusCountNext" aria-live="polite"></p><div class="schoolGrid"><button id="abacusAddNext">Ajouter une perle</button><button id="abacusRemoveNext">Enlever une perle</button><button id="abacusCheckNext">Vérifier</button></div><p id="numberFeedbackNext" role="status"></p><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ const board=root.querySelector('#abacusBoardNext'),add=root.querySelector('#abacusAddNext'),remove=root.querySelector('#abacusRemoveNext'),check=root.querySelector('#abacusCheckNext'),feedback=root.querySelector('#numberFeedbackNext');
+ function draw(){
+  board.innerHTML=Array.from({length:Math.ceil(hi/10)},(_,row)=>'<div class="schoolAbacusRowNext">'+Array.from({length:Math.min(10,hi-row*10)},(_,i)=>{const n=row*10+i+1;return '<button data-abacus-bead="'+n+'" aria-label="Perle '+n+'" aria-pressed="'+(n<=count)+'" '+(done?'disabled':'')+'></button>'}).join('')+'</div>').join('');
+  board.querySelectorAll('[data-abacus-bead]').forEach(b=>b.onclick=()=>{if(done)return;const n=+b.dataset.abacusBead;count=n<=count?n-1:n;draw();say(String(count))});
+  root.querySelector('#abacusCountNext').textContent=count+' / '+target;board.dataset.count=String(count);add.disabled=done||count===hi;remove.disabled=done||count===0;check.disabled=done;
+ }
+ add.onclick=()=>{if(!done&&count<hi){count++;draw();say(String(count))}};remove.onclick=()=>{if(!done&&count>0){count--;draw();say(String(count))}};
+ check.onclick=()=>{if(done)return;if(count!==target){feedback.textContent=count<target?'Ajoute encore des perles.':'Enlève quelques perles.';say(feedback.textContent);return}done=true;draw();feedback.textContent='Bravo ! Tu as déplacé exactement '+target+' perle'+(target>1?'s':'')+'.';say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolAbacusNext(level))};
+ root.querySelector('#schoolReturnNext').onclick=()=>schoolMathLevelsNext('abacus');draw();say('Déplace '+target+' perles.');
+}
+function schoolArithmeticPlanNext(kind,level,r=Math.random){
+ const hi=schoolNumberRangesNext[level]?.[1]??5,a=Math.floor(r()*(hi+1)),b=Math.floor(r()*((kind==='add'?hi-a:a)+1)),answer=kind==='add'?a+b:a-b;
+ const distractors=schoolShuffle42(Array.from({length:hi+1},(_,i)=>i).filter(i=>i!==answer),r).slice(0,2);
+ return {a,b,answer,options:schoolShuffle42([answer,...distractors],r)};
+}
+function schoolArithmeticNext(kind,level=0,forced=null){
+ const p=forced||schoolArithmeticPlanNext(kind,level),addition=kind==='add';let steps=0,done=false;
+ const root=schoolScreen42('<h2>'+(addition?'Mes premières additions':'Mes premières soustractions')+'</h2><p id="arithmeticPromptNext">'+(addition?'Il y a '+p.a+' objets. Ajoute '+p.b+'.':'Il y a '+p.a+' objets. Enlève '+p.b+'.')+'</p><div class="schoolArithmeticEquationNext">'+p.a+(addition?' + ':' − ')+p.b+' = ?</div><div class="schoolTenFramesNext" id="arithmeticObjectsNext"></div><div class="schoolGrid"><button id="arithmeticStepNext">'+(addition?'Ajouter un objet':'Enlever un objet')+'</button><button id="arithmeticUndoNext">Annuler le dernier geste</button></div><p id="arithmeticProgressNext" aria-live="polite"></p><div class="schoolGrid">'+p.options.map(n=>'<button data-arithmetic-answer="'+n+'" aria-label="'+n+'">'+schoolNumberArtNext(n)+'</button>').join('')+'</div><p id="numberFeedbackNext" role="status"></p><button id="arithmeticListenNext">Écouter</button><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ const objects=root.querySelector('#arithmeticObjectsNext'),step=root.querySelector('#arithmeticStepNext'),undo=root.querySelector('#arithmeticUndoNext'),answers=[...root.querySelectorAll('[data-arithmetic-answer]')],feedback=root.querySelector('#numberFeedbackNext');
+ function draw(){const n=addition?p.a+steps:p.a-steps;objects.innerHTML=schoolTenFramesNext(n);objects.dataset.count=String(n);root.querySelector('#arithmeticProgressNext').textContent=steps+' / '+p.b+' gestes';step.disabled=done||steps===p.b;undo.disabled=done||steps===0;answers.forEach(b=>b.disabled=done||steps!==p.b)}
+ step.onclick=()=>{if(!done&&steps<p.b){steps++;draw();say(String(addition?p.a+steps:p.a-steps))}};undo.onclick=()=>{if(!done&&steps>0){steps--;draw()}};
+ answers.forEach(b=>b.onclick=()=>{if(done||steps!==p.b)return;if(+b.dataset.arithmeticAnswer!==p.answer){feedback.textContent='Compte les objets qui sont maintenant devant toi.';say(feedback.textContent);return}done=true;draw();feedback.textContent='Bravo ! '+p.a+(addition?' plus ':' moins ')+p.b+' égale '+p.answer+'.';root.querySelector('.schoolArithmeticEquationNext').textContent=p.a+(addition?' + ':' − ')+p.b+' = '+p.answer;say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolArithmeticNext(kind,level))});
+ root.querySelector('#arithmeticListenNext').onclick=()=>say(root.querySelector('#arithmeticPromptNext').textContent);root.querySelector('#schoolReturnNext').onclick=()=>schoolMathLevelsNext(kind);draw();say(root.querySelector('#arithmeticPromptNext').textContent);
+}
 </script><style>
+.schoolCompareNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.schoolCompareNext section{flex:1 1 270px;background:#fff9e9;border:2px solid #7998af;border-radius:16px;padding:8px}.schoolCompareNext .schoolTenFrameNext{margin:8px auto;width:fit-content}
+.schoolAbacusNext{display:grid;gap:20px;max-width:680px;margin:12px auto;padding:16px;background:#f9edce;border:4px solid #a4774d;border-radius:18px}.schoolAbacusRowNext{display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(transparent 46%,#977453 46% 54%,transparent 54%);min-height:44px}.school42 .schoolAbacusRowNext button{width:clamp(22px,6vw,48px);min-width:0;height:44px;min-height:44px;padding:0;border:2px solid #6f8796!important;background:#d5e0e6!important;border-radius:16px!important;box-shadow:none}.school42 .schoolAbacusRowNext button[aria-pressed=true]{background:#e8a647!important;border-color:#a86b24!important;transform:translateY(-5px)}.schoolArithmeticEquationNext{font-size:clamp(28px,6vw,60px);font-weight:bold;color:#244e74}
 .schoolNumberNext{display:inline-grid;place-items:center;min-width:55px;min-height:55px;font-weight:800;font-size:clamp(32px,7vw,72px);color:#244e74}
 .schoolTenFramesNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px auto}.schoolTenFrameNext{display:grid;grid-template-columns:repeat(5,minmax(32px,1fr));gap:4px;padding:6px;border:2px solid #7998af;border-radius:12px;background:#fff9e9}
 .schoolTenFrameNext>span,.school42 .schoolTenFrameNext>button{display:grid;place-items:center;width:clamp(34px,7vw,58px);height:clamp(34px,7vw,58px);min-width:0;min-height:0;padding:2px;border:1px solid #bacbd4!important;border-radius:8px;box-shadow:none;background:#fff!important}
