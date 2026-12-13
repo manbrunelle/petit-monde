@@ -359,6 +359,12 @@
         "ferme_panier_legumes",
         "ferme_basket1",
         "basket1"
+      ],
+      "food10": [
+        "ferme_aliment_eau",
+        "ferme_eau",
+        "ferme_abreuvoir",
+        "food10"
       ]
     },
     "marin": {
