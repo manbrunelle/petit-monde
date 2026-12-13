@@ -126,7 +126,8 @@
     "tests": [
       "Migration depuis commit public 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f sur même origine, via bouton de mise à jour, bases synthétiques préservées, cache offline : succès CI 49116591510; vraie tablette et ZIP réels non testés",
       "Accès ferme/mer sans ancien pack, quatre scénarios diagnostic, nettoyage, navigation et comptage ajoutés; CI 49157775070 en cours",
-      "CI 49158524759 : 36/36; main avancée à e47ab29d862427f10197a0add82c6ec816fca667; site Pages non confirmé, tablette et ZIP réels non testés"
+      "CI 49158524759 : 36/36; main avancée à e47ab29d862427f10197a0add82c6ec816fca667; site Pages non confirmé, tablette et ZIP réels non testés",
+      "Déploiement Pages 49158805826 réussi, utilisatrice confirme la mise à jour; vrais ZIP non encore contrôlés"
     ],
     "commit_associe": "e47ab29d862427f10197a0add82c6ec816fca667"
   },
@@ -159,14 +160,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever"
+    ],
+    "commit_associe": "3778c0f64d498fafb69d87534b90fa3830d0b902"
   },
   {
     "id": "farm-feed",
@@ -184,7 +187,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever"
+      "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever",
+      "CI 49159047519 réussie (37/37), lot nourriture/eau et tri validé sur fixtures, simulations et animations finales à faire"
     ],
     "commit_associe": "4e2eac4396c6a94993dd47ea341a0d89c9a0a032"
   },
@@ -204,7 +208,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever"
+      "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever",
+      "CI 49159047519 réussie (37/37), lot nourriture/eau et tri validé sur fixtures, simulations et animations finales à faire"
     ],
     "commit_associe": "4e2eac4396c6a94993dd47ea341a0d89c9a0a032"
   },
@@ -253,14 +258,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever"
+    ],
+    "commit_associe": "3778c0f64d498fafb69d87534b90fa3830d0b902"
   },
   {
     "id": "farm-extra",
