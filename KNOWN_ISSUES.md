@@ -15,3 +15,5 @@ Mise à jour : les tests Chromium initiaux (5 puis 6) ont réussi avec fixtures.
 Candidat 4.3.0-beta.1 : les tests diagnostic et nettoyage sont réussis sur fixtures. Test du Retour corrigé vers le bouton de navigation visuel, à revalider. Nouveau cache versionné en cours de validation. Toujours aucune vérification des vrais packs et de la tablette; pas de publication à ce point.
 
 CI 49158111232 valide migration et cache, un défaut d'accès galerie mer avec nouveaux packs seuls identifié et corrigé. Pagination ferme corrigée; tests à relever. Pas de publication tant que la suite échoue. Les contenus réels et la tablette n'ont pas été vérifiés.
+
+Run 49158351658 : accès aux galeries ferme/mer corrigé et validé; dernier échec dû à trois doublons historiques de noms, supprimés. Suite renforcée en attente; tablette et ZIP réels non testés.
