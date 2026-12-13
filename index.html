@@ -316,10 +316,73 @@ garden41=function(){let ids=shuffle41([...shuffle41(Array.from({length:10},(_,i)
 const pairs44=[[0,2],[3,28],[4,27],[5,6],[7,8],[9,26],[10,25],[12,14],[15,16],[17,30],[18,22],[19,29],[20,23],[21,24]];
 babies41=function(){let p=shuffle41(pairs44)[0],opts=shuffle41([p,...shuffle41(pairs44.filter(x=>x!==p)).slice(0,3)]);farmScreen41('Qui est mon bébé ?','<div class="farmBaby44" style="text-align:center">'+farmPic41(p[0])+'</div><div class="farm41">'+opts.map((x,j)=>'<button data-baby44="'+j+'" aria-label="'+names41[x[1]]+'">'+farmPic41(x[1])+'</button>').join('')+'</div><button id="repeat44">Écouter</button>');let prompt='Retrouve le petit '+farmArticle411(names41[p[0]],'de')+'.',bs=[...m.querySelectorAll('[data-baby44]')],done=false;document.getElementById('repeat44').onclick=()=>say(prompt);say(prompt);bs.forEach((b,j)=>b.onclick=()=>{if(done)return;if(opts[j]===p){done=true;b.style.background='#b8efb5';farmFinish411(b,'Bravo ! C’est '+names41[p[1]].toLowerCase()+'.',chooseBaby48)}else say('Essaie encore !')});setTimeout(()=>{if(!done&&bs[0].isConnected)say(prompt)},5000);setTimeout(()=>{if(!done&&bs[0].isConnected)bs[opts.indexOf(p)].classList.add('farmGlow44')},10000)};
 const scenes44=[[0,1,2,5,6],[3,28,12,13,14],[19,29,20,23],[0,2,7,8],[3,28,4,27],[7,8,9,26],[12,13,14,18,22],[9,10,11,25,26],[5,6,10,11],[15,16,17,30],[20,21,23,24],[5,6,7,8],[4,27,19,29],[15,16,17,30,21]];
-function count41level44(){farmScreen41('Cherche et compte','<div class="farm41">'+[1,2,3,4,5].map(n=>'<button data-level44="'+n+'">'+n+'</button>').join('')+'</div>');m.querySelectorAll('[data-level44]').forEach(b=>b.onclick=()=>round44(+b.dataset.level44));say('Choisis combien d’animaux tu veux chercher.')}
+function count41level44(){
+ farmScreen41('Cherche et compte','<p>Combien d’animaux veux-tu retrouver ?</p><div class="countLevelsNext">'+Array.from({length:10},(_,i)=>i+1).map(n=>'<button data-level44="'+n+'"><strong>'+n+'</strong><span>'+Array.from({length:n},()=> '●').join(' ')+'</span></button>').join('')+'</div>');
+ m.querySelectorAll('[data-level44]').forEach(b=>b.onclick=()=>round44(+b.dataset.level44));say('Choisis combien d’animaux tu veux chercher.')
+}
 count41=count41level44;
-const countFamilies47=[[0,1,2],[3,28],[4,27],[5,6],[7,8],[9,26],[10,11,25],[12,13,14],[15,16],[17,30],[18,22],[19,29],[20,23],[21,24]],countLabels47=["vache","cochon","sanglier","mouton","chèvre","âne","cheval","poule","canard","oie","dinde","lapin","chat","chien"];function family47(i){return countFamilies47.findIndex(g=>g.includes(i))}const adultCount47={0:['une vache','vaches'],1:['un taureau','taureaux'],3:['un cochon','cochons'],4:['un sanglier','sangliers'],5:['une brebis','brebis'],7:['une chèvre','chèvres'],9:['un âne','ânes'],10:['un cheval','chevaux'],11:['un poney','poneys'],12:['une poule','poules'],13:['un coq','coqs'],15:['un canard','canards'],17:['une oie','oies'],18:['une dinde','dindes'],19:['un lapin','lapins'],20:['un chat','chats'],21:['un chien','chiens']};function countWord47(i,n){return n===1?adultCount47[i][0].replace(/^(un|une) /,''):adultCount47[i][1]}function countPlan47(group,n){let adults=group.filter(i=>adultCount47[i]),target=shuffle41(adults)[0],pool=shuffle41(Object.keys(adultCount47).map(Number).filter(i=>family47(i)!==family47(target))),others=[];for(let i of [...shuffle41(adults),...pool])if(family47(i)!==family47(target)&&!others.some(j=>family47(j)===family47(i)))others.push(i);let choices=others.slice(0,Math.min(others.length,Math.max(3,n+1))),intruders=Array.from({length:3*n},(_,i)=>choices[i%choices.length]);return {target,animals:shuffle41([...Array(n).fill(target),...intruders])}}
-function round44(level){let scene=Math.floor(Math.random()*scenes44.length),group=scenes44[scene],n=level,{target,animals}=countPlan47(group,n),cols=n===1?4:n===2?4:n===3?4:n===4?4:5,rows=Math.ceil(animals.length/cols),slots=shuffle41(Array.from({length:animals.length},(_,i)=>i));farmScreen41('Cherche les animaux','<p id="countPrompt44" class="farmPrompt43"></p><div id="scene44" class="farmScene44">'+animals.map((a,j)=>'<button data-animal44="'+a+'" style="left:'+(2+slots[j]%cols*96/cols)+'%;top:'+(18+Math.floor(slots[j]/cols)*80/rows)+'%;width:'+(92/cols)+'%;height:'+(76/rows)+'%;--animal-scale:1;z-index:'+(1+Math.floor(slots[j]/cols))+'" aria-label="'+names41[a]+'">'+farmPic41(a)+'</button>').join('')+'</div>');let root=document.getElementById('scene44'),label=document.getElementById('countPrompt44'),remaining=n,hint,glow;root.style.backgroundImage='url("'+farmArt41['d'+scene+'.jpg']+'")';let prompt=()=> 'Retrouve '+remaining+' '+countWord47(target,remaining)+'.';function arm(){clearTimeout(hint);clearTimeout(glow);root.querySelectorAll('button').forEach(b=>b.classList.remove('farmGlow44'));hint=setTimeout(()=>{if(root.isConnected&&remaining)say('Il en reste encore '+remaining)},5000);glow=setTimeout(()=>{if(root.isConnected&&remaining)[...root.querySelectorAll('button[data-animal44]')].find(b=>+b.dataset.animal44===target)?.classList.add('farmGlow44')},10000)}label.textContent=prompt();say(prompt());root.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!remaining)return;if(+b.dataset.animal44!==target){say('Non, c’est '+adultCount47[+b.dataset.animal44][0]+'. Cherche '+adultCount47[target][0]+' !');arm();return}b.remove();remaining--;label.textContent=remaining?prompt():'Bravo !';if(remaining){say(String(n-remaining));arm()}else{clearTimeout(hint);clearTimeout(glow);farmFinish411(root,String(n)+' ! Bravo, tu as tout trouvé !',()=>round44(level))}});arm()}
+const countFamilies47=[[0,1,2],[3,28],[4,27],[5,6],[7,8],[9,26],[10,11,25],[12,13,14],[15,16],[17,30],[18,22],[19,29],[20,23],[21,24]],countLabels47=["vache","cochon","sanglier","mouton","chèvre","âne","cheval","poule","canard","oie","dinde","lapin","chat","chien"];function family47(i){return countFamilies47.findIndex(g=>g.includes(i))}const adultCount47={0:['une vache','vaches'],1:['un taureau','taureaux'],3:['un cochon','cochons'],4:['un sanglier','sangliers'],5:['une brebis','brebis'],7:['une chèvre','chèvres'],9:['un âne','ânes'],10:['un cheval','chevaux'],11:['un poney','poneys'],12:['une poule','poules'],13:['un coq','coqs'],15:['un canard','canards'],17:['une oie','oies'],18:['une dinde','dindes'],19:['un lapin','lapins'],20:['un chat','chats'],21:['un chien','chiens']};function countWord47(i,n){return n===1?adultCount47[i][0].replace(/^(un|une) /,''):adultCount47[i][1]}function countPlan47(group,n){
+ if(!Number.isInteger(n)||n<1||n>10)return null;
+ const all=Object.keys(adultCount47).map(Number),adults=group.filter(i=>Object.hasOwn(adultCount47,i)),target=shuffle41(adults.length?adults:all)[0];
+ const others=[];
+ for(const i of [...shuffle41(adults),...shuffle41(all)])if(family47(i)!==family47(target)&&!others.some(j=>family47(j)===family47(i)))others.push(i);
+ const choices=others.slice(0,Math.max(3,Math.min(6,n+1)));
+ const intruders=Array.from({length:3*n},(_,i)=>choices[i%choices.length]);
+ return {target,animals:shuffle41([...Array(n).fill(target),...intruders])};
+}
+function countPagesNext(plan,n){
+ // Split crowded boards into small areas while keeping exactly 4*n animals overall.
+ const pages=Math.ceil(n/3),target=plan.target,wrong=plan.animals.filter(a=>a!==target),out=[];
+ let offset=0;
+ for(let p=0;p<pages;p++){
+  const amount=Math.min(3,n-p*3),items=shuffle41([...Array(amount).fill(target),...wrong.slice(offset,offset+3*amount)]);offset+=3*amount;
+  out.push(items.map((id,j)=>({id,key:p+'-'+j})));
+ }
+ return out;
+}
+function round44(level,sceneIndex){
+ const n=Number(level);if(!Number.isInteger(n)||n<1||n>10)return count41level44();
+ const scene=Number.isInteger(sceneIndex)&&scenes44[sceneIndex]?sceneIndex:Math.floor(Math.random()*scenes44.length),plan=countPlan47(scenes44[scene],n),target=plan.target,pages=countPagesNext(plan,n);
+ let page=0,done=false,found=new Set(),hint,glow;
+ farmScreen41('Cherche et compte','<div id="countRoundNext" class="countRoundNext"><div class="countHeadNext"><div class="countTargetNext">'+farmPic41(target)+'<strong id="countPrompt44"></strong></div><div id="countStarsNext" aria-live="polite"></div></div><p id="countPageNext"></p><div id="scene44" class="countBoardNext"></div><p id="countFeedbackNext" aria-live="polite"></p><div class="countActionsNext"><button id="countPrevNext">Zone précédente</button><button id="countListenNext">Écouter</button><button id="countNextNext">Zone suivante</button><button id="countBackNext" data-farm-parent>Choisir un nombre</button></div></div>');
+ const root=document.getElementById('countRoundNext'),board=document.getElementById('scene44'),label=document.getElementById('countPrompt44'),stars=document.getElementById('countStarsNext'),feedback=document.getElementById('countFeedbackNext'),prev=document.getElementById('countPrevNext'),next=document.getElementById('countNextNext'),pageLabel=document.getElementById('countPageNext');
+ const bg=farmArt41['d'+scene+'.jpg'];if(bg)board.style.backgroundImage='url("'+bg+'")';
+ function clear(){clearTimeout(hint);clearTimeout(glow)}
+ function prompt(){const remaining=n-found.size;return remaining===1?'Retrouve '+adultCount47[target][0]+'.':'Retrouve '+remaining+' '+countWord47(target,remaining)+'.'}
+ function status(){
+  root.dataset.found=String(found.size);root.dataset.total=String(n);
+  label.textContent=done?'Bravo !':prompt();
+  stars.setAttribute('aria-label',found.size+' sur '+n+' animaux trouvés');
+  stars.innerHTML=Array.from({length:n},(_,i)=>'<span class="'+(i<found.size?'filledNext':'')+'" aria-hidden="true">★</span>').join('')+'<strong>'+found.size+' / '+n+'</strong>';
+  pageLabel.textContent='Zone '+(page+1)+' sur '+pages.length;prev.hidden=next.hidden=pages.length===1;
+  prev.disabled=done||page===0;next.disabled=done||page===pages.length-1;
+ }
+ function arm(){
+  clear();if(done)return;
+  hint=setTimeout(()=>{if(root.isConnected&&!done)say(prompt())},7000);
+  glow=setTimeout(()=>{if(!root.isConnected||done)return;const b=[...board.querySelectorAll('[data-animal44]')].find(x=>+x.dataset.animal44===target&&!x.disabled);if(b)b.classList.add('countHintNext');else feedback.textContent='Tu peux explorer une autre zone.'},14000);
+ }
+ function draw(){
+  board.innerHTML=pages[page].map(x=>'<button data-animal44="'+x.id+'" data-count-key="'+x.key+'" aria-label="'+names41[x.id]+(found.has(x.key)?', déjà trouvé':'')+'" '+(found.has(x.key)?'disabled class="countFoundNext"':'')+'>'+farmPic41(x.id)+(found.has(x.key)?'<span aria-hidden="true">✓</span>':'')+'</button>').join('');
+  board.querySelectorAll('[data-count-key]').forEach(b=>b.onclick=()=>{
+   if(done||found.has(b.dataset.countKey)||!root.isConnected)return;
+   if(+b.dataset.animal44!==target){feedback.textContent='Essaie encore. '+prompt();say(feedback.textContent);arm();return}
+   found.add(b.dataset.countKey);b.disabled=true;b.classList.add('countFoundNext');b.classList.remove('countHintNext');b.setAttribute('aria-label',names41[target]+', déjà trouvé');b.insertAdjacentHTML('beforeend','<span aria-hidden="true">✓</span>');
+   done=found.size===n;status();
+   if(done){
+    clear();board.querySelectorAll('button').forEach(x=>x.disabled=true);feedback.textContent='Bravo ! Tu as retrouvé '+n+' '+countWord47(target,n)+'.';say(feedback.textContent);
+    const again=document.createElement('button');again.id='countAgainNext';again.textContent='Un autre tableau';again.onclick=()=>round44(n);feedback.after(again);
+   }else{
+    feedback.textContent=pages[page].every(x=>x.id!==target||found.has(x.key))?'Très bien ! Explore une autre zone.':'Tu en as trouvé '+found.size+'.';say(String(found.size));arm();
+   }
+  });status();arm();
+ }
+ prev.onclick=()=>{if(page>0&&!done){page--;feedback.textContent='';draw()}};
+ next.onclick=()=>{if(page<pages.length-1&&!done){page++;feedback.textContent='';draw()}};
+ document.getElementById('countListenNext').onclick=()=>say(done?feedback.textContent:prompt());
+ document.getElementById('countBackNext').onclick=count41level44;
+ draw();say(prompt());
+}
 </script><style>.farmDiscovery45{display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center}.farmDiscovery45 img{width:100%;max-height:58vh;object-fit:contain}.farmDiscovery45 section{display:grid;gap:5px}.farmDiscovery45 section button{text-align:left;font-size:clamp(14px,2.4vw,22px);padding:8px!important}.farmDiscovery45 .active45{background:#ffe5a0!important}.farmGallery45{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.farmGallery45 img{width:100%;height:19vh;object-fit:contain}.farmGallery45 button{padding:5px!important;font-size:clamp(12px,2vw,18px)}</style><script>
 const sounds45={0:'vache',1:'vache',2:'vache',3:'cochon',4:'cochon',5:'mouton',6:'mouton',7:'chevre',8:'chevre',9:'ane',10:'cheval',11:'cheval',12:'poule',13:'coq',14:'poussin',15:'canard',16:'canard',17:'oie',18:'dinde',20:'chat',21:'chien',22:'dinde',23:'chat',24:'chien',25:'cheval',26:'ane',27:'cochon',28:'cochon',30:'oie'};
 let reading45=0;
@@ -599,6 +662,12 @@ familyMenu48=familyMenuNext;familyBook48=familyBookNext;babies41=familyMenuNext;
 .familyAnswerNext{display:flex;flex-direction:column;align-items:stretch;width:clamp(110px,26vw,260px);gap:5px}.familyAnswerNext button{width:100%}.familyAnswerNext [data-family-hear]{min-height:44px;font-size:clamp(14px,2.4vw,20px)}
 .familyCorrectNext{background:#d7efc5!important;border-color:#589550!important}
 .familySlotNext>span{font-size:clamp(18px,3vw,26px)}
+.countLevelsNext{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.countLevelsNext button{min-height:84px;display:grid;justify-items:center;gap:4px;padding:8px}.countLevelsNext strong{font-size:clamp(26px,5vw,50px)}.countLevelsNext span{font-size:clamp(11px,2vw,18px);color:#58864a}
+.countRoundNext{background:#fff8df;border-radius:20px;padding:8px}.countHeadNext{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.countTargetNext{display:flex;align-items:center;gap:8px}.countTargetNext img{width:clamp(70px,12vw,130px);height:70px;object-fit:contain}.countTargetNext strong{font-size:clamp(18px,3vw,28px)}
+#countStarsNext{display:flex;align-items:center;gap:3px;flex-wrap:wrap}#countStarsNext span{color:#c3b39c;font-size:clamp(20px,3vw,34px)}#countStarsNext .filledNext{color:#e8a21b}#countStarsNext strong{padding:4px}
+.countBoardNext{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:linear-gradient(#c4e7f2 0 42%,#c5e1a3 42%);background-size:cover;background-position:center;border-radius:20px;padding:8px}
+.countBoardNext button{position:relative;min-height:clamp(80px,15vh,150px);padding:4px!important;border-radius:16px!important;background:#fff9e9b0!important;box-shadow:none!important}.countBoardNext img{width:100%;height:clamp(70px,14vh,130px);object-fit:contain;pointer-events:none}
+.countBoardNext .countFoundNext{opacity:.65;background:#d3edbc!important}.countFoundNext span{position:absolute;right:5px;top:3px;font-size:25px;color:#367f32}.countBoardNext .countHintNext{outline:4px solid #d9a51f}.countActionsNext{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.countActionsNext [hidden]{display:none!important}
 .gardenCropsNext,.gardenToolsNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .gardenCropsNext button,.gardenCropsNext>div,.gardenToolsNext button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:110px;width:clamp(110px,21vw,220px);min-height:84px;padding:8px}
 .gardenCropsNext img,.gardenToolsNext img{width:100%;height:clamp(60px,12vh,115px);object-fit:contain}
