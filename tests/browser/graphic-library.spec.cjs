@@ -1168,3 +1168,29 @@ test('marin pêche : 8000 plans valides et registre des équipements',async({pag
  await open(page);const r=await page.evaluate(()=>{let bad=0,baskets=0,orders=0;for(let k=0;k<2000;k++){const a=marineFishingOrderPlanNext();orders++;if(a.length!==6||new Set(a).size!==6||a.some(i=>i<0||i>5))bad++;for(const n of [2,3,5]){const p=marineFishingBasketPlanNext(n);baskets++;if(p.items.filter(v=>v.id===p.target).length!==n||new Set(p.items.map(v=>v.uid)).size!==n+3||p.items.some(v=>marineMedNext[v.id][0]==='langouste'))bad++}}return {bad,baskets,orders,slots:GraphicBridge.aliases.marin}});
  expect(r.bad).toBe(0);expect(r.baskets).toBe(6000);expect(r.orders).toBe(2000);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
 });
+
+test('marin photo : sept groupes, 48 découvertes, sélection et sauvegarde sans doublon',async({page})=>{
+ await open(page);await install(page,zip([['marin_carnet_exploration.png',png()],['marin_appareil_photo_etanche.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineDiscoveryNext').click();await expect(page.locator('#marineDiscoveryCountNext')).toHaveText('0 / 48');
+ await expect(page.locator('[data-graphic-resolved="marin_carnet_exploration"]').first()).toBeVisible();await page.locator('#marinePhotoNext').click();await expect(page.locator('[data-marine-photo-scene]')).toHaveCount(7);
+ await page.evaluate(()=>marinePhotoGameNext(0,{scene:0,target:'adult_2',items:marinePhotoScenesNext[0][2]}));
+ await expect(page.locator('#marineShutterNext')).toBeDisabled();await page.locator('[data-marine-photo-key="adult_4"]').click();await page.locator('#marineShutterNext').click();await expect(page.locator('#marinePhotoResultNext')).toBeHidden();
+ await page.locator('[data-marine-photo-key="adult_2"]').click();await page.locator('#marineShutterNext').click();await expect(page.locator('#marinePhotoResultNext')).toBeVisible();await expect(page.locator('#marinePhotoFeedbackNext')).toContainText('nouvelle découverte');
+ await expect(page.locator('#marineShutterNext')).toBeDisabled();await page.locator('#marinePhotoAlbumNext').click();await expect(page.locator('[data-marine-album-key="adult_2"]')).toBeEnabled();await expect(page.locator('[data-marine-album-key="adult_0"]')).toBeDisabled();
+ await page.locator('[data-marine-album-key="adult_2"]').click();await expect(page.locator('#marineAlbumSayNext')).toBeVisible();
+ await page.evaluate(()=>marinePhotoGameNext(0,{scene:0,target:'adult_2',items:marinePhotoScenesNext[0][2]}));await page.locator('[data-marine-photo-key="adult_2"]').click();await page.locator('#marineShutterNext').click();await expect(page.locator('#marinePhotoFeedbackNext')).toContainText('déjà');
+ await page.reload();await page.evaluate(()=>marineDiscoveryMenuNext());await expect(page.locator('#marineDiscoveryCountNext')).toHaveText('1 / 48');expect(await page.evaluate(()=>JSON.parse(localStorage.getItem(marineDiscoveryKeyNext)))).toEqual(['adult_2']);
+});
+test('marin carnet : catégories, pagination et données invalides filtrées',async({page})=>{
+ await open(page);await page.evaluate(()=>{localStorage.setItem(marineDiscoveryKeyNext,JSON.stringify(['baby_14','med_7','unknown','adult_0','adult_0',5,'__proto__']));marineAlbumNext('baby',2)});
+ await expect(page.locator('[data-marine-album-key="baby_14"]')).toBeEnabled();await expect(page.locator('#marineAlbumMoreNext')).toBeDisabled();await page.locator('[data-marine-album-tab="med"]').click();await expect(page.locator('#marineAlbumPrevNext')).toBeDisabled();await page.locator('#marineAlbumMoreNext').click();await expect(page.locator('[data-marine-album-key="med_7"]')).toBeEnabled();
+ expect(await page.evaluate(()=>marineDiscoveryReadNext().size)).toBe(3);expect(await page.evaluate(()=>marineDiscoverySaveNext('unknown'))).toEqual({ok:false,added:false});
+ await page.evaluate(()=>marineDiscoveryMenuNext());await expect(page.locator('#marineDiscoveryCountNext')).toHaveText('3 / 48');
+});
+test('marin photo : 7000 plans valides, priorité aux découvertes et registre',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{let bad=0,total=0;const covered=marinePhotoScenesNext.flatMap(s=>s[2]);if(covered.length!==marinePhotoCatalogueNext.length||new Set(covered).size!==covered.length||covered.some(k=>!Object.hasOwn(marinePhotoByKeyNext,k)))bad++;for(let scene=0;scene<7;scene++)for(let k=0;k<1000;k++){const keys=marinePhotoScenesNext[scene][2],found=shuffle(keys).slice(0,k%(keys.length+1)),p=marinePhotoPlanNext(scene,found);total++;if(p.items.length!==keys.length||new Set(p.items).size!==keys.length||!p.items.includes(p.target)||p.items.some(v=>!keys.includes(v))||(found.length<keys.length&&found.includes(p.target)))bad++}return {bad,total,entries:covered.length,slots:GraphicBridge.aliases.marin}});
+ expect(r.bad).toBe(0);expect(r.total).toBe(7000);expect(r.entries).toBe(48);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
+});
+test('marin carnet : stockage bloqué, sauvegarde limitée à la session',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw Error('stockage bloqué')};try{return {result:marineDiscoverySaveNext('adult_1'),session:marineDiscoverySessionNext.has('adult_1'),flag:marineDiscoveryStorageOkNext}}finally{Storage.prototype.setItem=original}});expect(r).toEqual({result:{ok:false,added:true},session:true,flag:false});
+});
