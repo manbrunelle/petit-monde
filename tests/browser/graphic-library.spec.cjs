@@ -229,3 +229,32 @@ test('association manuelle : rejet source inexistante et emplacement inconnu',as
  expect(failures).toEqual(['Emplacement graphique inconnu.','Illustration indisponible.']);
  expect(await page.evaluate(()=>GraphicLibrary.mappings())).toEqual([]);
 });
+
+test('métadonnées : complément, alias déclaré, export et restauration',async({page})=>{
+ await open(page);
+ const json=j=>Buffer.from(JSON.stringify(j));
+ await install(page,zip([['ferme_vache_adulte.png',png(10)],['ferme_planche.png',png(200)],['commun_autre.png',png(150)]]));
+ const assoc={schemaVersion:1,pack:'ferme',associations:[{id:'a0',resourceId:'commun_autre',sourcePack:'commun'}]};
+ const anim={schemaVersion:1,pack:'ferme',animations:[{id:'marche',resourceId:'ferme_planche',columns:2,rows:1,frames:2,frameDurationMs:120,trigger:'touch',loop:true}]};
+ const result=await install(page,zip([['correspondance_activites.json',json(assoc)],['animations.json',json(anim)]]),'ferme');
+ expect(result.metadataAccepted).toHaveLength(2);expect(result.animationsMissing).toHaveLength(0);
+ const resolve=()=>page.evaluate(async()=>{const r=await GraphicLibrary.resolveSlot('ferme','a0',['ferme_vache_adulte']);return r?.id});
+ expect(await resolve()).toBe('commun_autre');
+ await page.evaluate(()=>GraphicLibrary.setMapping('ferme','a0','ferme','ferme_vache_adulte'));
+ expect(await resolve()).toBe('ferme_vache_adulte');
+ await page.evaluate(()=>GraphicLibrary.setMapping('ferme','a0',null,null));
+ expect(await resolve()).toBe('commun_autre');
+ const exported=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.exportPack('ferme')).arrayBuffer())));
+ await page.evaluate(()=>GraphicLibrary.restorePack('ferme'));expect(await resolve()).toBe('ferme_vache_adulte');
+ await install(page,Buffer.from(exported),'ferme');expect(await resolve()).toBe('commun_autre');
+ const meta=await page.evaluate(()=>GraphicLibrary.packMetadata('ferme'));expect(meta['animations.json']).toEqual(anim.animations);
+});
+test('métadonnées invalides et animation manquante : rapport sans perte',async({page})=>{
+ await open(page);await install(page,zip([['ferme_vache_adulte.png',png()]]),'ferme');
+ const bad=Buffer.from(JSON.stringify({schemaVersion:1,pack:'ferme',associations:[{id:'a0',resourceId:'../secret'}]}));
+ const good=Buffer.from(JSON.stringify({schemaVersion:1,pack:'ferme',animations:[{id:'marche',resourceId:'ferme_absent',columns:2,rows:1,frames:2,frameDurationMs:100}]}));
+ const report=await install(page,zip([['correspondance_activites.json',bad],['animations.json',good]]),'ferme');
+ expect(report.metadataRejected).toHaveLength(1);expect(report.metadataAccepted).toHaveLength(1);
+ expect(report.animationsMissing).toEqual([{pack:'ferme',id:'marche',resourceId:'ferme_absent'}]);
+ expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png().length);
+});
