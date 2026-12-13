@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "inventaire_a_completer",
+  "packs": [
+    {
+      "id": "commun",
+      "required": []
+    },
+    {
+      "id": "ferme",
+      "required": []
+    },
+    {
+      "id": "ecole",
+      "required": []
+    },
+    {
+      "id": "marin",
+      "required": []
+    },
+    {
+      "id": "maison",
+      "required": []
+    },
+    {
+      "id": "atelier",
+      "required": []
+    },
+    {
+      "id": "musique",
+      "required": []
+    },
+    {
+      "id": "histoires",
+      "required": []
+    },
+    {
+      "id": "parc",
+      "required": []
+    },
+    {
+      "id": "parents",
+      "required": []
+    },
+    {
+      "id": "saison",
+      "required": []
+    }
+  ]
+}
