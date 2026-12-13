@@ -749,3 +749,21 @@ test('école maths : additions et soustractions manipulées, zéro et plans vali
  }
  const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<500;i++)for(let level=0;level<3;level++){let hi=schoolNumberRangesNext[level][1],q=schoolComparePlanNext(level);if(q.a<0||q.b<0||q.a>hi||q.b>hi||q.answer!==(q.a===q.b?'equal':q.a>q.b?'left':'right'))e++;for(const kind of ['add','subtract']){let p=schoolArithmeticPlanNext(kind,level);if(p.answer<0||p.answer>hi||p.answer!==(kind==='add'?p.a+p.b:p.a-p.b)||new Set(p.options).size!==3||!p.options.includes(p.answer))e++}}return e});expect(errors).toBe(0);
 });
+
+test('école : dix chiffres à tracer, quatre en deux traits et retour au menu',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolNumberMenuNext());await page.locator('#numberTraceNext').click();await expect(page.locator('[data-digit-trace]')).toHaveCount(10);
+ await page.locator('[data-digit-trace="4"]').click();await expect(page.locator('#digitNextStroke')).toBeDisabled();
+ async function trace(){const assist=page.locator('#schoolTraceAssistNext');for(let i=0;i<200;i++){if(await assist.isDisabled())break;await assist.click()}await expect(page.locator('#schoolTraceProgressNext')).toHaveText('100 %')}
+ await trace();await expect(page.locator('#digitNextStroke')).toBeEnabled();await page.locator('#digitNextStroke').click();await expect(page.locator('#schoolTraceProgressNext')).toHaveText('0 %');await trace();
+ await page.locator('#schoolTraceRepeatNext').click();await expect(page.locator('#schoolTraceProgressNext')).toHaveText('0 %');await page.locator('#schoolTraceBackNext').click();await expect(page.locator('[data-digit-trace]')).toHaveCount(10);
+});
+test('école : grandeurs, quatre tailles et balance réversible',async({page})=>{
+ await open(page);await page.evaluate(()=>learn());await page.locator('#schoolLogicNext').click();await page.locator('#logicSizeNext').click();
+ const line=page.locator('#sizeOrderLineNext');await page.locator('[data-size-order="4"]').click();await expect(line).toHaveAttribute('data-stage','0');
+ for(let n=1;n<=4;n++){await page.locator('[data-size-order="'+n+'"]').click();await expect(line).toHaveAttribute('data-stage',String(n))}
+ await expect(page.locator('#numberAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();
+ await page.evaluate(()=>schoolBalanceNext(3));const beam=page.locator('#logicBeamNext');await expect(beam).toHaveAttribute('data-state','left');await expect(page.locator('#logicMassRemoveNext')).toBeDisabled();
+ for(let n=0;n<4;n++)await page.locator('#logicMassAddNext').click();
+ await expect(beam).toHaveAttribute('data-state','right');await page.locator('#logicBalanceCheckNext').click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
+ await page.locator('#logicMassRemoveNext').click();await expect(beam).toHaveAttribute('data-state','equal');await page.locator('#logicBalanceCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();await expect(page.locator('#logicMassAddNext')).toBeDisabled();
+});
