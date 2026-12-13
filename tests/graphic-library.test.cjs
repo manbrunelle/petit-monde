@@ -1,0 +1,22 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {deflateRawSync}=require('node:zlib');
+require('../graphic-library.js');
+const L=globalThis.GraphicLibrary;
+function fixture(path='ferme_vache.png',data=Buffer.from('abc'),method=0,crc=L.crc32(data)){
+ const name=Buffer.from(path),compressed=method===8?deflateRawSync(data):data;
+ const local=Buffer.alloc(30),central=Buffer.alloc(46),end=Buffer.alloc(22);
+ local.writeUInt32LE(0x04034b50);local.writeUInt16LE(20,4);local.writeUInt16LE(method,8);local.writeUInt32LE(crc,14);local.writeUInt32LE(compressed.length,18);local.writeUInt32LE(data.length,22);local.writeUInt16LE(name.length,26);
+ central.writeUInt32LE(0x02014b50);central.writeUInt16LE(20,6);central.writeUInt16LE(method,10);central.writeUInt32LE(crc,16);central.writeUInt32LE(compressed.length,20);central.writeUInt32LE(data.length,24);central.writeUInt16LE(name.length,28);
+ end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,8);end.writeUInt16LE(1,10);end.writeUInt32LE(central.length+name.length,12);end.writeUInt32LE(local.length+name.length+compressed.length,16);
+ return new Blob([local,name,compressed,central,name,end]);
+}
+test('onze emplacements distincts',()=>{assert.equal(L.PACKS.length,11);assert.equal(new Set(L.PACKS.map(x=>x[0])).size,11)});
+test('CRC32 de référence',()=>assert.equal(L.crc32(Buffer.from('123456789')),0xcbf43926));
+test('chemins dangereux',()=>{for(const p of ['../a.png','/a.png','a/../b','a\\b','C:a.png','a//b'])assert.equal(L.pathOK(p),false);assert.equal(L.pathOK('ferme/a.png'),true)});
+test('classification préfixe, manifeste, ancien nom et inconnu',()=>{assert.deepEqual(L.identify('ferme_vache.png',null),{pack:'ferme',id:'ferme_vache'});assert.deepEqual(L.identify('sprite30.png','ferme'),{pack:'ferme',id:'sprite30'});assert.equal(L.identify('unknown.png',null),null);assert.equal(L.identify('unknown.png','ecole').unmapped,true);assert.equal(L.identify('x.png',null,{pack:'marin',id:'marin_poulpe'}).pack,'marin')});
+test('archive stockée et lecture CRC',async()=>{const [e]=await L.zipEntries(fixture());assert.equal(e.path,'ferme_vache.png');assert.equal(Buffer.from(await e.read()).toString(),'abc')});
+test('archive deflate',async()=>{const [e]=await L.zipEntries(fixture('ecole_test.png',Buffer.from('abc'),8));assert.equal(Buffer.from(await e.read()).toString(),'abc')});
+test('rejet traversée',async()=>assert.rejects(L.zipEntries(fixture('../secret.png')),/dangereux/));
+test('rejet CRC incorrect',async()=>{const [e]=await L.zipEntries(fixture('ferme_test.png',Buffer.from('abc'),0,0));await assert.rejects(e.read(),/endommagé/)});
+test('rejet ZIP tronqué',async()=>assert.rejects(L.zipEntries(new Blob(['abc'])),/Taille/));
