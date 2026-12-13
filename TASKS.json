@@ -310,14 +310,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "10 couleurs, 8 formes, imagiers, tri; contrôle génératif 8000 plans sans erreur. Deux tests navigateur à exécuter; ressources réelles non vérifiées."
+    ],
+    "commit_associe": "24733901ac90a814f347675c67d95f0508294916"
   },
   {
     "id": "school-count",
