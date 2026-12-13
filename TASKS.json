@@ -338,9 +338,10 @@
     ],
     "tests": [
       "Imagier, comptage, panier, ordre 0–20; tests SHA 0e8ee848e8255c9875eb9023db721c44feca00a2 à relever",
-      "Comparaisons, boulier, additions et soustractions; 18000 plans contrôlés sans erreur; CI 49164206502 à relever."
+      "Comparaisons, boulier, additions et soustractions; 18000 plans contrôlés sans erreur; CI 49164206502 à relever.",
+      "CI 49164206502 : 69/69; tracés 0–9 ajoutés, CI suivante à relever."
     ],
-    "commit_associe": "ddc968f8a8d01f740ed946bf70520042b1198ab4"
+    "commit_associe": "7f067e2c685b7a5736e74e80de4a976abac66833"
   },
   {
     "id": "school-logic",
@@ -351,14 +352,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Classement de quatre tailles et balance réversible codés, tests 092d5505880a9f51ca483b0bb9f3d4518769e750 à relever."
+    ],
+    "commit_associe": "7f067e2c685b7a5736e74e80de4a976abac66833"
   },
   {
     "id": "school-language",
