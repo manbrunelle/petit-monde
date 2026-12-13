@@ -29,3 +29,6 @@
 ## 4.3.0-beta.1 (candidate non publiée)
 - Cache PWA du shell et modules versionnés; activation après téléchargement complet; contrôle de version avant rechargement de la mise à jour.
 - Tests de migration et d'accès hors connexion actualisés. Correction du scénario Retour via la navigation visuelle.
+
+## Développement après bêta 4.3.0-beta.1 (non publié)
+- Ferme : donner à manger / à boire, illustrations de secours, paniers reliés au registre, cibles de tri agrandies. Validation en cours.
