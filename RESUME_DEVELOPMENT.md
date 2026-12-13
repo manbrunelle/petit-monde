@@ -62,3 +62,6 @@ Dernier SHA de tests 0ea6a7957793a7136119b02c0e61416d1b1cf36e, relever CI (13 No
 
 ## Ferme — reprise après simulations lot 2
 Dernier SHA de tests 4519841f7ec39e4494c5d4819d9169748e55c373; relever CI (13 Node + 38 Chromium). Lot 1 validé 49161098175, 49/49. Huit activités codées; les abris et produits sont des associations, le tracteur une promenade fictive, pas un simulateur de conduite. Prochaine priorité : intégration des décors de ferme et animations dans les jeux, audit en trois volets, puis préparer version distincte et cache de prochaine bêta. Main demeure 4.3.0-beta.1. La personne a importé univers 00 WebP selon son message; pas de contrôle du contenu. Automatisation en pause.
+
+## Ferme — reprise après intégration graphique
+Dernier SHA de tests 4cfb73550b8e0fa233192b62cb48f07549ff3dff. Relever CI (13 Node + 41 Chromium attendus), corriger si nécessaire. Lot simulations 2 validé 49161479492, 51/51. Décors et premières animations raccordés à plusieurs jeux; véritables ZIP non inspectés, noms d'animation proposés dans ANIMATIONS.md. Priorité suivante : audit visuel/pédagogique/technique, notamment alimentation et accessibilité des familles, contrôle des transitions et animations réduites, puis nouvelle bêta avec numéro et cache distincts; main reste 4.3.0-beta.1. Ne pas déclarer rendu final ni tous les gestes terminés. Automatisation en pause.
