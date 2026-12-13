@@ -15,3 +15,5 @@ Le ZIP exporté par la bibliothèque contient un manifeste v1 et les fichiers ac
 
 ## SVG statiques (lot du 13 décembre 2026)
 Prise en charge d’un sous-ensemble SVG statique : formes, tracés, groupes, dégradés locaux, titres et descriptions. Dimensions explicites en pixels obligatoires, limite 512 Kio, 4 000 nœuds, profondeur 32 et limites d’image habituelles. Refus des scripts, gestionnaires d’événements, styles CSS, images intégrées, références externes, foreignObject, use, animations SVG, DTD et entités. Les SVG non compatibles sont rapportés sans effacer le pack. Export ZIP SVG prévu. CI dédiée en attente de vérification.
+
+Les associations manuelles choisies dans l’espace parents sont enregistrées localement et exportables au format JSON {schemaVersion:1,associations:[{targetPack,slot,sourcePack,sourceId}]}. Elles prennent priorité sur les alias du registre et peuvent cibler un autre pack installé; si la ressource disparaît, l’alias automatique sert de repli. La réimportation de ces associations reste à développer. Elles ne sont pas publiées dans GitHub.
