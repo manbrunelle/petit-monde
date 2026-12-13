@@ -25,3 +25,5 @@ Réimport des associations manuelles maintenant codé : fusion par slot, confirm
 
 ### Sons de la ferme
 Préférer `ferme_cri_vache.mp3` (ou `.m4a`, `.wav`, `.ogg`) et les mêmes préfixes pour les espèces clairement identifiées. En import dans le pack Ferme, `Bruit Âne.m4a` devient `bruit_ane`. Les noms génériques bovin/porcins ne sont pas associés automatiquement : renommer d’après le véritable contenu avant import. Aucun enregistrement utilisateur n’est envoyé dans GitHub.
+
+Les nouveaux slots du potager acceptent notamment `ferme_carotte_graine`, `ferme_carotte_pousse`, `ferme_culture_carotte_adulte` et `ferme_outil_arrosoir`. Le registre comprend les cinq états terre/graine/pousse/adulte/recolte des cultures carotte, radis, tomate, fraise, potiron, et quatre outils. Noms proposés, pas un inventaire vérifié des ZIP définitifs.
