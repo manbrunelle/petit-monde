@@ -416,14 +416,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "CI 49169618437 : 101/101, classifications, respiration, habitats, alimentation, Méditerranée, bébés et croissance validés avec ressources synthétiques. Médias réels à contrôler."
+    ],
+    "commit_associe": "9e9f84246564d56666f352b6f7c333961fc1b460"
   },
   {
     "id": "sea-play",
@@ -434,14 +436,17 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "CI 49169618437 : comptage, décors et camouflage validés.",
+      "Nettoyage, tri et écogestes : 10000 plans sans erreur, tests navigateur en attente. Pêche et carnet à développer."
+    ],
+    "commit_associe": "a675c67b94faf7e62290a48f91871506ab150d55"
   },
   {
     "id": "house-kitchen",
