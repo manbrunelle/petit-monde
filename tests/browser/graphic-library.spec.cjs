@@ -1,0 +1,85 @@
+const {test,expect}=require('@playwright/test');
+const {deflateRawSync,deflateSync}=require('node:zlib');
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+require('../../graphic-library.js');const L=globalThis.GraphicLibrary;
+const root=path.resolve(__dirname,'../..');
+let server,origin;
+function png(red=180){
+ const chunk=(type,data)=>{const t=Buffer.from(type),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(L.crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc])};
+ const header=Buffer.alloc(13);header.writeUInt32BE(2,0);header.writeUInt32BE(2,4);header[8]=8;header[9]=6;
+ const raw=Buffer.from([0,red,0,20,255,red,0,20,255,0,red,0,20,255,red,0,20,255]);
+ return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
+}
+function zip(entries,method=8){
+ const local=[],central=[];let offset=0;
+ for(const [name,data] of entries){
+  const n=Buffer.from(name),compressed=method===8?deflateRawSync(data):data,crc=L.crc32(data);
+  const a=Buffer.alloc(30),c=Buffer.alloc(46);a.writeUInt32LE(0x04034b50);a.writeUInt16LE(20,4);a.writeUInt16LE(method,8);a.writeUInt32LE(crc,14);a.writeUInt32LE(compressed.length,18);a.writeUInt32LE(data.length,22);a.writeUInt16LE(n.length,26);
+  c.writeUInt32LE(0x02014b50);c.writeUInt16LE(20,6);c.writeUInt16LE(method,10);c.writeUInt32LE(crc,16);c.writeUInt32LE(compressed.length,20);c.writeUInt32LE(data.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(offset,42);
+  local.push(a,n,compressed);central.push(c,n);offset+=a.length+n.length+compressed.length;
+ }
+ const directory=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);return Buffer.concat([...local,directory,end]);
+}
+test.beforeAll(async()=>{
+ server=http.createServer((req,res)=>{
+  const u=new URL(req.url,'http://127.0.0.1'),relative=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,relative);
+  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+  fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end();return}const ext=path.extname(file);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'})[ext]||'application/octet-stream');res.end(b)});
+ });
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
+});
+test.afterAll(async()=>{if(server)await new Promise(r=>server.close(r))});
+async function open(page){await page.goto(origin);await page.waitForFunction(()=>!!window.GraphicLibrary)}
+async function install(page,buffer,pack=null){
+ return page.evaluate(async({bytes,pack})=>GraphicLibrary.install(new File([new Uint8Array(bytes)],'test.zip',{type:'application/zip'}),pack),{bytes:[...buffer],pack});
+}
+async function size(page,pack,id){return page.evaluate(async({pack,id})=>(await GraphicLibrary.asset(pack,id))?.size??null,{pack,id})}
+test('onze emplacements, accès parents et import via sélecteur',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();
+ await expect(page.locator('.graphic-pack')).toHaveCount(11);
+ const card=page.locator('.graphic-pack').filter({has:page.getByRole('heading',{name:'La ferme',exact:true})});
+ const chooserPromise=page.waitForEvent('filechooser');await card.getByRole('button',{name:'Importer un ZIP'}).click();
+ await (await chooserPromise).setFiles({name:'01_ferme.zip',mimeType:'application/zip',buffer:zip([['ferme_vache_adulte.png',png()]])});
+ await expect(card).toContainText('1 ressources');
+ await expect(page.getByRole('status')).toContainText('1 ressources enregistrées');
+ expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png().length);
+});
+test('global puis compléments : conservation des ressources et données locales',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>{localStorage.setItem('test-preservation','profil-synthetique');return new Promise((ok,no)=>{const q=indexedDB.open('private-music',1);q.onupgradeneeded=()=>q.result.createObjectStore('tracks',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>{const db=q.result,t=db.transaction('tracks','readwrite');t.objectStore('tracks').put({id:9001,title:'audio de test',blob:new Blob(['demo'])});t.oncomplete=()=>{db.close();ok()};t.onerror=()=>no(t.error)};q.onerror=()=>no(q.error)})});
+ const first=await install(page,zip([['ecole_rond.png',png()],['ferme_veau.png',png()]]));expect(first.installed).toHaveLength(2);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ expect(await size(page,'ferme','ferme_veau')).toBe(png().length);expect(await size(page,'ecole','ecole_rond')).toBe(png().length);
+ expect(await page.evaluate(()=>localStorage.getItem('test-preservation'))).toBe('profil-synthetique');
+ expect(await page.evaluate(()=>new Promise((ok,no)=>{const q=indexedDB.open('private-music',1);q.onsuccess=()=>{const d=q.result,t=d.transaction('tracks'),a=t.objectStore('tracks').get(9001);a.onsuccess=()=>ok(a.result.title);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)}))).toBe('audio de test');
+ await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary);expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png(10).length);
+});
+test('manifestes, erreur, ancien pack conservé',async({page})=>{
+ await open(page);
+ const manifest=Buffer.from(JSON.stringify({schemaVersion:1,pack:'marin',version:'1.0',assets:[{path:'animal.png',id:'marin_poulpe_adulte',width:2,height:2}]}));
+ await install(page,zip([['manifest.json',manifest],['animal.png',png()]]));
+ expect(await size(page,'marin','marin_poulpe_adulte')).toBe(png().length);
+ await expect(install(page,zip([['marin_poulpe_adulte.png',Buffer.from('bad')]]),'marin')).rejects.toThrow(/Aucune nouvelle ressource/);
+ expect(await size(page,'marin','marin_poulpe_adulte')).toBe(png().length);
+ await expect(install(page,zip([['../danger.png',png()]]))).rejects.toThrow(/dangereux/);
+});
+test('reprise après interruption et verrou multi-onglets',async({page})=>{
+ await open(page);await install(page,zip([['commun_etoile.png',png()]]),'commun');
+ const stage='00000000-0000-4000-8000-000000000001';
+ await page.evaluate(stage=>new Promise((ok,no)=>{const q=indexedDB.open('giulia-graphic-library-v1',1);q.onsuccess=()=>{const db=q.result,t=db.transaction(['staging','assets'],'readwrite');t.objectStore('staging').put({id:stage});t.objectStore('assets').put({key:stage+':orphan',blob:new Blob(['orphan'])});t.oncomplete=()=>{db.close();ok()};t.onerror=()=>no(t.error)};q.onerror=()=>no(q.error)}),stage);
+ await install(page,zip([['commun_lune.png',png()]]),'commun');
+ expect(await size(page,'commun','commun_etoile')).toBe(png().length);
+ expect(await page.evaluate(stage=>new Promise((ok,no)=>{const q=indexedDB.open('giulia-graphic-library-v1',1);q.onsuccess=()=>{const d=q.result,t=d.transaction('assets'),a=t.objectStore('assets').get(stage+':orphan');a.onsuccess=()=>ok(a.result===undefined);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)}),stage)).toBe(true);
+ const b=[...zip([['commun_soleil.png',png()]])];const lockMessage=await page.evaluate(bytes=>navigator.locks.request('giulia-graphic-library-write',async()=>{try{await GraphicLibrary.install(new File([new Uint8Array(bytes)],'x.zip'),'commun');return 'no error'}catch(e){return e.message}}),b);
+ expect(lockMessage).toContain('autre onglet');
+});
+test('shell hors connexion et illustration locale après rechargement',async({page,context})=>{
+ await open(page);await install(page,zip([['commun_etoile.png',png()]]),'commun');
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.GraphicLibrary);
+ expect(await size(page,'commun','commun_etoile')).toBe(png().length);
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();await expect(page.locator('.graphic-pack')).toHaveCount(11);
+});
