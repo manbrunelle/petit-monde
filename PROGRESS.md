@@ -50,3 +50,6 @@ Déploiement Pages 49158805826 réussi, mise à jour confirmée par l’utilisat
 
 ## Ferme — culture du potager
 CI 49159747448 : 39/39 tests réussis (13 Node, 26 Chromium), lot cris validé sur WAV synthétiques. Nouveau menu potager : tri existant conservé, cycle de plantation/arrosage/croissance/récolte pour cinq cultures et découverte des saisons. Pas de temps imposé ni de sanction; ressources locales avec replis. 29 nouveaux slots déclarés. Tests en cours, main inchangée.
+
+## Ferme — lot familles
+CI 49160322658 : 40/41 (13 Node, 27 Chromium). Cycle plantation/récolte validé; dernier échec sur bouton contextuel du menu des saisons masqué par nav39. Retour explicite visible et flèche contextuelle corrigés. Familles : 14 fiches avec vocabulaire mâle/femelle/petit, reconstruction en trois étapes, écoute des choix pour prélecteurs, jeu bébé et association conservée. 20 slots complémentaires pour adultes spécifiques, repli textuel/illustration générique en absence du bon média. Aucun changement de main. Tests à relever.
