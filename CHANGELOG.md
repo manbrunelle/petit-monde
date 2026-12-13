@@ -9,3 +9,7 @@
 - Premiers alias ferme, mer et école; chargement d’images à la demande et fallback existant.
 - Gestion indépendante : aperçu, contrôle, export ZIP, restauration et suppression confirmée. Rapports d’erreur et de références connues manquantes (inventaire partiel).
 - Validation du dernier lot encore à relever, voir TEST_REPORT.md.
+
+### Lot SVG statique (intégration non publiée)
+- Import et export de formes SVG statiques sous contraintes de sécurité; rejet des scripts, styles, références externes et animations intégrées.
+- Deux scénarios Chromium ajoutés, résultats à relever.
