@@ -233,7 +233,7 @@ const farmShow42=show;show=function(html){if(farmAudio42){farmAudio42.pause();fa
 // Real recordings only; ambiguous or duplicate recordings never share a question.
 const farmCrySpeciesNext=[[0,'vache'],[5,'mouton'],[7,'chevre'],[10,'cheval'],[3,'cochon'],[12,'poule'],[13,'coq'],[15,'canard'],[17,'oie'],[18,'dinde'],[20,'chat'],[21,'chien'],[14,'poussin'],[9,'ane']];
 const farmCryWordsNext={0:'La vache meugle',5:'Le mouton bêle',7:'La chèvre bêle',10:'Le cheval hennit',3:'Le cochon grogne',12:'La poule caquette',13:'Le coq chante',15:'Le canard cancane',17:'L’oie cacarde',18:'La dinde glougloute',20:'Le chat miaule',21:'Le chien aboie',14:'Le poussin pépie',9:'L’âne brait'};
-function farmCryAliasesNext(name){return ['ferme_cri_'+name,'ferme_son_'+name,'ferme_audio_'+name,'ferme_bruit_'+name,'cri_'+name,'son_'+name,'bruit_'+name,name,...(name==='vache'?['bovin','bruit_bovin']:name==='cochon'?['porcin','porcins','bruit_porcin','bruit_porcins']:[])]}
+function farmCryAliasesNext(name){return ['ferme_cri_'+name,'ferme_son_'+name,'ferme_audio_'+name,'ferme_bruit_'+name,'cri_'+name,'son_'+name,'bruit_'+name,name]}
 async function farmCryPoolNext(){
  const result=[];
  for(const [id,name] of farmCrySpeciesNext){
