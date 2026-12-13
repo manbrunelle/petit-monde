@@ -288,3 +288,19 @@ test('aperçu parent, préférence de réduction et arrêt de boucle',async({pag
  await page.getByRole('button',{name:'Retour aux réglages'}).click();
  await expect.poll(()=>page.evaluate(()=>GraphicLibrary.animationStats())).toEqual({mounted:0,playing:0});
 });
+
+test('réimport associations : fusion atomique et source installée ultérieurement',async({page})=>{
+ await open(page);await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ const association={targetPack:'ferme',slot:'a0',sourcePack:'commun',sourceId:'commun_vache'};
+ const data={schemaVersion:1,associations:[association]};
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();
+ const chooser=page.waitForEvent('filechooser');await page.getByRole('button',{name:'Importer des associations manuelles'}).click();
+ page.once('dialog',d=>d.accept());await (await chooser).setFiles({name:'associations.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await expect(page.getByRole('status')).toContainText('1 associations importées, 1 sources manquantes.');
+ const get=()=>page.evaluate(async()=>{const r=await GraphicLibrary.resolveSlot('ferme','a0',['ferme_vache_adulte']);return r?.id});
+ expect(await get()).toBe('ferme_vache_adulte');
+ await install(page,zip([['commun_vache.png',png(220)]]),'commun');expect(await get()).toBe('commun_vache');
+ const invalid=await page.evaluate(async data=>{try{await GraphicLibrary.importMappings({...data,associations:[...data.associations,{...data.associations[0],slot:'invalid'}]});return null}catch(e){return e.message}},data);
+ expect(invalid).toBe('Correspondance invalide.');expect(await page.evaluate(()=>GraphicLibrary.mappings())).toEqual([association]);
+});
