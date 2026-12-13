@@ -1027,6 +1027,34 @@ const aliases={
     "epuisette": [
       "marin_epuisette",
       "epuisette"
+    ],
+    "poisson_raye": [
+      "marin_poisson_raye",
+      "poisson_raye"
+    ],
+    "poisson_rond": [
+      "marin_poisson_rond",
+      "poisson_rond"
+    ],
+    "poisson_long": [
+      "marin_poisson_long",
+      "poisson_long"
+    ],
+    "perle": [
+      "marin_perle",
+      "perle"
+    ],
+    "poulpe_propulsion": [
+      "marin_poulpe_propulsion",
+      "poulpe_propulsion"
+    ],
+    "coquillage_ouvert": [
+      "marin_coquillage_ouvert",
+      "coquillage_ouvert"
+    ],
+    "meduse_contractee": [
+      "marin_meduse_contractee",
+      "meduse_contractee"
     ]
   }
 };
