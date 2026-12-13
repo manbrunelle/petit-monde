@@ -481,7 +481,7 @@ schoolScreen42=function(html){
  return root;
 };
 </script><script>
-const schoolNavBack56=new MutationObserver(()=>{let root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;let back=root.querySelector('#schoolBack42');nav.onclick=()=>{if(back)back.click();else home()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
+const schoolNavBack56=new MutationObserver(()=>{let root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;let back=root.querySelector('#schoolReturnNext,#schoolTraceBackNext,#schoolBack42');nav.onclick=()=>{if(back?.isConnected)back.click();else home()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
 </script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-beta.2"></script><script>
 const parentsGraphicBase=safeParents402;
 safeParents402=function(){parentsGraphicBase();m.classList.remove('graphic-library');const root=document.getElementById('safe402');if(!root)return;const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('button');s.textContent='Bibliothèque graphique';b.textContent='Ouvrir les onze packs';b.onclick=()=>{if(!window.GraphicLibrary){alert('Bibliothèque indisponible.');return}GraphicLibrary.render(m,()=>safeParents402())};d.append(s,b);root.prepend(d)};
@@ -1017,9 +1017,9 @@ function schoolTraceMenuNext(){
  if(!root)return;root.querySelectorAll('[data-trace-shape]').forEach(b=>b.onclick=()=>schoolTraceGameNext(b.dataset.traceShape));root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;
 }
 function schoolTraceGameNext(shape){return schoolTraceRenderNext(schoolTracePathsNext[shape],schoolShapes42.find(x=>x[1]===shape)?.[0],()=>schoolTraceGameNext(shape),schoolTraceMenuNext,'Choisir une autre forme')}
-function schoolTraceRenderNext(path,label,replay,back,backLabel){
+function schoolTraceRenderNext(path,label,replay,back,backLabel,options={}){
  if(!path||!label)return back();
- const root=schoolScreen42('<h2>Trace '+label+'</h2><p>Pars du point vert et suis les pointillés. Tu peux reprendre là où tu t’es arrêté.</p><svg id="schoolTraceBoardNext" viewBox="0 0 300 300" role="img" aria-label="Tracé guidé '+label+'"><path id="schoolTraceGuideNext" d="'+path+'" fill="none" stroke="#93adbf" stroke-width="8" stroke-dasharray="6 8" stroke-linecap="round" stroke-linejoin="round"/><path id="schoolTraceInkNext" d="'+path+'" fill="none" stroke="#398b56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle id="schoolTraceDotNext" r="13" fill="#33a65a" stroke="#fff" stroke-width="3"/></svg><p id="schoolTraceProgressNext" aria-live="polite">0 %</p><p id="schoolTraceFeedbackNext" role="status"></p><div class="schoolGrid"><button id="schoolTraceRepeatNext">Effacer et recommencer</button><button id="schoolTraceAssistNext">Avancer point par point</button><button id="schoolTraceBackNext">'+backLabel+'</button></div>');
+ const root=schoolScreen42('<h2>Trace '+label+'</h2><p>Pars du point vert et suis les pointillés. Tu peux reprendre là où tu t’es arrêté.</p><svg id="schoolTraceBoardNext" viewBox="0 0 300 300" role="img" aria-label="Tracé guidé '+label+'">'+(options.previous||[]).map(d=>'<path data-trace-previous="true" d="'+d+'" fill="none" stroke="#398b56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>').join('')+'<path id="schoolTraceGuideNext" d="'+path+'" fill="none" stroke="#93adbf" stroke-width="8" stroke-dasharray="6 8" stroke-linecap="round" stroke-linejoin="round"/><path id="schoolTraceInkNext" d="'+path+'" fill="none" stroke="#398b56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle id="schoolTraceDotNext" r="13" fill="#33a65a" stroke="#fff" stroke-width="3"/></svg><p id="schoolTraceProgressNext" aria-live="polite">0 %</p><p id="schoolTraceFeedbackNext" role="status"></p><div class="schoolGrid"><button id="schoolTraceRepeatNext">Effacer et recommencer</button><button id="schoolTraceAssistNext">Avancer point par point</button><button id="schoolTraceBackNext">'+backLabel+'</button></div>');
  if(!root)return;
  const svg=root.querySelector('#schoolTraceBoardNext'),guide=root.querySelector('#schoolTraceGuideNext'),ink=root.querySelector('#schoolTraceInkNext'),dot=root.querySelector('#schoolTraceDotNext'),progress=root.querySelector('#schoolTraceProgressNext'),feedback=root.querySelector('#schoolTraceFeedbackNext'),assist=root.querySelector('#schoolTraceAssistNext');
  const length=guide.getTotalLength(),segments=Math.max(24,Math.ceil(length/12)),points=Array.from({length:segments+1},(_,i)=>guide.getPointAtLength(length*i/segments));
@@ -1032,7 +1032,7 @@ function schoolTraceRenderNext(path,label,replay,back,backLabel){
   if(finished||index>=segments)return;
   // Advance only to consecutive nearby samples, never skip distant corners.
   let steps=0;while(index<segments&&steps<3&&Math.hypot(p.x-points[index+1].x,p.y-points[index+1].y)<=22){index++;steps++}
-  if(index===segments){finished=true;feedback.textContent='Bravo ! Tu as terminé le tracé.';assist.disabled=true;say(feedback.textContent)}
+  if(index===segments){finished=true;feedback.textContent=options.more?'Bravo ! Ce trait est terminé. Continue avec le suivant.':'Bravo ! Tu as terminé le tracé.';assist.disabled=true;say(feedback.textContent)}
   draw();
  }
  function position(e){const matrix=svg.getScreenCTM();if(!matrix)return null;return new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse())}
@@ -1213,7 +1213,7 @@ const schoolDigitPathsNext=[
 function schoolDigitTraceNext(n,part=0){
  if(!Number.isInteger(n)||n<0||n>9)return schoolDigitMenuNext();
  const path=n===4&&part===1?'M195 40 V260':schoolDigitPathsNext[n];
- schoolTraceRenderNext(path,'le chiffre '+n+(n===4?' — trait '+(part+1)+' sur 2':''),()=>schoolDigitTraceNext(n,part),schoolDigitMenuNext,'Choisir un autre chiffre');
+ schoolTraceRenderNext(path,'le chiffre '+n+(n===4?' — trait '+(part+1)+' sur 2':''),()=>schoolDigitTraceNext(n,part),schoolDigitMenuNext,'Choisir un autre chiffre',{previous:n===4&&part===1?[schoolDigitPathsNext[4]]:[],more:n===4&&part===0});
  if(n===4&&part===0){
   const root=document.querySelector('#schoolRoot42'),assist=root?.querySelector('#schoolTraceAssistNext');if(!assist)return;
   const next=document.createElement('button');next.id='digitNextStroke';next.textContent='Tracer le deuxième trait';next.disabled=true;assist.after(next);
@@ -1268,7 +1268,7 @@ schoolLogicMenuNext=function(){
  ]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}
 };
 const schoolEverydayNext={
- dentifrice:['Dentifrice','🪥'],brosse:['Brosse à dents','🪥'],crayon:['Crayon','✏️'],papier:['Papier','📄'],chaussure:['Chaussure','👟'],chaussette:['Chaussette','🧦'],cle:['Clé','🔑'],serrure:['Serrure','🔒'],arrosoir:['Arrosoir','🪴'],plante:['Plante','🌱'],cuillere:['Cuillère','🥄'],bol:['Bol','🥣'],pomme:['Pomme','🍎'],poire:['Poire','🍐'],banane:['Banane','🍌'],voiture:['Voiture','🚗'],bus:['Bus','🚌'],train:['Train','🚆'],chat:['Chat','🐈'],chien:['Chien','🐕'],lapin:['Lapin','🐇'],chapeau:['Chapeau','👒'],manteau:['Manteau','🧥'],livre:['Livre','📕']
+ dentifrice:['Dentifrice','🧴'],brosse:['Brosse à dents','🪥'],crayon:['Crayon','✏️'],papier:['Papier','📄'],chaussure:['Chaussure','👟'],chaussette:['Chaussette','🧦'],cle:['Clé','🔑'],serrure:['Serrure','🔒'],arrosoir:['Arrosoir','🪴'],plante:['Plante','🌱'],cuillere:['Cuillère','🥄'],bol:['Bol','🥣'],pomme:['Pomme','🍎'],poire:['Poire','🍐'],banane:['Banane','🍌'],voiture:['Voiture','🚗'],bus:['Bus','🚌'],train:['Train','🚆'],chat:['Chat','🐈'],chien:['Chien','🐕'],lapin:['Lapin','🐇'],chapeau:['Chapeau','👒'],manteau:['Manteau','🧥'],livre:['Livre','📕']
 };
 function schoolEverydayArtNext(id){const x=schoolEverydayNext[id];return schoolImage53('logique_'+id,'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+x[1]+'</span>')+'<small>'+x[0]+'</small>'}
 const schoolLogicPairDataNext=[
@@ -1336,7 +1336,7 @@ function schoolDoubleSortNext(){
 const schoolAlphabetNext=Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
 // Examples describe the sound in a specific word, not a universal letter pronunciation.
 const schoolLetterExamplesNext=[
- ['abricot','🍑','Le A au début du mot abricot.'],['ballon','🎈','Le B au début du mot ballon.'],['chat','🐈','C et H ensemble dans chat.'],['dauphin','🐬','Le D au début du mot dauphin.'],
+ ['abricot','🟠','Le A au début du mot abricot.'],['ballon','🎈','Le B au début du mot ballon.'],['chat','🐈','C et H ensemble dans chat.'],['dauphin','🐬','Le D au début du mot dauphin.'],
  ['escargot','🐌','Le E au début du mot escargot.'],['fleur','🌷','Le F au début du mot fleur.'],['gare','🚉','Le G au début du mot gare.'],['hibou','🦉','Dans hibou, le H ne se prononce pas.'],
  ['image','🖼️','Le I au début du mot image.'],['jupe','👗','Le J au début du mot jupe.'],['kiwi','🥝','Le K au début du mot kiwi.'],['lapin','🐇','Le L au début du mot lapin.'],
  ['mouton','🐑','Le M au début du mot mouton.'],['nuage','☁️','Le N au début du mot nuage.'],['orange','🍊','Le O au début du mot orange.'],['pomme','🍎','Le P au début du mot pomme.'],
@@ -1421,7 +1421,7 @@ function schoolCapitalMenuNext(){
 }
 function schoolCapitalTraceNext(letter,part=0){
  const paths=schoolCapitalPathsNext[letter];if(!Array.isArray(paths)||!paths[part])return schoolCapitalMenuNext();
- schoolTraceRenderNext(paths[part],'la lettre '+letter+(paths.length>1?' — trait '+(part+1)+' sur '+paths.length:''),()=>schoolCapitalTraceNext(letter,part),schoolCapitalMenuNext,'Choisir une autre lettre');
+ schoolTraceRenderNext(paths[part],'la lettre '+letter+(paths.length>1?' — trait '+(part+1)+' sur '+paths.length:''),()=>schoolCapitalTraceNext(letter,part),schoolCapitalMenuNext,'Choisir une autre lettre',{previous:paths.slice(0,part),more:part+1<paths.length});
  const root=document.querySelector('#schoolRoot42'),assist=root?.querySelector('#schoolTraceAssistNext');if(!assist||part+1===paths.length)return;
  const next=document.createElement('button');next.id='capitalNextStroke';next.textContent='Tracer le trait suivant';next.disabled=true;assist.after(next);
  const observer=new MutationObserver(()=>{next.disabled=!assist.disabled;if(assist.disabled)observer.disconnect()});observer.observe(assist,{attributes:true,attributeFilter:['disabled']});next.onclick=()=>schoolCapitalTraceNext(letter,part+1);
@@ -1527,7 +1527,7 @@ function schoolEmotionBookNext(){
 }
 function schoolEmotionQuizNext(){
  const queue=schoolShuffle42(schoolEmotionsNext);let round=0,done=false;
- const root=schoolScreen42('<h2>Que pourrait ressentir cet enfant ?</h2><p>Il peut y avoir plusieurs ressentis. Choisis celui qui correspond à l’exemple proposé.</p><p id="emotionSceneNext"></p><button id="emotionListenNext">Écouter l’histoire</button><div class="schoolGrid" id="emotionOptionsNext"></div><p id="emotionFeedbackNext" role="status"></p><button id="emotionContinueNext" disabled>Suivant</button><button id="schoolReturnNext">Retour aux émotions</button>');if(!root)return;
+ const root=schoolScreen42('<h2>Que pourrait ressentir cet enfant ?</h2><p>Il peut y avoir plusieurs ressentis. Choisis celui qui correspond à l’exemple proposé.</p><p id="emotionSceneNext"></p><button id="emotionListenNext">Écouter l’histoire</button><div class="schoolGrid" id="emotionOptionsNext"></div><p id="emotionFeedbackNext" role="status"></p><button id="emotionContinueNext" disabled>Suivant</button><button id="schoolReturnNext">Découvrir les émotions</button>');if(!root)return;
  const scene=root.querySelector('#emotionSceneNext'),options=root.querySelector('#emotionOptionsNext'),feedback=root.querySelector('#emotionFeedbackNext'),next=root.querySelector('#emotionContinueNext'),listen=root.querySelector('#emotionListenNext');
  function draw(){
   root.dataset.round=String(round);done=false;next.disabled=true;feedback.textContent='';
@@ -1594,7 +1594,7 @@ function schoolTimeBookNext(kind){
 }
 function schoolTimeOrderNext(kind){
  const items=kind==='days'?schoolDaysNext:schoolMonthsNext,order=schoolShuffle42(items.map((_,i)=>i));let stage=0;
- const root=schoolScreen42('<h2>Remets les '+(kind==='days'?'jours':'mois')+' dans l’ordre</h2><p>Commence par '+items[0]+'. Écoute les mots si tu en as besoin.</p><div class="schoolCalendarWeekNext" id="timeOrderLineNext"></div><div class="schoolGrid schoolTimeBookNext">'+order.map(i=>'<div class="schoolOralChoiceNext"><button data-time-listen="'+i+'">Écouter</button><button data-time-choice="'+i+'">'+items[i]+'</button></div>').join('')+'</div><p id="timeFeedbackNext" role="status"></p><button id="schoolReturnNext">Retour à l’imagier</button>');if(!root)return;
+ const root=schoolScreen42('<h2>Remets les '+(kind==='days'?'jours':'mois')+' dans l’ordre</h2><p>Commence par '+items[0]+'. Écoute les mots si tu en as besoin.</p><div class="schoolCalendarWeekNext" id="timeOrderLineNext"></div><div class="schoolGrid schoolTimeBookNext">'+order.map(i=>'<div class="schoolOralChoiceNext"><button data-time-listen="'+i+'">Écouter</button><button data-time-choice="'+i+'">'+items[i]+'</button></div>').join('')+'</div><p id="timeFeedbackNext" role="status"></p><button id="schoolReturnNext">Revenir à l’imagier</button>');if(!root)return;
  const line=root.querySelector('#timeOrderLineNext'),feedback=root.querySelector('#timeFeedbackNext');line.dataset.stage='0';
  root.querySelectorAll('[data-time-listen]').forEach(b=>b.onclick=()=>say(items[+b.dataset.timeListen]));
  root.querySelectorAll('[data-time-choice]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const i=+b.dataset.timeChoice;if(i!==stage){feedback.textContent='Écoute le mot suivant : '+items[stage]+'.';say(feedback.textContent);return}const span=document.createElement('span');span.textContent=items[i];line.append(span);b.disabled=true;stage++;line.dataset.stage=String(stage);feedback.textContent=stage===items.length?'Bravo ! Tout est dans l’ordre.':'Bien joué !';say(items[i]);if(stage===items.length)schoolNumberReplayNext(feedback,()=>schoolTimeOrderNext(kind))});
@@ -1645,7 +1645,7 @@ function schoolSpaceSceneNext(id){
  const box='<rect x="65" y="58" width="70" height="62" rx="6" fill="#e1ae6d" stroke="#855832" stroke-width="3"/><path d="M65 58 L80 44 H150 L135 58 M135 58 L150 44 V106 L135 120" fill="#f3ce95" stroke="#855832" stroke-width="3"/>';
  const coords={dessus:[100,23],dessous:[100,145],dedans:[100,84],dehors:[167,142],gauche:[30,85],droite:[180,85],devant:[100,115],derriere:[130,52]};
  const [x,y]=coords[id]||coords.dedans,ball='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#e76e56" stroke="#a34333" stroke-width="2"/><circle cx="'+(x-5)+'" cy="'+(y-5)+'" r="4" fill="#fbd2b9"/>';
- const transparentBox='<path d="M65 58 V120 H135 V58 M65 58 L80 44 H150 L135 58 M135 58 L150 44 V106 L135 120" fill="none" stroke="#855832" stroke-width="3"/>';
+ const transparentBox='<rect x="65" y="58" width="70" height="62" rx="6" fill="#e1ae6d" fill-opacity=".32" stroke="#855832" stroke-width="3"/><path d="M65 58 L80 44 H150 L135 58 M135 58 L150 44 V106 L135 120" fill="none" stroke="#855832" stroke-width="3"/>';
  const body=id==='derriere'?ball+box:id==='dedans'?box+ball+transparentBox:box+ball;
  return '<svg class="schoolSpaceSceneNext" viewBox="0 0 210 170" aria-hidden="true"><rect width="210" height="170" rx="12" fill="#fff9e9"/>'+body+'</svg>';
 }
