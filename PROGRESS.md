@@ -8,3 +8,9 @@ Audit comparatif main : ferme +24/-15, école +7/-12, école immersive +1/-0, ma
 - CI Node 24 créée et deux exécutions réussies (9 puis 10 tests ZIP/registre/dimensions). Voir TEST_REPORT.md.
 - Durcissement des dimensions avant décodage, verrouillage des écritures via Web Locks, récupération des stages interrompus à l’import suivant, commit d3eed2302826412890cc74a857f09389be9f9f13.
 - Tâches ZIP et sécurité encore partielles : IndexedDB, données réelles et raccordement aux jeux non vérifiés. Main reste inchangée.
+
+## 4.3.0-integration.2 (non publiée)
+- 10 tests Node et 5 tests Chromium réussis : import via UI, global/complément, données synthétiques conservées, manifeste et erreur, verrou/reprise, shell offline. Run 49115902566. Une suite de 6 tests Chromium avec raccordement graphique a réussi run 49116127138.
+- Raccordement à la demande : farmPic41/image43, img33, schoolImage53/schoolToy42; anciens fichiers de secours inchangés. Alias initiaux uniquement, aucun menu à coordonnées fixes remplacé. ASSET_REQUIREMENTS partiel : 63 références ferme, 25 mer, 37 école. Aucun univers complet déclaré.
+- Export ZIP réimportable, contrôle, aperçu, restauration et suppression isolée codés. Suite de test 7 scénarios ajoutée. Dernier commit fonctionnel 4f84ec2741336d53eb6563acaf756f4c11433e76, validation CI finale à relever.
+- Audit comparatif détaillé (déclarations) : ferme ne contient pas les 12 fonctions école de main; école ancienne et maison ne contiennent pas 16 fonctions ferme présentes dans main (notamment countPlan47, familles et son). Maison ajoute houseMenu43, houseCake43, houseLaundry44, houseBabyGame45, houseArloGame46, houseRoomGame47, houseHygieneGame48, houseSprite51, houseShoppingGame49, houseRoutineGame50. École immersive : mêmes noms de fonctions que main, vérifier le comportement et les overrides. Fusion globale brute déconseillée. Audit fonctionnel approfondi restant.
