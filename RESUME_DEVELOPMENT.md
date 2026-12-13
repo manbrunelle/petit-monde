@@ -56,3 +56,6 @@ Dernier SHA de tests f93f1a4b19dfdd2e14fe773d30fc782bc87eb0f1. Vérifier CI (13 
 
 ## Ferme — reprise après lot comptage
 Dernier SHA de tests 07d5f212fadd3b4c4b9374c53f51a7e7e225e241, relever CI (13 Node + 33 Chromium). CI familles 49160634957 : 44/44. Comptage 1–10, zones, étoiles et anti-recomptage codés; 4n animaux total dont 3n distracteurs (invariant historique), à clarifier si cahier exige 4n distracteurs seuls. Prochaine priorité : simulations interactives (œufs, traite, cheval, enclos, pain, tracteur avec adulte), puis audit de la ferme et intégration des décors/animations. Main reste 4.3.0-beta.1; version et cache distincts avant nouvelle publication; préserver données. Aucun contrôle des ZIP réels. Automatisation en pause.
+
+## Ferme — reprise après simulations lot 1
+Dernier SHA de tests 0ea6a7957793a7136119b02c0e61416d1b1cf36e, relever CI (13 Node + 36 Chromium). Comptage validé CI 49160841586, 46/46. Simulations œufs, traite, cheval et pain codées; les trois routines sont des séquences pédagogiques de choix, non des simulations physiques avancées. Prochaine priorité : enclos, tracteur avec adulte, cachettes et produits de la ferme; puis audit graphique, pédagogique et technique, intégration des décors et animations. Main reste 4.3.0-beta.1; version et cache distincts avant publication. Pas de ZIP réels testés. Automatisation en pause.
