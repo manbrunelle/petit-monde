@@ -502,6 +502,7 @@ if(window.GraphicLibrary&&window.GraphicBridge){
  ferme3=function(){
   if(locked)return;if(farmArt41['menu.jpg']){legacyFarmMenu();const root=m.querySelector('#farmMenu41');if(root){const b=document.createElement('button');b.className='farmNewActivityNext';b.textContent='Les activités de la ferme';b.onclick=farmSimMenuNext;root.append(b);return}}
   menu('La ferme',[['🐮','Les animaux','gallery41()'],['🌾','Nourrir les animaux','feed41()'],['🥕','Le potager','garden41()'],['🐣','Les familles','babies41()'],['🔢','Compter','count41()'],['🔊','Les cris','sound41()'],['🧺','Les activités de la ferme','farmSimMenuNext()']]);
+  const grid=m.querySelector('.grid');if(grid){grid.classList.add('farmMenuDecorNext');farmDecorNext(grid,'menu')}
  };
  mer3=function(){
   if(locked)return;if(art33['menu.jpg'])return legacySeaMenu();
@@ -827,7 +828,7 @@ async function farmMotionNext(root,id,event){
  }catch(e){host.remove();return false}
 }
 </script><style>
-.farmMotionNext{display:flex;justify-content:center;align-items:center;margin:6px auto;max-width:180px;min-height:0}.farmMotionNext[hidden]{display:none!important}.gardenPlotNext,.simSceneNext,.simNestGridNext{background-size:cover;background-position:center;border-radius:18px}
+.farmMenuDecorNext{background-size:cover;background-position:center;border-radius:20px;padding:12px}.farmMotionNext{display:flex;justify-content:center;align-items:center;margin:6px auto;max-width:180px;min-height:0}.farmMotionNext[hidden]{display:none!important}.gardenPlotNext,.simSceneNext,.simNestGridNext{background-size:cover;background-position:center;border-radius:18px}
 .farmNewActivityNext{position:absolute!important;left:25%!important;top:3%!important;width:50%!important;min-height:44px;background:#fff8df!important;color:#654325!important;font-size:clamp(15px,2.5vw,25px)!important;z-index:5}
 .farmSimCardsNext,.simStepsNext,.simEggsFoundNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .farmSimCardsNext button,.simChoiceNext{width:clamp(120px,22vw,250px);display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px}
