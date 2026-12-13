@@ -104,3 +104,6 @@ CI 49166248782 : 78/78 (13 Node + 65 Chromium), alphabet, tracés, syllabes et r
 
 ## École — temps et espace, lot 1
 CI 49166560947 : 81/81 (13 Node + 68 Chromium), imagiers, émotions et phrases validés. Calendrier avec date locale et repères hier/aujourd’hui/demain, imagiers et ordre des sept jours et douze mois, cycle des quatre saisons, six observations météo à choix réversibles (aucune prévision externe), deux routines de quatre étapes. 18 slots graphiques supplémentaires. Trois tests navigateur ajoutés, résultats à relever. Repères spatiaux et parcours restent à développer.
+
+## École — espace et parcours
+Huit repères spatiaux illustrés par schémas SVG (dessus/dessous, dedans/dehors, gauche/droite, devant/derrière), jeu de choix et trois niveaux de parcours à flèches. Générateur corrigé par recherche avec retour arrière pour garantir 2, 3 ou 5 déplacements sans impasse; 9000 parcours générés après correction, zéro erreur. Personnage importable. Tests navigateur ajoutés. CI temps précédente 49166888568 : 13 Node réussis, navigateur annulé par concurrence; dernière CI entièrement validée 81/81.
