@@ -22,3 +22,5 @@
 
 ## SVG — 13 décembre 2026
 Commits 70fe584a8236708ad234b6004330183c7d58ebd9 (code), 087479cb5d033ed87e796ecdf485385c9267bb15 (tests). Deux scénarios Chromium ajoutés : import/rendu/export/réimport SVG statique; rejet de 14 variantes interdites avec conservation des ressources précédentes. Run 49156461275 déclenché, résultat non encore vérifié.
+
+Run SVG 49156461275 : les deux jobs sont terminés avec succès, 11/11 scénarios Chromium confirmés dans les logs, dont les deux SVG. Job Node réussi. Aucun test tablette. Lot associations manuelles : commits fdd344c5c9df46082532a73b79492810e9061339, d4516d2726f2e933dd64ccda55580491372982fb, tests 01ea0166394d0c4fdf1d937d3112c1cf300e3eb2. Deux scénarios supplémentaires ajoutés; résultat CI à relever.
