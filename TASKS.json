@@ -254,7 +254,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Comptage 1–10, zones, étoiles et anti-recomptage; CI SHA 07d5f212fadd3b4c4b9374c53f51a7e7e225e241 à relever"
+      "Comptage 1–10, zones, étoiles et anti-recomptage; CI SHA 07d5f212fadd3b4c4b9374c53f51a7e7e225e241 à relever",
+      "CI 49160841586 : 46/46, comptage 1–10 et anti-recomptage validés sur navigateur; visuels réels non vérifiés"
     ],
     "commit_associe": "3a1c78f8e5a96182db8bd9b8d086751e9bf9a069"
   },
@@ -288,14 +289,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Œufs, traite, cheval, pain; tests SHA 0ea6a7957793a7136119b02c0e61416d1b1cf36e à relever"
+    ],
+    "commit_associe": "7423e623c6477dda1a6805135416df44bbc452f8"
   },
   {
     "id": "school-colors",
