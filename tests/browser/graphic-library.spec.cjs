@@ -193,3 +193,39 @@ test('SVG malveillants ou non pris en charge : rejet sans perte',async({page})=>
  expect(await size(page,'commun','commun_test')).toBe(png().length);
  for(let i=0;i<bad.length;i++)expect(await size(page,'commun','commun_bad'+i)).toBeNull();
 });
+
+
+test('association manuelle inter-univers via espace parents, persistance et fallback',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ await install(page,zip([['commun_illustration_test.png',png(220)]]),'commun');
+ await page.evaluate(()=>safeParents402());
+ await page.getByText('Bibliothèque graphique',{exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();
+ const card=page.locator('.graphic-pack').filter({has:page.getByRole('heading',{name:'La ferme',exact:true})});
+ await card.getByRole('button',{name:'Associer manuellement une illustration'}).click();
+ await card.getByLabel('Emplacement dans le jeu').selectOption('a0');
+ await card.getByLabel('Univers source').selectOption('commun');
+ await card.getByLabel('Illustration',{exact:true}).selectOption('commun_illustration_test');
+ await card.getByRole('button',{name:'Associer cette illustration'}).click();
+ await expect(page.getByRole('status')).toContainText('Association enregistrée');
+ const mapping=()=>page.evaluate(async()=>{const r=await GraphicLibrary.resolveSlot('ferme','a0',GraphicBridge.candidates('ferme','a0'));return {id:r?.id,pack:r?.pack,manual:r?.manual}});
+ expect(await mapping()).toEqual({id:'commun_illustration_test',pack:'commun',manual:true});
+ await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await mapping()).toEqual({id:'commun_illustration_test',pack:'commun',manual:true});
+ await page.evaluate(()=>{show(farmPic41(0))});
+ await expect(page.locator('[data-graphic-slot="a0"]')).toHaveAttribute('data-graphic-resolved','commun_illustration_test');
+ await page.evaluate(()=>GraphicLibrary.deletePack('commun'));
+ await expect(page.locator('[data-graphic-slot="a0"]')).toHaveAttribute('data-graphic-resolved','ferme_vache_adulte');
+ expect(await mapping()).toEqual({id:'ferme_vache_adulte',pack:'ferme',manual:false});
+ await install(page,zip([['commun_illustration_test.png',png(220)]]),'commun');
+ await expect(page.locator('[data-graphic-slot="a0"]')).toHaveAttribute('data-graphic-resolved','commun_illustration_test');
+ await page.evaluate(()=>GraphicLibrary.setMapping('ferme','a0',null,null));
+ await expect(page.locator('[data-graphic-slot="a0"]')).toHaveAttribute('data-graphic-resolved','ferme_vache_adulte');
+ expect(await page.evaluate(()=>GraphicLibrary.mappings())).toEqual([]);
+});
+test('association manuelle : rejet source inexistante et emplacement inconnu',async({page})=>{
+ await open(page);
+ const failures=await page.evaluate(async()=>{const errors=[];for(const args of [['ferme','invalid','commun','inconnu'],['ferme','a0','commun','inconnu']])try{await GraphicLibrary.setMapping(...args)}catch(e){errors.push(e.message)}return errors});
+ expect(failures).toEqual(['Emplacement graphique inconnu.','Illustration indisponible.']);
+ expect(await page.evaluate(()=>GraphicLibrary.mappings())).toEqual([]);
+});
