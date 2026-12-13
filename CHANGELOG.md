@@ -64,3 +64,5 @@
 - École non publiée : tracés des chiffres, classement des tailles et balance interactive. Validation calculs : 69/69.
 
 - École non publiée : associations du quotidien, intrus expliqués, suites et tri à deux critères. Validation lot précédent : 71/71. 8000 plans contrôlés sans erreur.
+
+- École non publiée : alphabet 26 lettres, deux écritures, mots illustrés et prénom local à reconstruire. Validation logique : 73/73.
