@@ -46,3 +46,11 @@ test('spritesheet : ordre de lecture et dimensions',()=>{
  assert.throws(()=>L.spriteFrame(s,7,400,200),/incompatible/);
  assert.throws(()=>L.spriteFrame(s,0,401,200),/incompatible/);
 });
+
+test('noms de cris explicites : accents et espaces, sans déduction de noms ambigus',()=>{
+ assert.deepEqual(L.identify('Bruit Âne.m4a','ferme'),{pack:'ferme',id:'bruit_ane'});
+ assert.deepEqual(L.identify('Bruit chèvre.m4a','ferme'),{pack:'ferme',id:'bruit_chevre'});
+ assert.equal(L.identify('Bruit bovin.m4a','ferme'),null);
+ assert.equal(L.identify('Bruit porcins.m4a','ferme'),null);
+ assert.equal(L.identify('Bruit Âne.png','ferme'),null);
+});
