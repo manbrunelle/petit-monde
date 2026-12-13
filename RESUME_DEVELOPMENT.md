@@ -82,3 +82,6 @@ Dernier SHA de CI 797b478908efda8ff5fddb6919c155528edd93aa, relever push workflo
 
 ## École lot 3 — tracés et solides
 Dernier SHA de tests eef415552d7a5867e1f84e67a76edc5801a612c9, relever CI push (13 Node + 50 Chromium). Lot 2 validé 49163380697, 61/61. Tracé 8 formes, six solides illustrés en perspective et cinq associations codés. Ne pas annoncer rotation 3D interactive. Prochaine priorité : nombres 0–20 (imagier et quantités, panier et ordre, puis tracés, comparaison, boulier et calcul visuel). Vérifier Pages bêta 2 49163049668; école reste sur refonte-ecole-lot1 non publiée. Automatisation en pause.
+
+## École — reprise après nombres lot 1
+SHA de tests 0e8ee848e8255c9875eb9023db721c44feca00a2, relever CI push (13 Node + 53 Chromium). Lot précédent validé CI 49163668990, 63/63. Nombres 0–20 : imagier, comptage unique, panier réversible, ordre croissant et cadres de dix. Prochain lot : comparaison de quantités/nombres, boulier et calcul visuel, puis tracés des chiffres 0–9. École reste sur refonte-ecole-lot1, non publiée. Pages bêta 2 49163049668 à vérifier; ne pas modifier main. Automatisation en pause.
