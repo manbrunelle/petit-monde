@@ -46,3 +46,5 @@
 - Validation du premier lot de simulations (49/49). Ajout des abris, promenade fictive avec adulte, cachettes et origines des produits. Tests en cours.
 
 - Validation des huit activités (51/51). Raccordement des décors et premiers déclencheurs d'animation de la ferme. Tests en cours.
+
+- Audit initial de la ferme : images de secours des animaux, corrections pédagogiques, navigation et gestes, diagnostic des packs clarifié. CI à relever.
