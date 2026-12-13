@@ -236,10 +236,10 @@ async function install(file,selected,onProgress=()=>{}){
  return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une installation est en cours dans un autre onglet.');return installUnlocked(file,selected,onProgress)});
 }
 async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items&&Object.hasOwn(p.items,id)?p.items[id]:null;return item?(await get('assets',item.key))?.blob||null:null}
-async function resolve(pack,candidates){
+async function resolve(pack,candidates,imageOnly=false){
  if(!ids.has(pack)||!Array.isArray(candidates))return null;
  const p=await get('packs',pack);if(!p)return null;
- for(const id of candidates){if(!validId(id)||!Object.hasOwn(p.items,id))continue;const item=p.items[id],stored=await get('assets',item.key);if(stored?.blob)return {id,blob:stored.blob,metadata:item}}
+ for(const id of candidates){if(!validId(id)||!Object.hasOwn(p.items,id))continue;const item=p.items[id],stored=await get('assets',item.key);if(stored?.blob&&(!imageOnly||stored.blob.type.startsWith('image/')))return {id,blob:stored.blob,metadata:item}}
  return null;
 }
 // Manual image associations are private, independent of pack versions and deletion.
@@ -285,7 +285,56 @@ async function resolveSlot(pack,slot,candidates){
  if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
  const meta=await packMetadata(pack);
  for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
- const hit=await resolve(pack,candidates);return hit?{...hit,pack,manual:false}:null;
+ const hit=await resolve(pack,candidates,true);return hit?{...hit,pack,manual:false}:null;
+}
+// Diagnostic from a consistent snapshot; no decoding or loading all media into memory.
+async function associationReport(){
+ return withWriteLock(async()=>{
+  const packs=await all('packs'),byPack=new Map(packs.map(p=>[p.id,p]));
+  const keys=new Set(await op('assets','readonly',o=>o.getAllKeys()));
+  const manual=mappings(),rows=[],unknownDeclarations=[];
+  function check(pack,id){
+   const p=byPack.get(pack),item=p?.items&&Object.hasOwn(p.items,id)?p.items[id]:null;
+   if(!item)return 'absente';
+   if(!item.type?.startsWith('image/'))return 'format incompatible';
+   if(!keys.has(item.key))return 'fichier absent';
+   return 'disponible';
+  }
+  for(const [pack] of PACKS){
+   const p=byPack.get(pack),groups=G.GraphicBridge?.knownGroups(pack)||{},metadata=p?.metadata||{};
+   for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json'])for(const x of metadata[name]||[])if(!Object.hasOwn(groups,x.id))unknownDeclarations.push({pack,slot:x.id,sourcePack:x.sourcePack,sourceId:x.resourceId,origin:name});
+   for(const [slot,candidates] of Object.entries(groups)){
+    const attempts=[],m=manual.find(x=>x.targetPack===pack&&x.slot===slot);
+    if(m)attempts.push({origin:'manuelle',sourcePack:m.sourcePack,sourceId:m.sourceId});
+    for(const [name,origin] of [['correspondance_activites.json','déclarée'],['correspondance_anciens_fichiers.json','ancien identifiant']]){
+     const x=metadata[name]?.find(x=>x.id===slot);if(x)attempts.push({origin,sourcePack:x.sourcePack,sourceId:x.resourceId})
+    }
+    for(const id of candidates)attempts.push({origin:'automatique',sourcePack:pack,sourceId:id});
+    for(const a of attempts)a.status=check(a.sourcePack,a.sourceId);
+    const chosen=attempts.find(a=>a.status==='disponible');
+    rows.push({pack,slot,state:chosen?'associée':'manquante dans la nouvelle bibliothèque',origin:chosen?.origin||null,sourcePack:chosen?.sourcePack||null,sourceId:chosen?.sourceId||null,shared:!!chosen&&chosen.sourcePack!==pack,pending:attempts.filter(a=>a.origin!=='automatique'&&a.status!=='disponible')});
+   }
+  }
+  const used=new Set(rows.filter(x=>x.sourceId).map(x=>x.sourcePack+':'+x.sourceId));
+  const animations=new Set(packs.flatMap(p=>(p.metadata?.['animations.json']||[]).map(a=>p.id+':'+a.resourceId)));
+  const unassigned=[];for(const p of packs)for(const [id,item] of Object.entries(p.items||{}))if(item.type.startsWith('image/')&&!used.has(p.id+':'+id)&&!animations.has(p.id+':'+id))unassigned.push({pack:p.id,id,source:item.source});
+  const summary=PACKS.map(([pack,title])=>{const r=rows.filter(x=>x.pack===pack);return {pack,title,known:r.length,associated:r.filter(x=>x.sourceId).length,missing:r.filter(x=>!x.sourceId).length,shared:r.filter(x=>x.shared).length,pending:r.filter(x=>x.pending.length).length}});
+  return {at:new Date().toISOString(),inventory:'partiel : registre initial seulement; anciennes images de secours non comptabilisées',summary,rows,unknownDeclarations,unassigned};
+ });
+}
+function associationCSV(report){
+ const cell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ return '\ufeff'+[['Univers','Emplacement','État','Origine','Univers source','Ressource','Mutualisée','Sources à vérifier'],...report.rows.map(x=>[x.pack,x.slot,x.state,x.origin,x.sourcePack,x.sourceId,x.shared?'oui':'non',x.pending.map(a=>a.sourcePack+'/'+a.sourceId+': '+a.status).join(' | ')])].map(r=>r.map(cell).join(';')).join('\r\n');
+}
+function showAssociationReport(root,status){
+ return associationReport().then(report=>{
+  root.querySelector('.graphic-diagnostic')?.remove();
+  const panel=el('section');panel.className='graphic-diagnostic';panel.append(el('h3','Diagnostic des correspondances'),el('p',report.inventory));
+  for(const row of report.summary)panel.append(el('p',row.title+' : '+(row.known?row.associated+'/'+row.known+' associés, '+row.missing+' manquants, '+row.shared+' mutualisés, '+row.pending+' à vérifier':'inventaire non établi')));
+  panel.append(el('p',report.unassigned.length+' illustrations sans usage identifié dans le registre partiel; '+report.unknownDeclarations.length+' déclarations de slots non répertoriés.'));
+  panel.append(button('Exporter le diagnostic JSON',()=>download(report,'diagnostic-associations.json')),button('Exporter le diagnostic CSV',()=>downloadBlob(new Blob([associationCSV(report)],{type:'text/csv;charset=utf-8'}),'diagnostic-associations.csv')),button('Fermer le diagnostic',()=>panel.remove()));
+  root.append(panel);status.textContent='Diagnostic actualisé.';panel.scrollIntoView({block:'nearest'});
+ }).catch(e=>{status.textContent=e.message});
 }
 function withWriteLock(fn){
  if(!navigator.locks?.request)fail('Verrouillage local indisponible sur ce navigateur.');
@@ -480,9 +529,9 @@ async function render(root,back){
  const mappingInput=el('input');mappingInput.type='file';mappingInput.accept='.json,application/json';mappingInput.hidden=true;root.append(mappingInput);
  mappingInput.onchange=async()=>{const f=mappingInput.files[0];if(!f)return;try{if(f.size>512*1024)fail('Fichier de correspondances trop volumineux.');const data=JSON.parse(await f.text());if(!confirm('Fusionner ces associations avec les correspondances locales ? Les emplacements présents dans le fichier seront mis à jour.'))return;const report=await importMappings(data);await refresh();status.textContent=report.imported+' associations importées, '+report.pending.length+' sources manquantes.'}catch(e){status.textContent=e.message}finally{mappingInput.value=''}};
  let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
- root.append(button('Importer des associations manuelles',()=>mappingInput.click()),button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
+ root.append(button('Diagnostic des correspondances',()=>showAssociationReport(root,status)),button('Importer des associations manuelles',()=>mappingInput.click()),button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
  async function refresh(){
-  cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
+  root.querySelector('.graphic-diagnostic')?.remove();cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
   for(const [id,title,filename] of PACKS){
    const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Installé partiellement — correspondances des activités à vérifier':'Non installé'));
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' reconnues par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
@@ -506,5 +555,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
