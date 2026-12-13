@@ -70,3 +70,5 @@
 - École non publiée : tracés des 26 capitales, écoute des sons initiaux, rimes et syllabes; correction accès initiales. CI à relever.
 
 - École non publiée : six imagiers, six émotions/ressentis et construction de six phrases. Validation lot précédent : 78/78.
+
+- École non publiée : calendrier local, jours, mois, saisons, météo observée et routines. Validation langage : 81/81.
