@@ -72,6 +72,12 @@ Contrôle de la photo tablette : 32 ressources communes classées, 148 ferme cla
 ## Préparation 4.3.0-beta.2 — migration des packs locaux
 Version, modules et cache distincts préparés sur refonte-globale. Test de migration depuis le SHA réellement publié de bêta 1, avec 32 ressources communes et 148 ferme en WebP synthétique, vérification des fichiers avant/après, association manuelle, profil, préférence d'animation et relecture hors connexion. Ce test reproduit les nombres observés sur la photo, pas le contenu des archives réelles. Main non modifiée. CI finale à confirmer avant publication.
 
+## Bêta 2 validée, main mise à jour
+CI 49162334827 terminée avec succès : 13 Node, 67 Chromium réussis (44 tests du candidat et 23 tests de la copie bêta 1; 1 test de migration historique de la copie imbriquée ignoré faute de baseline dans cette copie). Le scénario candidat bêta 1→2 avec 180 WebP a réussi. Main avancée sans force de e47ab29d862427f10197a0add82c6ec816fca667 à 56ea9064e89cf8710156554cd7ef7638db76be35, version.json vérifiée. Pages non encore confirmé. École lot 1 commencé sur branche isolée refonte-ecole-lot1 (tête 2fcbf39d9569571abc5424b7a8bbaa32c81fc61b), non publié.
+
+## Préparation 4.3.0-beta.2 — migration des packs locaux
+Version, modules et cache distincts préparés sur refonte-globale. Test de migration depuis le SHA réellement publié de bêta 1, avec 32 ressources communes et 148 ferme en WebP synthétique, vérification des fichiers avant/après, association manuelle, profil, préférence d'animation et relecture hors connexion. Ce test reproduit les nombres observés sur la photo, pas le contenu des archives réelles. Main non modifiée. CI finale à confirmer avant publication.
+
 ## École — lot 1 sur branche isolée refonte-ecole-lot1
 Pendant la CI de bêta 2, ajout de 10 couleurs et 8 formes, imagiers parlés, tri manipulable de six objets en trois boîtes, choix explicite sans pénalité ni double comptage. Les 8 entrées historiques et les autres apprentissages restent accessibles. 80 combinaisons formes/couleurs et 10 ballons déclarés. Replis vectoriels si aucune illustration locale. Aucun changement de main ni de refonte-globale par ce lot.
 
