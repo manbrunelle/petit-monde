@@ -432,3 +432,30 @@ test('potager : saisons, exemples et retour au menu',async({page})=>{
  await page.locator('[data-garden-season="3"]').click();await expect(page.locator('#gardenSeasonResultNext')).toContainText('En hiver');
  await page.locator('#gardenSeasonBackNext').click();await expect(page.locator('#gardenSortNext')).toBeVisible();
 });
+
+test('familles : 14 fiches, vocabulaire exact, 31 animaux conservés et retour contextuel',async({page})=>{
+ await open(page);await install(page,zip([['ferme_jument.png',png(10)],['ferme_etalon.png',png(20)],['ferme_vache_adulte.png',png(30)]]),'ferme');
+ await page.evaluate(()=>home());await page.getByRole('button',{name:'La ferme',exact:true}).click();await page.getByRole('button',{name:/Les familles$/}).click();await page.locator('#imagier48').click();
+ const seen=[];
+ for(let i=0;i<14;i++){seen.push(await page.locator('[data-family-role="baby"] strong').textContent());await expect(page.locator('[data-family-role]')).toHaveCount(3);await page.locator('#next48').click()}
+ expect(new Set(seen).size).toBe(14);expect(seen[0]).toBe('veau');expect(seen).toContain('poulain');expect(seen).toContain('oison');
+ const data=await page.evaluate(()=>({families:farmFamiliesNext.length,animalIds:[...new Set(countFamilies47.flat())].length,young:farmFamiliesNext.map(f=>f.young),plans:Array.from({length:100},()=>familyPlanNext(3)).every(p=>p.choices.length===3&&new Set(p.choices).size===3&&p.choices.includes(p.target))}));
+ expect(data.families).toBe(14);expect(data.animalIds).toBe(31);expect(new Set(data.young).size).toBe(14);expect(data.plans).toBe(true);
+ await page.evaluate(()=>familyBookNext(6));await expect(page.locator('[data-graphic-resolved="ferme_jument"]')).toBeVisible();await expect(page.locator('[data-graphic-resolved="ferme_etalon"]')).toBeVisible();
+ await page.locator('.nav39').click();await expect(page.locator('#rebuildNext')).toBeVisible();
+});
+test('familles : reconstituer une famille dans l’ordre sans compter les erreurs',async({page})=>{
+ await open(page);await page.evaluate(()=>familyMenuNext());await page.locator('#rebuildNext').click();await page.locator('[data-family-choice="bovins"]').click();
+ const root=page.locator('#familyRebuildNext');
+ await expect(root).toHaveAttribute('data-stage','0');await expect(root.locator('[data-family-hear]')).toHaveCount(3);
+ await root.locator('[data-family-hear="bovins"]').click();await expect(root).toHaveAttribute('data-stage','0');
+ await root.locator('[data-family-answer]:not([data-family-answer="bovins"])').first().click();await expect(root).toHaveAttribute('data-stage','0');
+ for(let i=1;i<=3;i++){await root.locator('[data-family-answer="bovins"]').click();await expect(root).toHaveAttribute('data-stage',String(i))}
+ await expect(root.locator('#familyPromptNext')).toContainText('La famille est réunie');await expect(root.locator('.familyCorrectNext')).toHaveCount(3);await root.locator('#familyAgainNext').click();await expect(page.locator('[data-family-choice]')).toHaveCount(14);
+});
+test('familles : associations existantes conservées et accès au sous-menu',async({page})=>{
+ await open(page);await page.evaluate(()=>familyMenuNext());await page.locator('#match48').click();await page.locator('[data-level48="2"]').click();
+ const left=page.locator('[data-side48="0"]').first(),id=await left.getAttribute('data-pair48');
+ await left.click();await page.locator('[data-side48="1"][data-pair48="'+id+'"]').click();await expect(left).toBeDisabled();await expect(page.locator('#lines48 line')).toHaveCount(1);
+ await page.locator('#menu48').click();await expect(page.locator('#rebuildNext')).toBeVisible();
+});
