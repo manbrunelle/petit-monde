@@ -718,3 +718,34 @@ test('école nombres : panier réversible, ordre croissant et plans valides',asy
  await expect(root.locator('#numberAgainNext')).toBeVisible();
  const rules=await page.evaluate(()=>{let errors=0;for(let i=0;i<500;i++)for(let level=0;level<3;level++){let p=schoolNumberPlanNext(level),o=schoolOrderPlanNext(level);if(p.n<0||p.n>p.hi||!p.options.includes(p.n)||new Set(p.options).size!==3||o.sequence.some((n,j)=>n<0||n>p.hi||(j>0&&n!==o.sequence[j-1]+1))||new Set(o.options).size!==o.sequence.length)errors++}return errors});expect(rules).toBe(0);
 });
+
+test('école maths : comparaisons gauche, droite et égalité avec zéro et vingt',async({page})=>{
+ await open(page);
+ for(const p of [{a:0,b:0,answer:'equal'},{a:20,b:0,answer:'left'},{a:0,b:20,answer:'right'},{a:10,b:10,answer:'equal'}]){
+  await page.evaluate(p=>schoolCompareNext(2,p),p);
+  await expect(page.locator('[data-compare-side="a"] [data-number-token]')).toHaveCount(p.a);
+  await expect(page.locator('[data-compare-side="b"] [data-number-token]')).toHaveCount(p.b);
+  await page.locator('[data-compare-answer]:not([data-compare-answer="'+p.answer+'"])').first().click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
+  await page.locator('[data-compare-answer="'+p.answer+'"]').click();await expect(page.locator('#numberAgainNext')).toBeVisible();
+ }
+});
+test('école maths : boulier vingt perles, gestes réversibles et zéro',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolAbacusNext(2,19));
+ const board=page.locator('#abacusBoardNext');await expect(board.locator('[data-abacus-bead]')).toHaveCount(20);await expect(page.locator('#abacusRemoveNext')).toBeDisabled();
+ await board.locator('[data-abacus-bead="20"]').click();await expect(board).toHaveAttribute('data-count','20');await expect(board.locator('[aria-pressed=true]')).toHaveCount(20);await expect(page.locator('#abacusAddNext')).toBeDisabled();
+ await page.locator('#abacusCheckNext').click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
+ await page.locator('#abacusRemoveNext').click();await expect(board).toHaveAttribute('data-count','19');await page.locator('#abacusCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();
+ await page.evaluate(()=>schoolAbacusNext(0,0));await page.locator('#abacusCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();
+});
+test('école maths : additions et soustractions manipulées, zéro et plans valides',async({page})=>{
+ await open(page);
+ for(const p of [{kind:'add',a:9,b:3,answer:12,options:[11,12,13]},{kind:'subtract',a:4,b:4,answer:0,options:[0,1,2]},{kind:'add',a:0,b:0,answer:0,options:[0,1,2]}]){
+  await page.evaluate(p=>schoolArithmeticNext(p.kind,2,p),p);const objects=page.locator('#arithmeticObjectsNext'),step=page.locator('#arithmeticStepNext'),undo=page.locator('#arithmeticUndoNext');
+  await expect(objects.locator('[data-number-token]')).toHaveCount(p.a);await expect(undo).toBeDisabled();
+  if(p.b){await expect(page.locator('[data-arithmetic-answer]').first()).toBeDisabled();await step.click();await undo.click();await expect(objects).toHaveAttribute('data-count',String(p.a));for(let i=0;i<p.b;i++)await step.click()}
+  await expect(objects.locator('[data-number-token]')).toHaveCount(p.answer);await expect(step).toBeDisabled();
+  await page.locator('[data-arithmetic-answer]:not([data-arithmetic-answer="'+p.answer+'"])').first().click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);
+  await page.locator('[data-arithmetic-answer="'+p.answer+'"]').click();await expect(page.locator('#numberAgainNext')).toBeVisible();
+ }
+ const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<500;i++)for(let level=0;level<3;level++){let hi=schoolNumberRangesNext[level][1],q=schoolComparePlanNext(level);if(q.a<0||q.b<0||q.a>hi||q.b>hi||q.answer!==(q.a===q.b?'equal':q.a>q.b?'left':'right'))e++;for(const kind of ['add','subtract']){let p=schoolArithmeticPlanNext(kind,level);if(p.answer<0||p.answer>hi||p.answer!==(kind==='add'?p.a+p.b:p.a-p.b)||new Set(p.options).size!==3||!p.options.includes(p.answer))e++}}return e});expect(errors).toBe(0);
+});
