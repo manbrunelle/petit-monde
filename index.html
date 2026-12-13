@@ -1670,14 +1670,16 @@ const schoolRouteDirectionsNext={up:{dx:0,dy:-1,label:'En haut',arrow:'↑'},dow
 function schoolRoutePlanNext(level=0,r=Math.random){
  const size=level===0?3:4,length=level===0?2:level===1?3:5;
  const start={x:Math.floor(r()*size),y:Math.floor(r()*size)},path=[start],moves=[];
- let pos=start;
- for(let i=0;i<length;i++){
-  const available=Object.keys(schoolRouteDirectionsNext).filter(key=>{const d=schoolRouteDirectionsNext[key],x=pos.x+d.dx,y=pos.y+d.dy;return x>=0&&y>=0&&x<size&&y<size&&!path.some(p=>p.x===x&&p.y===y)});
-  if(!available.length)break;
-  const key=available[Math.floor(r()*available.length)],d=schoolRouteDirectionsNext[key];pos={x:pos.x+d.dx,y:pos.y+d.dy};path.push(pos);moves.push(key);
+ function extend(pos){
+  if(moves.length===length)return true;
+  const available=schoolShuffle42(Object.keys(schoolRouteDirectionsNext),r);
+  for(const key of available){const d=schoolRouteDirectionsNext[key],x=pos.x+d.dx,y=pos.y+d.dy;if(x<0||y<0||x>=size||y>=size||path.some(p=>p.x===x&&p.y===y))continue;
+   const next={x,y};path.push(next);moves.push(key);if(extend(next))return true;path.pop();moves.pop();
+  }
+  return false;
  }
- // A trapped path cannot occur before two moves; keep short valid paths.
- return {size,start,path,moves,goal:pos};
+ if(!extend(start))throw Error('Parcours non disponible');
+ return {size,start,path,moves,goal:path[path.length-1]};
 }
 function schoolRouteMenuNext(){
  const root=schoolScreen42('<h2>Les petits parcours</h2><p>Déplace le personnage avec les flèches.</p><div class="schoolGrid"><button data-route-level="0">Découverte</button><button data-route-level="1">Je progresse</button><button data-route-level="2">Petit défi</button></div><button id="schoolReturnNext">Menu du temps et de l’espace</button>');if(!root)return;
