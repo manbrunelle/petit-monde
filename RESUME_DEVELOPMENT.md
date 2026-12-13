@@ -74,6 +74,14 @@ Dernier SHA fonctionnel/testé à contrôler 56ea9064e89cf8710156554cd7ef7638db7
 
 Contrôle statique effectué : 44 scripts inline et 4 fichiers JS compilés, aucune erreur de syntaxe; versions concordantes; 176 slots documentaires concordants. CI 49162334827 encore pending. Ne pas déclencher des commits fonctionnels concurrents inutilement ni publier sans validation. Reprendre par contrôle de cette CI.
 
+## Bêta 2 — publication Git confirmée
+CI 49162334827 verte, 13 Node + 67 Chromium réussis, 1 ignoré dans la copie de référence. Main avancée sans force au SHA testé 56ea9064e89cf8710156554cd7ef7638db76be35, version.json 4.3.0-beta.2 confirmée. Rechercher la CI Pages avec event dynamic pour ce SHA, vérifier build/deploy et site public avant d'annoncer disponibilité. École lot 1 déjà codé sur refonte-ecole-lot1, tête 2fcbf39d9569571abc5424b7a8bbaa32c81fc61b : 10 couleurs, 8 formes, imagiers et tri; 8000 plans génératifs réussis, 2 tests navigateur non exécutés. Ne pas publier école à ce stade. Intégrer après validation bêta 2 sans écraser ses corrections; ajuster filtre Playwright pour exclure baseline-beta1 du prochain run. Automatisation en pause.
+
+## Candidat bêta 2 — avant publication
+Dernier SHA fonctionnel/testé à contrôler 56ea9064e89cf8710156554cd7ef7638db76be35, CI 49162334827 pending. Version 4.3.0-beta.2 préparée sur refonte-globale, test de migration depuis bêta 1 avec 180 WebP fictifs et données locales. Relever les 57 tests attendus, corriger toute erreur avant publication. Comparer main et refonte-globale et vérifier que seuls les documents changent après le SHA dont la CI est verte. Main reste 4.3.0-beta.1 (e47ab29d862427f10197a0add82c6ec816fca667). Ne publier que par avance rapide sans force, vérifier déploiement Pages dynamique. Préserver les packs réellement importés, ne pas demander de réimport. Ensuite poursuivre l'école et les autres univers; ferme encore à auditer avec les véritables illustrations et sons. Automatisation en pause.
+
+Contrôle statique effectué : 44 scripts inline et 4 fichiers JS compilés, aucune erreur de syntaxe; versions concordantes; 176 slots documentaires concordants. CI 49162334827 encore pending. Ne pas déclencher des commits fonctionnels concurrents inutilement ni publier sans validation. Reprendre par contrôle de cette CI.
+
 ## École lot 1 — branche isolée
 Branche refonte-ecole-lot1 créée depuis le candidat bêta 2 pendant l'attente de CI 49162334827. 10 couleurs, 8 formes, imagiers et tri codés. Contrôle génératif 8000 plans réussi, deux tests navigateur à exécuter. Ne pas avancer main depuis cette branche. Priorité : valider/publier bêta 2 depuis refonte-globale uniquement, puis intégrer le lot école en vérifiant les écarts et conserver toutes les corrections de migration. Ensuite modèles, nuances, mélanges, encastrement, tracés, volumes. Branches école historiques préservées, non fusionnées automatiquement.
 
