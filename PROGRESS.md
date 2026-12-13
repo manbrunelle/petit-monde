@@ -62,3 +62,6 @@ CI 49160841586 : 46/46 tests réussis (13 Node, 33 Chromium), comptage validé. 
 
 ## Ferme — simulations, deuxième lot
 CI 49161098175 : 49/49 (13 Node, 36 Chromium), premier lot validé. Huit activités au total : ajout des abris (6 associations), promenade fictive avec adulte (4 lieux, aucune commande de conduite), cachettes (3 animaux uniques), produits (5 origines précises). 22 slots graphiques supplémentaires. Tests en cours, main inchangée. L’utilisatrice a indiqué avoir importé le ZIP univers 00; contenu non inspecté.
+
+## Ferme — premiers décors et animations intégrés
+CI 49161479492 : 51/51 (13 Node, 38 Chromium), huit activités validées. Décors locaux raccordés au menu à boutons, alimentation, tri, comptage, culture, poulailler, routines, promenade; repli ancien fond conservé. Déclencheurs de spritesheets dans alimentation/tri, comptage, culture, œufs, routines et promenade. Pas de hotspot déduit d'un décor inconnu. Ressources et manifeste réels non vérifiés, animations non déclarées ignorées. Tests en cours, main inchangée.
