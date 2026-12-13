@@ -665,3 +665,28 @@ test('école : encastrement sans erreur comptabilisée et modèle reproduit',asy
  }
  await expect(page.locator('#schoolModelAgainNext')).toBeVisible();
 });
+
+test('école : huit tracés, geste guidé continu, reprise et remise à zéro',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolTraceMenuNext());await expect(page.locator('[data-trace-shape]')).toHaveCount(8);
+ await page.locator('[data-trace-shape="square"]').click();const board=page.locator('#schoolTraceBoardNext');await board.scrollIntoViewIfNeeded();
+ const points=await page.evaluate(()=>{const g=document.querySelector('#schoolTraceGuideNext'),s=document.querySelector('#schoolTraceBoardNext'),length=g.getTotalLength(),segments=Number(s.dataset.segments);return Array.from({length:segments+1},(_,i)=>{const p=g.getPointAtLength(length*i/segments),q=new DOMPoint(p.x,p.y).matrixTransform(s.getScreenCTM());return {x:q.x,y:q.y}})});
+ await page.mouse.move(points[0].x,points[0].y);await page.mouse.down();
+ for(const p of points.slice(1,Math.floor(points.length/2)))await page.mouse.move(p.x,p.y);
+ await page.mouse.up();const mid=Number(await board.getAttribute('data-progress'));expect(mid).toBeGreaterThan(0);expect(mid).toBeLessThan(points.length-1);
+ await page.mouse.move(points[mid].x,points[mid].y);await page.mouse.down();for(const p of points.slice(mid+1))await page.mouse.move(p.x,p.y);await page.mouse.up();
+ await expect(page.locator('#schoolTraceProgressNext')).toHaveText('100 %');await expect(page.locator('#schoolTraceAssistNext')).toBeDisabled();
+ await page.locator('#schoolTraceRepeatNext').click();await expect(page.locator('#schoolTraceProgressNext')).toHaveText('0 %');await page.locator('#schoolTraceAssistNext').click();expect(Number(await board.getAttribute('data-progress'))).toBeGreaterThan(0);
+ await page.locator('#schoolTraceBackNext').click();await expect(page.locator('[data-trace-shape]')).toHaveCount(8);
+});
+test('école : six solides, ressources importées et cinq objets associés',async({page})=>{
+ await open(page);await install(page,zip([['ecole_solide_cube.png',png(10)],['ecole_objet_solide_cube.png',png(20)]]),'ecole');
+ await page.evaluate(()=>schoolSolidMenuNext());await expect(page.locator('[data-solid-book]')).toHaveCount(6);
+ await expect(page.locator('[data-graphic-resolved="ecole_solide_cube"]')).toBeVisible();await page.locator('[data-solid-book="cube"]').click();await expect(page.locator('#schoolSolidInfoNext')).toContainText('six faces carrées');
+ await page.locator('#schoolSolidQuizNext').click();const root=page.locator('#schoolRoot42');
+ for(let i=0;i<5;i++){
+  const label=await page.locator('#schoolSolidObjectNext strong').textContent();const id=await page.evaluate(s=>schoolSolidsNext.find(x=>x.object===s).id,label);
+  await page.locator('[data-solid-choice]:not([data-solid-choice="'+id+'"])').first().click();await expect(root).toHaveAttribute('data-round',String(i));
+  await page.locator('[data-solid-choice="'+id+'"]').click();await expect(root).toHaveAttribute('data-round',String(i+1));
+ }
+ await expect(page.locator('#schoolSolidAgainNext')).toBeVisible();
+});
