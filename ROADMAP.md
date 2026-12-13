@@ -1,0 +1,43 @@
+# Refonte globale
+
+Le cahier des charges du 13 décembre 2026 est la référence. Inventaire de travail initial par activités groupées, à décomposer en sous-tâches vérifiables. Ordre : audit → bibliothèque → bêta import → fondations → ferme → école → mer → maison → atelier → musique → histoires → parc → parents → voix/personnalisation → finitions → trois audits → tests → livraison. Aucun nouveau monde indépendant. Les véhicules sont conservés hors menu principal. Priorité P0 : import local, non-régression et intégration des anciens packs.
+
+- **audit** — Comparer toutes les branches; inventaire complet des activités, bases, migrations, correctifs et conflits; vérifier les travaux les plus récents
+- **zip** — Onze packs, ZIP global, lots, noms et manifestes, validation progressive, quota, CRC, stockage atomique, rapports
+- **zip-safety** — Tests ZIP malveillants, limites avant décodage JPEG/WebP, SVG sécurisé, validation audio, reprise et nettoyage des stages, concurrence multi-onglets
+- **zip-management** — Prévisualisation, état exact, export ZIP, vérification, restauration, suppression confirmée, rapports CSV, métadonnées et animations
+- **mapping** — ASSET_MAPPING, ASSET_REQUIREMENTS, anciens packs mer/ferme/école, résolution mutualisée, associations manuelles, chargement à la demande, rendu et rapport des manquants
+- **beta** — Tests navigateur sur ZIP synthétiques et anciens formats, cache et mise à jour sans perte, installation sur même origine/scope PWA, publication bêta après critères
+- **foundation** — Navigation, voix/audio sans chevauchement, interactions tactiles, animations CSS/spritesheets, niveaux, récompenses, progression, données et migrations
+- **farm-discovery** — 31 animaux, compléments, 5 faits par animal, habitat, alimentation, locomotion, rôle, cris, promenade
+- **farm-feed** — Nourriture/eau, glisser-déposer, mangeoires, animations, corrections nommées
+- **farm-garden** — Paniers agrandis, tri, animations, plantation, croissance, récolte, saisons
+- **farm-family** — 14 familles, imagier, mâle/femelle/petit, associations, reconstitution
+- **farm-count** — Adultes uniquement, quantité exacte, distracteurs >= 4x total, >=3 espèces, étoiles, pas de double comptage, jusqu’à 10, tests génératifs
+- **farm-sounds** — 3 niveaux, vrais cris, corrections sonores, exclusion des cris identiques/similaires
+- **farm-extra** — Œufs, traite, cheval, enclos, tracteur avec adulte, cachettes, pain, produits
+- **school-colors** — 10 couleurs, tri, modèles, nuances, mélanges, 8 formes, encastrement, tracés, volumes
+- **school-count** — 0–20, quantité, panier, ordre, tracé, comparaisons, boulier, calcul visuel
+- **school-logic** — Tailles, balance, associations, intrus expliqués, suites, tri à 2 critères
+- **school-language** — Alphabet, sons, majuscule/minuscule, tracés, prénom local, syllabes, rimes, mots, imagiers, émotions, phrases
+- **school-time** — Jours/mois/saisons, calendrier, météo, routines, repères spatiaux, parcours
+- **sea-discovery** — 25 espèces et compléments, classifications, respiration, habitats, alimentation, Méditerranée, bébés
+- **sea-play** — Nourrir, habitats, compter, camouflage, déchets et tri, pêche artisanale sécurisée, carnet/photo virtuelle
+- **house-kitchen** — Recettes, ingrédients, ustensiles, table, vaisselle, pesée, caisse et rangement
+- **house-care** — Bébé en sécurité, chien avec respect et adulte, hygiène, routines
+- **house-home** — Ménage et linge avec adulte, rangement, jardin, valise, anniversaire, saison; conserver véhicules hors menu principal
+- **art-draw** — Pinceaux, palette, gomme, undo/redo, remplissage, modèles, galerie, sauvegarde/export/impression
+- **art-craft** — Gommettes manipulables, graphisme, lettres/chiffres, mosaïque, collage, perles, habillage, cartes, sable
+- **music-songs** — Préserver 32 titres locaux, favoris, listes, continu/aléatoire, hors ligne, animations synchronisées sur médias autorisés
+- **music-instruments** — 15 instruments, sons originaux, rythme, grave/aigu, fort/doux, vitesse, orchestre, enregistrement
+- **stories** — 15 histoires prévues, scènes, couvertures, narration, favoris, compréhension, choix interactifs, mode coucher, rôles génériques personnalisables
+- **park-puzzles** — 2–20 pièces, images locales, 2–8 paires, sonore, noms, observation, différences, silhouettes
+- **park-movement** — Bulles, ballons, tours, anneaux, balle, papillons, assemblage, labyrinthes, mouvement guidé sans caméra
+- **parents** — Profils indépendants, statistiques non diagnostiques, limites, sécurité interne, audio, personnalisation, diagnostic, sauvegarde/restauration
+- **voice** — Identifiants de phrases, inventaire dynamique et variantes, enregistrement, import/export, reprise, synthèse de secours
+- **seasons** — Avatars privés, famille et animaux locaux, Sète, pêche, aviron, saisons et événements facultatifs
+- **polish** — Immersion, ergonomie paysage, accessibilité, récompenses non addictives, animations, performances et confidentialité
+- **audit-visual** — Graphisme/ergonomie, captures paysage/portrait, corriger
+- **audit-pedagogy** — Pédagogie, intérêt ludique, niveaux, erreurs, corriger
+- **audit-tech** — Stabilité, mémoire, offline, sécurité, migrations et non-régression, corriger
+- **release** — Tests complets, candidat final, états indépendants des ZIP, visuels, tablette et personnalisation, jamais stable sans validation
