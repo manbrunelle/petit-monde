@@ -86,3 +86,6 @@ CI 49163668990 : 63/63 tests (13 Node + 50 Chromium), tracés et solides validé
 
 ## École — nombres, lot 2
 CI 49163973776 : logs 13 Node réussis et 53 Chromium réussis, job navigateur annulé après les résultats par la concurrence; revalidation dans la suite suivante. Ajout de comparaisons de quantités (plus, moins, autant), boulier à 5/10/20 perles avec gestes réversibles, additions et soustractions manipulées, zéro compris. Contrôle génératif exécuté : 6 000 comparaisons et 12 000 calculs, aucune erreur. Tests navigateur ajoutés. Tracés des chiffres restent à développer. Pages bêta 2 déploiement réussi précédemment.
+
+## École — chiffres et grandeurs, lot 3
+CI 49164206502 : 69/69 (13 Node + 56 Chromium), calculs et conservation des données validés. Tracés des chiffres 0–9 avec moteur commun aux formes, 4 en deux traits successifs, classement de quatre tailles et balance réversible avec masses identiques. Deux tests navigateur ajoutés. Les autres jeux de logique et les lettres restent à compléter.
