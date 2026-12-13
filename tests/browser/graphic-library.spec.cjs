@@ -459,3 +459,33 @@ test('familles : associations existantes conservées et accès au sous-menu',asy
  await left.click();await page.locator('[data-side48="1"][data-pair48="'+id+'"]').click();await expect(left).toBeDisabled();await expect(page.locator('#lines48 line')).toHaveCount(1);
  await page.locator('#menu48').click();await expect(page.locator('#rebuildNext')).toBeVisible();
 });
+
+test('comptage ferme : 1 à 10, adultes et distracteurs répartis sans perte',async({page})=>{
+ await open(page);
+ const failures=await page.evaluate(()=>{
+  const errors=[];
+  for(let n=1;n<=10;n++)for(const g of scenes44)for(let k=0;k<15;k++){
+   const p=countPlan47(g,n),pages=countPagesNext(p,n),items=pages.flat(),other=items.filter(x=>x.id!==p.target);
+   if(items.length!==4*n||items.filter(x=>x.id===p.target).length!==n||new Set(items.map(x=>x.key)).size!==4*n||other.some(x=>!Object.hasOwn(adultCount47,x.id)||family47(x.id)===family47(p.target))||new Set(other.map(x=>family47(x.id))).size<3||pages.some(pg=>pg.length>12||pg.filter(x=>x.id===p.target).length*4!==pg.length))errors.push({n,k});
+  }
+  return errors;
+ });expect(failures).toEqual([]);
+ await page.evaluate(()=>count41());await expect(page.locator('[data-level44]')).toHaveCount(10);
+});
+test('comptage ferme : dix animaux, erreurs sans pénalité, retour de zone et étoiles',async({page})=>{
+ await open(page);await page.evaluate(()=>count41());await page.locator('[data-level44="10"]').click();
+ const root=page.locator('#countRoundNext'),board=page.locator('#scene44');
+ const target=await root.locator('.countTargetNext img').getAttribute('data-graphic-slot');const id=Number(target.slice(1));
+ const correct=()=>board.locator('[data-animal44="'+id+'"]:not([disabled])');
+ const wrong=board.locator('[data-animal44]:not([data-animal44="'+id+'"])').first();
+ await wrong.click();await expect(root).toHaveAttribute('data-found','0');
+ const first=correct().first();const key=await first.getAttribute('data-count-key');await first.click();await expect(root).toHaveAttribute('data-found','1');
+ await page.locator('#countNextNext').click();await page.locator('#countPrevNext').click();
+ await expect(board.locator('[data-count-key="'+key+'"]')).toBeDisabled();await expect(root).toHaveAttribute('data-found','1');
+ for(let p=0;p<4;p++){
+  while(await correct().count())await correct().first().click();
+  if(p<3)await page.locator('#countNextNext').click();
+ }
+ await expect(root).toHaveAttribute('data-found','10');await expect(root.locator('#countStarsNext .filledNext')).toHaveCount(10);await expect(root.locator('#countAgainNext')).toBeVisible();
+ await root.locator('#countBackNext').click();await expect(page.locator('[data-level44="10"]')).toBeVisible();
+});
