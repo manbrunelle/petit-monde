@@ -30,8 +30,12 @@
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": "5aa0a4c1dcec8faebbd0476f83fc01ae4c69e510"
+    "tests": [
+      "CI Node 24 : 9 tests initiaux réussis (run 49115476749)",
+      "CI Node 24 : 10 tests réussis après contrôle dimensions (run 49115580887)",
+      "IndexedDB et navigateur non testés"
+    ],
+    "commit_associe": "d3eed2302826412890cc74a857f09389be9f9f13"
   },
   {
     "id": "zip-safety",
@@ -42,14 +46,16 @@
     "dependances": [
       "zip"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Contrôles dimensions PNG/JPEG/WebP et rejet taille excessive réussis; verrou multi-onglets et récupération stage à tester en navigateur"
+    ],
+    "commit_associe": "d3eed2302826412890cc74a857f09389be9f9f13"
   },
   {
     "id": "zip-management",
