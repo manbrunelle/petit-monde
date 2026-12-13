@@ -18,3 +18,6 @@ Audit comparatif main : ferme +24/-15, école +7/-12, école immersive +1/-0, ma
 Dernière CI 49116330246 : 10/10 Node et 7/7 Chromium réussis. L’export/restauration/suppression isolée est validé sur fixtures. Main vérifiée inchangée 4.2.0-beta.2. Version de travail non publiée.
 
 CI finale 49116591510 : 10/10 Node et 9/9 Chromium, migration depuis le vrai code de main avec données synthétiques réussie. Bêta préparée sur branche mais pas publiée; associations manuelles, SVG, métadonnées/animations, inventaire et non-régression des jeux restent à compléter.
+
+## Lot SVG
+Sous-ensemble SVG statique ajouté, code et deux scénarios de tests committés; résultat CI à relever. Main non modifiée. Les SVG complexes/animés restent volontairement incompatibles; animation par moteur séparé à développer. Prochaine action : relever la CI puis mapping manuel local et mutualisation.
