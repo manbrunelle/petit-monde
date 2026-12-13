@@ -802,3 +802,28 @@ test('école logique : suites à deux ou trois symboles, répétitions et tri à
  }
  await expect(root.locator('#numberAgainNext')).toBeVisible();
 });
+
+test('école alphabet : 26 lettres, illustrations locales, majuscules et minuscules',async({page})=>{
+ await open(page);await install(page,zip([['ecole_lettre_a_majuscule.png',png(10)],['ecole_alphabet_abricot.png',png(20)]]),'ecole');
+ await page.evaluate(()=>learn());await page.locator('#schoolLanguageNext').click();await page.locator('#letterBookNext').click();
+ await expect(page.locator('[data-letter-book]')).toHaveCount(26);await page.locator('[data-letter-book="0"]').click();
+ const root=page.locator('#schoolRoot42');await expect(root.locator('#letterPrevNext')).toBeDisabled();await expect(root.locator('[data-graphic-resolved="ecole_lettre_a_majuscule"]')).toBeVisible();await expect(root.locator('[data-graphic-resolved="ecole_alphabet_abricot"]')).toBeVisible();
+ for(const l of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){await expect(root).toHaveAttribute('data-letter',l);if(l!=='Z')await root.locator('#letterForwardNext').click()}await expect(root.locator('#letterForwardNext')).toBeDisabled();
+ for(const round of [0,1]){
+  await page.evaluate(r=>schoolLetterPairGameNext(r,{target:'B',options:['D','B','P']}),round);
+  await root.locator('[data-letter-pair="D"]').click();await expect(root.locator('#numberAgainNext')).toHaveCount(0);await root.locator('[data-letter-pair="B"]').click();await expect(root.locator('#numberAgainNext')).toBeVisible();
+ }
+ await page.evaluate(()=>schoolInitialGameNext({target:'H',options:['A','H','E']}));await expect(root.locator('#letterInitialWordNext strong')).toHaveText('hibou');await root.locator('[data-initial-choice="H"]').click();await expect(root.locator('#letterFeedbackNext')).toContainText('commence par la lettre H');
+});
+test('école prénom : donnée locale, accents, séparateurs, répétitions et validation',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>{localStorage.removeItem('childName');schoolNameGameNext()});await expect(page.locator('#schoolRoot42')).toContainText('Demande à un parent');
+ await page.evaluate(()=>{localStorage.setItem('childName','Anna-Éva');schoolNameGameNext()});
+ const root=page.locator('#schoolRoot42'),built=root.locator('#nameBuiltNext');await expect(root.locator('#nameModelNext')).toHaveText('ANNA-ÉVA');await expect(root.locator('[data-name-tile]')).toHaveCount(7);
+ await root.locator('[data-name-tile]').filter({hasText:/^N$/}).first().click();await expect(built).toHaveAttribute('data-stage','0');
+ for(const [i,l] of Array.from('ANNAÉVA').entries()){const tile=root.locator('[data-name-tile]:not([disabled])').filter({hasText:new RegExp('^'+l+'$')}).first();await tile.click();await expect(built).toHaveAttribute('data-stage',String(i+1))}
+ await expect(built).toHaveText('ANNA-ÉVA');await expect(root.locator('#numberAgainNext')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Anna-Éva');
+ await page.evaluate(()=>{localStorage.setItem('childName','<img src=x onerror=alert(1)>');schoolNameGameNext()});await expect(root).toContainText('Demande à un parent');await expect(root.locator('img')).toHaveCount(0);
+ const rules=await page.evaluate(()=>{let errors=0;for(let i=0;i<1000;i++){const p=schoolLetterPlanNext();if(p.options.length!==3||!p.options.includes(p.target)||new Set(p.options).size!==3||!schoolAlphabetNext.includes(p.target))errors++}return errors});expect(rules).toBe(0);
+});
