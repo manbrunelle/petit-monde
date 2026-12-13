@@ -861,3 +861,41 @@ test('école langage : syllabes, frappes réversibles et mots de une à trois sy
   await page.locator('#syllableCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();await expect(page.locator('#syllableTapNext')).toBeDisabled();
  }
 });
+
+test('école : six imagiers, 36 mots et reconnaissance des images',async({page})=>{
+ await open(page);await install(page,zip([['ecole_imagier_chat.png',png(10)]]),'ecole');
+ await page.evaluate(()=>schoolLanguageMenuNext());await page.locator('#letterThemesNext').click();await expect(page.locator('[data-theme-book]')).toHaveCount(6);
+ for(const id of ['animaux','aliments','maison','ecole','vetements','transports']){
+  await page.locator('[data-theme-book="'+id+'"]').click();await expect(page.locator('[data-theme-word]')).toHaveCount(6);
+  if(id==='animaux'){await expect(page.locator('[data-graphic-resolved="ecole_imagier_chat"]')).toBeVisible();await page.locator('[data-theme-word="chat"]').click();await expect(page.locator('#themeWordLabelNext')).toHaveText('Le chat')}
+  await page.locator('#schoolReturnNext').click();
+ }
+ await page.locator('[data-theme-book="animaux"]').click();await page.locator('#themeQuizNext').click();
+ for(let i=0;i<6;i++){
+  const prompt=await page.locator('#themePromptNext').textContent();const id=await page.evaluate(p=>schoolThemesNext[0].items.find(x=>'Retrouve : '+x[1].toLowerCase()+'.'===p)[0],prompt);
+  await page.locator('[data-theme-choice]:not([data-theme-choice="'+id+'"])').first().click();await expect(page.locator('#themeContinueNext')).toBeDisabled();
+  await page.locator('[data-theme-choice="'+id+'"]').click();await expect(page.locator('#themeContinueNext')).toBeEnabled();await page.locator('#themeContinueNext').click();
+ }
+ await expect(page.locator('#numberAgainNext')).toBeVisible();
+});
+test('école émotions : six ressentis, explications et respect des autres réactions',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolEmotionBookNext());await expect(page.locator('[data-emotion-book]')).toHaveCount(6);
+ await page.locator('[data-emotion-book="peur"]').click();await expect(page.locator('#emotionNoteNext')).toContainText('adulte de confiance');
+ await page.locator('#emotionQuizNext').click();
+ for(let i=0;i<6;i++){
+  const scene=await page.locator('#emotionSceneNext').textContent();const id=await page.evaluate(s=>schoolEmotionsNext.find(x=>x.scene===s).id,scene);
+  await page.locator('[data-emotion-choice]:not([data-emotion-choice="'+id+'"])').first().click();await expect(page.locator('#emotionFeedbackNext')).toContainText('plusieurs choses');await expect(page.locator('#emotionContinueNext')).toBeDisabled();
+  await page.locator('[data-emotion-choice="'+id+'"]').click();await expect(page.locator('#emotionContinueNext')).toBeEnabled();await page.locator('#emotionContinueNext').click();
+ }
+ await expect(page.locator('#numberAgainNext')).toBeVisible();
+});
+test('école phrases : six modèles, deux ou trois groupes de mots, écoute et ordre',async({page})=>{
+ await open(page);
+ for(const [id,n] of [['chat_dort',2],['chien_court',2],['lapin_carotte',3],['enfant_livre',3],['oiseau_chante',2],['enfant_plante',3]]){
+  await page.evaluate(x=>schoolPhraseGameNext(x),id);const line=page.locator('#phraseBuiltNext');await expect(page.locator('[data-phrase-part]')).toHaveCount(n);
+  await page.locator('#phraseListenNext').click();await page.locator('[data-phrase-part="1"]').click();await expect(line).toHaveAttribute('data-stage','0');
+  for(let i=0;i<n;i++){await page.locator('[data-phrase-listen="'+i+'"]').click();await page.locator('[data-phrase-part="'+i+'"]').click();await expect(line).toHaveAttribute('data-stage',String(i+1))}
+  await expect(page.locator('#numberAgainNext')).toBeVisible();
+ }
+ const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<1000;i++){const p=schoolPhrasePlanNext();if(p.order.length!==p.parts.length||new Set(p.order).size!==p.parts.length||p.order.some(n=>n<0||n>=p.parts.length))e++}return e});expect(errors).toBe(0);
+});
