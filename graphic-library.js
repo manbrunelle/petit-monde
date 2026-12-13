@@ -69,6 +69,20 @@ function openDB(){return new Promise((ok,no)=>{const q=indexedDB.open('giulia-gr
 async function op(store,mode,fn){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(store,mode);let q;try{q=fn(t.objectStore(store))}catch(e){t.abort();db.close();no(e);return}t.oncomplete=()=>{db.close();ok(q?.result)};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Stockage interrompu.'))}})}
 const get=(s,k)=>op(s,'readonly',o=>o.get(k)),all=s=>op(s,'readonly',o=>o.getAll()),put=(s,v)=>op(s,'readwrite',o=>o.put(v)),del=(s,k)=>op(s,'readwrite',o=>o.delete(k));
 async function clearStage(id){if(!/^[a-f0-9-]{36}$/.test(id))fail('Identifiant de récupération invalide.');await op('assets','readwrite',o=>o.delete(IDBKeyRange.bound(id+':',id+':\uffff')));await del('staging',id)}
+// Sweep only unreferenced blobs; keep every current and restorable pack.
+async function collectOrphanAssets(){
+ const db=await openDB();return new Promise((ok,no)=>{
+  const t=db.transaction(['packs','assets','staging'],'readwrite'),a=t.objectStore('assets'),p=t.objectStore('packs').getAll(),s=t.objectStore('staging').getAll();let count=0;
+  function sweep(){
+   if(p.readyState!=='done'||s.readyState!=='done')return;
+   const keep=new Set();for(const pack of p.result)for(const items of [pack.items,pack.previous?.items||{}])for(const i of Object.values(items||{}))keep.add(i.key);
+   const stages=new Set(s.result.map(row=>row.id)),q=a.openKeyCursor();
+   q.onsuccess=()=>{const cursor=q.result;if(!cursor)return;const key=cursor.primaryKey;if(typeof key==='string'&&!keep.has(key)&&!stages.has(key.split(':')[0])){a.delete(key);count++}cursor.continue()};
+  }
+  p.onsuccess=sweep;s.onsuccess=sweep;t.oncomplete=()=>{db.close();ok(count)};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Nettoyage interrompu.'))};
+ });
+}
+async function cleanupAssets(){return withWriteLock(collectOrphanAssets)}
 async function recoverStages(){for(const s of await all('staging'))await clearStage(s.id)}
 async function commit(packs,stage){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(['packs','staging'],'readwrite');for(const p of packs)t.objectStore('packs').put(p);t.objectStore('staging').delete(stage);t.oncomplete=()=>{db.close();ok()};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Installation interrompue.'))}})}
 function hex(b){return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
@@ -179,7 +193,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
  if(busy)fail('Une installation est déjà en cours.');
  busy=true;let stage=crypto.randomUUID(),report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],metadataAccepted:[],metadataRejected:[],animationsMissing:[],warnings:[]},changed=new Map(),old=new Map();
  try{
-  await recoverStages();
+  await recoverStages();await collectOrphanAssets();
   const entries=await zipEntries(file),estimate=await navigator.storage?.estimate?.(),sum=entries.reduce((s,e)=>s+e.size,0);
   if(estimate&&estimate.quota-estimate.usage<sum)fail('Espace de stockage insuffisant.');
   for(const p of await all('packs'))old.set(p.id,p);
@@ -228,7 +242,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   if(!changed.size){if(report.duplicates.length&&!report.incompatible.length&&!report.metadataRejected.length){await clearStage(stage);return report}fail('Aucune nouvelle ressource valide. '+report.incompatible.length+' fichier(s) incompatible(s), '+report.duplicates.length+' doublon(s).')}
   if(report.incompatible.length)report.warnings.push('Installation partielle : les anciennes ressources valides sont conservées.');
   report.associations={};for(const p of changed.values()){if(G.GraphicBridge)report.associations[p.id]=G.GraphicBridge.summary(p.id,p.items);p.report=report}
-  await commit([...changed.values()],stage);G.dispatchEvent?.(new Event('graphiclibrarychange'));return report;
+  await commit([...changed.values()],stage);await collectOrphanAssets().catch(()=>{});G.dispatchEvent?.(new Event('graphiclibrarychange'));return report;
  }catch(e){await clearStage(stage).catch(()=>{});report.error=e.message;e.report=report;throw e}finally{busy=false}
 }
 async function install(file,selected,onProgress=()=>{}){
@@ -529,7 +543,7 @@ async function render(root,back){
  const mappingInput=el('input');mappingInput.type='file';mappingInput.accept='.json,application/json';mappingInput.hidden=true;root.append(mappingInput);
  mappingInput.onchange=async()=>{const f=mappingInput.files[0];if(!f)return;try{if(f.size>512*1024)fail('Fichier de correspondances trop volumineux.');const data=JSON.parse(await f.text());if(!confirm('Fusionner ces associations avec les correspondances locales ? Les emplacements présents dans le fichier seront mis à jour.'))return;const report=await importMappings(data);await refresh();status.textContent=report.imported+' associations importées, '+report.pending.length+' sources manquantes.'}catch(e){status.textContent=e.message}finally{mappingInput.value=''}};
  let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
- root.append(button('Diagnostic des correspondances',()=>showAssociationReport(root,status)),button('Importer des associations manuelles',()=>mappingInput.click()),button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
+ root.append(button('Diagnostic des correspondances',()=>showAssociationReport(root,status)),button('Importer des associations manuelles',()=>mappingInput.click()),button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Libérer les ressources inutilisées',async()=>{try{const n=await cleanupAssets();status.textContent=n+' fichiers non référencés supprimés. Les packs actuels et restaurables sont conservés.'}catch(e){status.textContent=e.message}}),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
  async function refresh(){
   root.querySelector('.graphic-diagnostic')?.remove();cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
   for(const [id,title,filename] of PACKS){
@@ -555,5 +569,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
