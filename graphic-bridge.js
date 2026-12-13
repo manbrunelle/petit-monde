@@ -369,6 +369,162 @@ const aliases={
   "decor_salle_bain": [
     "maison_decor_salle_bain",
     "decor_salle_bain"
+  ],
+  "panier_linge": [
+    "maison_panier_linge",
+    "panier_linge"
+  ],
+  "linge_sale": [
+    "maison_linge_sale",
+    "linge_sale"
+  ],
+  "linge_propre": [
+    "maison_linge_propre",
+    "linge_propre"
+  ],
+  "lave_linge_ouvert": [
+    "maison_lave_linge_ouvert",
+    "lave_linge_ouvert"
+  ],
+  "lave_linge_ferme": [
+    "maison_lave_linge_ferme",
+    "lave_linge_ferme"
+  ],
+  "etendoir_vide": [
+    "maison_etendoir_vide",
+    "etendoir_vide"
+  ],
+  "etendoir_rempli": [
+    "maison_etendoir_rempli",
+    "etendoir_rempli"
+  ],
+  "pince_linge": [
+    "maison_pince_linge",
+    "pince_linge"
+  ],
+  "vetement_plie": [
+    "maison_vetement_plie",
+    "vetement_plie"
+  ],
+  "vetement_deplie": [
+    "maison_vetement_deplie",
+    "vetement_deplie"
+  ],
+  "aspirateur": [
+    "maison_aspirateur",
+    "aspirateur"
+  ],
+  "pelle_menage": [
+    "maison_pelle_menage",
+    "pelle_menage"
+  ],
+  "table_sale": [
+    "maison_table_sale",
+    "table_sale"
+  ],
+  "coffre_jouets_rempli": [
+    "maison_coffre_jouets_rempli",
+    "coffre_jouets_rempli"
+  ],
+  "bibliotheque": [
+    "maison_bibliotheque",
+    "bibliotheque"
+  ],
+  "armoire": [
+    "maison_armoire",
+    "armoire"
+  ],
+  "tiroir": [
+    "maison_tiroir",
+    "tiroir"
+  ],
+  "lit_defait": [
+    "maison_lit_defait",
+    "lit_defait"
+  ],
+  "lit_fait": [
+    "maison_lit_fait",
+    "lit_fait"
+  ],
+  "couverture": [
+    "maison_couverture",
+    "couverture"
+  ],
+  "oreiller": [
+    "maison_oreiller",
+    "oreiller"
+  ],
+  "rideaux_ouverts": [
+    "maison_rideaux_ouverts",
+    "rideaux_ouverts"
+  ],
+  "rideaux_fermes": [
+    "maison_rideaux_fermes",
+    "rideaux_fermes"
+  ],
+  "fenetre": [
+    "maison_fenetre",
+    "fenetre"
+  ],
+  "reveil": [
+    "maison_reveil",
+    "reveil"
+  ],
+  "lampe_allumee": [
+    "maison_lampe_allumee",
+    "lampe_allumee"
+  ],
+  "lampe_eteinte": [
+    "maison_lampe_eteinte",
+    "lampe_eteinte"
+  ],
+  "boite_cereales": [
+    "maison_boite_cereales",
+    "boite_cereales"
+  ],
+  "bol_plein": [
+    "maison_bol_plein",
+    "bol_plein"
+  ],
+  "cartable_plein": [
+    "maison_cartable_plein",
+    "cartable_plein"
+  ],
+  "cahier": [
+    "maison_cahier",
+    "cahier"
+  ],
+  "porte_manteau": [
+    "maison_porte_manteau",
+    "porte_manteau"
+  ],
+  "menu_menage": [
+    "maison_menu_menage",
+    "menu_menage"
+  ],
+  "menu_rangement": [
+    "maison_menu_rangement",
+    "menu_rangement"
+  ],
+  "menu_routines": [
+    "maison_menu_routines",
+    "menu_routines"
+  ],
+  "decor_buanderie": [
+    "maison_decor_buanderie",
+    "decor_buanderie"
+  ],
+  "decor_salon": [
+    "maison_decor_salon",
+    "decor_salon"
+  ],
+  "decor_chambre_enfant": [
+    "maison_decor_chambre_enfant",
+    "decor_chambre_enfant"
+  ],
+  "decor_entree": [
+    "maison_decor_entree",
+    "decor_entree"
   ]
 },
   "ferme": {
