@@ -28,3 +28,13 @@ test('dimensions avant décodage PNG, JPEG, WebP',()=>{
  for(const [b,t] of [[png,'image/png'],[jpeg,'image/jpeg'],[webp,'image/webp']])assert.deepEqual(L.imageDimensions(b,t),[512,512]);
  assert.throws(()=>L.checkDimensions(9000,9000),/excessives/);
 });
+
+test('métadonnées v1 : limites et listes de données uniquement',()=>{
+ const j={schemaVersion:1,pack:'ferme',animations:[{id:'marche',resourceId:'ferme_vache',columns:4,rows:2,frames:7,frameDurationMs:120,trigger:'touch',loop:true}]};
+ assert.equal(L.readPackMetadata('animations.json',j,'ferme').records[0].frames,7);
+ for(const patch of [{frames:9},{frameDurationMs:1},{resourceId:'../a'},{trigger:'javascript:alert(1)'},{columns:99},{loop:'yes'}])assert.throws(()=>L.readPackMetadata('animations.json',{...j,animations:[{...j.animations[0],...patch}]},'ferme'),/Animation invalide/);
+ assert.throws(()=>L.readPackMetadata('animations.json',j,'marin'),/incompatible/);
+ assert.throws(()=>L.readPackMetadata('animations.json',{...j,animations:[j.animations[0],j.animations[0]]},'ferme'),/double/);
+ const m={schemaVersion:1,pack:'ferme',associations:[{id:'a0',resourceId:'commun_vache',sourcePack:'commun'}]};
+ assert.equal(L.readPackMetadata('correspondance_activites.json',m,'ferme').records[0].sourcePack,'commun');
+});
