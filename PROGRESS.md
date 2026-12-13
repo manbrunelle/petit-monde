@@ -21,3 +21,5 @@ CI finale 49116591510 : 10/10 Node et 9/9 Chromium, migration depuis le vrai cod
 
 ## Lot SVG
 Sous-ensemble SVG statique ajouté, code et deux scénarios de tests committés; résultat CI à relever. Main non modifiée. Les SVG complexes/animés restent volontairement incompatibles; animation par moteur séparé à développer. Prochaine action : relever la CI puis mapping manuel local et mutualisation.
+
+SVG : run 49156461275 réussi (11 scénarios Chromium, job Node réussi). Associations manuelles locales ajoutées pour les emplacements du registre connu ferme/école/mer, source dans n’importe quel pack installé, aperçu et export JSON, repli sur correspondance automatique si source absente. Tests de persistance et rendu ajoutés; résultat CI non encore relevé. Pas de publication.
