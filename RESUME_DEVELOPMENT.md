@@ -14,3 +14,6 @@ CI 49116591510 réussie (10+9), migration publique simulée vérifiée. Dernier 
 
 ## Reprise après ajout SVG
 Dernier commit de tests : 087479cb5d033ed87e796ecdf485385c9267bb15. Run 49156461275 à vérifier, corriger si nécessaire. Sous-ensemble SVG statique strict; limites documentées dans PACK_FORMAT.md. Étape suivante : associations manuelles par slot existant, multi-univers, fallback automatique, persistance locale, tests d’interface et de rendu. Main préservée; bêta non publiée.
+
+## Reprise après associations manuelles
+SVG validé par CI 49156461275. Dernier commit de tests : 01ea0166394d0c4fdf1d937d3112c1cf300e3eb2. Relever son run CI et corriger si nécessaire. Correspondances manuelles limitées au registre initial, stockage localStorage séparé, export JSON, résolution inter-packs avec fallback; import de ces associations et rapports détaillés à compléter. Ensuite : lecture sûre de correspondance_activites.json et animations.json, moteur d’animations, inventaire et non-régression avant bêta. Tâche automatique mise en pause à la demande de l’utilisatrice; reprise manuelle uniquement.
