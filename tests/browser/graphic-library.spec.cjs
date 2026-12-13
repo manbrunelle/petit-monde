@@ -1026,3 +1026,23 @@ test('marin : respiration, correction douce, réponse unique et retour',async({p
  await page.locator('.marineBackNext').click();await expect(page.locator('#marineBreathQuizNext')).toBeVisible();
  const bad=await page.evaluate(()=>{let n=0;for(let i=0;i<3000;i++){const p=marinePlanNext('breath');if(p.answer!==(marineAirNext.includes(p.id)?0:1)||[6,7,23].includes(p.id))n++}return n});expect(bad).toBe(0);
 });
+
+test('marin : six habitats, cinq aliments, ressources locales et explications',async({page})=>{
+ await open(page);await install(page,zip([['marin_habitat_rochers.png',png()],['marin_aliment_crustaces.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineHabitatsNext').click();await expect(page.locator('[data-marine-env]')).toHaveCount(6);
+ await expect(page.locator('[data-graphic-resolved="marin_habitat_rochers"]')).toBeVisible();
+ await page.locator('[data-marine-env="0"]').click();await expect(page.locator('[data-marine-env-animal]')).toHaveCount(3);
+ await page.locator('.marineBackNext').click();await page.locator('.marineBackNext').click();await page.locator('#marineFoodNext').click();await expect(page.locator('[data-marine-env]')).toHaveCount(5);
+ await expect(page.locator('[data-graphic-resolved="marin_aliment_crustaces"]')).toBeVisible();
+ await page.locator('#marineEnvPlayNext').click();await expect(page.locator('[data-marine-env-choice]')).toHaveCount(3);
+ await page.evaluate(()=>marineEnvironmentGameNext('food',{fact:marineFoodFactsNext[3],choices:[marineFoodsNext[0],marineFoodsNext[1],marineFoodsNext[2]],answer:1}));
+ await page.locator('[data-marine-env-choice="0"]').click();await expect(page.locator('#marineEnvAnotherNext')).toBeHidden();
+ await page.locator('[data-marine-env-choice="1"]').click();await expect(page.locator('#marineEnvFeedbackNext')).toContainText('Bravo');await expect(page.locator('#marineEnvAnotherNext')).toBeVisible();
+ await expect(page.locator('[data-marine-env-choice]:disabled')).toHaveCount(3);
+ await page.locator('.marineBackNext').click();await expect(page.locator('#marineEnvPlayNext')).toBeVisible();
+});
+test('marin : plans habitats et aliments valides et registre graphique concordant',async({page})=>{
+ await open(page);const result=await page.evaluate(()=>{let bad=0;const covered={food:new Set(),habitat:new Set()};for(const mode of ['food','habitat'])for(let i=0;i<3000;i++){const p=marineEnvironmentPlanNext(mode);covered[mode].add(p.fact[0]);if(p.choices[p.answer]?.id!==p.fact[1]||new Set(p.choices.map(x=>x.id)).size!==3)bad++}return {bad,food:covered.food.size,habitat:covered.habitat.size,slots:GraphicBridge.aliases.marin}});
+ const declared=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots;
+ expect(result.bad).toBe(0);expect(result.food).toBe(9);expect(result.habitat).toBe(8);expect(result.slots).toEqual(declared);
+});
