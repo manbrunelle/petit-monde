@@ -373,9 +373,90 @@ function mappingPanel(card,pack,packs,status){
  button('Rétablir la correspondance automatique',async()=>{try{await setMapping(pack,slot.value,null,null);update();status.textContent='Correspondance automatique rétablie.'}catch(e){status.textContent=e.message}}));
  card.append(panel);update();
 }
+// Sprite animation engine: a single scheduler, bounded concurrency, local images only.
+const motionKey='giulia-reduce-motion-v1';
+const activeAnimations=new Set(),animationHandles=new Set();let animationRAF=0,animationObserver=null;
+const reducedMotion=()=>localStorage.getItem(motionKey)==='1'||G.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true;
+function setReducedMotion(value){
+ localStorage.setItem(motionKey,value?'1':'0');
+ if(reducedMotion())for(const h of [...activeAnimations])h.stop(true);
+}
+function spriteFrame(spec,index,width,height){
+ if(!Number.isInteger(index)||index<0||index>=spec.frames||!Number.isInteger(spec.columns)||spec.columns<1||!Number.isInteger(spec.rows)||spec.rows<1||width%spec.columns||height%spec.rows)fail('Planche ou image d’animation incompatible.');
+ const w=width/spec.columns,h=height/spec.rows;
+ return {x:index%spec.columns*w,y:Math.floor(index/spec.columns)*h,width:w,height:h};
+}
+function scheduleAnimations(){if(!animationRAF&&activeAnimations.size)animationRAF=requestAnimationFrame(tickAnimations)}
+function tickAnimations(now){
+ animationRAF=0;
+ for(const h of [...activeAnimations]){
+  if(!h.canvas.isConnected){h.dispose();continue}
+  if(reducedMotion()){h.stop(true);continue}
+  if(document.hidden||!h.visible){h.last=null;continue}
+  if(h.last===null){h.last=now;continue}
+  const elapsed=now-h.last,steps=Math.floor(elapsed/h.spec.frameDurationMs);
+  if(!steps)continue;h.last+=steps*h.spec.frameDurationMs;
+  const next=h.frame+steps;
+  if(!h.spec.loop&&next>=h.spec.frames){h.draw(h.spec.frames-1);h.stop(false);continue}
+  h.draw(next%h.spec.frames);
+ }
+ scheduleAnimations();
+}
+function watchAnimationRemoval(){
+ if(animationObserver)return;
+ animationObserver=new MutationObserver(()=>{
+  for(const h of [...animationHandles])if(!h.canvas.isConnected)h.dispose();
+  if(!animationHandles.size){animationObserver.disconnect();animationObserver=null}
+ });
+ animationObserver.observe(document.body,{childList:true,subtree:true});
+}
+async function mountAnimation(container,pack,id,options={}){
+ if(!container?.isConnected)fail('Écran d’animation indisponible.');
+ const meta=await packMetadata(pack),spec=meta?.['animations.json']?.find(a=>a.id===id);
+ if(!spec)fail('Animation non déclarée.');
+ const resource=await resolve(pack,[spec.resourceId]);
+ if(!resource?.blob.type.startsWith('image/'))fail('Planche d’animation manquante.');
+ const image=await createImageBitmap(resource.blob);
+ let dims;
+ try{dims=spriteFrame(spec,0,image.width,image.height);if(!container.isConnected)fail('Écran quitté.');if(animationHandles.size>=12)fail('Limite d’animations atteinte.')}catch(e){image.close();throw e}
+ const canvas=document.createElement('canvas'),ratio=Math.min(1,360/Math.max(dims.width,dims.height));canvas.width=Math.max(1,Math.round(dims.width*ratio));canvas.height=Math.max(1,Math.round(dims.height*ratio));
+ canvas.style.cssText='display:block;width:auto;height:auto;max-width:100%;max-height:160px;object-fit:contain;background:transparent;touch-action:manipulation';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',options.label||id.replace(/_/g,' '));
+ const ctx=canvas.getContext('2d');if(!ctx){image.close();fail('Rendu d’animation indisponible.')}
+ let disposed=false,observer=null;
+ const h={canvas,spec:{...spec,loop:options.loop??spec.loop},frame:0,last:null,visible:true,
+  draw(index){if(disposed)return;const f=spriteFrame(spec,index,image.width,image.height);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,f.x,f.y,f.width,f.height,0,0,canvas.width,canvas.height);h.frame=index;canvas.dataset.frame=String(index)},
+  play(){if(disposed||!canvas.isConnected)return false;h.draw(0);h.last=null;if(reducedMotion()||spec.frames===1){h.stop(false);return false}if(!activeAnimations.has(h)&&activeAnimations.size>=6)return false;activeAnimations.add(h);canvas.dataset.playing='true';scheduleAnimations();return true},
+  stop(reset=false){activeAnimations.delete(h);h.last=null;canvas.dataset.playing='false';if(reset)h.draw(0);if(!activeAnimations.size&&animationRAF){cancelAnimationFrame(animationRAF);animationRAF=0}},
+  trigger(event){if(event===spec.trigger||event==='manual')return h.play();return false},
+  dispose(){if(disposed)return;h.stop(false);disposed=true;observer?.disconnect();animationHandles.delete(h);image.close();canvas.remove()}
+ };
+ container.append(canvas);animationHandles.add(h);watchAnimationRemoval();h.draw(0);canvas.dataset.playing='false';
+ if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{h.visible=entries[0]?.isIntersecting??false;if(!h.visible)h.last=null});observer.observe(canvas)}
+ if(spec.trigger==='touch'&&!options.manualOnly)canvas.addEventListener('click',()=>h.trigger('touch'));
+ if(!options.manualOnly&&spec.trigger==='loop')h.play();
+ return h;
+}
+function stopAnimations(){for(const h of [...animationHandles])h.dispose()}
+function animationStats(){return {mounted:animationHandles.size,playing:activeAnimations.size}}
+if(typeof document!=='undefined'){
+ document.addEventListener('visibilitychange',()=>{for(const h of activeAnimations)h.last=null});
+ G.addEventListener('pagehide',stopAnimations);
+ G.matchMedia?.('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(reducedMotion())for(const h of [...activeAnimations])h.stop(true)});
+}
+function animationPanel(card,pack,records,status){
+ const existing=card.querySelector('.graphic-animations');if(existing){existing.remove();return}
+ const panel=el('div');panel.className='graphic-animations';const selector=el('select');selector.setAttribute('aria-label','Animation');selector.style.cssText='max-width:100%;font-size:16px;min-height:44px';
+ for(const a of records){const o=el('option',a.id.replace(/_/g,' '));o.value=a.id;selector.append(o)}
+ const preview=el('div');let handle=null,generation=0;
+ async function load(){const seq=++generation;handle?.dispose();handle=null;preview.replaceChildren();try{const next=await mountAnimation(preview,pack,selector.value,{manualOnly:true,label:'Aperçu de '+selector.value});if(seq!==generation||!panel.isConnected){next.dispose();return}handle=next;status.textContent='Animation prête à être lue.'}catch(e){if(seq===generation)status.textContent=e.message}}
+ selector.onchange=load;
+ panel.append(selector,preview,button('Lire l’animation',()=>{if(handle&&!handle.play()&&reducedMotion())status.textContent='Animations réduites : image fixe.'}),button('Arrêter l’animation',()=>handle?.stop(true)));
+ card.append(panel);load();
+}
 async function render(root,back){
  root.replaceChildren();root.classList.add('graphic-library');root.append(el('h2','Bibliothèque graphique'),el('p','Les archives sont enregistrées uniquement sur cet appareil. Les anciennes bibliothèques restent intactes.'));
  const status=el('p','Chargement…');status.setAttribute('role','status');root.append(status,button('Retour aux réglages',back));
+ const motion=el('label',' Réduire les animations');const toggle=el('input');toggle.type='checkbox';toggle.checked=localStorage.getItem(motionKey)==='1';toggle.onchange=()=>setReducedMotion(toggle.checked);motion.prepend(toggle);root.append(motion);
  const cards=el('div');root.append(cards);
  const input=el('input');input.type='file';input.accept='.zip,application/zip';input.hidden=true;root.append(input);
  let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
@@ -389,6 +470,7 @@ async function render(root,back){
    if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles • '+((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' correspondances déclarées'))}
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
    if(p){
+    if(p.metadata?.['animations.json']?.length)card.append(button('Aperçu des animations',()=>animationPanel(card,id,p.metadata['animations.json'],status)));
     card.append(button('Exporter le rapport',()=>download(p.report||{},id+'-rapport.json')),
      button('Vérifier les fichiers',async()=>{try{status.textContent='Vérification en cours…';const v=await verifyPack(id);status.textContent=v.verified.length+' vérifiés, '+v.missing.length+' absents, '+v.damaged.length+' endommagés.';root.append(button('Exporter la vérification',()=>download(v,id+'-verification.json')))}catch(e){status.textContent=e.message}}),
      button('Exporter le pack installé',async()=>{try{status.textContent='Préparation du ZIP…';downloadBlob(await exportPack(id),filename);status.textContent='Export demandé : '+filename}catch(e){status.textContent=e.message}}),
@@ -404,5 +486,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,packMetadata,readPackMetadata,mappings,setMapping,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
