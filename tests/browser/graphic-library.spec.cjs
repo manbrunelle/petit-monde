@@ -83,3 +83,18 @@ test('shell hors connexion et illustration locale après rechargement',async({pa
  expect(await size(page,'commun','commun_etoile')).toBe(png().length);
  await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();await expect(page.locator('.graphic-pack')).toHaveCount(11);
 });
+
+test('correspondance préfixée et rendu dans les anciens composants sans écraser les données',async({page})=>{
+ await open(page);await page.waitForFunction(()=>!!window.GraphicBridge);
+ await install(page,zip([['ferme_vache_adulte.png',png()],['marin_poulpe_adulte.png',png()],['ecole_forme_rond_rouge.png',png()]]));
+ await page.evaluate(()=>{m.innerHTML=farmPic41(0)+img33(0)+schoolImage53('forme_rond_rouge','<span>Forme provisoire</span>')});
+ await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]')).toHaveCount(1);
+ await expect(page.locator('[data-graphic-resolved="marin_poulpe_adulte"]')).toHaveCount(1);
+ await expect(page.locator('[data-graphic-resolved="ecole_forme_rond_rouge"]')).toHaveCount(1);
+ await page.waitForFunction(()=>[...m.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth===2));
+ const result=await page.evaluate(async()=>{const r=await GraphicLibrary.resolve('ferme',['ferme_absent','ferme_vache_adulte']);return r.id});
+ expect(result).toBe('ferme_vache_adulte');
+ await page.evaluate(()=>{const url=URL.createObjectURL(new Blob(['ancien']));farmArt41['a1.jpg']=url;m.innerHTML=farmPic41(1);return url});
+ await expect(page.locator('img[data-graphic-pack="ferme"]')).toHaveAttribute('src',/^blob:/);
+ await expect(page.locator('[data-graphic-resolved]')).toHaveCount(0);
+});
