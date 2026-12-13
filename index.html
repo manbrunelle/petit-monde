@@ -1074,7 +1074,78 @@ function schoolSolidQuizNext(){
  }
  root.querySelector('#schoolSolidListenNext').onclick=()=>say(prompt.textContent);root.querySelector('#schoolReturnNext').onclick=schoolSolidMenuNext;draw();say(prompt.textContent);
 }
+
+const schoolLearnBeforeNumbers=learn;
+learn=function(){
+ schoolLearnBeforeNumbers();const grid=document.querySelector('#schoolRoot42 .schoolMenu');if(!grid)return;
+ const b=document.createElement('button');b.id='schoolNumbersNext';b.innerHTML='<span class="schoolNumberNext">0–20</span><small>Joue avec les nombres</small>';b.onclick=schoolNumberMenuNext;grid.append(b);
+};
+const schoolNumberRangesNext=[[0,5],[0,10],[0,20]];
+function schoolNumberArtNext(n){return schoolImage53('chiffre_'+n,'<span class="schoolNumberNext">'+n+'</span>')}
+function schoolCountTokenNext(){return schoolImage53('ballon','<span class="schoolCountTokenNext" aria-hidden="true"></span>')}
+function schoolNumberMenuNext(){
+ const root=schoolScreen42('<h2>Joue avec les nombres</h2><p>Découvre les nombres de zéro à vingt.</p><div class="schoolGrid"><button id="numberBookNext">Imagier des nombres</button><button id="numberCountNext">Compte les objets</button><button id="numberBasketNext">Remplis le panier</button><button id="numberOrderNext">Range les nombres</button></div><button id="schoolReturnNext">Menu de l’école</button>');
+ if(!root)return;
+ root.querySelector('#numberBookNext').onclick=()=>schoolNumberBookNext(0);
+ for(const [id,kind] of [['numberCountNext','count'],['numberBasketNext','basket'],['numberOrderNext','order']])root.querySelector('#'+id).onclick=()=>schoolNumberLevelsNext(kind);
+ root.querySelector('#schoolReturnNext').onclick=learn;
+}
+function schoolNumberLevelsNext(kind){
+ const root=schoolScreen42('<h2>Choisis les nombres</h2><div class="schoolGrid">'+schoolNumberRangesNext.map(([lo,hi],i)=>'<button data-number-level="'+i+'">'+lo+' à '+hi+'</button>').join('')+'</div><button id="schoolReturnNext">Menu des nombres</button>');if(!root)return;
+ root.querySelectorAll('[data-number-level]').forEach(b=>b.onclick=()=>({count:schoolCountObjectsNext,basket:schoolBasketNext,order:schoolNumberOrderNext})[kind](+b.dataset.numberLevel));
+ root.querySelector('#schoolReturnNext').onclick=schoolNumberMenuNext;
+}
+function schoolNumberBookNext(n){
+ n=Math.max(0,Math.min(20,Number(n)||0));
+ const root=schoolScreen42('<h2>Les nombres de 0 à 20</h2><div id="numberBookArtNext">'+schoolNumberArtNext(n)+'</div><div class="schoolTenFramesNext">'+schoolTenFramesNext(n)+'</div><p id="numberBookLabelNext">'+(n===0?'Zéro, il n’y a aucun objet.':n+' objet'+(n>1?'s':''))+'</p><div class="schoolGrid"><button id="numberPrevNext" '+(n===0?'disabled':'')+'>Précédent</button><button id="numberSpeakNext">Écouter</button><button id="numberNextNext" '+(n===20?'disabled':'')+'>Suivant</button></div><button id="schoolReturnNext">Menu des nombres</button>');if(!root)return;
+ root.dataset.number=String(n);
+ root.querySelector('#numberPrevNext').onclick=()=>schoolNumberBookNext(n-1);root.querySelector('#numberNextNext').onclick=()=>schoolNumberBookNext(n+1);root.querySelector('#numberSpeakNext').onclick=()=>say(root.querySelector('#numberBookLabelNext').textContent);root.querySelector('#schoolReturnNext').onclick=schoolNumberMenuNext;say(root.querySelector('#numberBookLabelNext').textContent);
+}
+function schoolTenFramesNext(n,interactive=false){
+ const frames=Math.max(1,Math.ceil(n/10));
+ return Array.from({length:frames},(_,frame)=>'<div class="schoolTenFrameNext">'+Array.from({length:10},(_,i)=>{const index=frame*10+i;if(index>=n)return '<span class="schoolEmptyCellNext" aria-hidden="true"></span>';return interactive?'<button data-count-token="'+index+'" aria-label="Objet '+(index+1)+'">'+schoolCountTokenNext()+'</button>':'<span data-number-token="'+index+'">'+schoolCountTokenNext()+'</span>'}).join('')+'</div>').join('');
+}
+function schoolNumberPlanNext(level,r=Math.random){
+ const hi=schoolNumberRangesNext[level]?.[1]??5,n=Math.floor(r()*(hi+1));
+ const other=schoolShuffle42(Array.from({length:hi+1},(_,i)=>i).filter(i=>i!==n),r).slice(0,2);
+ return {n,hi,options:schoolShuffle42([n,...other],r)};
+}
+function schoolCountObjectsNext(level=0,forced=null){
+ const p=schoolNumberPlanNext(level);if(Number.isInteger(forced)&&forced>=0&&forced<=p.hi){p.n=forced;p.options=schoolShuffle42([forced,...schoolShuffle42(Array.from({length:p.hi+1},(_,i)=>i).filter(i=>i!==forced)).slice(0,2)])}
+ const found=new Set();let done=false;
+ const root=schoolScreen42('<h2>Compte les objets</h2><p>Touche chaque objet une fois, puis choisis le nombre.</p><div class="schoolTenFramesNext">'+schoolTenFramesNext(p.n,true)+'</div><p id="numberCountProgressNext" aria-live="polite">0 objet compté</p><div class="schoolGrid">'+p.options.map(n=>'<button data-number-answer="'+n+'" aria-label="'+n+'">'+schoolNumberArtNext(n)+'</button>').join('')+'</div><p id="numberFeedbackNext" role="status"></p><button id="numberListenNext">Écouter</button><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ root.dataset.target=String(p.n);
+ const feedback=root.querySelector('#numberFeedbackNext'),buttons=[...root.querySelectorAll('[data-count-token]')];
+ buttons.forEach(b=>b.onclick=()=>{if(done||found.has(b.dataset.countToken))return;found.add(b.dataset.countToken);b.disabled=true;const label=found.size+' objet'+(found.size>1?'s':'')+' compté'+(found.size>1?'s':'');root.querySelector('#numberCountProgressNext').textContent=label;say(String(found.size))});
+ root.querySelectorAll('[data-number-answer]').forEach(b=>b.onclick=()=>{if(done)return;if(+b.dataset.numberAnswer!==p.n){feedback.textContent='Compte encore les objets, puis essaie un autre nombre.';say(feedback.textContent);return}done=true;root.querySelectorAll('[data-number-answer],[data-count-token]').forEach(x=>x.disabled=true);feedback.textContent=p.n===0?'Bravo ! Il n’y a aucun objet : zéro.':'Bravo ! Il y a '+p.n+' objets.';say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolCountObjectsNext(level))});
+ root.querySelector('#numberListenNext').onclick=()=>say('Combien y a-t-il d’objets ?');root.querySelector('#schoolReturnNext').onclick=()=>schoolNumberLevelsNext('count');say('Compte les objets.');
+}
+function schoolNumberReplayNext(feedback,next){const b=document.createElement('button');b.id='numberAgainNext';b.textContent='Rejouer';b.onclick=next;feedback.after(b)}
+function schoolBasketNext(level=0,forced=null){
+ const p=schoolNumberPlanNext(level),target=Number.isInteger(forced)&&forced>=0&&forced<=p.hi?forced:p.n;let count=0,done=false;
+ const root=schoolScreen42('<h2>Remplis le panier</h2><p>Mets exactement '+target+' objet'+(target>1?'s':'')+' dans le panier.</p><div>'+schoolNumberArtNext(target)+'</div><div class="schoolTenFramesNext" id="numberBasketArtNext"></div><p id="numberBasketCountNext" aria-live="polite"></p><div class="schoolGrid"><button id="numberAddNext">Ajouter un objet</button><button id="numberRemoveNext">Enlever un objet</button><button id="numberValidateNext">Vérifier</button></div><p id="numberFeedbackNext" role="status"></p><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ root.dataset.target=String(target);const add=root.querySelector('#numberAddNext'),remove=root.querySelector('#numberRemoveNext'),validate=root.querySelector('#numberValidateNext'),feedback=root.querySelector('#numberFeedbackNext');
+ function draw(){root.querySelector('#numberBasketArtNext').innerHTML=schoolTenFramesNext(count);root.querySelector('#numberBasketCountNext').textContent=count+' / '+target;add.disabled=done||count===p.hi;remove.disabled=done||count===0;validate.disabled=done}
+ add.onclick=()=>{if(done||count>=p.hi)return;count++;draw();say(String(count))};remove.onclick=()=>{if(done||count<=0)return;count--;draw();say(String(count))};
+ validate.onclick=()=>{if(done)return;if(count!==target){feedback.textContent=count<target?'Il manque des objets.':'Il y a trop d’objets.';say(feedback.textContent);return}done=true;draw();feedback.textContent='Bravo ! Le panier contient exactement '+target+' objet'+(target>1?'s':'')+'.';say(feedback.textContent);schoolNumberReplayNext(feedback,()=>schoolBasketNext(level))};
+ root.querySelector('#schoolReturnNext').onclick=()=>schoolNumberLevelsNext('basket');draw();say('Mets '+target+' objets dans le panier.');
+}
+function schoolOrderPlanNext(level,r=Math.random){
+ const hi=schoolNumberRangesNext[level]?.[1]??5,length=level===0?3:level===1?4:5,start=Math.floor(r()*(hi-length+2)),sequence=Array.from({length},(_,i)=>start+i);
+ return {sequence,options:schoolShuffle42(sequence,r)};
+}
+function schoolNumberOrderNext(level=0){
+ const p=schoolOrderPlanNext(level);let stage=0;
+ const root=schoolScreen42('<h2>Range les nombres</h2><p>Choisis les nombres du plus petit au plus grand.</p><div class="schoolModelLineNext" id="numberOrderLineNext">'+p.sequence.map(()=>'<span class="schoolModelEmptyNext">?</span>').join('')+'</div><div class="schoolGrid">'+p.options.map(n=>'<button data-order-number="'+n+'" aria-label="'+n+'">'+schoolNumberArtNext(n)+'</button>').join('')+'</div><p id="numberFeedbackNext" role="status"></p><button id="schoolReturnNext">Choisir un niveau</button>');if(!root)return;
+ const line=root.querySelector('#numberOrderLineNext'),feedback=root.querySelector('#numberFeedbackNext');line.dataset.stage='0';
+ root.querySelectorAll('[data-order-number]').forEach(b=>b.onclick=()=>{if(stage===p.sequence.length||b.disabled)return;const n=+b.dataset.orderNumber;if(n!==p.sequence[stage]){feedback.textContent='Cherche le plus petit nombre qui reste.';say(feedback.textContent);return}line.children[stage].outerHTML=schoolNumberArtNext(n);b.disabled=true;stage++;line.dataset.stage=String(stage);feedback.textContent=stage===p.sequence.length?'Bravo ! Les nombres sont dans l’ordre.':'Bien joué !';say(feedback.textContent);if(stage===p.sequence.length)schoolNumberReplayNext(feedback,()=>schoolNumberOrderNext(level))});
+ root.querySelector('#schoolReturnNext').onclick=()=>schoolNumberLevelsNext('order');
+}
 </script><style>
+.schoolNumberNext{display:inline-grid;place-items:center;min-width:55px;min-height:55px;font-weight:800;font-size:clamp(32px,7vw,72px);color:#244e74}
+.schoolTenFramesNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px auto}.schoolTenFrameNext{display:grid;grid-template-columns:repeat(5,minmax(32px,1fr));gap:4px;padding:6px;border:2px solid #7998af;border-radius:12px;background:#fff9e9}
+.schoolTenFrameNext>span,.school42 .schoolTenFrameNext>button{display:grid;place-items:center;width:clamp(34px,7vw,58px);height:clamp(34px,7vw,58px);min-width:0;min-height:0;padding:2px;border:1px solid #bacbd4!important;border-radius:8px;box-shadow:none;background:#fff!important}
+.schoolTenFrameNext .schoolToy{width:100%;height:100%}.schoolCountTokenNext{display:inline-block;width:75%;aspect-ratio:1;border-radius:50%;background:#df6a52;border:2px solid #a74832}.school42 .schoolTenFrameNext button:disabled{background:#d6efca!important;outline:2px solid #398b56}.schoolEmptyCellNext{opacity:.55}
 #schoolTraceBoardNext{display:block;width:min(78vw,52vh,340px);height:auto;margin:8px auto;background:#fff9eb;border:2px solid #bed3de;border-radius:20px;touch-action:none;user-select:none}
 .schoolSolidObjectNext{display:block;font-size:clamp(64px,18vw,120px)}
 #schoolSolidObjectNext{display:flex;flex-direction:column;align-items:center;gap:6px}
