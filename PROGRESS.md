@@ -101,3 +101,6 @@ CI 49165162839 : 73/73 (13 Node + 60 Chromium), logique validée. Alphabet 26 le
 
 ## École — langage, lot 3
 CI 49166248782 : 78/78 (13 Node + 65 Chromium), alphabet, tracés, syllabes et rimes validés. Six imagiers thématiques (36 mots), reconnaissance par écoute, six émotions/ressentis avec exemples et conseils, six phrases à reconstruire en deux ou trois groupes de mots. Les activités sur les émotions précisent que les réactions peuvent varier. 57 slots graphiques supplémentaires. Trois tests navigateur ajoutés; CI suivante à relever. Temps et espace restent à développer.
+
+## École — temps et espace, lot 1
+CI 49166560947 : 81/81 (13 Node + 68 Chromium), imagiers, émotions et phrases validés. Calendrier avec date locale et repères hier/aujourd’hui/demain, imagiers et ordre des sept jours et douze mois, cycle des quatre saisons, six observations météo à choix réversibles (aucune prévision externe), deux routines de quatre étapes. 18 slots graphiques supplémentaires. Trois tests navigateur ajoutés, résultats à relever. Repères spatiaux et parcours restent à développer.
