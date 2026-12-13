@@ -608,7 +608,7 @@ function candidates(pack,id){
 }
 function knownGroups(pack){
  if(pack==='ecole'){
-  const colors=['rouge','bleu','jaune','vert','orange','violet','rose','marron','noir','blanc'],shapes=['rond','carre','triangle','rectangle','etoile','ovale','losange','coeur'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon',...["solide_cube","objet_solide_cube","solide_sphere","objet_solide_sphere","solide_cylindre","objet_solide_cylindre","solide_cone","objet_solide_cone","solide_pave","objet_solide_pave","solide_pyramide"],...Array.from({length:21},(_,i)=>"chiffre_"+i)];
+  const colors=['rouge','bleu','jaune','vert','orange','violet','rose','marron','noir','blanc'],shapes=['rond','carre','triangle','rectangle','etoile','ovale','losange','coeur'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon',...["solide_cube","objet_solide_cube","solide_sphere","objet_solide_sphere","solide_cylindre","objet_solide_cylindre","solide_cone","objet_solide_cone","solide_pave","objet_solide_pave","solide_pyramide"],...Array.from({length:21},(_,i)=>"chiffre_"+i),"balance_masse"];
   return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
  }
  return aliases[pack]||{};
