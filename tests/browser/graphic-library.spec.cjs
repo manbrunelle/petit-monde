@@ -489,3 +489,26 @@ test('comptage ferme : dix animaux, erreurs sans pénalité, retour de zone et �
  await expect(root).toHaveAttribute('data-found','10');await expect(root.locator('#countStarsNext .filledNext')).toHaveCount(10);await expect(root.locator('#countAgainNext')).toBeVisible();
  await root.locator('#countBackNext').click();await expect(page.locator('[data-level44="10"]')).toBeVisible();
 });
+
+test('ferme simulations : accès au menu et collecte de cinq œufs sans double comptage',async({page})=>{
+ await open(page);await install(page,zip([['ferme_oeuf.png',png(10)],['ferme_nid.png',png(20)],['ferme_panier_oeufs.png',png(30)]]),'ferme');
+ await page.evaluate(()=>ferme3());await page.getByRole('button',{name:/Les activités de la ferme/}).click();await expect(page.locator('[data-farm-sim]')).toHaveCount(4);await page.locator('[data-farm-sim="eggs"]').click();
+ const root=page.locator('#farmEggsNext');await expect(root.locator('[data-egg-nest]')).toHaveCount(8);await expect(root.locator('[data-graphic-resolved="ferme_panier_oeufs"]')).toBeVisible();
+ for(let i=0;i<8;i++){const nest=root.locator('[data-egg-nest="'+i+'"]');if(await nest.isEnabled()){await nest.click();await expect(nest).toBeDisabled()}}
+ await expect(root.locator('#eggCountNext')).toHaveText('5 / 5');await expect(root.locator('#eggFoundNext img')).toHaveCount(5);await expect(root.locator('#simAgainNext')).toBeVisible();await root.locator('#simBackNext').click();await expect(page.locator('[data-farm-sim]')).toHaveCount(4);
+});
+test('ferme simulations : traite, soins cheval et pain, écoute et ordre des gestes',async({page})=>{
+ await open(page);await install(page,zip([['ferme_brosse.png',png(10)],['ferme_pain.png',png(20)]]),'ferme');
+ for(const [id,n] of [['milk',4],['horse',4],['bread',5]]){
+  await page.evaluate(()=>farmSimMenuNext());await page.locator('[data-farm-sim="'+id+'"]').click();
+  const root=page.locator('#farmRoutineNext');await expect(root).toHaveAttribute('data-stage','0');
+  await root.locator('[data-sim-hear="0"]').click();await expect(root).toHaveAttribute('data-stage','0');
+  await root.locator('[data-sim-step]:not([data-sim-step="0"])').first().click();await expect(root).toHaveAttribute('data-stage','0');
+  for(let i=0;i<n;i++){await root.locator('[data-sim-step="'+i+'"]').click();await expect(root).toHaveAttribute('data-stage',String(i+1))}
+  await expect(root.locator('#simAgainNext')).toBeVisible();await expect(root.locator('[data-sim-step]')).toHaveCount(0);await root.locator('#simAgainNext').click();await expect(page.locator('[data-farm-sim]')).toHaveCount(4);
+ }
+});
+test('ferme simulations : accessible avec l’ancien menu de la ferme',async({page})=>{
+ await open(page);await page.evaluate(()=>{farmArt41['menu.jpg']='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';ferme3()});
+ await expect(page.locator('#farmMenu41 .farmNewActivityNext')).toBeVisible();await page.locator('.farmNewActivityNext').click();await expect(page.locator('[data-farm-sim]')).toHaveCount(4);
+});
