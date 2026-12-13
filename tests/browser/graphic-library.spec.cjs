@@ -258,3 +258,33 @@ test('métadonnées invalides et animation manquante : rapport sans perte',async
  expect(report.animationsMissing).toEqual([{pack:'ferme',id:'marche',resourceId:'ferme_absent'}]);
  expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png().length);
 });
+
+test('moteur spritesheets : lecture unique, déclencheur et arrêt à la navigation',async({page})=>{
+ await open(page);await page.emulateMedia({reducedMotion:'no-preference'});
+ const metadata={schemaVersion:1,pack:'ferme',animations:[{id:'marche',resourceId:'ferme_planche',columns:2,rows:1,frames:2,frameDurationMs:80,trigger:'touch',loop:false}]};
+ await install(page,zip([['ferme_planche.png',png(10)],['animations.json',Buffer.from(JSON.stringify(metadata))]]),'ferme');
+ await page.evaluate(async()=>{show('<div id="animation-fixture"></div>');window.testAnimation=await GraphicLibrary.mountAnimation(document.querySelector('#animation-fixture'),'ferme','marche')});
+ const canvas=page.locator('#animation-fixture canvas');
+ await expect(canvas).toHaveAttribute('data-frame','0');
+ await canvas.click();await expect(canvas).toHaveAttribute('data-frame','1');await expect(canvas).toHaveAttribute('data-playing','false');
+ await page.evaluate(()=>{window.testAnimation.play();home()});
+ await expect.poll(()=>page.evaluate(()=>GraphicLibrary.animationStats())).toEqual({mounted:0,playing:0});
+});
+test('aperçu parent, préférence de réduction et arrêt de boucle',async({page})=>{
+ await open(page);await page.emulateMedia({reducedMotion:'no-preference'});
+ const metadata={schemaVersion:1,pack:'ferme',animations:[{id:'marche',resourceId:'ferme_planche',columns:2,rows:1,frames:2,frameDurationMs:100,trigger:'loop',loop:true}]};
+ await install(page,zip([['ferme_planche.png',png()],['animations.json',Buffer.from(JSON.stringify(metadata))]]),'ferme');
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();
+ const card=page.locator('.graphic-pack').filter({has:page.getByRole('heading',{name:'La ferme',exact:true})});
+ await card.getByRole('button',{name:'Aperçu des animations'}).click();
+ const canvas=card.locator('canvas');await expect(canvas).toHaveAttribute('data-playing','false');
+ await card.getByRole('button',{name:'Lire l’animation'}).click();await expect(canvas).toHaveAttribute('data-playing','true');
+ await page.getByLabel('Réduire les animations').check();await expect(canvas).toHaveAttribute('data-playing','false');await expect(canvas).toHaveAttribute('data-frame','0');
+ await card.getByRole('button',{name:'Lire l’animation'}).click();await expect(canvas).toHaveAttribute('data-playing','false');
+ await page.getByLabel('Réduire les animations').uncheck();
+ await card.getByRole('button',{name:'Lire l’animation'}).click();await expect(canvas).toHaveAttribute('data-playing','true');
+ await card.getByRole('button',{name:'Arrêter l’animation'}).click();await expect(canvas).toHaveAttribute('data-playing','false');
+ await page.getByRole('button',{name:'Retour aux réglages'}).click();
+ await expect.poll(()=>page.evaluate(()=>GraphicLibrary.animationStats())).toEqual({mounted:0,playing:0});
+});
