@@ -144,11 +144,11 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     changed.set(a.pack,p);report.installed.push({pack:a.pack,id:a.id,path:e.path});(a.unmapped?report.unmapped:report.recognized).push(e.path);
    }catch(e2){if(e2.name==='QuotaExceededError'||e2.name==='AbortError')throw e2;report.incompatible.push({path:e.path,reason:e2.message})}
   }
-  if(!changed.size)fail('Aucune nouvelle ressource valide. '+report.incompatible.length+' fichier(s) incompatible(s), '+report.duplicates.length+' doublon(s).');
+  if(!changed.size){if(report.duplicates.length&&!report.incompatible.length){await clearStage(stage);return report}fail('Aucune nouvelle ressource valide. '+report.incompatible.length+' fichier(s) incompatible(s), '+report.duplicates.length+' doublon(s).')}
   if(report.incompatible.length)report.warnings.push('Installation partielle : les anciennes ressources valides sont conservées.');
-  for(const p of changed.values())p.report=report;
+  report.associations={};for(const p of changed.values()){if(G.GraphicBridge)report.associations[p.id]=G.GraphicBridge.summary(p.id,p.items);p.report=report}
   await commit([...changed.values()],stage);G.dispatchEvent?.(new Event('graphiclibrarychange'));return report;
- }catch(e){await clearStage(stage).catch(()=>{});throw e}finally{busy=false}
+ }catch(e){await clearStage(stage).catch(()=>{});report.error=e.message;e.report=report;throw e}finally{busy=false}
 }
 async function install(file,selected,onProgress=()=>{}){
  if(!navigator.locks?.request)fail('Verrouillage local indisponible : installation non autorisée sur ce navigateur.');
@@ -239,6 +239,7 @@ async function render(root,back){
   for(const [id,title,filename] of PACKS){
    const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Installé partiellement — correspondances des activités à vérifier':'Non installé'));
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' reconnues par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
+   if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?s.matchedResources.length+' associées au registre initial • '+s.missingKnownSlots.length+' références connues manquantes (inventaire partiel)':'Associations : inventaire à compléter'))}
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
    if(p){
     card.append(button('Exporter le rapport',()=>download(p.report||{},id+'-rapport.json')),
@@ -252,7 +253,7 @@ async function render(root,back){
   }
   status.textContent='11 emplacements • '+packs.length+' packs présents. Les activités ne sont pas encore reliées à cette nouvelle bibliothèque.';
  }
- input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message}};
+ input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
 G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
