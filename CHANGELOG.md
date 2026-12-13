@@ -72,3 +72,5 @@
 - École non publiée : six imagiers, six émotions/ressentis et construction de six phrases. Validation lot précédent : 78/78.
 
 - École non publiée : calendrier local, jours, mois, saisons, météo observée et routines. Validation langage : 81/81.
+
+- École non publiée : huit repères spatiaux et parcours à flèches, longueur exacte garantie; 9000 parcours contrôlés. CI à relever.
