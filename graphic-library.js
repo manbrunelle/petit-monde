@@ -302,7 +302,7 @@ function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;re
 function mappingPanel(card,pack,packs,status){
  const existing=card.querySelector('.graphic-mapping');if(existing){existing.remove();return}
  const groups=G.GraphicBridge?.knownGroups(pack)||{},panel=el('div');panel.className='graphic-mapping';
- const makeSelect=(title)=>{const label=el('label',title+' '),s=el('select');s.style.cssText='max-width:100%;font-size:16px;margin:6px;min-height:44px';label.append(s);panel.append(label);return s};
+ const makeSelect=(title)=>{const label=el('label',title+' '),s=el('select');s.setAttribute('aria-label',title);s.style.cssText='max-width:100%;font-size:16px;margin:6px;min-height:44px';label.append(s);panel.append(label);return s};
  const opt=(s,value,label)=>{const o=el('option',label);o.value=value;s.append(o)};
  const slot=makeSelect('Emplacement dans le jeu');
  for(const [key,values] of Object.entries(groups))opt(slot,key,values[0].replace(new RegExp('^'+pack+'_'),'').replace(/_/g,' ')+' ('+key+')');
