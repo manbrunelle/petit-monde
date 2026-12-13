@@ -2655,6 +2655,14 @@
         "menu_peche_papa": [
           "marin_menu_peche_papa",
           "menu_peche_papa"
+        ],
+        "carnet_exploration": [
+          "marin_carnet_exploration",
+          "carnet_exploration"
+        ],
+        "appareil_photo_etanche": [
+          "marin_appareil_photo_etanche",
+          "appareil_photo_etanche"
         ]
       }
     },
