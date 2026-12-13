@@ -376,5 +376,6 @@ test('galerie ferme : les 31 animaux restent accessibles sur quatre pages',async
  const seen=[];
  for(let i=0;i<4;i++){const ids=await page.locator('[data-discover45]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.discover45)));seen.push(...ids);await page.locator('#next45').click()}
  expect(seen).toEqual(Array.from({length:31},(_,i)=>i));
+ expect(await page.evaluate(()=>({names:names41.length,unique:new Set(names41).size,facts:facts41.length,complete:facts41.every(f=>f.length===5)}))).toEqual({names:31,unique:31,facts:31,complete:true});
  await page.locator('#prev45').click();await expect(page.locator('[data-discover45="30"]')).toBeVisible();
 });
