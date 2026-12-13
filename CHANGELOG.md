@@ -48,3 +48,5 @@
 - Validation des huit activités (51/51). Raccordement des décors et premiers déclencheurs d'animation de la ferme. Tests en cours.
 
 - Audit initial de la ferme : images de secours des animaux, corrections pédagogiques, navigation et gestes, diagnostic des packs clarifié. CI à relever.
+
+- Candidat 4.3.0-beta.2 : ferme enrichie, cache versionné distinct, test de migration depuis bêta 1 avec 32 + 148 ressources locales WebP fictives. Publication suspendue jusqu'à validation des tests.
