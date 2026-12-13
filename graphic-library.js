@@ -58,6 +58,10 @@ async function zipEntries(file){
 function identify(path,selected,meta){
  const key=stem(path),prefix=key.split('_')[0],parts=path.toLowerCase().split('/');
  if(meta&&ids.has(meta.pack)&&validId(meta.id))return {pack:meta.pack,id:meta.id};
+ if(selected==='ferme'&&/\.(mp3|wav|m4a|ogg)$/i.test(path)){
+  const normalized=key.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,'_');
+  if(/^(?:(?:ferme_)?(?:cri|son|audio|bruit)_)?(?:vache|mouton|chevre|cheval|cochon|poule|coq|canard|oie|dinde|chat|chien|poussin|ane)$/.test(normalized))return {pack:selected,id:normalized};
+ }
  if(ids.has(prefix))return {pack:prefix,id:key};
  if(selected==='ferme'&&/^(sprite\d+|a\d+|food\d+|produce\d+|basket\d+|d\d+|menu|vache|taureau|mouton|chevre|cheval|cochon|poule|coq|canard|oie|dinde|chat|chien|poussin|ane)$/.test(key))return {pack:selected,id:key};
  if(selected==='ecole'&&/^(forme_|decor_|ballon|chiffre_)/.test(key))return {pack:selected,id:key};
