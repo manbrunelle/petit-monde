@@ -370,3 +370,11 @@ test('cache bêta : shell et modules versionnés disponibles hors connexion',asy
  await page.evaluate(()=>{home()});await page.getByRole('button',{name:'La ferme',exact:true}).click();await page.getByRole('button',{name:/Les animaux$/}).click();
  await expect(page.locator('[data-graphic-resolved="ferme_vache_adulte"]').first()).toBeVisible();
 });
+
+test('galerie ferme : les 31 animaux restent accessibles sur quatre pages',async({page})=>{
+ await open(page);await page.evaluate(()=>gallery41());
+ const seen=[];
+ for(let i=0;i<4;i++){const ids=await page.locator('[data-discover45]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.discover45)));seen.push(...ids);await page.locator('#next45').click()}
+ expect(seen).toEqual(Array.from({length:31},(_,i)=>i));
+ await page.locator('#prev45').click();await expect(page.locator('[data-discover45="30"]')).toBeVisible();
+});
