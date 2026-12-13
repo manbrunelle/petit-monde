@@ -13,3 +13,5 @@
 ### Lot SVG statique (intégration non publiée)
 - Import et export de formes SVG statiques sous contraintes de sécurité; rejet des scripts, styles, références externes et animations intégrées.
 - Deux scénarios Chromium ajoutés, résultats à relever.
+
+- Associations manuelles entre packs, aperçu, filtre de fichiers, remise à zéro, export JSON et fallback ajoutés; tests d’intégration en attente de résultat.
