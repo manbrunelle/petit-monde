@@ -103,3 +103,6 @@ SHA tests 57adcffe239b4a62d7cbe8e81b8c1ebe45ba99b0, relever CI push (13 Node + 6
 
 ## École — reprise après langage lot 3
 Dernier SHA tests d0ce5e3345b19fbd5384c4b15eba48389366f823, relever CI push (13 Node + 68 Chromium). Lot précédent validé CI 49166248782, 78/78. Six imagiers, 36 mots, six ressentis, six phrases codés. Prochaine priorité : temps et espace (jours de la semaine, mois, saisons, météo, routines, repères spatiaux, parcours); puis audit pédagogique, graphique et technique, préparation d'une bêta distincte avec migration depuis bêta 2. École reste sur refonte-ecole-lot1 non publiée, main bêta 2 inchangée. Voix définitives et phonèmes isolés restent à contrôler. Automatisation en pause.
+
+## École — reprise après temps lot 1
+SHA tests 910c2a9d74d7ad0650ddd562cf52527f100a9cab, relever CI push (13 Node + 71 Chromium). Lot précédent validé CI 49166560947, 81/81. Calendrier, jours, mois, saisons, météo observée et routines codés. Prochaine priorité : repères spatiaux (devant/derrière, dessus/dessous, dedans/dehors, gauche/droite) et parcours avec commandes simples; puis audits pédagogique, graphique et technique, préparation de bêta distincte avec migration bêta 2. École reste sur refonte-ecole-lot1 non publiée. Main bêta 2 inchangée. Automatisation en pause.
