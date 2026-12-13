@@ -936,7 +936,68 @@ function schoolSortNext(kind){
  buttons.forEach(b=>b.onclick=()=>select(b));bins.forEach((b,i)=>b.onclick=()=>drop(i));
  root.querySelector('#schoolSortListenNext').onclick=()=>say(prompt);root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;say(prompt);
 }
+
+const schoolWorkshopBefore2=schoolWorkshopMenuNext;
+schoolWorkshopMenuNext=function(){
+ schoolWorkshopBefore2();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;
+ for(const [id,label,art,fn] of [
+ ['schoolMixNext','Mélanger les peintures',schoolToy42('circle','#ef4444')+schoolToy42('circle','#287de0'),schoolMixNext],
+ ['schoolShadeNext','Du clair au foncé',schoolToy42('circle','#ec4899'),schoolShadeNext],
+ ['schoolFitNext','Encastrement des formes',schoolToy42('heart','#ef4444'),schoolFitNext],
+ ['schoolModelNext','Reproduire un modèle',schoolToy42('square','#287de0'),schoolModelNext]
+ ]){const b=document.createElement('button');b.id=id;b.innerHTML=art+'<small>'+label+'</small>';b.onclick=fn;grid.append(b)}
+};
+const schoolPaintsNext={rouge:'#e94242',jaune:'#ffdf44',bleu:'#3978ce',blanc:'#ffffff',noir:'#242424'};
+const schoolMixPairsNext=[
+ ['rouge','jaune','orange','#ed8b26'],['bleu','jaune','vert','#56a44a'],['rouge','bleu','violet','#884aab'],
+ ['rouge','blanc','rose','#ef9db7'],['noir','blanc','gris','#888888'],['bleu','blanc','bleu clair','#9bbce7']
+];
+function schoolMixResultNext(a,b){return schoolMixPairsNext.find(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a))||null}
+function schoolSwatchNext(color){return '<span class="schoolSwatchNext" style="background:'+color+'" aria-hidden="true"></span>'}
+function schoolMixNext(){
+ let selected=[];
+ const root=schoolScreen42('<h2>Mon atelier de peinture</h2><p>Choisis deux peintures, puis mélange-les. Ce sont des exemples : les vraies teintes dépendent des peintures et des quantités.</p><div class="schoolGrid">'+Object.entries(schoolPaintsNext).map(([name,color])=>'<button data-paint-next="'+name+'">'+schoolSwatchNext(color)+'<small>'+name+'</small></button>').join('')+'</div><div class="schoolMixBowlNext" id="schoolMixBowlNext" aria-live="polite"></div><button id="schoolMixDoNext" disabled>Mélanger</button><button id="schoolMixResetNext">Recommencer</button><p id="schoolMixFeedbackNext" role="status"></p><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;
+ const bowl=root.querySelector('#schoolMixBowlNext'),mix=root.querySelector('#schoolMixDoNext'),feedback=root.querySelector('#schoolMixFeedbackNext');
+ function draw(){bowl.innerHTML=selected.map(x=>schoolSwatchNext(schoolPaintsNext[x])+'<span>'+x+'</span>').join(' + ');mix.disabled=selected.length!==2;feedback.textContent=''}
+ root.querySelectorAll('[data-paint-next]').forEach(b=>b.onclick=()=>{if(selected.length===2)selected=[];selected.push(b.dataset.paintNext);draw();say(b.dataset.paintNext)});
+ mix.onclick=()=>{const p=schoolMixResultNext(...selected);mix.disabled=true;if(!p){feedback.textContent='Ce mélange peut donner différentes teintes. Essaie rouge et jaune, bleu et jaune, ou rouge et bleu.';say(feedback.textContent);return}bowl.innerHTML=schoolSwatchNext(p[3])+'<strong>'+p[2]+'</strong>';feedback.textContent='On peut obtenir du '+p[2]+'.';say(feedback.textContent)};
+ root.querySelector('#schoolMixResetNext').onclick=()=>{selected=[];draw()};root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;draw();
+}
+const schoolShadesNext=[['bleu',['#d5e7ff','#8eb9e9','#477fc0','#194779']],['rose',['#ffe0ed','#f5a9ca','#d85f93','#8c2857']],['vert',['#d9efce','#a4d28c','#5b9b49','#285722']]];
+function schoolShadeNext(){
+ const [name,colors]=schoolShuffle42(schoolShadesNext)[0],order=schoolShuffle42([0,1,2,3]);let stage=0;
+ const root=schoolScreen42('<h2>Du clair au foncé</h2><p>Range les quatre nuances de '+name+' : commence par la plus claire.</p><div class="schoolShadeLineNext" id="schoolShadeLineNext"></div><div class="schoolGrid">'+order.map(i=>'<button data-shade-next="'+i+'" aria-label="Nuance '+(i+1)+'">'+schoolSwatchNext(colors[i])+'</button>').join('')+'</div><p id="schoolShadeFeedbackNext" role="status"></p><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;const line=root.querySelector('#schoolShadeLineNext'),feedback=root.querySelector('#schoolShadeFeedbackNext');
+ root.querySelectorAll('[data-shade-next]').forEach(b=>b.onclick=()=>{if(stage===4||b.disabled)return;const i=+b.dataset.shadeNext;if(i!==stage){feedback.textContent='Cherche la nuance la plus claire parmi celles qui restent.';say(feedback.textContent);return}b.disabled=true;line.insertAdjacentHTML('beforeend',schoolSwatchNext(colors[i]));stage++;line.dataset.stage=String(stage);feedback.textContent=stage===4?'Bravo ! Du plus clair au plus foncé.':'Bien joué !';say(feedback.textContent);if(stage===4){const again=document.createElement('button');again.id='schoolShadeAgainNext';again.textContent='Une autre couleur';again.onclick=schoolShadeNext;feedback.after(again)}});
+ line.dataset.stage='0';root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;say('Commence par la nuance la plus claire.');
+}
+function schoolFitPlanNext(r=Math.random){
+ const shapes=schoolShuffle42(schoolShapes42,r).slice(0,4);return {slots:shapes.map(x=>x[1]),pieces:schoolShuffle42(shapes.map(x=>({shape:x[1],label:x[0],color:schoolColors42[Math.floor(r()*schoolColors42.length)][1]})),r)}
+}
+function schoolFitNext(){
+ const plan=schoolFitPlanNext(),found=new Set();let selected=null;
+ const root=schoolScreen42('<h2>La boîte à formes</h2><p>Choisis une pièce et place-la dans l’ouverture de la même forme.</p><div class="schoolGrid">'+plan.pieces.map(x=>'<button data-fit-piece="'+x.shape+'" aria-label="'+x.label+'">'+schoolToy42(x.shape,x.color)+'</button>').join('')+'</div><div class="schoolGrid schoolFitSlotsNext">'+plan.slots.map(s=>'<button data-fit-slot="'+s+'" aria-label="Ouverture '+schoolShapes42.find(x=>x[1]===s)[0]+'"><span class="schoolHoleNext">'+schoolToy42(s,'#ffffff')+'</span></button>').join('')+'</div><p id="schoolFitFeedbackNext" role="status">0 / 4</p><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;
+ const pieces=[...root.querySelectorAll('[data-fit-piece]')],slots=[...root.querySelectorAll('[data-fit-slot]')],feedback=root.querySelector('#schoolFitFeedbackNext');
+ pieces.forEach(b=>b.onclick=()=>{if(b.disabled)return;selected=b.dataset.fitPiece;pieces.forEach(x=>x.classList.toggle('schoolChosenNext',x===b));say(plan.pieces.find(x=>x.shape===selected).label)});
+ slots.forEach(b=>b.onclick=()=>{if(!selected||found.has(selected)||b.disabled)return;if(b.dataset.fitSlot!==selected){feedback.textContent='Cette pièce ne rentre pas ici. Essaie une autre ouverture.';say(feedback.textContent);return}
+ const p=plan.pieces.find(x=>x.shape===selected);found.add(selected);const piece=pieces.find(x=>x.dataset.fitPiece===selected);piece.disabled=true;piece.classList.remove('schoolChosenNext');b.innerHTML=schoolToy42(p.shape,p.color);b.disabled=true;selected=null;feedback.textContent=found.size+' / 4';say(found.size===4?'Bravo ! Toutes les pièces sont rangées.':'Bien joué !');if(found.size===4){const again=document.createElement('button');again.id='schoolFitAgainNext';again.textContent='Rejouer';again.onclick=schoolFitNext;feedback.after(again)}});
+ root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;
+}
+function schoolModelNext(){
+ const pool=schoolShuffle42(schoolShapes42).slice(0,3).map((s,i)=>({shape:s[1],color:schoolColors42[i][1]}));const model=Array.from({length:4},()=>pool[Math.floor(Math.random()*pool.length)]);let stage=0;
+ const art=x=>schoolToy42(x.shape,x.color);
+ const root=schoolScreen42('<h2>Reproduis le modèle</h2><p>Regarde le modèle, puis construis la même suite de gauche à droite.</p><div class="schoolModelLineNext" id="schoolModelRefNext">'+model.map(art).join('')+'</div><div class="schoolModelLineNext" id="schoolModelBuiltNext">'+model.map(()=>'<span class="schoolModelEmptyNext">?</span>').join('')+'</div><div class="schoolGrid">'+pool.map((x,i)=>'<button data-model-piece="'+i+'" aria-label="'+schoolShapes42.find(s=>s[1]===x.shape)[0]+'">'+art(x)+'</button>').join('')+'</div><p id="schoolModelFeedbackNext" role="status"></p><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;const built=root.querySelector('#schoolModelBuiltNext'),feedback=root.querySelector('#schoolModelFeedbackNext');built.dataset.stage='0';
+ root.querySelectorAll('[data-model-piece]').forEach(b=>b.onclick=()=>{if(stage===model.length)return;const x=pool[+b.dataset.modelPiece];if(x!==model[stage]){feedback.textContent='Compare avec le modèle. Essaie encore.';say(feedback.textContent);return}built.children[stage].outerHTML=art(x);stage++;built.dataset.stage=String(stage);feedback.textContent=stage===4?'Bravo, ton modèle est identique !':'Bien joué !';say(feedback.textContent);if(stage===4){root.querySelectorAll('[data-model-piece]').forEach(y=>y.disabled=true);const again=document.createElement('button');again.id='schoolModelAgainNext';again.textContent='Un autre modèle';again.onclick=schoolModelNext;feedback.after(again)}});
+ root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;
+}
 </script><style>
+.schoolSwatchNext{display:inline-block;width:clamp(48px,12vw,95px);aspect-ratio:1;border:2px solid #536478;border-radius:50%;vertical-align:middle}
+.schoolMixBowlNext,.schoolShadeLineNext,.schoolModelLineNext{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:80px;background:#fff9e9;border:2px solid #bed3de;border-radius:18px;padding:8px;margin:12px auto}
+.schoolFitSlotsNext button{background:#d8e6e9!important;border:3px dashed #536478!important}.schoolHoleNext{filter:drop-shadow(0 2px 2px #536478)}
+.schoolModelEmptyNext{display:inline-grid;place-items:center;width:clamp(48px,12vw,110px);height:clamp(48px,12vw,110px);border:2px dashed #536478;border-radius:12px}
 .school42 .schoolBookNext button{width:clamp(110px,22vw,220px);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:110px}
 .schoolSortBinsNext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto}
 .school42 .schoolSortBinsNext button{min-width:0;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:5px;border:3px dashed #52778c!important;background:#fff9e9!important}
