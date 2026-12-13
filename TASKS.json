@@ -78,7 +78,8 @@
     "tests": [
       "Export ZIP, restauration, suppression isolée, vérification, prévisualisation codés; test roundtrip ajouté, résultat à relever",
       "Run 49116330246 : export ZIP réimportable, contrôle, restauration et suppression isolée réussis sur Chromium",
-      "Métadonnées v1, export/restauration et rapport animations manquantes codés, CI 49157032248 en cours"
+      "Métadonnées v1, export/restauration et rapport animations manquantes codés, CI 49157032248 en cours",
+      "CI 49157032248 réussie pour métadonnées; aperçu animations validé par 49157251033"
     ],
     "commit_associe": "58055cbe29f0036b28e7662fb51514d19a41ea1e"
   },
@@ -100,9 +101,10 @@
     "tests": [
       "Alias 31 ferme/25 mer, école et aliments; rendu synthétique de 3 composants validé run 49116127138; manques du registre initial seulement",
       "Associations manuelles inter-packs, persistance, aperçu, export JSON et fallback codés; deux scénarios Chromium ajoutés, run 49156637311 à vérifier",
-      "Run 49156637311 : 12/13 Chromium; libellé de sélecteur corrigé; métadonnées et priorité d’alias codées, CI 49157032248 à relever"
+      "Run 49156637311 : 12/13 Chromium; libellé de sélecteur corrigé; métadonnées et priorité d’alias codées, CI 49157032248 à relever",
+      "CI 49157032248 : association manuelle et métadonnées validées; réimport JSON local codé, test du SHA 9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d à relever"
     ],
-    "commit_associe": "58055cbe29f0036b28e7662fb51514d19a41ea1e"
+    "commit_associe": "9a2cdad1bf03e00fdcc03687a61b20ecc7c2047d"
   },
   {
     "id": "beta",
@@ -133,14 +135,16 @@
     "dependances": [
       "mapping"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Moteur spritesheets, aperçu parents, réduction et arrêt navigation : CI 49157251033, 12/12 Node, 17/17 Chromium; raccordement des jeux à faire"
+    ],
+    "commit_associe": "e90bb4eb257199f5183b49e2e2a089844bbeeac2"
   },
   {
     "id": "farm-discovery",
