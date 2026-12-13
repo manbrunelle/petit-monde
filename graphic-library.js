@@ -61,6 +61,7 @@ function identify(path,selected,meta){
  if(ids.has(prefix))return {pack:prefix,id:key};
  if(selected==='ferme'&&/^(sprite\d+|a\d+|food\d+|produce\d+|basket\d+|d\d+|menu|vache|taureau|mouton|chevre|cheval|cochon|poule|coq|canard|oie|dinde|chat|chien|poussin|ane)$/.test(key))return {pack:selected,id:key};
  if(selected==='ecole'&&/^(forme_|decor_|ballon|chiffre_)/.test(key))return {pack:selected,id:key};
+ if(selected==='marin'&&/^(a\d+|d\d+|menu)$/.test(key))return {pack:selected,id:key};
  if(selected&&ids.has(selected)&&validId(key))return {pack:selected,id:key,unmapped:true};
  return null;
 }
@@ -146,7 +147,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   if(!changed.size)fail('Aucune nouvelle ressource valide. '+report.incompatible.length+' fichier(s) incompatible(s), '+report.duplicates.length+' doublon(s).');
   if(report.incompatible.length)report.warnings.push('Installation partielle : les anciennes ressources valides sont conservées.');
   for(const p of changed.values())p.report=report;
-  await commit([...changed.values()],stage);return report;
+  await commit([...changed.values()],stage);G.dispatchEvent?.(new Event('graphiclibrarychange'));return report;
  }catch(e){await clearStage(stage).catch(()=>{});throw e}finally{busy=false}
 }
 async function install(file,selected,onProgress=()=>{}){
@@ -154,6 +155,12 @@ async function install(file,selected,onProgress=()=>{}){
  return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une installation est en cours dans un autre onglet.');return installUnlocked(file,selected,onProgress)});
 }
 async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items&&Object.hasOwn(p.items,id)?p.items[id]:null;return item?(await get('assets',item.key))?.blob||null:null}
+async function resolve(pack,candidates){
+ if(!ids.has(pack)||!Array.isArray(candidates))return null;
+ const p=await get('packs',pack);if(!p)return null;
+ for(const id of candidates){if(!validId(id)||!Object.hasOwn(p.items,id))continue;const item=p.items[id],stored=await get('assets',item.key);if(stored?.blob)return {id,blob:stored.blob,metadata:item}}
+ return null;
+}
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
 function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;return b}
@@ -178,5 +185,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
 })(globalThis);
