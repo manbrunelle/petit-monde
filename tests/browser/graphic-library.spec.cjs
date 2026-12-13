@@ -690,3 +690,31 @@ test('école : six solides, ressources importées et cinq objets associés',asyn
  }
  await expect(page.locator('#schoolSolidAgainNext')).toBeVisible();
 });
+
+test('école nombres : imagier complet 0 à 20, quantités exactes et fichier local',async({page})=>{
+ await open(page);await install(page,zip([['ecole_chiffre_0.png',png(10)],['ecole_chiffre_20.png',png(20)]]),'ecole');
+ await page.evaluate(()=>learn());await page.locator('#schoolNumbersNext').click();await page.locator('#numberBookNext').click();const root=page.locator('#schoolRoot42');
+ await expect(root.locator('[data-graphic-resolved="ecole_chiffre_0"]')).toBeVisible();await expect(root.locator('#numberPrevNext')).toBeDisabled();
+ for(let n=0;n<=20;n++){await expect(root).toHaveAttribute('data-number',String(n));await expect(root.locator('[data-number-token]')).toHaveCount(n);if(n<20)await root.locator('#numberNextNext').click()}
+ await expect(root.locator('#numberNextNext')).toBeDisabled();await expect(root.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();
+});
+test('école nombres : compter vingt objets uniques et reconnaître zéro',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolCountObjectsNext(2,20));const root=page.locator('#schoolRoot42'),objects=root.locator('[data-count-token]');
+ await expect(objects).toHaveCount(20);
+ for(let i=0;i<20;i++){await objects.nth(i).click();await expect(objects.nth(i)).toBeDisabled()}
+ await expect(root.locator('#numberCountProgressNext')).toHaveText('20 objets comptés');
+ await root.locator('[data-number-answer]:not([data-number-answer="20"])').first().click();await expect(root.locator('#numberAgainNext')).toHaveCount(0);await root.locator('[data-number-answer="20"]').click();await expect(root.locator('#numberAgainNext')).toBeVisible();
+ await page.evaluate(()=>schoolCountObjectsNext(0,0));await expect(root.locator('[data-count-token]')).toHaveCount(0);await root.locator('[data-number-answer="0"]').click();await expect(root.locator('#numberFeedbackNext')).toContainText('zéro');
+});
+test('école nombres : panier réversible, ordre croissant et plans valides',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolBasketNext(2,19));const root=page.locator('#schoolRoot42'),add=root.locator('#numberAddNext'),remove=root.locator('#numberRemoveNext'),validate=root.locator('#numberValidateNext');
+ await expect(remove).toBeDisabled();await validate.click();await expect(root.locator('#numberFeedbackNext')).toContainText('manque');
+ for(let i=0;i<20;i++)await add.click();await expect(add).toBeDisabled();await expect(root.locator('#numberBasketCountNext')).toHaveText('20 / 19');await validate.click();await expect(root.locator('#numberFeedbackNext')).toContainText('trop');
+ await remove.click();await validate.click();await expect(root.locator('#numberAgainNext')).toBeVisible();await expect(add).toBeDisabled();await expect(root.locator('[data-number-token]')).toHaveCount(19);
+ await page.evaluate(()=>schoolBasketNext(0,0));await root.locator('#numberValidateNext').click();await expect(root.locator('#numberAgainNext')).toBeVisible();
+ await page.evaluate(()=>schoolNumberOrderNext(2));const values=(await root.locator('[data-order-number]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.orderNumber)))).sort((a,b)=>a-b);
+ await root.locator('[data-order-number="'+values[1]+'"]').click();await expect(root.locator('#numberOrderLineNext')).toHaveAttribute('data-stage','0');
+ for(let i=0;i<values.length;i++){await root.locator('[data-order-number="'+values[i]+'"]').click();await expect(root.locator('#numberOrderLineNext')).toHaveAttribute('data-stage',String(i+1))}
+ await expect(root.locator('#numberAgainNext')).toBeVisible();
+ const rules=await page.evaluate(()=>{let errors=0;for(let i=0;i<500;i++)for(let level=0;level<3;level++){let p=schoolNumberPlanNext(level),o=schoolOrderPlanNext(level);if(p.n<0||p.n>p.hi||!p.options.includes(p.n)||new Set(p.options).size!==3||o.sequence.some((n,j)=>n<0||n>p.hi||(j>0&&n!==o.sequence[j-1]+1))||new Set(o.options).size!==o.sequence.length)errors++}return errors});expect(rules).toBe(0);
+});
