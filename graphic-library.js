@@ -69,20 +69,41 @@ async function op(store,mode,fn){const db=await openDB();return new Promise((ok,
 const get=(s,k)=>op(s,'readonly',o=>o.get(k)),all=s=>op(s,'readonly',o=>o.getAll()),put=(s,v)=>op(s,'readwrite',o=>o.put(v)),del=(s,k)=>op(s,'readwrite',o=>o.delete(k));
 async function commit(packs,stage){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(['packs','staging'],'readwrite');for(const p of packs)t.objectStore('packs').put(p);t.objectStore('staging').delete(stage);t.oncomplete=()=>{db.close();ok()};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Installation interrompue.'))}})}
 function hex(b){return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
+function imageDimensions(a,type){
+ const v=new DataView(a.buffer,a.byteOffset,a.byteLength),s=(i,n)=>String.fromCharCode(...a.slice(i,i+n));
+ if(type==='image/png'){if(a.length<33||s(12,4)!=='IHDR'||v.getUint32(8)!==13)fail('En-tête PNG invalide.');return [v.getUint32(16),v.getUint32(20)]}
+ if(type==='image/jpeg'){
+  let i=2;while(i+3<a.length){
+   if(a[i++]!==255)fail('En-tête JPEG invalide.');while(a[i]===255)i++;
+   const marker=a[i++];if(marker===0xd9||marker===0xda)break;
+   if(marker===1||marker>=0xd0&&marker<=0xd7)continue;
+   if(i+2>a.length)break;const len=v.getUint16(i);if(len<2||i+len>a.length)break;
+   if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker)){if(len<8)break;return [v.getUint16(i+5),v.getUint16(i+3)]}i+=len;
+  }fail('Dimensions JPEG introuvables.');
+ }
+ if(type==='image/webp'){
+  if(a.length<20||v.getUint32(4,true)+8!==a.length)fail('En-tête WebP invalide.');
+  let i=12;while(i+8<=a.length){const tag=s(i,4),len=v.getUint32(i+4,true),p=i+8;if(p+len>a.length)break;
+   if(tag==='VP8X'&&len>=10)return [1+a[p+4]+(a[p+5]<<8)+(a[p+6]<<16),1+a[p+7]+(a[p+8]<<8)+(a[p+9]<<16)];
+   if(tag==='VP8L'&&len>=5&&a[p]===0x2f){const b=v.getUint32(p+1,true);return [1+(b&16383),1+((b>>>14)&16383)]}
+   if(tag==='VP8 '&&len>=10&&a[p+3]===0x9d&&a[p+4]===1&&a[p+5]===0x2a)return [v.getUint16(p+6,true)&16383,v.getUint16(p+8,true)&16383];
+   i=p+len+(len%2);
+  }fail('Dimensions WebP introuvables.');
+ }fail('Format image non reconnu.');
+}
+function checkDimensions(width,height){if(!width||!height||width>8192||height>8192||width*height>20000000)fail('Dimensions excessives.')}
 async function verify(bytes,type){
  const blob=new Blob([bytes],{type});let width=null,height=null;
  if(type.startsWith('image/')){
   const a=bytes,signature=type==='image/png'?a.length>=24&&[137,80,78,71,13,10,26,10].every((x,i)=>a[i]===x):type==='image/jpeg'?a[0]===255&&a[1]===216:type==='image/webp'?String.fromCharCode(...a.slice(0,4))==='RIFF'&&String.fromCharCode(...a.slice(8,12))==='WEBP':false;
   if(!signature)fail('Signature image incorrecte.');
-  // Limite la taille déclarée des PNG avant décodage.
-  if(type==='image/png'){const v=new DataView(a.buffer,a.byteOffset,a.byteLength);if(v.getUint32(16)>8192||v.getUint32(20)>8192||v.getUint32(16)*v.getUint32(20)>20000000)fail('Dimensions excessives.')}
-  const b=await createImageBitmap(blob);width=b.width;height=b.height;b.close();
-  if(!width||!height||width>8192||height>8192||width*height>20000000)fail('Dimensions excessives.');
+  const dimensions=imageDimensions(a,type);checkDimensions(...dimensions);
+  const b=await createImageBitmap(blob);width=b.width;height=b.height;b.close();checkDimensions(width,height);
  }else{const a=bytes,s=(i,n)=>String.fromCharCode(...a.slice(i,i+n));const good=type==='audio/mpeg'?s(0,3)==='ID3'||(a[0]===255&&(a[1]&224)===224):type==='audio/mp4'?s(4,4)==='ftyp':type==='audio/ogg'?s(0,4)==='OggS':s(0,4)==='RIFF'&&s(8,4)==='WAVE';if(!good)fail('Signature audio incorrecte.')}
  return {blob,width,height};
 }
 let busy=false;
-async function install(file,selected,onProgress=()=>{}){
+async function installUnlocked(file,selected,onProgress=()=>{}){
  if(busy)fail('Une installation est déjà en cours.');
  busy=true;let stage=crypto.randomUUID(),written=[],report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],warnings:[]},changed=new Map(),old=new Map();
  try{
@@ -126,6 +147,10 @@ async function install(file,selected,onProgress=()=>{}){
   await commit([...changed.values()],stage);return report;
  }catch(e){for(const key of written)await del('assets',key).catch(()=>{});await del('staging',stage).catch(()=>{});throw e}finally{busy=false}
 }
+async function install(file,selected,onProgress=()=>{}){
+ if(!navigator.locks?.request)fail('Verrouillage local indisponible : installation non autorisée sur ce navigateur.');
+ return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une installation est en cours dans un autre onglet.');return installUnlocked(file,selected,onProgress)});
+}
 async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items?.[id];return item?(await get('assets',item.key))?.blob||null:null}
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
@@ -151,5 +176,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,render,zipEntries,identify,crc32,pathOK});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions});
 })(globalThis);
