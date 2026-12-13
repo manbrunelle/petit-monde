@@ -755,7 +755,7 @@ function farmPensNext(){
   const list=shuffle41([target,...shuffle41(farmSheltersNext.filter(x=>x!==target)).slice(0,2)]);
   choices.innerHTML=list.map(x=>'<div class="simChoiceNext"><button data-sim-hear="'+x.id+'">🔊 Écouter</button><button data-pen="'+x.id+'">'+farmSimVisualNext(x.id,x.icon,x.name)+'<span>'+x.name+'</span></button></div>').join('');
   choices.querySelectorAll('[data-sim-hear]').forEach(b=>b.onclick=()=>say(list.find(x=>x.id===b.dataset.simHear).name));
-  choices.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(b.dataset.pen!==target.id){feedback('Essaie encore. '+prompt.textContent);return}i++;feedback('Bien joué ! Cet animal peut vivre dans un '+target.name.toLowerCase()+'.');draw()});
+  choices.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(b.dataset.pen!==target.id){feedback('Essaie encore. '+prompt.textContent);return}i++;feedback('Bien joué ! Son abri est '+target.name.toLowerCase()+'.');draw()});
  }
  draw();say(prompt.textContent)
 }
