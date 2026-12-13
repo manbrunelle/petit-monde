@@ -866,4 +866,83 @@ async function farmMotionNext(root,id,event){
 .garden50 .farmTargets43{gap:16px;align-items:stretch}
 .garden50 .target43{width:clamp(145px,36vw,340px);min-height:120px;background:#fff8df!important;border:2px solid #d6aa70!important;border-radius:20px!important}
 .garden50 .target43 img{height:clamp(85px,24vh,210px);width:100%;object-fit:contain}
+</style><script>
+// École : extension additive des anciens jeux, sans supprimer les apprentissages existants.
+schoolColors42.push(['rose','#ec4899'],['marron','#865537'],['noir','#202124'],['blanc','#ffffff']);
+schoolShapes42.push(['l’ovale','oval'],['le losange','diamond'],['le cœur','heart']);
+const schoolShapeIdsNext={circle:'rond',square:'carre',triangle:'triangle',rectangle:'rectangle',star:'etoile',oval:'ovale',diamond:'losange',heart:'coeur'};
+const schoolToyBeforeNext=schoolToy42;
+schoolToy42=function(shape,color){
+ if(!['oval','diamond','heart'].includes(shape))return schoolToyBeforeNext(shape,color);
+ const paths={oval:'<ellipse cx="60" cy="60" rx="45" ry="31"/>',diamond:'<path d="M60 10 L108 60 L60 110 L12 60 Z"/>',heart:'<path d="M60 106 C47 94 12 70 12 41 C12 9 49 9 60 33 C71 9 108 9 108 41 C108 70 73 94 60 106 Z"/>'};
+ const old='<span class="schoolToy" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="'+color+'" stroke="#526778" stroke-width="3">'+paths[shape]+'</g></svg></span>';
+ const key='forme_'+schoolShapeIdsNext[shape]+'_'+schoolColors42.find(x=>x[1]===color)?.[0];
+ return window.GraphicBridge?GraphicBridge.attach(old,'ecole',key,'school'):old;
+};
+const schoolQuestionBeforeNext=schoolQuestion42;
+schoolQuestion42=function(mode,level,r=Math.random){
+ if(mode!==0&&mode!==1)return schoolQuestionBeforeNext(mode,level,r);
+ if(![1,2,3].includes(level))level=1;
+ const pool=(mode===0?schoolColors42:schoolShapes42).slice(0,(mode===0?[3,6,10]:[3,5,8])[level-1]),n=level+1;
+ const options=schoolShuffle42(pool,r).slice(0,n),target=options[Math.floor(r()*options.length)];
+ return {options,target,prompt:mode===0?'Touche la couleur '+target[0]+'.':'Trouve '+target[0]+'.'};
+};
+const schoolLearnBeforeNext=learn;
+learn=function(){
+ schoolLearnBeforeNext();
+ const root=document.getElementById('schoolRoot42'),grid=root?.querySelector('.schoolMenu');if(!grid)return;
+ const b=document.createElement('button');b.id='schoolWorkshopNext';b.innerHTML=schoolToy42('diamond','#ec4899')+'<small>Manipuler les couleurs et les formes</small>';b.onclick=schoolWorkshopMenuNext;grid.append(b);
+};
+function schoolWorkshopMenuNext(){
+ const root=schoolScreen42('<h2>Mon atelier de couleurs et de formes</h2><p>Choisis une activité.</p><div class="schoolGrid"><button id="schoolPaletteNext">'+schoolToy42('circle','#ec4899')+'<small>Découvrir les 10 couleurs</small></button><button id="schoolShapeBookNext">'+schoolToy42('heart','#ef4444')+'<small>Découvrir les 8 formes</small></button><button id="schoolSortColorsNext">'+schoolToy42('square','#287de0')+'<small>Trier par couleur</small></button><button id="schoolSortShapesNext">'+schoolToy42('diamond','#ef4444')+'<small>Trier par forme</small></button></div><button id="schoolReturnNext">Menu de l’école</button>');
+ if(!root)return;
+ root.querySelector('#schoolPaletteNext').onclick=()=>schoolBookNext('color');
+ root.querySelector('#schoolShapeBookNext').onclick=()=>schoolBookNext('shape');
+ root.querySelector('#schoolSortColorsNext').onclick=()=>schoolSortNext('color');
+ root.querySelector('#schoolSortShapesNext').onclick=()=>schoolSortNext('shape');
+ root.querySelector('#schoolReturnNext').onclick=learn;say('Choisis une activité.');
+}
+function schoolBookNext(kind){
+ const isColor=kind==='color',pool=isColor?schoolColors42:schoolShapes42;
+ const root=schoolScreen42('<h2>'+(isColor?'Les 10 couleurs':'Les 8 formes')+'</h2><p>Touche un dessin pour entendre son nom.</p><div class="schoolGrid schoolBookNext">'+pool.map((x,i)=>'<button data-school-book="'+i+'">'+schoolToy42(isColor?'circle':x[1],isColor?x[1]:'#287de0')+'<small>'+x[0]+'</small></button>').join('')+'</div><p id="schoolBookLabelNext" aria-live="polite"></p><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;
+ const label=root.querySelector('#schoolBookLabelNext');
+ root.querySelectorAll('[data-school-book]').forEach(b=>b.onclick=()=>{const x=pool[+b.dataset.schoolBook];label.textContent=x[0];say(x[0])});
+ root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;
+}
+function schoolSortPlanNext(kind,r=Math.random){
+ const isColor=kind==='color',pool=isColor?schoolColors42:schoolShapes42,other=isColor?schoolShapes42:schoolColors42;
+ const groups=schoolShuffle42(pool,r).slice(0,3);
+ const items=schoolShuffle42(groups.flatMap((g,i)=>[0,1].map((_,j)=>{const a=other[Math.floor(r()*other.length)];return {id:i+'-'+j,group:i,shape:isColor?a[1]:g[1],color:isColor?g[1]:a[1]}})),r);
+ return {groups,items};
+}
+function schoolSortNext(kind){
+ const isColor=kind==='color',p=schoolSortPlanNext(kind),found=new Set();let selected=null,complete=false;
+ const prompt=isColor?'Choisis un objet, puis range-le dans la boîte de sa couleur.':'Choisis un objet, puis range-le dans la boîte de sa forme.';
+ const root=schoolScreen42('<h2>'+(isColor?'Je trie par couleur':'Je trie par forme')+'</h2><p>'+prompt+'</p><p id="schoolSortProgressNext" aria-live="polite">0 / 6</p><div class="schoolGrid" id="schoolSortItemsNext">'+p.items.map(x=>'<button data-school-item="'+x.id+'" aria-label="'+schoolShapes42.find(s=>s[1]===x.shape)[0]+', '+schoolColors42.find(c=>c[1]===x.color)[0]+'" aria-pressed="false">'+schoolToy42(x.shape,x.color)+'</button>').join('')+'</div><div class="schoolSortBinsNext">'+p.groups.map((g,i)=>'<button data-school-bin="'+i+'" aria-label="'+g[0]+'">'+schoolToy42(isColor?'circle':g[1],isColor?g[1]:'#287de0')+'<small>'+g[0]+'</small><span class="schoolBinContentsNext"></span></button>').join('')+'</div><p id="schoolSortFeedbackNext" role="status"></p><button id="schoolSortListenNext">Écouter</button><button id="schoolReturnNext">Menu de l’atelier</button>');
+ if(!root)return;
+ const buttons=[...root.querySelectorAll('[data-school-item]')],bins=[...root.querySelectorAll('[data-school-bin]')],feedback=root.querySelector('#schoolSortFeedbackNext');
+ function select(b){if(complete||b.disabled)return;selected=p.items.find(x=>x.id===b.dataset.schoolItem);buttons.forEach(x=>{x.setAttribute('aria-pressed',String(x===b));x.classList.toggle('schoolChosenNext',x===b)});say(b.getAttribute('aria-label'))}
+ function drop(i){
+  if(complete||!selected||found.has(selected.id))return;
+  if(selected.group!==i){feedback.textContent='Essaie encore. '+prompt;say(feedback.textContent);return}
+  const x=selected;found.add(x.id);const b=buttons.find(y=>y.dataset.schoolItem===x.id);b.disabled=true;b.classList.remove('schoolChosenNext');b.setAttribute('aria-pressed','false');
+  bins[i].querySelector('.schoolBinContentsNext').insertAdjacentHTML('beforeend',schoolToy42(x.shape,x.color));selected=null;
+  root.querySelector('#schoolSortProgressNext').textContent=found.size+' / 6';
+  feedback.textContent='Bravo ! '+found.size+' objet'+(found.size>1?'s':'')+' rangé'+(found.size>1?'s':'')+'.';
+  if(found.size===6){complete=true;bins.forEach(b=>b.disabled=true);const again=document.createElement('button');again.id='schoolSortAgainNext';again.textContent='Rejouer';again.onclick=()=>schoolSortNext(kind);feedback.after(again)}
+  say(feedback.textContent);
+ }
+ buttons.forEach(b=>b.onclick=()=>select(b));bins.forEach((b,i)=>b.onclick=()=>drop(i));
+ root.querySelector('#schoolSortListenNext').onclick=()=>say(prompt);root.querySelector('#schoolReturnNext').onclick=schoolWorkshopMenuNext;say(prompt);
+}
+</script><style>
+.school42 .schoolBookNext button{width:clamp(110px,22vw,220px);display:flex;flex-direction:column;align-items:center;gap:6px;min-height:110px}
+.schoolSortBinsNext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto}
+.school42 .schoolSortBinsNext button{min-width:0;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:5px;border:3px dashed #52778c!important;background:#fff9e9!important}
+.school42 .schoolBinContentsNext{display:flex;justify-content:center;flex-wrap:wrap;min-height:36px;gap:3px}
+.school42 .schoolBinContentsNext .schoolToy{width:40px;height:40px}
+.school42 .schoolChosenNext{outline:4px solid #396e94;outline-offset:3px}
+.school42 #schoolSortItemsNext button:disabled{opacity:.35}
+.school42 #schoolSortFeedbackNext{min-height:1.5em}
 </style></html>
