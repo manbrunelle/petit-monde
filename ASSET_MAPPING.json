@@ -564,6 +564,78 @@
       "famille_chiens_female": [
         "ferme_famille_chiens_female",
         "ferme_chienne"
+      ],
+      "simulation_oeuf": [
+        "ferme_simulation_oeuf",
+        "ferme_oeuf"
+      ],
+      "simulation_seau_lait": [
+        "ferme_simulation_seau_lait",
+        "ferme_seau_lait"
+      ],
+      "simulation_brosse": [
+        "ferme_simulation_brosse",
+        "ferme_brosse"
+      ],
+      "simulation_pain": [
+        "ferme_simulation_pain",
+        "ferme_pain"
+      ],
+      "simulation_panier_oeufs": [
+        "ferme_simulation_panier_oeufs",
+        "ferme_panier_oeufs"
+      ],
+      "simulation_nid": [
+        "ferme_simulation_nid",
+        "ferme_nid"
+      ],
+      "simulation_nid_vide": [
+        "ferme_simulation_nid_vide",
+        "ferme_nid_vide"
+      ],
+      "simulation_mains_propres": [
+        "ferme_simulation_mains_propres",
+        "ferme_mains_propres"
+      ],
+      "simulation_seau_propre": [
+        "ferme_simulation_seau_propre",
+        "ferme_seau_propre"
+      ],
+      "simulation_traite": [
+        "ferme_simulation_traite",
+        "ferme_traite"
+      ],
+      "simulation_approche_cheval": [
+        "ferme_simulation_approche_cheval",
+        "ferme_approche_cheval"
+      ],
+      "simulation_foin": [
+        "ferme_simulation_foin",
+        "ferme_foin",
+        "ferme_aliment_foin",
+        "food0"
+      ],
+      "simulation_eau": [
+        "ferme_simulation_eau",
+        "ferme_eau",
+        "ferme_aliment_eau",
+        "food10"
+      ],
+      "simulation_ingredients_pain": [
+        "ferme_simulation_ingredients_pain",
+        "ferme_ingredients_pain"
+      ],
+      "simulation_pate_pain": [
+        "ferme_simulation_pate_pain",
+        "ferme_pate_pain"
+      ],
+      "simulation_levee_pain": [
+        "ferme_simulation_levee_pain",
+        "ferme_levee_pain"
+      ],
+      "simulation_four_pain": [
+        "ferme_simulation_four_pain",
+        "ferme_four_pain"
       ]
     },
     "marin": {
