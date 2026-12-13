@@ -79,3 +79,6 @@ Branche refonte-ecole-lot1 créée depuis le candidat bêta 2 pendant l'attente 
 
 ## École lot 2 — branche refonte-ecole-lot1
 Dernier SHA de CI 797b478908efda8ff5fddb6919c155528edd93aa, relever push workflow. Quatre nouveaux jeux codés : mélanges, nuances, encastrement, modèle; quatre tests école cumulés. Suite attendue 13 Node + 48 Chromium. Main bêta 2 déjà avancée au SHA 56ea9064e89cf8710156554cd7ef7638db76be35, Pages 49163049668 à vérifier. Prochaine priorité après validation : tracés et volumes, puis nombres 0–20. Ne pas publier école tant que non validée. Automatisation en pause.
+
+## École lot 3 — tracés et solides
+Dernier SHA de tests eef415552d7a5867e1f84e67a76edc5801a612c9, relever CI push (13 Node + 50 Chromium). Lot 2 validé 49163380697, 61/61. Tracé 8 formes, six solides illustrés en perspective et cinq associations codés. Ne pas annoncer rotation 3D interactive. Prochaine priorité : nombres 0–20 (imagier et quantités, panier et ordre, puis tracés, comparaison, boulier et calcul visuel). Vérifier Pages bêta 2 49163049668; école reste sur refonte-ecole-lot1 non publiée. Automatisation en pause.
