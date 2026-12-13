@@ -834,6 +834,7 @@ test('école : 26 capitales guidées, plusieurs traits et accès au jeu des init
  const valid=await page.evaluate(()=>schoolAlphabetNext.every(l=>Array.isArray(schoolCapitalPathsNext[l])&&schoolCapitalPathsNext[l].length>0));expect(valid).toBe(true);
  await page.locator('[data-capital-trace="H"]').click();
  for(let part=0;part<3;part++){
+  await expect(page.locator('[data-trace-previous]')).toHaveCount(part);
   const assist=page.locator('#schoolTraceAssistNext');for(let i=0;i<200;i++){if(await assist.isDisabled())break;await assist.click()}await expect(page.locator('#schoolTraceProgressNext')).toHaveText('100 %');
   if(part<2){await expect(page.locator('#capitalNextStroke')).toBeEnabled();await page.locator('#capitalNextStroke').click();await expect(page.locator('#schoolTraceProgressNext')).toHaveText('0 %')}
  }
@@ -955,4 +956,32 @@ test('école parcours : déplacement, mauvaise flèche, reprise, arrivée et pla
  for(let i=0;i<p.moves.length;i++){await page.locator('[data-route-move="'+p.moves[i]+'"]').click();await expect(board).toHaveAttribute('data-stage',String(i+1));await expect(board.locator('[data-route-character]')).toHaveAttribute('data-route-cell',p.path[i+1].x+','+p.path[i+1].y)}
  await expect(board.locator('[data-route-character][data-route-goal]')).toHaveCount(1);await expect(page.locator('#numberAgainNext')).toBeVisible();
  const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<1000;i++)for(let level=0;level<3;level++){const p=schoolRoutePlanNext(level);if(p.moves.length!==[2,3,5][level]||p.path.length!==p.moves.length+1||new Set(p.path.map(x=>x.x+','+x.y)).size!==p.path.length||p.path.some(x=>x.x<0||x.y<0||x.x>=p.size||x.y>=p.size))e++;for(let j=0;j<p.moves.length;j++){const d=schoolRouteDirectionsNext[p.moves[j]];if(p.path[j+1].x-p.path[j].x!==d.dx||p.path[j+1].y-p.path[j].y!==d.dy)e++}}return e});expect(errors).toBe(0);
+});
+
+test('audit école : registre des ressources identique à la documentation',async({page})=>{
+ await open(page);const known=await page.evaluate(()=>GraphicBridge.knownGroups('ecole'));
+ const declared=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='ecole').slots;
+ expect(known).toEqual(declared);
+});
+test('audit école : retours visibles et navigation contextuelle depuis les menus',async({page})=>{
+ await open(page);await page.evaluate(()=>learn());
+ for(const id of ['schoolWorkshopNext','schoolNumbersNext','schoolLogicNext','schoolLanguageNext','schoolTimeNext']){
+  await page.locator('#'+id).click();await expect(page.locator('#schoolReturnNext')).toBeVisible();
+  await page.locator('#schoolRoot42 .nav39, #m .nav39').first().click();await expect(page.locator('#'+id)).toBeVisible();
+ }
+ await page.locator('#schoolTimeNext').click();await page.locator('#timeDaysNext').click();await page.locator('#timeOrderNext').click();
+ await expect(page.locator('#schoolReturnNext')).toBeVisible();await page.locator('#m .nav39').click();await expect(page.locator('#timeOrderNext')).toBeVisible();
+ await page.locator('#schoolReturnNext').click();await expect(page.locator('#timeDaysNext')).toBeVisible();
+});
+test('audit école : écrans accessibles, illustrations de secours, contrôle des débordements',async({page})=>{
+ await open(page);
+ for(const viewport of [{width:800,height:450},{width:390,height:844}]){
+  await page.setViewportSize(viewport);
+  for(const screen of ['learn()','schoolWorkshopMenuNext()','schoolNumberBookNext(20)','schoolDoubleSortNext()','schoolLanguageMenuNext()','schoolLetterMenuNext()','schoolEmotionBookNext()','schoolTimeMenuNext()','schoolRouteGameNext(2)']){
+   await page.evaluate(screen=>{switch(screen){case 'learn()':learn();break;case 'schoolWorkshopMenuNext()':schoolWorkshopMenuNext();break;case 'schoolNumberBookNext(20)':schoolNumberBookNext(20);break;case 'schoolDoubleSortNext()':schoolDoubleSortNext();break;case 'schoolLanguageMenuNext()':schoolLanguageMenuNext();break;case 'schoolLetterMenuNext()':schoolLetterMenuNext();break;case 'schoolEmotionBookNext()':schoolEmotionBookNext();break;case 'schoolTimeMenuNext()':schoolTimeMenuNext();break;case 'schoolRouteGameNext(2)':schoolRouteGameNext(2);break}},screen);
+   await expect(page.locator('#schoolRoot42 h2')).toBeVisible();
+   const layout=await page.locator('#schoolRoot42').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,buttons:[...el.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled).length,broken:[...el.querySelectorAll('img')].filter(x=>x.complete&&x.naturalWidth===0).length}));
+   expect(layout.scroll,screen+' '+viewport.width).toBeLessThanOrEqual(layout.width+2);expect(layout.buttons).toBeGreaterThan(0);expect(layout.broken).toBe(0);
+  }
+ }
 });
