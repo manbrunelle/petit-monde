@@ -573,3 +573,19 @@ test('ferme : décor du nouveau menu sans perdre les accès aux activités',asyn
  await expect(grid.getByRole('button')).toHaveCount(7);
  await grid.getByRole('button',{name:/Les activités de la ferme/}).click();await expect(page.locator('[data-farm-sim]')).toHaveCount(8);
 });
+
+test('audit ferme : image de secours remplacée par une ressource locale sans réimport',async({page})=>{
+ await open(page);await page.evaluate(()=>gallery41(0));
+ const img=page.locator('[data-discover45="0"] img');await expect(img).toHaveAttribute('src',/^data:image\/svg/);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ await expect(img).toHaveAttribute('data-graphic-resolved','ferme_vache_adulte');
+ await page.evaluate(()=>GraphicLibrary.deletePack('ferme'));await expect(img).toHaveAttribute('src',/^data:image\/svg/);
+ await page.evaluate(()=>fact41(11));await expect(page.locator('#discovery45')).toContainText('même adulte');
+});
+test('audit bibliothèque : enregistrement distinct des associations et animations non déclarées',async({page})=>{
+ await open(page);await install(page,zip([['commun_test.png',png(1)]]),'commun');
+ await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();
+ const card=page.locator('.graphic-pack').filter({has:page.getByRole('heading',{name:'La ferme',exact:true})});
+ await expect(card).toContainText('Pack enregistré sur cet appareil');await expect(card).toContainText('emplacements à vérifier');await expect(card).toContainText('Aucune animation déclarée');
+});
