@@ -211,7 +211,8 @@
     "tests": [
       "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever",
       "CI 49159047519 réussie (37/37), lot nourriture/eau et tri validé sur fixtures, simulations et animations finales à faire",
-      "Cycle de culture et saisons ajoutés, CI du SHA 4bc0e5dc7f3626ab82e1b727086343666df20f46 à relever"
+      "Cycle de culture et saisons ajoutés, CI du SHA 4bc0e5dc7f3626ab82e1b727086343666df20f46 à relever",
+      "CI 49160322658 : cycle réussi, retour des saisons masqué corrigé dans lot suivant; revalidation requise"
     ],
     "commit_associe": "3a9520d5e6f982e45aa188baeb9216f9a25cfa16"
   },
@@ -224,14 +225,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "14 familles, imagier, écoute, reconstitution et association; CI du SHA f93f1a4b19dfdd2e14fe773d30fc782bc87eb0f1 à relever; visuels réels non vérifiés"
+    ],
+    "commit_associe": "583653a75e61cae93a668d77aad7b005c3c56a0d"
   },
   {
     "id": "farm-count",
