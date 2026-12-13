@@ -2110,6 +2110,78 @@
         "phrase_enfant_plante_3": [
           "ecole_phrase_enfant_plante_3",
           "phrase_enfant_plante_3"
+        ],
+        "temps_saison_printemps": [
+          "ecole_temps_saison_printemps",
+          "temps_saison_printemps"
+        ],
+        "temps_saison_ete": [
+          "ecole_temps_saison_ete",
+          "temps_saison_ete"
+        ],
+        "temps_saison_automne": [
+          "ecole_temps_saison_automne",
+          "temps_saison_automne"
+        ],
+        "temps_saison_hiver": [
+          "ecole_temps_saison_hiver",
+          "temps_saison_hiver"
+        ],
+        "temps_meteo_soleil": [
+          "ecole_temps_meteo_soleil",
+          "temps_meteo_soleil"
+        ],
+        "temps_meteo_nuages": [
+          "ecole_temps_meteo_nuages",
+          "temps_meteo_nuages"
+        ],
+        "temps_meteo_pluie": [
+          "ecole_temps_meteo_pluie",
+          "temps_meteo_pluie"
+        ],
+        "temps_meteo_vent": [
+          "ecole_temps_meteo_vent",
+          "temps_meteo_vent"
+        ],
+        "temps_meteo_neige": [
+          "ecole_temps_meteo_neige",
+          "temps_meteo_neige"
+        ],
+        "temps_meteo_orage": [
+          "ecole_temps_meteo_orage",
+          "temps_meteo_orage"
+        ],
+        "temps_routine_reveil": [
+          "ecole_temps_routine_reveil",
+          "temps_routine_reveil"
+        ],
+        "temps_routine_petit_dejeuner": [
+          "ecole_temps_routine_petit_dejeuner",
+          "temps_routine_petit_dejeuner"
+        ],
+        "temps_routine_habillage": [
+          "ecole_temps_routine_habillage",
+          "temps_routine_habillage"
+        ],
+        "temps_routine_depart": [
+          "ecole_temps_routine_depart",
+          "temps_routine_depart"
+        ],
+        "temps_routine_diner": [
+          "ecole_temps_routine_diner",
+          "temps_routine_diner"
+        ],
+        "temps_routine_dents": [
+          "ecole_temps_routine_dents",
+          "temps_routine_dents"
+        ],
+        "temps_routine_histoire": [
+          "ecole_temps_routine_histoire",
+          "temps_routine_histoire"
+        ],
+        "temps_routine_coucher": [
+          "ecole_temps_routine_coucher",
+          "temps_routine_coucher"
         ]
       }
     },
