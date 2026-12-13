@@ -1401,7 +1401,83 @@ function schoolNameGameNext(){
  for(const x of p.tiles){const b=document.createElement('button');b.dataset.nameTile=String(x.id);b.textContent=x.letter;b.onclick=()=>{if(used.has(x.id)||stage===p.letters.length)return;if(x.letter!==p.letters[stage]){feedback.textContent='Regarde la prochaine lettre du modèle.';say(feedback.textContent);return}used.add(x.id);b.disabled=true;slots[stage].textContent=x.letter;slots[stage].className='';stage++;built.dataset.stage=String(stage);feedback.textContent=stage===p.letters.length?'Bravo ! Tu as reconstruit ton prénom.':'Bien joué !';say(stage===p.letters.length?p.name:feedback.textContent);if(stage===p.letters.length)schoolNumberReplayNext(feedback,schoolNameGameNext)};tiles.append(b)}
  root.querySelector('#nameListenNext').onclick=()=>say(p.name);root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;
 }
+
+const schoolCapitalPathsNext={
+ A:['M50 260 L150 40 L250 260','M90 175 H210'],B:['M65 260 V40 H150 C255 40 255 145 150 145 H65','M150 145 C275 145 275 260 150 260 H65'],
+ C:['M240 75 C145 -5 45 45 45 150 C45 255 145 305 240 225'],D:['M65 260 V40 H125 C295 40 295 260 125 260 H65'],
+ E:['M240 40 H65 V260 H240','M65 145 H205'],F:['M240 40 H65 V260','M65 145 H205'],
+ G:['M240 75 C145 -5 45 45 45 150 C45 255 145 305 240 225 V150 H165'],
+ H:['M65 40 V260','M235 40 V260','M65 150 H235'],I:['M150 40 V260'],J:['M225 40 V195 C225 285 65 285 65 195'],
+ K:['M65 40 V260','M240 40 L65 150 L240 260'],L:['M65 40 V260 H240'],M:['M45 260 V40 L150 165 L255 40 V260'],
+ N:['M65 260 V40 L235 260 V40'],O:['M150 40 C15 40 15 260 150 260 C285 260 285 40 150 40 Z'],
+ P:['M65 260 V40 H150 C275 40 275 155 150 155 H65'],Q:['M150 40 C15 40 15 260 150 260 C285 260 285 40 150 40 Z','M185 200 L260 275'],
+ R:['M65 260 V40 H150 C275 40 275 150 150 150 H65','M150 150 L245 260'],S:['M235 70 C125 -15 20 85 115 135 L190 165 C280 215 175 315 65 235'],
+ T:['M45 40 H255','M150 40 V260'],U:['M65 40 V180 C65 290 235 290 235 180 V40'],V:['M45 40 L150 260 L255 40'],
+ W:['M35 40 L90 260 L150 115 L210 260 L265 40'],X:['M55 40 L245 260','M245 40 L55 260'],Y:['M45 40 L150 155 L255 40','M150 155 V260'],Z:['M55 40 H245 L55 260 H245']
+};
+function schoolCapitalMenuNext(){
+ const root=schoolScreen42('<h2>Trace les lettres capitales</h2><p>Choisis une lettre à tracer.</p><div class="schoolGrid schoolAlphabetNext">'+schoolAlphabetNext.map(l=>'<button data-capital-trace="'+l+'" aria-label="Lettre '+l+'">'+schoolLetterArtNext(l)+'</button>').join('')+'</div><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ root.querySelectorAll('[data-capital-trace]').forEach(b=>b.onclick=()=>schoolCapitalTraceNext(b.dataset.capitalTrace));root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;
+}
+function schoolCapitalTraceNext(letter,part=0){
+ const paths=schoolCapitalPathsNext[letter];if(!Array.isArray(paths)||!paths[part])return schoolCapitalMenuNext();
+ schoolTraceRenderNext(paths[part],'la lettre '+letter+(paths.length>1?' — trait '+(part+1)+' sur '+paths.length:''),()=>schoolCapitalTraceNext(letter,part),schoolCapitalMenuNext,'Choisir une autre lettre');
+ const root=document.querySelector('#schoolRoot42'),assist=root?.querySelector('#schoolTraceAssistNext');if(!assist||part+1===paths.length)return;
+ const next=document.createElement('button');next.id='capitalNextStroke';next.textContent='Tracer le trait suivant';next.disabled=true;assist.after(next);
+ const observer=new MutationObserver(()=>{next.disabled=!assist.disabled;if(assist.disabled)observer.disconnect()});observer.observe(assist,{attributes:true,attributeFilter:['disabled']});next.onclick=()=>schoolCapitalTraceNext(letter,part+1);
+}
+// Stable examples in ordinary spoken French, avoiding silent final-e counting and variable elisions.
+const schoolSoundWordsNext={
+ chat:'🐈',chapeau:'👒',chocolat:'🍫',chien:'🐕',bateau:'⛵',ballon:'🎈',banane:'🍌',moto:'🏍️',mouton:'🐑',maison:'🏠',lapin:'🐇',lune:'🌙',livre:'📕',tortue:'🐢',tapis:'🟫',tomate:'🍅',souris:'🐁',soleil:'☀️',salade:'🥗',rat:'🐀',bras:'💪',pluie:'🌧️',nuit:'🌙',roi:'👑',trois:'3',vélo:'🚲',gâteau:'🍰',cadeau:'🎁',panda:'🐼',koala:'🐨',éléphant:'🐘',escargot:'🐌',ananas:'🍍',abricot:'🍑'
+};
+const schoolListeningDataNext=[
+ {word:'chat',answer:'chapeau',others:['ballon','moto'],note:'Chat et chapeau commencent par le même son : ch.'},
+ {word:'bateau',answer:'banane',others:['lapin','souris'],note:'Bateau et banane commencent par le même son : b.'},
+ {word:'moto',answer:'maison',others:['tortue','chat'],note:'Moto et maison commencent par le même son : m.'},
+ {word:'lapin',answer:'lune',others:['soleil','tapis'],note:'Lapin et lune commencent par le même son : l.'},
+ {word:'tortue',answer:'tomate',others:['maison','ballon'],note:'Tortue et tomate commencent par le même son : t.'},
+ {word:'soleil',answer:'souris',others:['chat','bateau'],note:'Soleil et souris commencent par le même son : s.'}
+];
+const schoolRhymeDataNext=[
+ {word:'chat',answer:'rat',others:['lune','vélo'],note:'Chat et rat se terminent par le son a.'},
+ {word:'bateau',answer:'gâteau',others:['souris','chat'],note:'Bateau et gâteau se terminent par le son o.'},
+ {word:'pluie',answer:'nuit',others:['ballon','bras'],note:'Pluie et nuit se terminent par le son ui.'},
+ {word:'roi',answer:'trois',others:['lapin','moto'],note:'Roi et trois se terminent par le son oi.'}
+];
+const schoolSyllableDataNext=[
+ ['chat',['chat']],['moto',['mo','to']],['bateau',['ba','teau']],['ballon',['ba','llon']],['panda',['pan','da']],['vélo',['vé','lo']],['cadeau',['ca','deau']],['banane',['ba','nane']],['chocolat',['cho','co','lat']],['éléphant',['é','lé','phant']],['escargot',['es','car','got']],['ananas',['a','na','nas']]
+];
+function schoolSoundArtNext(word){const key='langage_'+word.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return schoolImage53(key,'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+schoolSoundWordsNext[word]+'</span>')}
+function schoolOralQuizNext(kind){
+ const queue=schoolShuffle42(kind==='rhyme'?schoolRhymeDataNext:schoolListeningDataNext);let round=0,done=false;
+ const root=schoolScreen42('<h2>'+(kind==='rhyme'?'Les mots qui riment':'Écoute le début des mots')+'</h2><p>'+(kind==='rhyme'?'Quel mot se termine par le même son ?':'Quel mot commence par le même son ?')+'</p><div id="oralExampleNext"></div><button id="oralListenNext">Écouter le mot modèle</button><div class="schoolGrid" id="oralChoicesNext"></div><p id="oralFeedbackNext" role="status"></p><button id="oralContinueNext" disabled>Suivant</button><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ const example=root.querySelector('#oralExampleNext'),choices=root.querySelector('#oralChoicesNext'),feedback=root.querySelector('#oralFeedbackNext'),next=root.querySelector('#oralContinueNext'),listen=root.querySelector('#oralListenNext');
+ function draw(){
+  root.dataset.round=String(round);done=false;next.disabled=true;feedback.textContent='';
+  if(round===queue.length){example.textContent='Bravo ! Tu as terminé.';choices.replaceChildren();listen.disabled=true;schoolNumberReplayNext(feedback,()=>schoolOralQuizNext(kind));return}
+  const p=queue[round];example.innerHTML=schoolSoundArtNext(p.word)+'<small>'+p.word+'</small>';
+  choices.innerHTML=schoolShuffle42([p.answer,...p.others]).map(w=>'<div class="schoolOralChoiceNext"><button data-oral-listen="'+w+'">Écouter '+w+'</button><button data-oral-choice="'+w+'">'+schoolSoundArtNext(w)+'<small>'+w+'</small></button></div>').join('');
+  choices.querySelectorAll('[data-oral-listen]').forEach(b=>b.onclick=()=>say(b.dataset.oralListen));
+  choices.querySelectorAll('[data-oral-choice]').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.oralChoice!==p.answer){feedback.textContent='Écoute encore les mots. Essaie une autre réponse.';say(feedback.textContent);return}done=true;choices.querySelectorAll('[data-oral-choice]').forEach(x=>x.disabled=true);feedback.textContent=p.note;next.disabled=false;say(p.note)});
+  say(p.word)
+ }
+ listen.onclick=()=>{if(round<queue.length)say(queue[round].word)};next.onclick=()=>{if(done){round++;draw()}};root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;draw();
+}
+function schoolSyllableNext(forced=null){
+ const p=schoolSyllableDataNext.find(x=>x[0]===forced)||schoolShuffle42(schoolSyllableDataNext)[0],word=p[0],parts=p[1];let count=0,done=false;
+ const root=schoolScreen42('<h2>Les syllabes des mots</h2><p>Écoute le mot, puis tape une fois pour chaque syllabe que tu entends.</p><div id="syllableWordNext">'+schoolSoundArtNext(word)+'<strong>'+word+'</strong></div><div class="schoolGrid"><button id="syllableListenNext">Écouter le mot</button><button id="syllableTapNext">Taper une syllabe</button><button id="syllableUndoNext">Enlever une frappe</button><button id="syllableCheckNext">Vérifier</button></div><div id="syllableDotsNext" class="schoolModelLineNext" aria-live="polite"></div><p id="syllableFeedbackNext" role="status"></p><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ const dots=root.querySelector('#syllableDotsNext'),tap=root.querySelector('#syllableTapNext'),undo=root.querySelector('#syllableUndoNext'),check=root.querySelector('#syllableCheckNext'),feedback=root.querySelector('#syllableFeedbackNext');
+ function draw(){dots.dataset.count=String(count);dots.innerHTML=Array.from({length:count},()=>'<span class="schoolSyllableDotNext"></span>').join('');tap.disabled=done||count===5;undo.disabled=done||count===0;check.disabled=done}
+ tap.onclick=()=>{if(!done&&count<5){count++;draw()}};undo.onclick=()=>{if(!done&&count>0){count--;draw()}};
+ check.onclick=()=>{if(done)return;if(count!==parts.length){feedback.textContent='Réécoute le mot lentement et ajuste tes frappes.';say(feedback.textContent);return}done=true;draw();feedback.textContent='Bravo ! '+parts.length+' syllabe'+(parts.length>1?'s':'')+' : '+parts.join(' – ')+'.';say(parts.join('. '));schoolNumberReplayNext(feedback,()=>schoolSyllableNext())};
+ root.querySelector('#syllableListenNext').onclick=()=>say(word);root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;draw();say(word);
+}
+const schoolLanguageBeforeNext2=schoolLanguageMenuNext;
+schoolLanguageMenuNext=function(){schoolLanguageBeforeNext2();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;for(const [id,label,fn] of [
+ ['letterTraceNext','Tracer les lettres capitales',schoolCapitalMenuNext],['letterSoundsNext','Écouter le premier son',()=>schoolOralQuizNext('sound')],['letterSyllablesNext','Taper les syllabes',schoolSyllableNext],['letterRhymesNext','Les mots qui riment',()=>schoolOralQuizNext('rhyme')]
+ ]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}};
 </script><style>
+#oralExampleNext,#syllableWordNext,.schoolOralChoiceNext{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolOralChoiceNext>button{width:100%}.schoolSyllableDotNext{width:clamp(35px,8vw,60px);height:clamp(35px,8vw,60px);border-radius:50%;background:#79ba97;border:3px solid #397455}
 .schoolLetterGlyphNext{display:inline-grid;place-items:center;min-width:45px;min-height:48px;color:#234d73;font-size:clamp(34px,8vw,82px);font-weight:750}.schoolAlphabetNext button{min-width:65px!important}.schoolLetterPairNext{display:flex;justify-content:center;gap:24px;margin:12px auto}.schoolLetterPairNext>div,#letterExampleNext,#letterInitialWordNext{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolLetterPairNext .schoolToy{width:clamp(80px,20vw,150px);height:clamp(80px,20vw,150px)}.schoolNameLineNext{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto}.schoolNameLineNext span{display:inline-grid;place-items:center;min-width:32px;min-height:48px;font-size:clamp(28px,6vw,48px);font-weight:bold}.schoolNameEmptyNext{border:2px dashed #52778c;border-radius:8px;color:#52778c}.schoolNameSeparatorNext{min-width:8px!important}#nameTilesNext button{font-size:clamp(28px,6vw,48px);min-width:56px}
 .schoolEverydayEmojiNext{display:block;font-size:clamp(50px,13vw,100px)}#everydayExampleNext,#everydayChoicesNext button{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolLogicCorrectNext{outline:4px solid #398b56}.schoolDoubleBinsNext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto}.school42 .schoolDoubleBinsNext button{display:flex;flex-direction:column;align-items:center;min-height:110px;border:3px dashed #52778c!important;background:#fff9e9!important}.school42 #doubleSortItemsNext button:disabled{opacity:.35}
 .schoolSizeArtNext{display:inline-grid;place-items:center;width:clamp(60px,16vw,120px);height:clamp(60px,16vw,120px)}.schoolSizeArtNext>.schoolToy,.schoolSizeArtNext>[data-graphic-kind=school]{transform:scale(var(--size));transform-origin:center}
