@@ -76,3 +76,6 @@ Contrôle statique effectué : 44 scripts inline et 4 fichiers JS compilés, auc
 
 ## École lot 1 — branche isolée
 Branche refonte-ecole-lot1 créée depuis le candidat bêta 2 pendant l'attente de CI 49162334827. 10 couleurs, 8 formes, imagiers et tri codés. Contrôle génératif 8000 plans réussi, deux tests navigateur à exécuter. Ne pas avancer main depuis cette branche. Priorité : valider/publier bêta 2 depuis refonte-globale uniquement, puis intégrer le lot école en vérifiant les écarts et conserver toutes les corrections de migration. Ensuite modèles, nuances, mélanges, encastrement, tracés, volumes. Branches école historiques préservées, non fusionnées automatiquement.
+
+## École lot 2 — branche refonte-ecole-lot1
+Dernier SHA de CI 797b478908efda8ff5fddb6919c155528edd93aa, relever push workflow. Quatre nouveaux jeux codés : mélanges, nuances, encastrement, modèle; quatre tests école cumulés. Suite attendue 13 Node + 48 Chromium. Main bêta 2 déjà avancée au SHA 56ea9064e89cf8710156554cd7ef7638db76be35, Pages 49163049668 à vérifier. Prochaine priorité après validation : tracés et volumes, puis nombres 0–20. Ne pas publier école tant que non validée. Automatisation en pause.
