@@ -44,3 +44,6 @@ CI 49158524759 réussie (36/36). Main avancée à e47ab29d862427f10197a0add82c6e
 
 ## Ferme — reprise après alimentation et potager
 Dernier SHA de tests 08b82b55e319353c3522658b313a67d22c24def1. Relever CI (12 Node et 25 Chromium attendus), corriger si nécessaire. Développement sur refonte-globale uniquement; main reste la bêta livrée. Priorité suivante : cris provenant des nouveaux ZIP avec résolution locale et arrêt audio fiable, tests du choix des espèces et exclusion mouton/chèvre; ensuite plantation/récolte, familles et comptage avancé. Le lot actuel est partiel, pas de test réel ni de publication. Les pictogrammes sont des replis temporaires et ne remplacent pas les images définitives.
+
+## Ferme — reprise après raccordement des cris
+Dernier SHA fonctionnel 3778c0f64d498fafb69d87534b90fa3830d0b902 : relever CI avant validation (13 Node + 26 Chromium). Lot précédent 49159047519 : 37/37. Déploiement bêta 49158805826 réussi, utilisatrice confirme mise à jour. Nouveau jeu sonore et lecture des fiches en cours de validation, aucune attribution des noms génériques bovin/porcins. Ensuite plantation/croissance/récolte, familles et comptage avancé. Ne pas publier sur main avant validation; prévoir numéro de version et cache distincts au prochain déploiement, et adapter tests de migration à un SHA baseline fixe si nécessaire. Automatisation en pause.
