@@ -98,3 +98,6 @@ CI 49165162839 : 73/73 (13 Node + 60 Chromium), logique validée. Alphabet 26 le
 
 ## École — langage, lot 2
 26 capitales guidées, traits séparés pour les lettres qui en nécessitent, 6 jeux de sons initiaux, 4 rimes, 12 mots à compter en syllabes orales, frappes réversibles. 34 slots illustrés supplémentaires; correction de l'ouverture du jeu des initiales et de son rejeu. CI précédente 49165945197 : 13 Node réussis, navigateur annulé avant résultat par concurrence. Dernière CI entièrement validée : 73/73. Nouvelle suite reprend l'alphabet et le langage.
+
+## École — langage, lot 3
+CI 49166248782 : 78/78 (13 Node + 65 Chromium), alphabet, tracés, syllabes et rimes validés. Six imagiers thématiques (36 mots), reconnaissance par écoute, six émotions/ressentis avec exemples et conseils, six phrases à reconstruire en deux ou trois groupes de mots. Les activités sur les émotions précisent que les réactions peuvent varier. 57 slots graphiques supplémentaires. Trois tests navigateur ajoutés; CI suivante à relever. Temps et espace restent à développer.
