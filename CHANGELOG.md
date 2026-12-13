@@ -76,3 +76,5 @@
 - École non publiée : huit repères spatiaux et parcours à flèches, longueur exacte garantie; 9000 parcours contrôlés. CI à relever.
 
 - Audit école non publié : correction des retours et flèche contextuelle, tracés cumulés et pictogrammes; premier inventaire vocal école, contrôle registre et tests d'affichage ajoutés.
+
+- Candidat 4.3.0-beta.3 non publié : école et migration bêta 2, tests de conservation 184 ressources synthétiques. Audit initial 89/89 validé.
