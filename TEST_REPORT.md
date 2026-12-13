@@ -8,3 +8,10 @@
 - GitHub Actions : deuxième suite de 10 tests réussie, run 49115580887, commit 3f39d83f0fa641790ed7ecd8e0b5761148b5ff52. Dimensions PNG/JPEG/WebP et rejet des dimensions excessives ajoutés.
 - Récupération des stages et verrouillage multi-onglets : code ajouté, tests navigateur restant à réaliser. Le run 49115674304 a été lancé pour d3eed2302826412890cc74a857f09389be9f9f13, résultat non encore relevé.
 - Aucun test IndexedDB réel, import d’images réelles, cache PWA, tablette ni test visuel effectué. Ne pas publier de bêta avant validation.
+
+## Tests d’intégration Chromium
+- Run 49115674304 : 10 tests Node réussis après récupération de stages.
+- Run 49115837355 : échec infrastructure, Ubuntu latest (26.04) incompatible avec Playwright 1.56.1; scénarios navigateur non exécutés. Corrigé en épinglant Ubuntu 24.04 et en limitant les déclenchements aux chemins code/tests.
+- Run 49115902566 (65355f540a25da2004797b20370bb0e9a07a4327) : 10 tests Node + 5 scénarios Chromium réussis; import via espace parents, ZIP global/complément, conservation localStorage et DB audio synthétique, manifeste et rejet corruption/traversée, stage orphelin/verrou, offline après rechargement. Pas de test des 32 véritables comptines.
+- Run 49116127138 (d68cec1e9cf21103cb6fda10452f237ee597f37d) : suite Node + 6 scénarios Chromium réussis, ajout du rendu effectif de trois PNG synthétiques (ferme, école, mer) via composants historiques et fallback. Pas de test visuel de qualité artistique.
+- Test export/restauration/suppression isolée ajouté (ee7bd2ba8d98ed1649e9ab22a62a7dd64da72016); run 49116254318 à vérifier. Dernier lot associations partielles/doublons/rapports 4f84ec2741336d53eb6563acaf756f4c11433e76 à vérifier également.
