@@ -229,6 +229,7 @@ const aliases={
       "ferme_food9",
       "food9"
     ],
+    "food10": ["ferme_aliment_eau","ferme_eau","ferme_abreuvoir","food10"],
     "produce0": [
       "ferme_fruit_pomme",
       "ferme_pomme",
