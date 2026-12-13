@@ -518,18 +518,18 @@ garden41=gardenMenuNext;
 const farmFamiliesNext=[
  ['bovins','La famille des bovins','taureau','vache','veau',0,2,1,0],
  ['cochons','La famille du cochon','verrat','truie','porcelet',3,28,null,null],
- ['sangliers','La famille du sanglier','sanglier','laie','marcassin',4,27,4,null],
+ ['sangliers','La famille du sanglier','sanglier','laie','marcassin',4,27,null,null],
  ['moutons','La famille des moutons','bélier','brebis','agneau',5,6,null,5],
  ['chevres','La famille des chèvres','bouc','chèvre','chevreau',7,8,null,7],
- ['anes','La famille des ânes','âne','ânesse','ânon',9,26,9,null],
+ ['anes','La famille des ânes','âne','ânesse','ânon',9,26,null,null],
  ['chevaux','La famille des chevaux','étalon','jument','poulain',10,25,null,null],
  ['poules','La famille des poules','coq','poule','poussin',12,14,13,12],
- ['canards','La famille des canards','canard','cane','caneton',15,16,15,null],
+ ['canards','La famille des canards','canard','cane','caneton',15,16,null,null],
  ['oies','La famille des oies','jars','oie','oison',17,30,null,17],
  ['dindes','La famille des dindes','dindon','dinde','dindonneau',18,22,null,18],
- ['lapins','La famille des lapins','lapin','lapine','lapereau',19,29,19,null],
- ['chats','La famille des chats','chat','chatte','chaton',20,23,20,null],
- ['chiens','La famille des chiens','chien','chienne','chiot',21,24,21,null]
+ ['lapins','La famille des lapins','lapin','lapine','lapereau',19,29,null,null],
+ ['chats','La famille des chats','chat','chatte','chaton',20,23,null,null],
+ ['chiens','La famille des chiens','chien','chienne','chiot',21,24,null,null]
 ].map(([id,title,male,female,baby,adult,young,maleImage,femaleImage])=>({id,title,male,female,baby,adult,young,maleImage,femaleImage}));
 function familyRolePicNext(f,role){
  const id=role==='baby'?f.young:role==='male'?f.maleImage:f.femaleImage;
@@ -582,8 +582,9 @@ function familyRebuildNext(id){
   slots.innerHTML=roles.map((role,i)=>'<div class="familySlotNext'+(i<stage?' familyCorrectNext':'')+'"><strong>'+labels[i]+'</strong>'+(i<stage?familyRolePicNext(target,role)+'<span>'+target[role]+'</span>':'<span>?</span>')+'</div>').join('');
   if(stage===roles.length){prompt.textContent='Bravo ! La famille est réunie.';options.innerHTML='<button id="familyAgainNext">Une autre famille</button>';document.getElementById('familyAgainNext').onclick=familyRebuildMenuNext;return}
   const role=roles[stage],plan=familyPlanNext(3,target.id);prompt.textContent='Trouve '+labels[stage].toLowerCase()+' : '+target[role]+'.';
-  options.innerHTML=plan.choices.map(f=>'<button data-family-answer="'+f.id+'">'+familyRolePicNext(f,role)+'<span>'+f[role]+'</span></button>').join('');
-  options.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(b.dataset.familyAnswer!==target.id){feedback.textContent='Pas encore, cherche '+target[role]+'.';say(feedback.textContent);return}stage++;feedback.textContent='Bien joué !';draw();say(prompt.textContent)})
+  options.innerHTML=plan.choices.map(f=>'<div class="familyAnswerNext"><button data-family-hear="'+f.id+'" aria-label="Écouter le nom : '+f[role]+'">🔊 Écouter</button><button data-family-answer="'+f.id+'">'+familyRolePicNext(f,role)+'<span>'+f[role]+'</span></button></div>').join('');
+  options.querySelectorAll('[data-family-hear]').forEach(b=>b.onclick=()=>say(plan.choices.find(f=>f.id===b.dataset.familyHear)[role]));
+  options.querySelectorAll('[data-family-answer]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(b.dataset.familyAnswer!==target.id){feedback.textContent='Pas encore, cherche '+target[role]+'.';say(feedback.textContent);return}stage++;feedback.textContent='Bien joué !';draw();say(prompt.textContent)})
  };
  document.getElementById('familyRepeatNext').onclick=()=>say(prompt.textContent);
  document.getElementById('familyBackNext').onclick=familyRebuildMenuNext;draw();say(prompt.textContent)
@@ -595,6 +596,7 @@ familyMenu48=familyMenuNext;familyBook48=familyBookNext;babies41=familyMenuNext;
 .familyRolesNext button,.familySlotNext{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(110px,26vw,260px);min-height:110px;padding:8px;background:#fff8df;border:2px solid #d6aa70;border-radius:20px;gap:5px}
 .familyRolesNext img,.familyParentNext img{width:100%;height:clamp(70px,22vh,170px);object-fit:contain}
 .familyParentNext{display:grid;justify-items:center;max-width:230px;margin:auto}
+.familyAnswerNext{display:flex;flex-direction:column;align-items:stretch;width:clamp(110px,26vw,260px);gap:5px}.familyAnswerNext button{width:100%}.familyAnswerNext [data-family-hear]{min-height:44px;font-size:clamp(14px,2.4vw,20px)}
 .familyCorrectNext{background:#d7efc5!important;border-color:#589550!important}
 .familySlotNext>span{font-size:clamp(18px,3vw,26px)}
 .gardenCropsNext,.gardenToolsNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
