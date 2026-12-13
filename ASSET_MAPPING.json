@@ -636,6 +636,94 @@
       "simulation_four_pain": [
         "ferme_simulation_four_pain",
         "ferme_four_pain"
+      ],
+      "simulation_enclos": [
+        "ferme_simulation_enclos",
+        "ferme_enclos"
+      ],
+      "simulation_tracteur": [
+        "ferme_simulation_tracteur",
+        "ferme_tracteur"
+      ],
+      "simulation_poulailler": [
+        "ferme_simulation_poulailler",
+        "ferme_poulailler"
+      ],
+      "simulation_etable": [
+        "ferme_simulation_etable",
+        "ferme_etable"
+      ],
+      "simulation_ecurie": [
+        "ferme_simulation_ecurie",
+        "ferme_ecurie"
+      ],
+      "simulation_bergerie": [
+        "ferme_simulation_bergerie",
+        "ferme_bergerie"
+      ],
+      "simulation_porcherie": [
+        "ferme_simulation_porcherie",
+        "ferme_porcherie"
+      ],
+      "simulation_clapier": [
+        "ferme_simulation_clapier",
+        "ferme_clapier"
+      ],
+      "simulation_cour": [
+        "ferme_simulation_cour",
+        "ferme_cour"
+      ],
+      "simulation_champ": [
+        "ferme_simulation_champ",
+        "ferme_champ"
+      ],
+      "simulation_verger": [
+        "ferme_simulation_verger",
+        "ferme_verger"
+      ],
+      "simulation_grange": [
+        "ferme_simulation_grange",
+        "ferme_grange"
+      ],
+      "simulation_cachette_foin": [
+        "ferme_simulation_cachette_foin",
+        "ferme_cachette_foin"
+      ],
+      "simulation_cachette_arbre": [
+        "ferme_simulation_cachette_arbre",
+        "ferme_cachette_arbre"
+      ],
+      "simulation_cachette_porte": [
+        "ferme_simulation_cachette_porte",
+        "ferme_cachette_porte"
+      ],
+      "simulation_cachette_haie": [
+        "ferme_simulation_cachette_haie",
+        "ferme_cachette_haie"
+      ],
+      "simulation_cachette_barriere": [
+        "ferme_simulation_cachette_barriere",
+        "ferme_cachette_barriere"
+      ],
+      "simulation_cachette_buisson": [
+        "ferme_simulation_cachette_buisson",
+        "ferme_cachette_buisson"
+      ],
+      "simulation_lait": [
+        "ferme_simulation_lait",
+        "ferme_lait"
+      ],
+      "simulation_laine": [
+        "ferme_simulation_laine",
+        "ferme_laine"
+      ],
+      "simulation_fromage": [
+        "ferme_simulation_fromage",
+        "ferme_fromage"
+      ],
+      "simulation_farine": [
+        "ferme_simulation_farine",
+        "ferme_farine"
       ]
     },
     "marin": {
