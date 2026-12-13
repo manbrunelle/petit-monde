@@ -3,3 +3,9 @@
 ## 4.3.0-integration.1 — non publiée
 - Première bibliothèque graphique séparée, onze emplacements, stockage IndexedDB indépendant, import ZIP standard progressif, rapports JSON et cache du module.
 - Aucune migration destructrice. Validation d'exécution en attente.
+
+## 4.3.0-integration.2 — non publiée
+- Contrôle raster avant décodage, verrou multi-onglets, récupération des stages, CI Node et Chromium.
+- Premiers alias ferme, mer et école; chargement d’images à la demande et fallback existant.
+- Gestion indépendante : aperçu, contrôle, export ZIP, restauration et suppression confirmée. Rapports d’erreur et de références connues manquantes (inventaire partiel).
+- Validation du dernier lot encore à relever, voir TEST_REPORT.md.
