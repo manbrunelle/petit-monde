@@ -167,7 +167,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever"
+      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever",
+      "CI 49159747448 : 39/39 tests réussis, cris et exclusions validés sur WAV synthétiques; enregistrements réels non vérifiés"
     ],
     "commit_associe": "3778c0f64d498fafb69d87534b90fa3830d0b902"
   },
@@ -209,9 +210,10 @@
     ],
     "tests": [
       "Lot nourriture/eau et paniers raccordés, tests Chromium ajoutés, CI du SHA 08b82b55e319353c3522658b313a67d22c24def1 à relever",
-      "CI 49159047519 réussie (37/37), lot nourriture/eau et tri validé sur fixtures, simulations et animations finales à faire"
+      "CI 49159047519 réussie (37/37), lot nourriture/eau et tri validé sur fixtures, simulations et animations finales à faire",
+      "Cycle de culture et saisons ajoutés, CI du SHA 4bc0e5dc7f3626ab82e1b727086343666df20f46 à relever"
     ],
-    "commit_associe": "4e2eac4396c6a94993dd47ea341a0d89c9a0a032"
+    "commit_associe": "3a9520d5e6f982e45aa188baeb9216f9a25cfa16"
   },
   {
     "id": "farm-family",
@@ -265,7 +267,8 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever"
+      "Cris locaux et exclusions sonores codés; tests du SHA 3778c0f64d498fafb69d87534b90fa3830d0b902 à relever",
+      "CI 49159747448 : 39/39 tests réussis, cris et exclusions validés sur WAV synthétiques; enregistrements réels non vérifiés"
     ],
     "commit_associe": "3778c0f64d498fafb69d87534b90fa3830d0b902"
   },
