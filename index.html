@@ -659,12 +659,16 @@ const farmSimCardsNext=[
  ['eggs','Ramasser les œufs','oeuf','🥚'],
  ['milk','Découvrir la traite','seau_lait','🥛'],
  ['horse','Prendre soin du cheval','brosse','🐴'],
- ['bread','Fabriquer du pain','pain','🍞']
+ ['bread','Fabriquer du pain','pain','🍞'],
+ ['pens','Les abris des animaux','enclos','🏡'],
+ ['tractor','En promenade avec un adulte','tracteur','🚜'],
+ ['hide','Les animaux cachés','cachette_foin','🌾'],
+ ['products','D’où viennent les produits ?','fromage','🧀']
 ];
 function farmSimVisualNext(id,icon,label){return gardenVisualNext('simulation_'+id,icon,label)}
 function farmSimMenuNext(){
  farmScreen41('Les activités de la ferme','<div class="farmSimCardsNext">'+farmSimCardsNext.map(([id,label,key,icon])=>'<button data-farm-sim="'+id+'">'+farmSimVisualNext(key,icon,label)+'<span>'+label+'</span></button>').join('')+'</div>');
- m.querySelectorAll('[data-farm-sim]').forEach(b=>b.onclick=()=>({eggs:farmEggsNext,milk:()=>farmRoutineNext('milk'),horse:()=>farmRoutineNext('horse'),bread:()=>farmRoutineNext('bread')})[b.dataset.farmSim]());
+ m.querySelectorAll('[data-farm-sim]').forEach(b=>b.onclick=()=>({eggs:farmEggsNext,milk:()=>farmRoutineNext('milk'),horse:()=>farmRoutineNext('horse'),bread:()=>farmRoutineNext('bread'),pens:farmPensNext,tractor:farmTractorNext,hide:farmHideNext,products:farmProductsNext})[b.dataset.farmSim]());
 }
 function farmEggsNext(){
  const total=5,found=new Set();
@@ -720,6 +724,89 @@ function farmRoutineNext(id){
   options.querySelectorAll('[data-sim-step]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(+b.dataset.simStep!==stage){feedback.textContent='Pas encore. '+steps[stage][3];say(feedback.textContent);return}stage++;feedback.textContent='Bien joué !';draw();say(prompt.textContent)})
  }
  document.getElementById('simListenNext').onclick=()=>say(prompt.textContent);document.getElementById('simBackNext').onclick=farmSimMenuNext;draw();say(routine.intro+' '+prompt.textContent)
+}
+
+// Shared accessible activity footer; completion always offers a voluntary replay.
+function simFooterNext(){return '<p id="simFeedbackNext" role="status"></p><button id="simListenNext">Écouter</button><button id="simBackNext" data-farm-parent>Les activités de la ferme</button>'}
+function simSetupNext(root,prompt){
+ const feedback=root.querySelector('#simFeedbackNext');
+ root.querySelector('#simListenNext').onclick=()=>say(prompt());
+ root.querySelector('#simBackNext').onclick=farmSimMenuNext;
+ return (message,finished=false,replay=null)=>{feedback.textContent=message;say(message);if(finished&&replay&&!root.querySelector('#simAgainNext')){const b=document.createElement('button');b.id='simAgainNext';b.textContent='Rejouer';b.onclick=replay;feedback.after(b)}};
+}
+const farmSheltersNext=[
+ {id:'poulailler',name:'Poulailler',icon:'🏠',animals:[12,13,14]},
+ {id:'etable',name:'Étable',icon:'🏡',animals:[0,1,2]},
+ {id:'ecurie',name:'Écurie',icon:'🐴',animals:[10,11,25]},
+ {id:'bergerie',name:'Bergerie',icon:'🐑',animals:[5,6]},
+ {id:'porcherie',name:'Porcherie',icon:'🐷',animals:[3,28]},
+ {id:'clapier',name:'Clapier',icon:'🐇',animals:[19,29]}
+];
+function farmPensNext(){
+ const cases=shuffle41(farmSheltersNext);let i=0;
+ farmScreen41('Les abris des animaux','<div class="farmSimNext" id="farmPensNext"><p id="simPromptNext"></p><div id="simAnimalNext" class="simSceneNext"></div><div id="simChoicesNext" class="simStepsNext"></div>'+simFooterNext()+'</div>');
+ const root=document.getElementById('farmPensNext'),prompt=root.querySelector('#simPromptNext'),animal=root.querySelector('#simAnimalNext'),choices=root.querySelector('#simChoicesNext'),feedback=simSetupNext(root,()=>prompt.textContent);
+ function draw(){
+  root.dataset.stage=String(i);
+  if(i===cases.length){prompt.textContent='Bravo ! Tous les animaux ont retrouvé leur abri.';choices.replaceChildren();feedback(prompt.textContent,true,farmPensNext);return}
+  const target=cases[i],id=shuffle41(target.animals)[0];
+  prompt.textContent='Où peut se reposer '+names41[id].toLowerCase()+' ?';
+  animal.innerHTML=farmPic41(id)+'<strong>'+names41[id]+'</strong>';
+  const list=shuffle41([target,...shuffle41(farmSheltersNext.filter(x=>x!==target)).slice(0,2)]);
+  choices.innerHTML=list.map(x=>'<div class="simChoiceNext"><button data-sim-hear="'+x.id+'">🔊 Écouter</button><button data-pen="'+x.id+'">'+farmSimVisualNext(x.id,x.icon,x.name)+'<span>'+x.name+'</span></button></div>').join('');
+  choices.querySelectorAll('[data-sim-hear]').forEach(b=>b.onclick=()=>say(list.find(x=>x.id===b.dataset.simHear).name));
+  choices.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(b.dataset.pen!==target.id){feedback('Essaie encore. '+prompt.textContent);return}i++;feedback('Bien joué ! Cet animal peut vivre dans un '+target.name.toLowerCase()+'.');draw()});
+ }
+ draw();say(prompt.textContent)
+}
+// A pretend passenger outing, not a vehicle operation tutorial.
+function farmTractorNext(){
+ const places=[['cour','La cour','🏡'],['champ','Le champ','🌾'],['verger','Le verger','🍎'],['grange','La grange','🏠']];
+ let i=0;
+ farmScreen41('En promenade avec un adulte','<div class="farmSimNext" id="farmTractorNext"><p>Dans la vraie vie, seul un adulte autorisé conduit le tracteur. Un enfant reste à distance des machines, sauf place passager prévue et autorisée.</p><div id="tractorSceneNext" class="simSceneNext"></div><p id="simPromptNext"></p><button id="tractorGoNext">Continuer la promenade</button>'+simFooterNext()+'</div>');
+ const root=document.getElementById('farmTractorNext'),scene=root.querySelector('#tractorSceneNext'),prompt=root.querySelector('#simPromptNext'),go=root.querySelector('#tractorGoNext'),feedback=simSetupNext(root,()=>prompt.textContent);
+ function draw(){
+  root.dataset.stage=String(i);
+  const p=places[i];scene.innerHTML=farmSimVisualNext(p[0],p[2],p[1])+farmSimVisualNext('tracteur','🚜','Tracteur');
+  prompt.textContent='Nous observons : '+p[1].toLowerCase()+'. '+(i+1)+' / '+places.length;
+  if(i===places.length-1){go.disabled=true;feedback('La promenade est terminée. Bravo !',true,farmTractorNext)}
+  else say(prompt.textContent)
+ }
+ go.onclick=()=>{if(i<places.length-1){i++;draw()}};draw()
+}
+const farmHidePlacesNext=[['cachette_foin','🌾','Foin'],['cachette_arbre','🌳','Arbre'],['cachette_porte','🚪','Porte'],['cachette_haie','🌿','Haie'],['cachette_barriere','🪵','Barrière'],['cachette_buisson','🌱','Buisson']];
+function farmHideNext(){
+ const hidden=shuffle41([0,5,7,12,19,21]).slice(0,3),spots=shuffle41([...hidden,null,null,null]),seen=new Set();let count=0;
+ farmScreen41('Les animaux cachés','<div class="farmSimNext" id="farmHideNext"><p id="simPromptNext">Trois animaux se cachent. Touche les cachettes pour les découvrir.</p><strong id="hideCountNext">0 / 3</strong><div class="simNestGridNext">'+farmHidePlacesNext.map(([id,icon,label],i)=>'<button data-hide="'+i+'" aria-label="'+label+'">'+farmSimVisualNext(id,icon,label)+'</button>').join('')+'</div>'+simFooterNext()+'</div>');
+ const root=document.getElementById('farmHideNext'),feedback=simSetupNext(root,()=>root.querySelector('#simPromptNext').textContent);
+ root.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.hide;if(seen.has(i)||b.disabled)return;seen.add(i);b.disabled=true;const a=spots[i];
+  if(a===null){b.textContent='Vide';feedback('Personne ici. Cherche encore !');return}
+  count++;b.innerHTML=farmPic41(a)+'<span>'+names41[a]+'</span>';root.querySelector('#hideCountNext').textContent=count+' / 3';
+  if(count===3){root.querySelectorAll('[data-hide]').forEach(x=>x.disabled=true);feedback('Bravo ! Les trois animaux sont retrouvés.',true,farmHideNext)}else feedback('Tu as trouvé '+names41[a].toLowerCase()+' !')
+ });say(root.querySelector('#simPromptNext').textContent)
+}
+const farmProductPairsNext=[
+ {id:'oeuf',label:'Œuf',icon:'🥚',origin:'poule',note:'La poule pond des œufs.'},
+ {id:'lait',label:'Lait de vache',icon:'🥛',origin:'vache',note:'La vache produit du lait après avoir eu un petit.'},
+ {id:'laine',label:'Laine',icon:'🧶',origin:'brebis',note:'La laine vient notamment de la toison des moutons.'},
+ {id:'fromage',label:'Fromage de chèvre',icon:'🧀',origin:'chevre',note:'On fabrique ce fromage à partir de lait de chèvre.'},
+ {id:'farine',label:'Farine de blé',icon:'🌾',origin:'ble',note:'On moud les grains de blé pour faire de la farine.'}
+];
+const farmProductOriginsNext={poule:{id:12,label:'Poule'},vache:{id:0,label:'Vache'},brebis:{id:5,label:'Brebis'},chevre:{id:7,label:'Chèvre'},ble:{label:'Blé'}};
+function farmProductsNext(){
+ const cases=shuffle41(farmProductPairsNext);let i=0;
+ farmScreen41('D’où viennent les produits ?','<div class="farmSimNext" id="farmProductsNext"><p id="simPromptNext"></p><div class="simSceneNext" id="simProductNext"></div><div class="simStepsNext" id="simChoicesNext"></div>'+simFooterNext()+'</div>');
+ const root=document.getElementById('farmProductsNext'),prompt=root.querySelector('#simPromptNext'),product=root.querySelector('#simProductNext'),choices=root.querySelector('#simChoicesNext'),feedback=simSetupNext(root,()=>prompt.textContent);
+ function draw(){
+  root.dataset.stage=String(i);
+  if(i===cases.length){prompt.textContent='Bravo ! Tu connais les produits de la ferme.';choices.replaceChildren();feedback(prompt.textContent,true,farmProductsNext);return}
+  const p=cases[i];prompt.textContent='D’où vient ce produit : '+p.label.toLowerCase()+' ?';product.innerHTML=farmSimVisualNext(p.id,p.icon,p.label)+'<strong>'+p.label+'</strong>';
+  const ids=shuffle41([p.origin,...shuffle41(Object.keys(farmProductOriginsNext).filter(x=>x!==p.origin)).slice(0,2)]);
+  choices.innerHTML=ids.map(k=>{const x=farmProductOriginsNext[k];return '<button data-product-origin="'+k+'">'+(x.id!==undefined?farmPic41(x.id):image43('food4'))+'<span>'+x.label+'</span></button>'}).join('');
+  choices.querySelectorAll('[data-product-origin]').forEach(b=>b.onclick=()=>{if(b.dataset.productOrigin!==p.origin){feedback('Essaie encore. '+prompt.textContent);return}i++;feedback(p.note);draw()})
+ }
+ draw();say(prompt.textContent)
 }
 </script><style>
 .farmNewActivityNext{position:absolute!important;left:25%!important;top:3%!important;width:50%!important;min-height:44px;background:#fff8df!important;color:#654325!important;font-size:clamp(15px,2.5vw,25px)!important;z-index:5}
