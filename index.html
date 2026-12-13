@@ -352,6 +352,16 @@ if(window.GraphicLibrary&&window.GraphicBridge){
  const bridgeSeaPic=img33;img33=function(i){return GraphicBridge.attach(bridgeSeaPic(i),'marin','a'+i)};
  const bridgeSchoolImage=schoolImage53;schoolImage53=function(key,fallback){return GraphicBridge.attach(bridgeSchoolImage(key,fallback),'ecole',key,'school')};
  const bridgeSchoolToy=schoolToy42;schoolToy42=function(shape,color){const old=bridgeSchoolToy(shape,color),names={circle:'rond',square:'carre',triangle:'triangle',rectangle:'rectangle',star:'etoile'},c=schoolColors42.find(x=>x[1]===color)?.[0];return names[shape]&&c?GraphicBridge.attach(old,'ecole','forme_'+names[shape]+'_'+c,'school'):old};
+ // New library users must be able to reach games without an old hotspot menu.
+ const legacyFarmMenu=ferme3,legacySeaMenu=mer3;
+ ferme3=function(){
+  if(locked)return;if(farmArt41['menu.jpg'])return legacyFarmMenu();
+  menu('La ferme',[['🐮','Les animaux','gallery41()'],['🌾','Nourrir les animaux','feed41()'],['🥕','Le potager','garden41()'],['🐣','Les bébés','babies41()'],['🔢','Compter','count41()'],['🔊','Les cris','sound41()']]);
+ };
+ mer3=function(){
+  if(locked)return;if(art33['menu.jpg'])return legacySeaMenu();
+  menu('Le monde marin',[['🐟','Poissons colorés','sortSea33()'],['🐙','Animaux marins','gallerySea33()'],['🔢','Cherche et compte','levels33()']]);
+ };
  GraphicBridge.start(m);
 }
 </script></html>
