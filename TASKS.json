@@ -337,9 +337,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Imagier, comptage, panier, ordre 0–20; tests SHA 0e8ee848e8255c9875eb9023db721c44feca00a2 à relever"
+      "Imagier, comptage, panier, ordre 0–20; tests SHA 0e8ee848e8255c9875eb9023db721c44feca00a2 à relever",
+      "Comparaisons, boulier, additions et soustractions; 18000 plans contrôlés sans erreur; CI 49164206502 à relever."
     ],
-    "commit_associe": "6fd4f9c0f006fae365d3f7706b6aa3454bcfc793"
+    "commit_associe": "ddc968f8a8d01f740ed946bf70520042b1198ab4"
   },
   {
     "id": "school-logic",
