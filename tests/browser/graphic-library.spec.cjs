@@ -1105,3 +1105,37 @@ test('marin : 9000 plans de comptage et camouflage et registre des décors',asyn
  await open(page);const r=await page.evaluate(()=>{let bad=0,total=0,camo=0;for(let l=0;l<15;l++)for(let n=1;n<=10;n++)for(let k=0;k<40;k++){const p=marineCountPlanNext(l,n),all=p.zones.flat();total++;if(all.filter(v=>v.id===p.target).length!==n||new Set(all.map(v=>v.uid)).size!==all.length||new Set(all.map(v=>v.id)).size<3||p.zones.some(z=>z.length>10)||all.some(v=>!groups33[l].includes(v.id)))bad++}for(let l=0;l<3;l++)for(let k=0;k<1000;k++){const p=marineCamouflagePlanNext(l);camo++;if(p.position<0||p.position>5)bad++}return {bad,total,camo,decors:marineDecorDataNext.length,slots:GraphicBridge.aliases.marin}});
  expect(r.bad).toBe(0);expect(r.total).toBe(6000);expect(r.camo).toBe(3000);expect(r.decors).toBe(15);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
 });
+
+test('marin nettoyage : nature préservée, déchets dangereux signalés, fond propre',async({page})=>{
+ await open(page);await install(page,zip([['marin_bouteille_plastique.png',png()],['marin_decor_fond_propre.png',png()],['marin_decor_fond_pollue.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineProtectNext').click();await page.locator('#marineCleanNext').click();await expect(page.locator('[data-marine-clean-level]')).toHaveCount(3);
+ await page.evaluate(()=>marineCleanGameNext(4,{n:4,items:[{kind:'waste',id:3,uid:0},{kind:'waste',id:0,uid:1},{kind:'waste',id:12,uid:2},{kind:'waste',id:5,uid:3},{kind:'nature',id:0,uid:4},{kind:'nature',id:4,uid:5},{kind:'nature',id:5,uid:6}]}));
+ await expect(page.locator('#marineCleanBoardNext')).toHaveAttribute('data-graphic-resolved','marin_decor_fond_pollue');
+ await expect(page.locator('[data-marine-clean-uid="1"] [data-graphic-resolved="marin_bouteille_plastique"]')).toBeVisible();
+ await page.locator('[data-marine-clean-uid="4"]').click();await expect(page.locator('#marineCleanCollectNext')).toBeDisabled();await expect(page.locator('#marineCleanScoreNext')).toHaveText('0 / 4');
+ await page.locator('[data-marine-clean-uid="0"]').click();await page.locator('#marineCleanCollectNext').click();await expect(page.locator('#marineCleanFeedbackNext')).toContainText('Préviens un adulte');await expect(page.locator('#marineCleanScoreNext')).toHaveText('0 / 4');
+ await page.locator('#marineCleanSignalNext').click();await expect(page.locator('#marineCleanScoreNext')).toHaveText('1 / 4');await expect(page.locator('[data-marine-clean-uid="0"]')).toHaveCount(0);
+ await page.locator('[data-marine-clean-uid="1"]').click();await page.locator('#marineCleanCollectNext').click();
+ await page.locator('[data-marine-clean-uid="2"]').click();await page.locator('#marineCleanSignalNext').click();
+ await page.locator('[data-marine-clean-uid="3"]').click();await page.locator('#marineCleanSignalNext').click();
+ await expect(page.locator('#marineCleanScoreNext')).toHaveText('4 / 4');await expect(page.locator('[data-marine-clean-kind="nature"]')).toHaveCount(3);await expect(page.locator('[data-marine-clean-kind="waste"]')).toHaveCount(0);await expect(page.locator('#marineCleanFinishNext')).toBeVisible();await expect(page.locator('#marineCleanBoardNext')).toHaveAttribute('data-graphic-resolved','marin_decor_fond_propre');
+});
+test('marin tri : quinze objets, quatre destinations, aucune double validation',async({page})=>{
+ await open(page);await install(page,zip([['marin_bac_jaune.png',png()]]),'marin');
+ await page.evaluate(()=>marineProtectMenuNext());await page.locator('#marineSortNext').click();await page.locator('#marineSortFullNext').click();await expect(page.locator('[data-marine-bin]')).toHaveCount(4);await expect(page.locator('[data-graphic-resolved="marin_bac_jaune"]')).toBeVisible();
+ await page.evaluate(()=>marineSortGameNext(15,Array.from({length:15},(_,i)=>i)));
+ const expected=await page.evaluate(()=>marineWasteNext.map(d=>d[3]));
+ for(let i=0;i<15;i++){if(i===0){await page.locator('[data-marine-bin="gris"]').click();await expect(page.locator('#marineSortScoreNext')).toHaveText('0 / 15')}
+ await page.locator('[data-marine-bin="'+expected[i]+'"]').click();await expect(page.locator('#marineSortScoreNext')).toHaveText((i+1)+' / 15');await expect(page.locator('[data-marine-bin]:disabled')).toHaveCount(4);if(i<14)await page.locator('#marineSortAnotherNext').click()}
+ await expect(page.locator('#marineSortReplayNext')).toBeVisible();await page.locator('#marineSortReplayNext').click();await expect(page.locator('#marineSortScoreNext')).toHaveText('0 / 15');
+});
+test('marin écogestes : cinq situations, sécurité et explications',async({page})=>{
+ await open(page);await page.evaluate(()=>marineProtectMenuNext());await page.locator('#marineGoodGesturesNext').click();
+ const expected=await page.evaluate(()=>marineGesturesNext.map(d=>d[2]));
+ for(let i=0;i<5;i++){await page.locator('[data-marine-gesture="'+(1-expected[i])+'"]').click();await expect(page.locator('#marineGestureAnotherNext')).toBeHidden();await page.locator('[data-marine-gesture="'+expected[i]+'"]').click();await expect(page.locator('#marineGestureFeedbackNext')).toContainText('Bravo');await page.locator('#marineGestureAnotherNext').click()}
+ await expect(page.locator('#marineCleanNext')).toBeVisible();
+});
+test('marin protection : dix mille plans valides et registre des ressources',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{let bad=0,clean=0,sort=0;for(let k=0;k<2000;k++){for(const n of [4,6,8]){const p=marineCleanPlanNext(n),w=p.items.filter(v=>v.kind==='waste');clean++;if(w.length!==n||p.items.length!==n+3||new Set(p.items.map(v=>v.uid)).size!==n+3||new Set(w.map(v=>v.id)).size!==n||!w.some(v=>marineWasteNext[v.id][4])||!w.some(v=>!marineWasteNext[v.id][4]))bad++}for(const n of [6,15]){const p=marineSortPlanNext(n);sort++;if(p.length!==n||new Set(p).size!==n||new Set(p.map(i=>marineWasteNext[i][3])).size!==4)bad++}}return {bad,clean,sort,slots:GraphicBridge.aliases.marin}});
+ expect(r.bad).toBe(0);expect(r.clean).toBe(6000);expect(r.sort).toBe(4000);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
+});
