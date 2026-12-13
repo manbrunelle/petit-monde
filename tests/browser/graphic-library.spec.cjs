@@ -1194,3 +1194,29 @@ test('marin photo : 7000 plans valides, priorité aux découvertes et registre',
 test('marin carnet : stockage bloqué, sauvegarde limitée à la session',async({page})=>{
  await open(page);const r=await page.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw Error('stockage bloqué')};try{return {result:marineDiscoverySaveNext('adult_1'),session:marineDiscoverySessionNext.has('adult_1'),flag:marineDiscoveryStorageOkNext}}finally{Storage.prototype.setItem=original}});expect(r).toEqual({result:{ok:false,added:true},session:true,flag:false});
 });
+
+test('audit marin : menus illustrés, noms exacts et ressources mutualisées',async({page})=>{
+ await open(page);await install(page,zip([['marin_etoile_mer.png',png()],['marin_menu_bebes.png',png()],['marin_krill.png',png()],['marin_decor_rochers.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await expect(page.locator('#marineBabiesNext [data-graphic-resolved="marin_menu_bebes"]')).toBeVisible();
+ await page.evaluate(()=>marineGroupDetailNext(6));await expect(page.locator('[data-graphic-resolved="marin_etoile_mer"]')).toBeVisible();
+ await page.evaluate(()=>marineEnvironmentBookNext('food'));await expect(page.locator('[data-graphic-resolved="marin_krill"]')).toBeVisible();await page.locator('#marineSupplementNext').click();await expect(page.locator('[data-marine-supplement]')).toHaveCount(7);
+ await page.evaluate(()=>marineDiscoveryMenuNext());await page.locator('#marineObservationNext').click();await expect(page.locator('[data-marine-observe]')).toHaveCount(5);
+ const actual=await page.evaluate(()=>GraphicBridge.aliases.marin);const declared=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots;expect(actual).toEqual(declared);
+});
+test('audit marin : tous les menus, retours contextuels et ergonomie portrait/paysage',async({page})=>{
+ await open(page);
+ for(const viewport of [{width:800,height:450},{width:390,height:844}]){
+  await page.setViewportSize(viewport);await page.evaluate(()=>marineLearnMenuNext());
+  for(const id of ['marineFamiliesNext','marineBreathingNext','marineHabitatsNext','marineFoodNext','marineMediterraneanNext','marineBabiesNext','marineDecorNext','marineCamouflageNext','marineProtectNext','marineFishingNext','marineDiscoveryNext']){
+   await page.locator('#'+id).click();await expect(page.locator('.marineBackNext')).toBeVisible();const layout=await page.locator('#marineLearnNext').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth,buttons:[...el.querySelectorAll('button')].filter(b=>b.getClientRects().length&&!b.disabled).length,broken:[...el.querySelectorAll('img')].filter(x=>x.complete&&x.naturalWidth===0).length}));expect(layout.scroll,id).toBeLessThanOrEqual(layout.width+2);expect(layout.buttons).toBeGreaterThan(0);expect(layout.broken).toBe(0);
+   await page.locator('.marineBackNext').click();await expect(page.locator('#'+id)).toBeVisible();
+  }
+ }
+});
+test('audit marin : carnet et illustrations locales hors connexion après rechargement',async({page,context})=>{
+ await open(page);await install(page,zip([['marin_poulpe_adulte.png',png()],['marin_bebe_poulpe.png',png()],['marin_decor_rochers.png',png()]]),'marin');await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);await page.evaluate(()=>marineAlbumNext('adult',0));
+ await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
+ await page.evaluate(()=>marineDecorDetailNext(2));await expect(page.locator('#marineDecorViewNext')).toHaveAttribute('data-graphic-resolved','marin_decor_rochers');
+});
