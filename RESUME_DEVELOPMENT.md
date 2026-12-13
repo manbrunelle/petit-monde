@@ -35,3 +35,6 @@ Dernier commit de tests : c1cce362e628eb9b069d3ff14e19cf228927e6dc. Run 49158111
 
 ## Reprise après correction des galeries
 Dernier SHA de tests 44781659437df2e42d8fb7cabb4922fd69649d18, relever CI (12 Node + 24 Chromium attendus). Run 49158111232 : 34/35, migration et cache validés; échec marine causé par garde historique supprimée. Pagination des 31 animaux corrigée. Si CI réussit, préparer publication sur main par avance rapide sans force depuis 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f, après vérification que le code testé correspond exactement aux fichiers publiés et sauvegarde existante. Vérifier le site public après publication. ZIP réels et tablette non testés, refonte des huit univers à poursuivre. Automatisation en pause.
+
+## Reprise après suppression des doublons ferme
+Dernier SHA de tests 28796232df7465f4e532a387df3a315604548839. Vérifier CI (12 Node, 24 Chromium attendus). Run 49158351658 : 35/36, galeries ferme/mer et migration réussies; unique échec catalogue de 34 entrées à cause de trois doublons historiques, corrigé. Si la dernière CI est verte, comparer HEAD et SHA testé (documentation seule tolérée), vérifier main et backup, publier la bêta par avance rapide sans force depuis 98ecbe8b2d1fddc4ba9c99ae2af56cae5037807f, puis vérifier site public. Ne pas annoncer test des vrais ZIP ou tablette. Automatisation en pause.
