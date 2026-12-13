@@ -318,6 +318,30 @@ const aliases={
     "simulation_laine": ["ferme_simulation_laine","ferme_laine"],
     "simulation_fromage": ["ferme_simulation_fromage","ferme_fromage"],
     "simulation_farine": ["ferme_simulation_farine","ferme_farine"],
+    "menu": ["ferme_menu","ferme_decor_menu","menu"],
+    "decor_potager": ["ferme_decor_potager","ferme_potager","d2"],
+    "decor_poulailler": ["ferme_decor_poulailler"],
+    "decor_etable": ["ferme_decor_etable"],
+    "decor_ecurie": ["ferme_decor_ecurie"],
+    "decor_boulangerie": ["ferme_decor_boulangerie"],
+    "decor_cour": ["ferme_decor_cour"],
+    "decor_champ": ["ferme_decor_champ"],
+    "decor_verger": ["ferme_decor_verger"],
+    "decor_grange": ["ferme_decor_grange"],
+    "d0": ["ferme_decor_d0","ferme_d0","d0"],
+    "d1": ["ferme_decor_d1","ferme_d1","d1"],
+    "d2": ["ferme_decor_d2","ferme_d2","d2"],
+    "d3": ["ferme_decor_d3","ferme_d3","d3"],
+    "d4": ["ferme_decor_d4","ferme_d4","d4"],
+    "d5": ["ferme_decor_d5","ferme_d5","d5"],
+    "d6": ["ferme_decor_d6","ferme_d6","d6"],
+    "d7": ["ferme_decor_d7","ferme_d7","d7"],
+    "d8": ["ferme_decor_d8","ferme_d8","d8"],
+    "d9": ["ferme_decor_d9","ferme_d9","d9"],
+    "d10": ["ferme_decor_d10","ferme_d10","d10"],
+    "d11": ["ferme_decor_d11","ferme_d11","d11"],
+    "d12": ["ferme_decor_d12","ferme_d12","d12"],
+    "d13": ["ferme_decor_d13","ferme_d13","d13"],
     "produce0": [
       "ferme_fruit_pomme",
       "ferme_pomme",
@@ -609,7 +633,7 @@ function release(node){
 function mount(node){
  if(mounted.has(node))return;
  const pack=node.dataset.graphicPack,slot=node.dataset.graphicSlot,ids=node.dataset.graphicIds?.split(',')||[],key=pack+':'+slot+':'+ids.join(',');
- if(!originals.has(node))originals.set(node,{html:node.dataset.graphicKind==='school'?node.innerHTML:null,src:node.getAttribute('src'),transparent:node.hasAttribute('data-transparent50')});
+ if(!originals.has(node))originals.set(node,{html:node.dataset.graphicKind==='school'?node.innerHTML:null,src:node.getAttribute('src'),transparent:node.hasAttribute('data-transparent50'),background:node.style.backgroundImage});
  if(!ids.length)return;
  let entry=sources.get(key);
  if(!entry){entry={key,refs:0,promise:G.GraphicLibrary.resolveSlot(pack,slot,ids).then(result=>result&&result.blob.type.startsWith('image/')?{id:result.id,url:URL.createObjectURL(result.blob),type:result.blob.type}:null)};sources.set(key,entry)}
@@ -618,15 +642,20 @@ function mount(node){
   if(!result||!node.isConnected||mounted.get(node)!==entry)return;
   if(node.dataset.graphicKind==='school'){
    const wrap=document.createElement('span'),img=document.createElement('img');wrap.className='schoolToy';img.alt='';img.src=result.url;img.style.cssText='width:100%;height:100%;object-fit:contain';wrap.append(img);node.replaceChildren(wrap);
-  }else if(node instanceof HTMLImageElement){node.src=result.url;if(pack==='ferme'&&result.type==='image/png')node.setAttribute('data-transparent50','')}
+  }else if(node.dataset.graphicKind==='background'){node.style.backgroundImage='url("'+result.url+'")'}else if(node instanceof HTMLImageElement){node.src=result.url;if(pack==='ferme'&&result.type==='image/png')node.setAttribute('data-transparent50','')}
   node.dataset.graphicResolved=result.id;
  }).catch(()=>{});
 }
 function scan(root){for(const node of [...mounted.keys()])if(!node.isConnected)release(node);for(const node of root.querySelectorAll('[data-graphic-pack]'))mount(node)}
+function background(node,pack,id){
+ if(!node?.isConnected)return;const keys=candidates(pack,id);if(!keys.length)return;
+ if(mounted.has(node)){release(node);const old=originals.get(node);if(old)node.style.backgroundImage=old.background;originals.delete(node);delete node.dataset.graphicResolved}
+ node.dataset.graphicKind='background';node.dataset.graphicPack=pack;node.dataset.graphicSlot=id;node.dataset.graphicIds=keys.join(',');mount(node);
+}
 function start(root){
  const observer=new MutationObserver(()=>scan(root));observer.observe(root,{childList:true,subtree:true});
- G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved}}scan(root)});
+ G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(node.dataset.graphicKind==='background')node.style.backgroundImage=original.background;else if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved}}scan(root)});
  scan(root);return observer;
 }
-G.GraphicBridge=Object.freeze({aliases,candidates,knownGroups,summary,attach,start});
+G.GraphicBridge=Object.freeze({aliases,candidates,knownGroups,summary,attach,background,start});
 })(globalThis);
