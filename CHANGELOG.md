@@ -38,3 +38,5 @@
 - Validation du lot sonore sur fixtures. Potager : cycle interactif de cinq cultures, saisons, conservation du tri, 29 slots graphiques supplémentaires. Tests en cours.
 
 - Ferme : imagier des 14 familles, vocabulaire mâle/femelle/petit, reconstruction en trois étapes, choix écoutables, retour contextuel du potager et des familles. Tests en cours.
+
+- Validation du potager et des familles (44/44). Comptage : niveaux 1 à 10, tableaux paginés, adultes uniquement, étoiles de progression, anti-recomptage; tests en cours.
