@@ -3,7 +3,7 @@ const {deflateRawSync,deflateSync}=require('node:zlib');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 require('../../graphic-library.js');const L=globalThis.GraphicLibrary;
 const root=path.resolve(__dirname,'../..');
-let server,origin;
+let server,origin,serveRoot=root;
 function png(red=180){
  const chunk=(type,data)=>{const t=Buffer.from(type),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(L.crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc])};
  const header=Buffer.alloc(13);header.writeUInt32BE(2,0);header.writeUInt32BE(2,4);header[8]=8;header[9]=6;
@@ -22,12 +22,13 @@ function zip(entries,method=8){
 }
 test.beforeAll(async()=>{
  server=http.createServer((req,res)=>{
-  const u=new URL(req.url,'http://127.0.0.1'),relative=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(root,relative);
-  if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+  const u=new URL(req.url,'http://127.0.0.1'),relative=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(serveRoot,relative);
+  if(!file.startsWith(serveRoot+path.sep)){res.writeHead(403);res.end();return}
   fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end();return}const ext=path.extname(file);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'})[ext]||'application/octet-stream');res.end(b)});
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
 });
+test.beforeEach(()=>{serveRoot=root});
 test.afterAll(async()=>{if(server)await new Promise(r=>server.close(r))});
 async function open(page){await page.goto(origin);await page.waitForFunction(()=>!!window.GraphicLibrary)}
 async function install(page,buffer,pack=null){
@@ -115,4 +116,41 @@ test('export ZIP réimportable, contrôle, restauration et suppression isolée',
  await install(page,Buffer.from(archive),'ferme');
  expect(await size(page,'ferme','ferme_veau')).toBe(png(40).length);
  expect(await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())))).toEqual(changed);
+});
+
+test('doublons et diagnostic avec inventaire partiel',async({page})=>{
+ await open(page);const bytes=zip([['ferme_vache_adulte.png',png()]]);
+ const r=await install(page,bytes,'ferme');expect(r.associations.ferme.inventory).toBe('partiel');expect(r.associations.ferme.matchedResources).toContain('ferme_vache_adulte');
+ const duplicate=await install(page,bytes,'ferme');expect(duplicate.installed).toHaveLength(0);expect(duplicate.duplicates).toHaveLength(1);
+ const bad=[...zip([['ferme_veau.png',Buffer.from('bad')]])];const report=await page.evaluate(async bytes=>{try{await GraphicLibrary.install(new File([new Uint8Array(bytes)],'bad.zip'),'ferme');return null}catch(e){return e.report}},bad);
+ expect(report.incompatible).toHaveLength(1);expect(report.error).toContain('Aucune nouvelle ressource');
+ expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png().length);
+});
+test('migration depuis main 4.2.0-beta.2 sur la même origine, sans perte des anciennes bases',async({page,context})=>{
+ const baseline=path.join(root,'baseline-main');test.skip(!fs.existsSync(path.join(baseline,'index.html')),'Baseline main non présente dans le checkout local');
+ serveRoot=baseline;await page.goto(origin);await page.waitForFunction(()=>typeof safeParents402==='function');await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await page.evaluate(async image=>{
+  localStorage.setItem('childName','Profil de test');
+  const data=new Blob([new Uint8Array(image)],{type:'image/png'});
+  async function seed(dbName,store,key,value,params){return new Promise((ok,no)=>{const q=indexedDB.open(dbName,1);q.onupgradeneeded=()=>q.result.createObjectStore(store,params);q.onsuccess=()=>{const d=q.result,t=d.transaction(store,'readwrite'),s=t.objectStore(store);if(key===null)s.put(value);else s.put(value,key);t.oncomplete=()=>{d.close();ok()};t.onerror=()=>no(t.error)};q.onerror=()=>no(q.error)})}
+  await seed('farm-pack41','art','pack',{'sprite0.png':data});
+  await seed('sea-pack33','art','pack',{'a0.png':data});
+  await seed('school-pack52','art','pack',{'forme_rond_rouge':data});
+  await seed('private-music','tracks',null,{id:9123,title:'comptine de test',blob:new Blob(['demo'])},{keyPath:'id',autoIncrement:true});
+ },[...png()]);
+ serveRoot=root;
+ await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();
+ await expect(page.locator('#status403')).toContainText('4.3.0-integration.2');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();
+ await page.waitForFunction(()=>!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-integration.2')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
+ await page.waitForFunction(()=>!!farmArt41['sprite0.png']&&!!art33['a0.png']&&!!schoolAssets52.forme_rond_rouge);
+ const oldData=await page.evaluate(async()=>{
+  async function get(dbName,store,key){return new Promise((ok,no)=>{const q=indexedDB.open(dbName,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).get(key);a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)})}
+  return {name:localStorage.getItem('childName'),farm:Object.keys(await get('farm-pack41','art','pack')),sea:Object.keys(await get('sea-pack33','art','pack')),school:Object.keys(await get('school-pack52','art','pack')),music:(await get('private-music','tracks',9123)).title};
+ });
+ expect(oldData).toEqual({name:'Profil de test',farm:['sprite0.png'],sea:['a0.png'],school:['forme_rond_rouge'],music:'comptine de test'});
+ await install(page,zip([['ferme_veau.png',png()]]),'ferme');
+ await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.GraphicLibrary);
+ expect(await size(page,'ferme','ferme_veau')).toBe(png().length);expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Profil de test');
 });
