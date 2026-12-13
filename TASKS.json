@@ -395,14 +395,16 @@
     "dependances": [
       "foundation"
     ],
-    "statut": "a_faire",
+    "statut": "partiel",
     "criteres_validation": [
       "Comportement réel conforme au cahier des charges",
       "Tests adaptés exécutés et documentés",
       "Aucune perte de données; aucun média privé publié"
     ],
-    "tests": [],
-    "commit_associe": null
+    "tests": [
+      "Calendrier, ordre jours/mois/saisons, météo et routines codés; tests 910c2a9d74d7ad0650ddd562cf52527f100a9cab à relever."
+    ],
+    "commit_associe": "38a8e043778178ca770cbfc0205663e5f2505db1"
   },
   {
     "id": "sea-discovery",
