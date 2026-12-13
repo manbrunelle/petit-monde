@@ -25,3 +25,7 @@
 - Diagnostic des correspondances actualisé et export CSV/JSON.
 - Collecte des blobs inutilisés sans supprimer la version restaurable.
 - Accès aux galeries ferme/mer même sans ancien pack de menu. CI de ces ajouts en attente.
+
+## 4.3.0-beta.1 (candidate non publiée)
+- Cache PWA du shell et modules versionnés; activation après téléchargement complet; contrôle de version avant rechargement de la mise à jour.
+- Tests de migration et d'accès hors connexion actualisés. Correction du scénario Retour via la navigation visuelle.
