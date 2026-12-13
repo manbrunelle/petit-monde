@@ -1071,3 +1071,37 @@ test('marin croissance : trois cycles, ordre exact, recommencer et plans valides
  const v=await page.evaluate(()=>{let bad=0;const m=new Set(),b=new Set();for(let i=0;i<3000;i++)for(const [p,set] of [[marineMedPlanNext(),m],[marineBabyPlanNext(),b]]){set.add(p.target);if(p.choices[p.answer]!==p.target||new Set(p.choices).size!==3)bad++}return {bad,med:m.size,babies:b.size,slots:GraphicBridge.aliases.marin}});
  expect(v.bad).toBe(0);expect(v.med).toBe(8);expect(v.babies).toBe(15);expect(v.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
 });
+
+test('marin comptage : quinze tableaux, quantités 1–10, zones et anti-recomptage',async({page})=>{
+ await open(page);await page.evaluate(()=>levels33());await expect(page.locator('[data-marine-count-level]')).toHaveCount(15);
+ await page.locator('[data-marine-count-level="0"]').click();await expect(page.locator('[data-marine-quantity]')).toHaveCount(10);
+ await page.locator('[data-marine-quantity="10"]').click();await expect(page.locator('#marineCountScoreNext')).toHaveText('0 / 10');
+ await page.evaluate(()=>marineCountGameNext(0,10,{level:0,n:10,target:groups33[0][0],zones:[Array.from({length:5},(_,uid)=>({uid,id:groups33[0][0]})).concat([{uid:10,id:groups33[0][1]}]),Array.from({length:5},(_,i)=>({uid:i+5,id:groups33[0][0]}))]}));
+ await page.locator('[data-marine-token="10"]').click();await expect(page.locator('#marineCountScoreNext')).toHaveText('0 / 10');
+ await page.locator('[data-marine-token="0"]').click();await expect(page.locator('#marineCountScoreNext')).toHaveText('1 / 10');
+ await page.locator('#marineZoneNextNext').click();await page.locator('#marineZonePrevNext').click();await expect(page.locator('[data-marine-token="0"]')).toBeDisabled();
+ for(let i=1;i<5;i++)await page.locator('[data-marine-token="'+i+'"]').click();
+ await page.locator('#marineCountHelpNext').click();await expect(page.locator('#marineZoneNumberNext')).toHaveText('Zone 2 / 2');await expect(page.locator('.marineHintNext')).toHaveCount(1);
+ for(let i=5;i<10;i++)await page.locator('[data-marine-token="'+i+'"]').click();
+ await expect(page.locator('#marineCountScoreNext')).toHaveText('10 / 10');await expect(page.locator('#marineCountFinishNext')).toBeVisible();await expect(page.locator('#marineCountMoreNext')).toBeDisabled();
+ await page.locator('#marineCountOtherNext').click();await page.locator('#marineClassicCountNext').click();await expect(page.locator('#levels33 button')).toHaveCount(15);
+});
+test('marin décors : quinze fonds, pagination et raccordement local',async({page})=>{
+ await open(page);await install(page,zip([['marin_decor_rochers.png',png()],['marin_decor_port_sete.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineDecorNext').click();await expect(page.locator('[data-marine-decor]')).toHaveCount(5);
+ await page.locator('[data-marine-decor="2"]').click();await expect(page.locator('#marineDecorViewNext')).toHaveAttribute('data-graphic-resolved','marin_decor_rochers');
+ await page.locator('.marineBackNext').click();await page.locator('#marineDecorPageNext').click();await page.locator('#marineDecorPageNext').click();await expect(page.locator('[data-marine-decor="14"]')).toBeVisible();
+ await page.locator('[data-marine-decor="10"]').click();await expect(page.locator('#marineDecorViewNext')).toHaveAttribute('data-graphic-resolved','marin_decor_port_sete');
+});
+test('marin camouflage : six cachettes, indice, découverte et changement animal',async({page})=>{
+ await open(page);await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineCamouflageNext').click();await expect(page.locator('[data-marine-camo-level]')).toHaveCount(3);
+ await page.evaluate(()=>marineCamouflageGameNext(0,{level:0,position:4}));await expect(page.locator('[data-marine-hide]')).toHaveCount(6);
+ await page.locator('[data-marine-hide="0"]').click();await expect(page.locator('#marineCamoFinishNext')).toBeHidden();
+ await page.locator('#marineCamoHintNext').click();await expect(page.locator('[data-marine-hide="4"]')).toHaveClass(/marineHintNext/);
+ await page.locator('[data-marine-hide="4"]').click();await expect(page.locator('#marineCamoFinishNext')).toBeVisible();await expect(page.locator('#marineCamoFeedbackNext')).toContainText('texture');await expect(page.locator('[data-marine-hide]:disabled')).toHaveCount(6);
+ await page.locator('#marineCamoAnotherNext').click();await expect(page.locator('#marineLearnNext h2')).toContainText('seiche');await expect(page.locator('#marineCamoFinishNext')).toBeHidden();
+});
+test('marin : 9000 plans de comptage et camouflage et registre des décors',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{let bad=0,total=0,camo=0;for(let l=0;l<15;l++)for(let n=1;n<=10;n++)for(let k=0;k<40;k++){const p=marineCountPlanNext(l,n),all=p.zones.flat();total++;if(all.filter(v=>v.id===p.target).length!==n||new Set(all.map(v=>v.uid)).size!==all.length||new Set(all.map(v=>v.id)).size<3||p.zones.some(z=>z.length>10)||all.some(v=>!groups33[l].includes(v.id)))bad++}for(let l=0;l<3;l++)for(let k=0;k<1000;k++){const p=marineCamouflagePlanNext(l);camo++;if(p.position<0||p.position>5)bad++}return {bad,total,camo,decors:marineDecorDataNext.length,slots:GraphicBridge.aliases.marin}});
+ expect(r.bad).toBe(0);expect(r.total).toBe(6000);expect(r.camo).toBe(3000);expect(r.decors).toBe(15);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
+});
