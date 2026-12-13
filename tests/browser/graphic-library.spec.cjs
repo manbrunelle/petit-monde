@@ -304,3 +304,32 @@ test('réimport associations : fusion atomique et source installée ultérieurem
  const invalid=await page.evaluate(async data=>{try{await GraphicLibrary.importMappings({...data,associations:[...data.associations,{...data.associations[0],slot:'invalid'}]});return null}catch(e){return e.message}},data);
  expect(invalid).toBe('Correspondance invalide.');expect(await page.evaluate(()=>GraphicLibrary.mappings())).toEqual([association]);
 });
+
+test('diagnostic actualisé : priorité, sources mutualisées et manquantes',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)],['commun_autre.png',png(20)],['commun_non_utilise.png',png(30)]]));
+ await page.evaluate(()=>GraphicLibrary.setMapping('ferme','a0','commun','commun_autre'));
+ const diagnostic=()=>page.evaluate(()=>GraphicLibrary.associationReport());
+ let d=await diagnostic(),slot=d.rows.find(x=>x.pack==='ferme'&&x.slot==='a0');
+ expect(slot).toMatchObject({origin:'manuelle',sourcePack:'commun',sourceId:'commun_autre',shared:true});
+ expect(d.unassigned).toContainEqual({pack:'commun',id:'commun_non_utilise',source:'commun_non_utilise.png'});
+ await page.evaluate(()=>GraphicLibrary.deletePack('commun'));d=await diagnostic();slot=d.rows.find(x=>x.pack==='ferme'&&x.slot==='a0');
+ expect(slot).toMatchObject({origin:'automatique',sourcePack:'ferme',sourceId:'ferme_vache_adulte',shared:false});
+ expect(slot.pending).toContainEqual({origin:'manuelle',sourcePack:'commun',sourceId:'commun_autre',status:'absente'});
+ await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();
+ await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();await page.getByRole('button',{name:'Diagnostic des correspondances',exact:true}).click();
+ await expect(page.locator('.graphic-diagnostic')).toContainText('registre initial seulement');
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter le diagnostic CSV'}).click();expect((await download).suggestedFilename()).toBe('diagnostic-associations.csv');
+});
+test('nettoyage des versions orphelines : packs présents et restaurables conservés',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)],['ecole_rond.png',png(20)]]));
+ await install(page,zip([['ferme_vache_adulte.png',png(40)]]),'ferme');
+ await install(page,zip([['ferme_vache_adulte.png',png(80)]]),'ferme');
+ const keys=()=>page.evaluate(()=>new Promise((ok,no)=>{const q=indexedDB.open('giulia-graphic-library-v1',1);q.onsuccess=()=>{const d=q.result,t=d.transaction('assets'),a=t.objectStore('assets').getAllKeys();a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)}));
+ expect(await keys()).toHaveLength(3);
+ await page.evaluate(()=>GraphicLibrary.restorePack('ferme'));const bytes=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())));
+ expect(bytes).toEqual([...png(40)]);
+ expect(await size(page,'ecole','ecole_rond')).toBe(png(20).length);
+ expect(await page.evaluate(()=>GraphicLibrary.cleanupAssets())).toBe(0);
+});
