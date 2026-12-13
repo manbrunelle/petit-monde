@@ -474,92 +474,6 @@ const aliases={
     ]
   },
   "marin": {
-    "carnet_exploration": ["marin_carnet_exploration","carnet_exploration"],
-    "appareil_photo_etanche": ["marin_appareil_photo_etanche","appareil_photo_etanche"],
-    "bateau_peche": ["marin_bateau_peche","bateau_peche"],
-    "gilet_sauvetage": ["marin_gilet_sauvetage","gilet_sauvetage"],
-    "bottes": ["marin_bottes","bottes"],
-    "casquette": ["marin_casquette","casquette"],
-    "filet_range": ["marin_filet_range","filet_range"],
-    "filet_deploye": ["marin_filet_deploye","filet_deploye"],
-    "caisse_vide": ["marin_caisse_vide","caisse_vide"],
-    "caisse_pleine": ["marin_caisse_pleine","caisse_pleine"],
-    "glaciere": ["marin_glaciere","glaciere"],
-    "panier_poisson": ["marin_panier_poisson","panier_poisson"],
-    "table_preparation": ["marin_table_preparation","table_preparation"],
-    "vehicule_livraison": ["marin_vehicule_livraison","vehicule_livraison"],
-    "quai": ["marin_quai","quai"],
-    "menu_peche_papa": ["marin_menu_peche_papa","menu_peche_papa"],
-    "bouteille_plastique": ["marin_bouteille_plastique","bouteille_plastique"],
-    "sac_plastique": ["marin_sac_plastique","sac_plastique"],
-    "canette": ["marin_canette","canette"],
-    "bouteille_verre": ["marin_bouteille_verre","bouteille_verre"],
-    "gobelet": ["marin_gobelet","gobelet"],
-    "paille": ["marin_paille","paille"],
-    "emballage": ["marin_emballage","emballage"],
-    "conserve": ["marin_conserve","conserve"],
-    "carton": ["marin_carton","carton"],
-    "papier": ["marin_papier","papier"],
-    "bouchon": ["marin_bouchon","bouchon"],
-    "pneu": ["marin_pneu","pneu"],
-    "filet_abandonne": ["marin_filet_abandonne","filet_abandonne"],
-    "corde": ["marin_corde","corde"],
-    "barquette": ["marin_barquette","barquette"],
-    "bac_jaune": ["marin_bac_jaune","bac_jaune"],
-    "bac_vert": ["marin_bac_vert","bac_vert"],
-    "bac_gris": ["marin_bac_gris","bac_gris"],
-    "corail": ["marin_corail","corail"],
-    "galet": ["marin_galet","galet"],
-    "posidonie": ["marin_posidonie","posidonie"],
-    "decor_recif": ["marin_decor_recif","decor_recif"],
-    "decor_sable": ["marin_decor_sable","decor_sable"],
-    "decor_rochers": ["marin_decor_rochers","decor_rochers"],
-    "decor_posidonie": ["marin_decor_posidonie","decor_posidonie"],
-    "decor_grotte": ["marin_decor_grotte","decor_grotte"],
-    "decor_surface": ["marin_decor_surface","decor_surface"],
-    "decor_haute_mer": ["marin_decor_haute_mer","decor_haute_mer"],
-    "decor_banquise": ["marin_decor_banquise","decor_banquise"],
-    "decor_mediterranee": ["marin_decor_mediterranee","decor_mediterranee"],
-    "decor_etang_thau": ["marin_decor_etang_thau","decor_etang_thau"],
-    "decor_port_sete": ["marin_decor_port_sete","decor_port_sete"],
-    "decor_plage": ["marin_decor_plage","decor_plage"],
-    "decor_nurserie": ["marin_decor_nurserie","decor_nurserie"],
-    "decor_fond_propre": ["marin_decor_fond_propre","decor_fond_propre"],
-    "decor_fond_pollue": ["marin_decor_fond_pollue","decor_fond_pollue"],
-    "dorade": ["marin_dorade","dorade"],
-    "sar": ["marin_sar","sar"],
-    "rouget": ["marin_rouget","rouget"],
-    "pageot": ["marin_pageot","pageot"],
-    "pagre": ["marin_pagre","pagre"],
-    "saupe": ["marin_saupe","saupe"],
-    "langouste": ["marin_langouste","langouste"],
-    "loup_mer": ["marin_loup_mer","loup_mer","marin_loup_de_mer","loup_de_mer"],
-    "bebe_poulpe": ["marin_bebe_poulpe","bebe_poulpe"],
-    "bebe_dauphin": ["marin_bebe_dauphin","bebe_dauphin"],
-    "bebe_requin": ["marin_bebe_requin","bebe_requin"],
-    "bebe_tortue": ["marin_bebe_tortue","bebe_tortue"],
-    "bebe_poisson_clown": ["marin_bebe_poisson_clown","bebe_poisson_clown"],
-    "bebe_hippocampe": ["marin_bebe_hippocampe","bebe_hippocampe"],
-    "jeune_meduse": ["marin_jeune_meduse","jeune_meduse"],
-    "jeune_crabe": ["marin_jeune_crabe","jeune_crabe"],
-    "jeune_raie": ["marin_jeune_raie","jeune_raie"],
-    "jeune_homard": ["marin_jeune_homard","jeune_homard"],
-    "jeune_calmar": ["marin_jeune_calmar","jeune_calmar"],
-    "baleineau": ["marin_baleineau","baleineau"],
-    "bebe_phoque": ["marin_bebe_phoque","bebe_phoque"],
-    "poussin_manchot": ["marin_poussin_manchot","poussin_manchot"],
-    "bebe_morse": ["marin_bebe_morse","bebe_morse"],
-    "habitat_rochers": ["marin_habitat_rochers","habitat_rochers"],
-    "habitat_sable": ["marin_habitat_sable","habitat_sable"],
-    "habitat_herbier": ["marin_habitat_herbier","habitat_herbier"],
-    "habitat_anemone": ["marin_habitat_anemone","habitat_anemone"],
-    "habitat_pleine_eau": ["marin_habitat_pleine_eau","habitat_pleine_eau"],
-    "habitat_polaire": ["marin_habitat_polaire","habitat_polaire"],
-    "aliment_poissons": ["marin_aliment_poissons","aliment_poissons"],
-    "aliment_crustaces": ["marin_aliment_crustaces","aliment_crustaces"],
-    "aliment_algues": ["marin_aliment_algues","aliment_algues"],
-    "aliment_plancton": ["marin_aliment_plancton","aliment_plancton"],
-    "aliment_coquillages": ["marin_aliment_coquillages","aliment_coquillages"],
     "a0": [
       "marin_poulpe_adulte",
       "marin_poulpe",
@@ -592,6 +506,7 @@ const aliases={
     ],
     "a6": [
       "marin_etoile_de_mer_adulte",
+      "marin_etoile_mer",
       "marin_etoile_de_mer",
       "a6"
     ],
@@ -684,6 +599,434 @@ const aliases={
       "marin_coquille_saint_jacques_adulte",
       "marin_coquille_saint_jacques",
       "a24"
+    ],
+    "habitat_rochers": [
+      "marin_habitat_rochers",
+      "habitat_rochers",
+      "marin_decor_rochers"
+    ],
+    "habitat_sable": [
+      "marin_habitat_sable",
+      "habitat_sable",
+      "marin_decor_sable"
+    ],
+    "habitat_herbier": [
+      "marin_habitat_herbier",
+      "habitat_herbier",
+      "marin_decor_posidonie"
+    ],
+    "habitat_anemone": [
+      "marin_habitat_anemone",
+      "habitat_anemone"
+    ],
+    "habitat_pleine_eau": [
+      "marin_habitat_pleine_eau",
+      "habitat_pleine_eau",
+      "marin_decor_haute_mer"
+    ],
+    "habitat_polaire": [
+      "marin_habitat_polaire",
+      "habitat_polaire",
+      "marin_decor_banquise"
+    ],
+    "aliment_poissons": [
+      "marin_aliment_poissons",
+      "aliment_poissons",
+      "marin_petit_poisson"
+    ],
+    "aliment_crustaces": [
+      "marin_aliment_crustaces",
+      "aliment_crustaces",
+      "marin_krill"
+    ],
+    "aliment_algues": [
+      "marin_aliment_algues",
+      "aliment_algues",
+      "marin_algue"
+    ],
+    "aliment_plancton": [
+      "marin_aliment_plancton",
+      "aliment_plancton",
+      "marin_plancton"
+    ],
+    "aliment_coquillages": [
+      "marin_aliment_coquillages",
+      "aliment_coquillages",
+      "marin_coquillage"
+    ],
+    "dorade": [
+      "marin_dorade",
+      "dorade"
+    ],
+    "sar": [
+      "marin_sar",
+      "sar"
+    ],
+    "rouget": [
+      "marin_rouget",
+      "rouget"
+    ],
+    "pageot": [
+      "marin_pageot",
+      "pageot"
+    ],
+    "pagre": [
+      "marin_pagre",
+      "pagre"
+    ],
+    "saupe": [
+      "marin_saupe",
+      "saupe"
+    ],
+    "langouste": [
+      "marin_langouste",
+      "langouste"
+    ],
+    "loup_mer": [
+      "marin_loup_mer",
+      "loup_mer",
+      "marin_loup_de_mer",
+      "loup_de_mer"
+    ],
+    "bebe_poulpe": [
+      "marin_bebe_poulpe",
+      "bebe_poulpe"
+    ],
+    "bebe_dauphin": [
+      "marin_bebe_dauphin",
+      "bebe_dauphin"
+    ],
+    "bebe_requin": [
+      "marin_bebe_requin",
+      "bebe_requin"
+    ],
+    "bebe_tortue": [
+      "marin_bebe_tortue",
+      "bebe_tortue"
+    ],
+    "bebe_poisson_clown": [
+      "marin_bebe_poisson_clown",
+      "bebe_poisson_clown"
+    ],
+    "bebe_hippocampe": [
+      "marin_bebe_hippocampe",
+      "bebe_hippocampe"
+    ],
+    "jeune_meduse": [
+      "marin_jeune_meduse",
+      "jeune_meduse"
+    ],
+    "jeune_crabe": [
+      "marin_jeune_crabe",
+      "jeune_crabe"
+    ],
+    "jeune_raie": [
+      "marin_jeune_raie",
+      "jeune_raie"
+    ],
+    "jeune_homard": [
+      "marin_jeune_homard",
+      "jeune_homard"
+    ],
+    "jeune_calmar": [
+      "marin_jeune_calmar",
+      "jeune_calmar"
+    ],
+    "baleineau": [
+      "marin_baleineau",
+      "baleineau"
+    ],
+    "bebe_phoque": [
+      "marin_bebe_phoque",
+      "bebe_phoque"
+    ],
+    "poussin_manchot": [
+      "marin_poussin_manchot",
+      "poussin_manchot"
+    ],
+    "bebe_morse": [
+      "marin_bebe_morse",
+      "bebe_morse"
+    ],
+    "decor_recif": [
+      "marin_decor_recif",
+      "decor_recif"
+    ],
+    "decor_sable": [
+      "marin_decor_sable",
+      "decor_sable"
+    ],
+    "decor_rochers": [
+      "marin_decor_rochers",
+      "decor_rochers"
+    ],
+    "decor_posidonie": [
+      "marin_decor_posidonie",
+      "decor_posidonie"
+    ],
+    "decor_grotte": [
+      "marin_decor_grotte",
+      "decor_grotte"
+    ],
+    "decor_surface": [
+      "marin_decor_surface",
+      "decor_surface"
+    ],
+    "decor_haute_mer": [
+      "marin_decor_haute_mer",
+      "decor_haute_mer"
+    ],
+    "decor_banquise": [
+      "marin_decor_banquise",
+      "decor_banquise"
+    ],
+    "decor_mediterranee": [
+      "marin_decor_mediterranee",
+      "decor_mediterranee"
+    ],
+    "decor_etang_thau": [
+      "marin_decor_etang_thau",
+      "decor_etang_thau"
+    ],
+    "decor_port_sete": [
+      "marin_decor_port_sete",
+      "decor_port_sete"
+    ],
+    "decor_plage": [
+      "marin_decor_plage",
+      "decor_plage"
+    ],
+    "decor_nurserie": [
+      "marin_decor_nurserie",
+      "decor_nurserie"
+    ],
+    "decor_fond_propre": [
+      "marin_decor_fond_propre",
+      "decor_fond_propre"
+    ],
+    "decor_fond_pollue": [
+      "marin_decor_fond_pollue",
+      "decor_fond_pollue"
+    ],
+    "bouteille_plastique": [
+      "marin_bouteille_plastique",
+      "bouteille_plastique"
+    ],
+    "sac_plastique": [
+      "marin_sac_plastique",
+      "sac_plastique"
+    ],
+    "canette": [
+      "marin_canette",
+      "canette"
+    ],
+    "bouteille_verre": [
+      "marin_bouteille_verre",
+      "bouteille_verre"
+    ],
+    "gobelet": [
+      "marin_gobelet",
+      "gobelet"
+    ],
+    "paille": [
+      "marin_paille",
+      "paille"
+    ],
+    "emballage": [
+      "marin_emballage",
+      "emballage"
+    ],
+    "conserve": [
+      "marin_conserve",
+      "conserve"
+    ],
+    "carton": [
+      "marin_carton",
+      "carton"
+    ],
+    "papier": [
+      "marin_papier",
+      "papier"
+    ],
+    "bouchon": [
+      "marin_bouchon",
+      "bouchon"
+    ],
+    "pneu": [
+      "marin_pneu",
+      "pneu"
+    ],
+    "filet_abandonne": [
+      "marin_filet_abandonne",
+      "filet_abandonne"
+    ],
+    "corde": [
+      "marin_corde",
+      "corde"
+    ],
+    "barquette": [
+      "marin_barquette",
+      "barquette"
+    ],
+    "bac_jaune": [
+      "marin_bac_jaune",
+      "bac_jaune"
+    ],
+    "bac_vert": [
+      "marin_bac_vert",
+      "bac_vert"
+    ],
+    "bac_gris": [
+      "marin_bac_gris",
+      "bac_gris"
+    ],
+    "corail": [
+      "marin_corail",
+      "corail"
+    ],
+    "galet": [
+      "marin_galet",
+      "galet"
+    ],
+    "posidonie": [
+      "marin_posidonie",
+      "posidonie"
+    ],
+    "bateau_peche": [
+      "marin_bateau_peche",
+      "bateau_peche"
+    ],
+    "gilet_sauvetage": [
+      "marin_gilet_sauvetage",
+      "gilet_sauvetage"
+    ],
+    "bottes": [
+      "marin_bottes",
+      "bottes"
+    ],
+    "casquette": [
+      "marin_casquette",
+      "casquette"
+    ],
+    "filet_range": [
+      "marin_filet_range",
+      "filet_range"
+    ],
+    "filet_deploye": [
+      "marin_filet_deploye",
+      "filet_deploye"
+    ],
+    "caisse_vide": [
+      "marin_caisse_vide",
+      "caisse_vide"
+    ],
+    "caisse_pleine": [
+      "marin_caisse_pleine",
+      "caisse_pleine"
+    ],
+    "glaciere": [
+      "marin_glaciere",
+      "glaciere"
+    ],
+    "panier_poisson": [
+      "marin_panier_poisson",
+      "panier_poisson"
+    ],
+    "table_preparation": [
+      "marin_table_preparation",
+      "table_preparation"
+    ],
+    "vehicule_livraison": [
+      "marin_vehicule_livraison",
+      "vehicule_livraison"
+    ],
+    "quai": [
+      "marin_quai",
+      "quai"
+    ],
+    "menu_peche_papa": [
+      "marin_menu_peche_papa",
+      "menu_peche_papa"
+    ],
+    "carnet_exploration": [
+      "marin_carnet_exploration",
+      "carnet_exploration"
+    ],
+    "appareil_photo_etanche": [
+      "marin_appareil_photo_etanche",
+      "appareil_photo_etanche"
+    ],
+    "menu_decouverte": [
+      "marin_menu_decouverte",
+      "menu_decouverte"
+    ],
+    "menu_habitats": [
+      "marin_menu_habitats",
+      "menu_habitats"
+    ],
+    "menu_alimentation": [
+      "marin_menu_alimentation",
+      "menu_alimentation"
+    ],
+    "menu_bebes": [
+      "marin_menu_bebes",
+      "menu_bebes"
+    ],
+    "menu_protection": [
+      "marin_menu_protection",
+      "menu_protection"
+    ],
+    "menu_exploration": [
+      "marin_menu_exploration",
+      "menu_exploration"
+    ],
+    "menu_comptage": [
+      "marin_menu_comptage",
+      "menu_comptage"
+    ],
+    "petit_poisson": [
+      "marin_petit_poisson",
+      "petit_poisson"
+    ],
+    "moule": [
+      "marin_moule",
+      "moule"
+    ],
+    "palourde": [
+      "marin_palourde",
+      "palourde"
+    ],
+    "algue": [
+      "marin_algue",
+      "algue"
+    ],
+    "krill": [
+      "marin_krill",
+      "krill"
+    ],
+    "plancton": [
+      "marin_plancton",
+      "plancton"
+    ],
+    "coquillage": [
+      "marin_coquillage",
+      "coquillage"
+    ],
+    "masque": [
+      "marin_masque",
+      "masque"
+    ],
+    "palmes": [
+      "marin_palmes",
+      "palmes"
+    ],
+    "bouteille_plongee": [
+      "marin_bouteille_plongee",
+      "bouteille_plongee"
+    ],
+    "epuisette": [
+      "marin_epuisette",
+      "epuisette"
     ]
   }
 };
