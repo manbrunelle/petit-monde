@@ -67,6 +67,8 @@ function identify(path,selected,meta){
 function openDB(){return new Promise((ok,no)=>{const q=indexedDB.open('giulia-graphic-library-v1',1);q.onupgradeneeded=()=>{q.result.createObjectStore('packs',{keyPath:'id'});q.result.createObjectStore('assets',{keyPath:'key'});q.result.createObjectStore('staging',{keyPath:'id'})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
 async function op(store,mode,fn){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(store,mode);let q;try{q=fn(t.objectStore(store))}catch(e){t.abort();db.close();no(e);return}t.oncomplete=()=>{db.close();ok(q?.result)};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Stockage interrompu.'))}})}
 const get=(s,k)=>op(s,'readonly',o=>o.get(k)),all=s=>op(s,'readonly',o=>o.getAll()),put=(s,v)=>op(s,'readwrite',o=>o.put(v)),del=(s,k)=>op(s,'readwrite',o=>o.delete(k));
+async function clearStage(id){if(!/^[a-f0-9-]{36}$/.test(id))fail('Identifiant de récupération invalide.');await op('assets','readwrite',o=>o.delete(IDBKeyRange.bound(id+':',id+':\uffff')));await del('staging',id)}
+async function recoverStages(){for(const s of await all('staging'))await clearStage(s.id)}
 async function commit(packs,stage){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction(['packs','staging'],'readwrite');for(const p of packs)t.objectStore('packs').put(p);t.objectStore('staging').delete(stage);t.oncomplete=()=>{db.close();ok()};t.onabort=t.onerror=()=>{db.close();no(t.error||new Error('Installation interrompue.'))}})}
 function hex(b){return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')}
 function imageDimensions(a,type){
@@ -105,8 +107,9 @@ async function verify(bytes,type){
 let busy=false;
 async function installUnlocked(file,selected,onProgress=()=>{}){
  if(busy)fail('Une installation est déjà en cours.');
- busy=true;let stage=crypto.randomUUID(),written=[],report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],warnings:[]},changed=new Map(),old=new Map();
+ busy=true;let stage=crypto.randomUUID(),report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],warnings:[]},changed=new Map(),old=new Map();
  try{
+  await recoverStages();
   const entries=await zipEntries(file),estimate=await navigator.storage?.estimate?.(),sum=entries.reduce((s,e)=>s+e.size,0);
   if(estimate&&estimate.quota-estimate.usage<sum)fail('Espace de stockage insuffisant.');
   for(const p of await all('packs'))old.set(p.id,p);
@@ -119,7 +122,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
    if(ids.has(j.pack)&&typeof j.version==='string')versions[j.pack]=j.version.slice(0,80);
    for(const a of j.assets){const pack=a.pack||j.pack;if(!pathOK(a.path)||!validId(a.id)||!ids.has(pack))fail('Correspondance invalide dans le manifeste.');const key=prefix+a.path;if(manifestByPath.has(key))fail('Correspondance en double : '+key);manifestByPath.set(key,{pack,id:a.id,width:a.width,height:a.height})}
   }
-  await put('staging',{id:stage,at:report.at,keys:[]});
+  await put('staging',{id:stage,at:report.at});
   for(let i=0;i<entries.length;i++){
    const e=entries[i];onProgress(i+1,entries.length,e.path);
    const ext=base(e.path).split('.').pop().toLowerCase();
@@ -131,12 +134,11 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
     const hash=hex(await crypto.subtle.digest('SHA-256',bytes));
     const prior=old.get(a.pack),p=changed.get(a.pack)||{id:a.pack,version:versions[a.pack]||prior?.version||'non renseignée',at:report.at,items:{...(prior?.items||{})},previous:prior?{version:prior.version,at:prior.at,items:prior.items}:null};
-    const former=p.items[a.id];
+    const former=Object.hasOwn(p.items,a.id)?p.items[a.id]:null;
     if(former&&former.hash===hash){report.duplicates.push(e.path);continue}
     if(former&&former.source!==e.path&&report.installed.some(x=>x.pack===a.pack&&x.id===a.id)){if(ext!=='webp'||former.type==='image/webp'){report.incompatible.push({path:e.path,reason:'Identifiant en double'});continue}}
     const key=stage+':'+a.pack+':'+a.id+':'+hash;
-    await put('assets',{key,blob:check.blob});written.push(key);
-    await put('staging',{id:stage,at:report.at,keys:[...written]});
+    await put('assets',{key,blob:check.blob});
     p.items[a.id]={key,hash,source:e.path,type:types[ext],size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped};
     changed.set(a.pack,p);report.installed.push({pack:a.pack,id:a.id,path:e.path});(a.unmapped?report.unmapped:report.recognized).push(e.path);
    }catch(e2){if(e2.name==='QuotaExceededError'||e2.name==='AbortError')throw e2;report.incompatible.push({path:e.path,reason:e2.message})}
@@ -145,13 +147,13 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   if(report.incompatible.length)report.warnings.push('Installation partielle : les anciennes ressources valides sont conservées.');
   for(const p of changed.values())p.report=report;
   await commit([...changed.values()],stage);return report;
- }catch(e){for(const key of written)await del('assets',key).catch(()=>{});await del('staging',stage).catch(()=>{});throw e}finally{busy=false}
+ }catch(e){await clearStage(stage).catch(()=>{});throw e}finally{busy=false}
 }
 async function install(file,selected,onProgress=()=>{}){
  if(!navigator.locks?.request)fail('Verrouillage local indisponible : installation non autorisée sur ce navigateur.');
  return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une installation est en cours dans un autre onglet.');return installUnlocked(file,selected,onProgress)});
 }
-async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items?.[id];return item?(await get('assets',item.key))?.blob||null:null}
+async function asset(pack,id){if(!ids.has(pack)||!validId(id))return null;const p=await get('packs',pack),item=p?.items&&Object.hasOwn(p.items,id)?p.items[id]:null;return item?(await get('assets',item.key))?.blob||null:null}
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
 function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;return b}
