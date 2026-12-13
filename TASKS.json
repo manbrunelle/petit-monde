@@ -402,9 +402,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Calendrier, ordre jours/mois/saisons, météo et routines codés; tests 910c2a9d74d7ad0650ddd562cf52527f100a9cab à relever."
+      "Calendrier, ordre jours/mois/saisons, météo et routines codés; tests 910c2a9d74d7ad0650ddd562cf52527f100a9cab à relever.",
+      "Huit repères spatiaux, parcours de 2/3/5 gestes; 9000 plans validés. CI à relever sur f9c50adc28fb78242f0a9fd2c0648f0ba4c39833."
     ],
-    "commit_associe": "38a8e043778178ca770cbfc0205663e5f2505db1"
+    "commit_associe": "017a181be0c31b7d87d803a18d7308a8bef00713"
   },
   {
     "id": "sea-discovery",
