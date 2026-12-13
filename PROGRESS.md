@@ -92,3 +92,6 @@ CI 49164206502 : 69/69 (13 Node + 56 Chromium), calculs et conservation des donn
 
 ## École — logique, lot 2
 CI 49164761881 : 71/71 (13 Node + 58 Chromium). Ajout de six associations du quotidien, quatre intrus avec explications et passage volontaire, trois types de suites répétitives, tri de huit objets à deux critères en quatre boîtes. 24 slots graphiques supplémentaires. Contrôle génératif exécuté : 6000 suites + 2000 tris sans erreur. Deux tests navigateur ajoutés; CI suivante à relever. Illustrations définitives non vérifiées.
+
+## École — alphabet et prénom, lot 1
+CI 49165162839 : 73/73 (13 Node + 60 Chromium), logique validée. Alphabet 26 lettres, fiches majuscule/minuscule avec 26 mots illustrés, écoute des noms de lettres et mots (TTS), correspondances et initiales écrites, reconstruction du prénom local avec accents, séparateurs et occurrences répétées. 78 slots graphiques ajoutés. Pas de prénom privé codé ni envoyé. Sons phonémiques isolés et tracés des lettres restent à faire. Tests ajoutés, CI à relever.
