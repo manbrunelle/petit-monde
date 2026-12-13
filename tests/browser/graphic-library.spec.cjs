@@ -546,3 +546,23 @@ test('ferme : promenade et cachettes, fin explicite et trois animaux uniques',as
  await expect(hide.locator('#hideCountNext')).toHaveText('3 / 3');await expect(hide.locator('[data-hide] img[data-graphic-slot^="a"]')).toHaveCount(3);await expect(hide.locator('#simAgainNext')).toBeVisible();
  await hide.locator('#simBackNext').click();await expect(page.locator('[data-farm-sim]')).toHaveCount(8);
 });
+
+test('ferme : décors locaux, remplacement et retour au fond historique',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>{farmArt41['d2.jpg']='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';gardenSortNext()});
+ const board=page.locator('#play43');const before=await board.evaluate(e=>e.style.backgroundImage);expect(before).toContain('data:image/gif');
+ await install(page,zip([['ferme_decor_potager.png',png(10)]]),'ferme');
+ await expect(board).toHaveAttribute('data-graphic-resolved','ferme_decor_potager');expect(await board.evaluate(e=>e.style.backgroundImage)).toContain('blob:');
+ await page.evaluate(()=>GraphicLibrary.deletePack('ferme'));
+ await expect(board).not.toHaveAttribute('data-graphic-resolved','ferme_decor_potager');expect(await board.evaluate(e=>e.style.backgroundImage)).toBe(before);
+});
+test('ferme : animation du potager déclenchée par le geste et libérée à la sortie',async({page})=>{
+ await open(page);
+ const meta={schemaVersion:1,pack:'ferme',animations:[{id:'ferme_carotte_planter',resourceId:'ferme_planche_test',columns:2,rows:1,frames:2,frameDurationMs:500,trigger:'action',loop:false}]};
+ await install(page,zip([['animations.json',Buffer.from(JSON.stringify(meta))],['ferme_planche_test.png',png(10)],['ferme_decor_potager.png',png(20)]]),'ferme');
+ await page.evaluate(()=>gardenGrowNext('carotte'));
+ const root=page.locator('#gardenCycleNext');await expect(root.locator('#gardenPlotNext')).toHaveAttribute('data-graphic-resolved','ferme_decor_potager');
+ await root.locator('[data-garden-action="0"]').click();await expect(root.locator('.farmMotionNext canvas')).toBeVisible();
+ await expect(root.locator('.farmMotionNext canvas')).toHaveAttribute('data-playing','true');
+ await page.evaluate(()=>gardenMenuNext());await expect.poll(()=>page.evaluate(()=>GraphicLibrary.animationStats().mounted)).toBe(0);
+});
