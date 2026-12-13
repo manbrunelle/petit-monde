@@ -36,3 +36,5 @@
 - Ferme : jeu sonore avec fichiers importés localement, niveaux exacts, exclusion des doublons et de la paire mouton/chèvre, lecture réelle et arrêt lors de navigation; noms de fichiers explicites normalisés. Tests à relever.
 
 - Validation du lot sonore sur fixtures. Potager : cycle interactif de cinq cultures, saisons, conservation du tri, 29 slots graphiques supplémentaires. Tests en cours.
+
+- Ferme : imagier des 14 familles, vocabulaire mâle/femelle/petit, reconstruction en trois étapes, choix écoutables, retour contextuel du potager et des familles. Tests en cours.
