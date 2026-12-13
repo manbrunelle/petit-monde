@@ -990,6 +990,222 @@
         "ballon": [
           "ecole_ballon",
           "ballon"
+        ],
+        "forme_ovale_rouge": [
+          "ecole_forme_ovale_rouge",
+          "forme_ovale_rouge"
+        ],
+        "forme_losange_rouge": [
+          "ecole_forme_losange_rouge",
+          "forme_losange_rouge"
+        ],
+        "forme_coeur_rouge": [
+          "ecole_forme_coeur_rouge",
+          "forme_coeur_rouge"
+        ],
+        "forme_ovale_bleu": [
+          "ecole_forme_ovale_bleu",
+          "forme_ovale_bleu"
+        ],
+        "forme_losange_bleu": [
+          "ecole_forme_losange_bleu",
+          "forme_losange_bleu"
+        ],
+        "forme_coeur_bleu": [
+          "ecole_forme_coeur_bleu",
+          "forme_coeur_bleu"
+        ],
+        "forme_ovale_jaune": [
+          "ecole_forme_ovale_jaune",
+          "forme_ovale_jaune"
+        ],
+        "forme_losange_jaune": [
+          "ecole_forme_losange_jaune",
+          "forme_losange_jaune"
+        ],
+        "forme_coeur_jaune": [
+          "ecole_forme_coeur_jaune",
+          "forme_coeur_jaune"
+        ],
+        "forme_ovale_vert": [
+          "ecole_forme_ovale_vert",
+          "forme_ovale_vert"
+        ],
+        "forme_losange_vert": [
+          "ecole_forme_losange_vert",
+          "forme_losange_vert"
+        ],
+        "forme_coeur_vert": [
+          "ecole_forme_coeur_vert",
+          "forme_coeur_vert"
+        ],
+        "forme_ovale_orange": [
+          "ecole_forme_ovale_orange",
+          "forme_ovale_orange"
+        ],
+        "forme_losange_orange": [
+          "ecole_forme_losange_orange",
+          "forme_losange_orange"
+        ],
+        "forme_coeur_orange": [
+          "ecole_forme_coeur_orange",
+          "forme_coeur_orange"
+        ],
+        "forme_ovale_violet": [
+          "ecole_forme_ovale_violet",
+          "forme_ovale_violet"
+        ],
+        "forme_losange_violet": [
+          "ecole_forme_losange_violet",
+          "forme_losange_violet"
+        ],
+        "forme_coeur_violet": [
+          "ecole_forme_coeur_violet",
+          "forme_coeur_violet"
+        ],
+        "forme_rond_rose": [
+          "ecole_forme_rond_rose",
+          "forme_rond_rose"
+        ],
+        "forme_carre_rose": [
+          "ecole_forme_carre_rose",
+          "forme_carre_rose"
+        ],
+        "forme_triangle_rose": [
+          "ecole_forme_triangle_rose",
+          "forme_triangle_rose"
+        ],
+        "forme_rectangle_rose": [
+          "ecole_forme_rectangle_rose",
+          "forme_rectangle_rose"
+        ],
+        "forme_etoile_rose": [
+          "ecole_forme_etoile_rose",
+          "forme_etoile_rose"
+        ],
+        "forme_ovale_rose": [
+          "ecole_forme_ovale_rose",
+          "forme_ovale_rose"
+        ],
+        "forme_losange_rose": [
+          "ecole_forme_losange_rose",
+          "forme_losange_rose"
+        ],
+        "forme_coeur_rose": [
+          "ecole_forme_coeur_rose",
+          "forme_coeur_rose"
+        ],
+        "ballon_rose": [
+          "ecole_ballon_rose",
+          "ballon_rose"
+        ],
+        "forme_rond_marron": [
+          "ecole_forme_rond_marron",
+          "forme_rond_marron"
+        ],
+        "forme_carre_marron": [
+          "ecole_forme_carre_marron",
+          "forme_carre_marron"
+        ],
+        "forme_triangle_marron": [
+          "ecole_forme_triangle_marron",
+          "forme_triangle_marron"
+        ],
+        "forme_rectangle_marron": [
+          "ecole_forme_rectangle_marron",
+          "forme_rectangle_marron"
+        ],
+        "forme_etoile_marron": [
+          "ecole_forme_etoile_marron",
+          "forme_etoile_marron"
+        ],
+        "forme_ovale_marron": [
+          "ecole_forme_ovale_marron",
+          "forme_ovale_marron"
+        ],
+        "forme_losange_marron": [
+          "ecole_forme_losange_marron",
+          "forme_losange_marron"
+        ],
+        "forme_coeur_marron": [
+          "ecole_forme_coeur_marron",
+          "forme_coeur_marron"
+        ],
+        "ballon_marron": [
+          "ecole_ballon_marron",
+          "ballon_marron"
+        ],
+        "forme_rond_noir": [
+          "ecole_forme_rond_noir",
+          "forme_rond_noir"
+        ],
+        "forme_carre_noir": [
+          "ecole_forme_carre_noir",
+          "forme_carre_noir"
+        ],
+        "forme_triangle_noir": [
+          "ecole_forme_triangle_noir",
+          "forme_triangle_noir"
+        ],
+        "forme_rectangle_noir": [
+          "ecole_forme_rectangle_noir",
+          "forme_rectangle_noir"
+        ],
+        "forme_etoile_noir": [
+          "ecole_forme_etoile_noir",
+          "forme_etoile_noir"
+        ],
+        "forme_ovale_noir": [
+          "ecole_forme_ovale_noir",
+          "forme_ovale_noir"
+        ],
+        "forme_losange_noir": [
+          "ecole_forme_losange_noir",
+          "forme_losange_noir"
+        ],
+        "forme_coeur_noir": [
+          "ecole_forme_coeur_noir",
+          "forme_coeur_noir"
+        ],
+        "ballon_noir": [
+          "ecole_ballon_noir",
+          "ballon_noir"
+        ],
+        "forme_rond_blanc": [
+          "ecole_forme_rond_blanc",
+          "forme_rond_blanc"
+        ],
+        "forme_carre_blanc": [
+          "ecole_forme_carre_blanc",
+          "forme_carre_blanc"
+        ],
+        "forme_triangle_blanc": [
+          "ecole_forme_triangle_blanc",
+          "forme_triangle_blanc"
+        ],
+        "forme_rectangle_blanc": [
+          "ecole_forme_rectangle_blanc",
+          "forme_rectangle_blanc"
+        ],
+        "forme_etoile_blanc": [
+          "ecole_forme_etoile_blanc",
+          "forme_etoile_blanc"
+        ],
+        "forme_ovale_blanc": [
+          "ecole_forme_ovale_blanc",
+          "forme_ovale_blanc"
+        ],
+        "forme_losange_blanc": [
+          "ecole_forme_losange_blanc",
+          "forme_losange_blanc"
+        ],
+        "forme_coeur_blanc": [
+          "ecole_forme_coeur_blanc",
+          "forme_coeur_blanc"
+        ],
+        "ballon_blanc": [
+          "ecole_ballon_blanc",
+          "ballon_blanc"
         ]
       }
     },
