@@ -359,9 +359,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Classement de quatre tailles et balance réversible codés, tests 092d5505880a9f51ca483b0bb9f3d4518769e750 à relever."
+      "Classement de quatre tailles et balance réversible codés, tests 092d5505880a9f51ca483b0bb9f3d4518769e750 à relever.",
+      "CI 49164761881 : 71/71. Associations, intrus, suites et tri à deux critères; 8000 plans contrôlés. CI 49165162839 à relever."
     ],
-    "commit_associe": "7f067e2c685b7a5736e74e80de4a976abac66833"
+    "commit_associe": "5d5d47c1caf2b2b834f5fceaee5ddcc0500d11dc"
   },
   {
     "id": "school-language",
