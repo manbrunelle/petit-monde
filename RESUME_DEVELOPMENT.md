@@ -41,3 +41,6 @@ Dernier SHA de tests 28796232df7465f4e532a387df3a315604548839. Vérifier CI (12 
 
 ## Après livraison du code bêta
 CI 49158524759 réussie (36/36). Main avancée à e47ab29d862427f10197a0add82c6ec816fca667; sauvegarde originale intacte. Site public non vérifiable depuis les outils actuels. Prochaine action : vérifier déploiement et recueillir le diagnostic des vrais ZIP quand l'utilisatrice les importe; poursuivre sur refonte-globale avec audit puis ferme (activités pédagogiques, alimentation et cris, nouveaux décors). Ne pas publier les développements ultérieurs sans validation. Tâche automatique en pause.
+
+## Ferme — reprise après alimentation et potager
+Dernier SHA de tests 08b82b55e319353c3522658b313a67d22c24def1. Relever CI (12 Node et 25 Chromium attendus), corriger si nécessaire. Développement sur refonte-globale uniquement; main reste la bêta livrée. Priorité suivante : cris provenant des nouveaux ZIP avec résolution locale et arrêt audio fiable, tests du choix des espèces et exclusion mouton/chèvre; ensuite plantation/récolte, familles et comptage avancé. Le lot actuel est partiel, pas de test réel ni de publication. Les pictogrammes sont des replis temporaires et ne remplacent pas les images définitives.
