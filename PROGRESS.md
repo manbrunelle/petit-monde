@@ -16,3 +16,5 @@ Audit comparatif main : ferme +24/-15, école +7/-12, école immersive +1/-0, ma
 - Audit comparatif détaillé (déclarations) : ferme ne contient pas les 12 fonctions école de main; école ancienne et maison ne contiennent pas 16 fonctions ferme présentes dans main (notamment countPlan47, familles et son). Maison ajoute houseMenu43, houseCake43, houseLaundry44, houseBabyGame45, houseArloGame46, houseRoomGame47, houseHygieneGame48, houseSprite51, houseShoppingGame49, houseRoutineGame50. École immersive : mêmes noms de fonctions que main, vérifier le comportement et les overrides. Fusion globale brute déconseillée. Audit fonctionnel approfondi restant.
 
 Dernière CI 49116330246 : 10/10 Node et 7/7 Chromium réussis. L’export/restauration/suppression isolée est validé sur fixtures. Main vérifiée inchangée 4.2.0-beta.2. Version de travail non publiée.
+
+CI finale 49116591510 : 10/10 Node et 9/9 Chromium, migration depuis le vrai code de main avec données synthétiques réussie. Bêta préparée sur branche mais pas publiée; associations manuelles, SVG, métadonnées/animations, inventaire et non-régression des jeux restent à compléter.
