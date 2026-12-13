@@ -95,3 +95,6 @@ CI 49164761881 : 71/71 (13 Node + 58 Chromium). Ajout de six associations du quo
 
 ## École — alphabet et prénom, lot 1
 CI 49165162839 : 73/73 (13 Node + 60 Chromium), logique validée. Alphabet 26 lettres, fiches majuscule/minuscule avec 26 mots illustrés, écoute des noms de lettres et mots (TTS), correspondances et initiales écrites, reconstruction du prénom local avec accents, séparateurs et occurrences répétées. 78 slots graphiques ajoutés. Pas de prénom privé codé ni envoyé. Sons phonémiques isolés et tracés des lettres restent à faire. Tests ajoutés, CI à relever.
+
+## École — langage, lot 2
+26 capitales guidées, traits séparés pour les lettres qui en nécessitent, 6 jeux de sons initiaux, 4 rimes, 12 mots à compter en syllabes orales, frappes réversibles. 34 slots illustrés supplémentaires; correction de l'ouverture du jeu des initiales et de son rejeu. CI précédente 49165945197 : 13 Node réussis, navigateur annulé avant résultat par concurrence. Dernière CI entièrement validée : 73/73. Nouvelle suite reprend l'alphabet et le langage.
