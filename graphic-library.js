@@ -206,6 +206,32 @@ async function resolve(pack,candidates){
  for(const id of candidates){if(!validId(id)||!Object.hasOwn(p.items,id))continue;const item=p.items[id],stored=await get('assets',item.key);if(stored?.blob)return {id,blob:stored.blob,metadata:item}}
  return null;
 }
+// Manual image associations are private, independent of pack versions and deletion.
+const mappingKey='giulia-graphic-mappings-v1';
+function mappings(){
+ const raw=localStorage.getItem(mappingKey);if(!raw)return [];
+ const parsed=JSON.parse(raw);if(!Array.isArray(parsed)||parsed.length>2000)fail('Correspondances locales invalides.');
+ return parsed.filter(x=>x&&ids.has(x.targetPack)&&ids.has(x.sourcePack)&&validId(x.slot)&&validId(x.sourceId));
+}
+async function setMapping(targetPack,slot,sourcePack,sourceId){
+ return withWriteLock(async()=>{
+  if(!ids.has(targetPack)||!validId(slot)||!Object.hasOwn(G.GraphicBridge?.knownGroups(targetPack)||{},slot))fail('Emplacement graphique inconnu.');
+  const rows=mappings().filter(x=>x.targetPack!==targetPack||x.slot!==slot);
+  if(sourcePack!=null){
+   if(!ids.has(sourcePack)||!validId(sourceId))fail('Source invalide.');
+   const p=await get('packs',sourcePack),item=p?.items&&Object.hasOwn(p.items,sourceId)?p.items[sourceId]:null;
+   if(!item?.type?.startsWith('image/')||!(await get('assets',item.key))?.blob)fail('Illustration indisponible.');
+   rows.push({targetPack,slot,sourcePack,sourceId});
+  }
+  if(rows.length>2000)fail('Limite de correspondances atteinte.');
+  localStorage.setItem(mappingKey,JSON.stringify(rows));G.dispatchEvent?.(new Event('graphiclibrarychange'));return rows;
+ });
+}
+async function resolveSlot(pack,slot,candidates){
+ let override=null;try{override=mappings().find(x=>x.targetPack===pack&&x.slot===slot)}catch(e){}
+ if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
+ const hit=await resolve(pack,candidates);return hit?{...hit,pack,manual:false}:null;
+}
 function withWriteLock(fn){
  if(!navigator.locks?.request)fail('Verrouillage local indisponible sur ce navigateur.');
  return navigator.locks.request('giulia-graphic-library-write',{ifAvailable:true},lock=>{if(!lock)fail('Une opération est en cours dans un autre onglet.');return fn()});
@@ -272,13 +298,49 @@ function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.
 function download(data,name){downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name)}
 function el(tag,txt){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;return n}
 function button(txt,fn){const b=el('button',txt);b.type='button';b.onclick=fn;return b}
+// Explicit parent-selected associations; no automatic guesses across universes.
+function mappingPanel(card,pack,packs,status){
+ const existing=card.querySelector('.graphic-mapping');if(existing){existing.remove();return}
+ const groups=G.GraphicBridge?.knownGroups(pack)||{},panel=el('div');panel.className='graphic-mapping';
+ const makeSelect=(title)=>{const label=el('label',title+' '),s=el('select');s.style.cssText='max-width:100%;font-size:16px;margin:6px;min-height:44px';label.append(s);panel.append(label);return s};
+ const opt=(s,value,label)=>{const o=el('option',label);o.value=value;s.append(o)};
+ const slot=makeSelect('Emplacement dans le jeu');
+ for(const [key,values] of Object.entries(groups))opt(slot,key,values[0].replace(new RegExp('^'+pack+'_'),'').replace(/_/g,' ')+' ('+key+')');
+ const sourcePack=makeSelect('Univers source');for(const p of packs)if(Object.values(p.items||{}).some(i=>i.type.startsWith('image/')))opt(sourcePack,p.id,PACKS.find(x=>x[0]===p.id)?.[1]||p.id);
+ const search=el('input');search.type='search';search.placeholder='Filtrer les fichiers';search.setAttribute('aria-label','Filtrer les fichiers');panel.append(search);
+ const source=makeSelect('Illustration');const current=el('p');panel.append(current);
+ const preview=el('img');preview.alt='Aperçu de la ressource choisie';preview.hidden=true;preview.style.cssText='display:block;max-height:120px;max-width:180px;object-fit:contain';panel.append(preview);
+ let generation=0;
+ function populate(keep=''){
+  source.replaceChildren();const p=packs.find(x=>x.id===sourcePack.value),term=search.value.toLowerCase().trim();
+  const matches=Object.entries(p?.items||{}).filter(([id,item])=>item.type.startsWith('image/')&&(!term||id.includes(term)||item.source?.toLowerCase().includes(term)));
+  const visible=matches.slice(0,200);if(keep&&!visible.some(([id])=>id===keep)&&p?.items?.[keep]?.type.startsWith('image/'))visible.unshift([keep,p.items[keep]]);
+  for(const [id,item] of visible)opt(source,id,id);
+  if(keep&&Array.from(source.options).some(o=>o.value===keep))source.value=keep;
+  if(matches.length>200)current.textContent+=' • Affichage limité à 200 résultats, utilise le filtre.';
+  showPreview();
+ }
+ async function showPreview(){
+  const n=++generation;preview.hidden=true;preview.removeAttribute('src');if(!source.value)return;
+  try{const b=await asset(sourcePack.value,source.value);if(!b||n!==generation||!panel.isConnected)return;const u=URL.createObjectURL(b);preview.onload=preview.onerror=()=>URL.revokeObjectURL(u);preview.src=u;preview.hidden=false}catch(e){}
+ }
+ function update(){
+  const m=mappings().find(x=>x.targetPack===pack&&x.slot===slot.value);
+  current.textContent=m?'Association manuelle : '+m.sourcePack+' / '+m.sourceId:'Association automatique';
+  search.value='';if(m&&Array.from(sourcePack.options).some(o=>o.value===m.sourcePack))sourcePack.value=m.sourcePack;populate(m?.sourceId||'');
+ }
+ slot.onchange=update;sourcePack.onchange=()=>{search.value='';populate()};search.oninput=()=>populate();source.onchange=showPreview;
+ panel.append(button('Associer cette illustration',async()=>{try{await setMapping(pack,slot.value,sourcePack.value,source.value);update();status.textContent='Association enregistrée sur cet appareil.'}catch(e){status.textContent=e.message}}),
+ button('Rétablir la correspondance automatique',async()=>{try{await setMapping(pack,slot.value,null,null);update();status.textContent='Correspondance automatique rétablie.'}catch(e){status.textContent=e.message}}));
+ card.append(panel);update();
+}
 async function render(root,back){
  root.replaceChildren();root.classList.add('graphic-library');root.append(el('h2','Bibliothèque graphique'),el('p','Les archives sont enregistrées uniquement sur cet appareil. Les anciennes bibliothèques restent intactes.'));
  const status=el('p','Chargement…');status.setAttribute('role','status');root.append(status,button('Retour aux réglages',back));
  const cards=el('div');root.append(cards);
  const input=el('input');input.type='file';input.accept='.zip,application/zip';input.hidden=true;root.append(input);
  let selected=null;function choose(id){if(busy)return;selected=id;input.value='';input.click()}
- root.append(button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
+ root.append(button('Exporter les associations manuelles',()=>{try{download({schemaVersion:1,associations:mappings()},'associations-graphiques.json')}catch(e){status.textContent=e.message}}),button('Importer un ZIP global',()=>choose(null)),button('Demander un stockage persistant',async()=>{try{status.textContent=await navigator.storage?.persist?.()?'Stockage persistant accordé.':'Protection non garantie : conserve les ZIP originaux.'}catch(e){status.textContent=e.message}}));
  async function refresh(){
   cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
   for(const [id,title,filename] of PACKS){
@@ -294,12 +356,13 @@ async function render(root,back){
     if(p.previous)card.append(button('Restaurer la version précédente',async()=>{if(!confirm('Restaurer uniquement ce pack ?'))return;try{await restorePack(id);await refresh();status.textContent='Version précédente restaurée.'}catch(e){status.textContent=e.message}}));
     card.append(button('Supprimer ce pack',async()=>{if(!confirm('Supprimer uniquement le pack '+title+' et sa version précédente ? Les autres données restent intactes.'))return;try{await deletePack(id);await refresh();status.textContent='Pack supprimé.'}catch(e){status.textContent=e.message}}));
    }
+   if(Object.keys(G.GraphicBridge?.knownGroups(id)||{}).length)card.append(button('Associer manuellement une illustration',()=>{try{mappingPanel(card,id,packs,status)}catch(e){status.textContent=e.message}}));
    cards.append(card);
   }
-  status.textContent='11 emplacements • '+packs.length+' packs présents. Les activités ne sont pas encore reliées à cette nouvelle bibliothèque.';
+  status.textContent='11 emplacements • '+packs.length+' packs présents. Certaines activités de la ferme, de l’école et de la mer sont reliées au registre initial.';
  }
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,mappings,setMapping,verifyPack,restorePack,deletePack,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
 })(globalThis);
