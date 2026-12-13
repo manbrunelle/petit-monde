@@ -1,0 +1,3 @@
+# Reprise
+
+Branche refonte-globale; sauvegarde backup-pre-refonte-20261213. Dernier commit fonctionnel au moment de ce document : 5aa0a4c1dcec8faebbd0476f83fc01ae4c69e510. Lire la tête réelle avant toute écriture. Première tâche partielle : audit, puis import ZIP. Prochaine action concrète : tests exécutables du parseur ZIP (fixtures stockées/deflate, CRC, traversée, limites), durcissement, test IndexedDB navigateur, raccordement des ressources existantes. Ne pas modifier main avant bêta validée. Mettre à jour TASKS/PROGRESS/TEST_REPORT après chaque lot. Aucun ZIP réel disponible sur le runtime, aucun essai tablette.
