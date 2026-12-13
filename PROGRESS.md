@@ -56,3 +56,6 @@ CI 49160322658 : 40/41 (13 Node, 27 Chromium). Cycle plantation/récolte validé
 
 ## Ferme — lot comptage
 CI 49160634957 : 44/44 tests réussis (13 Node, 31 Chromium), familles et retour du potager validés. Comptage 1 à 10 ajouté : adultes seulement, exactement n cibles et 3n distracteurs (4n animaux au total), au moins trois familles de distracteurs, zones de 12 animaux maximum pour faciliter les interactions, étoiles de progression, sélection unique persistante lors des changements de zone, erreurs sans sanction et nouvelle partie volontaire. Tests génératifs et parcours 10 ajoutés. Visuels réels et confort tablette à vérifier. Main inchangée.
+
+## Ferme — simulations, premier lot
+CI 49160841586 : 46/46 tests réussis (13 Node, 33 Chromium), comptage validé. Quatre activités ajoutées : collecte de cinq œufs dans huit nids, traite (observation avec adulte), soins du cheval, fabrication du pain (four par adulte). Les routines proposent des actions ordonnées et choix sonores, sans pénalité. Accès nouveau et ancien menu, 17 slots graphiques supplémentaires. Tests en cours, illustrations de secours temporaires, main inchangée.
