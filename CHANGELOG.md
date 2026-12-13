@@ -44,3 +44,5 @@
 - Validation du comptage (46/46). Quatre activités supplémentaires : œufs, traite, cheval et pain. Accès depuis les deux menus de ferme, tests en cours.
 
 - Validation du premier lot de simulations (49/49). Ajout des abris, promenade fictive avec adulte, cachettes et origines des produits. Tests en cours.
+
+- Validation des huit activités (51/51). Raccordement des décors et premiers déclencheurs d'animation de la ferme. Tests en cours.
