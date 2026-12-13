@@ -38,3 +38,11 @@ test('métadonnées v1 : limites et listes de données uniquement',()=>{
  const m={schemaVersion:1,pack:'ferme',associations:[{id:'a0',resourceId:'commun_vache',sourcePack:'commun'}]};
  assert.equal(L.readPackMetadata('correspondance_activites.json',m,'ferme').records[0].sourcePack,'commun');
 });
+
+test('spritesheet : ordre de lecture et dimensions',()=>{
+ const s={columns:4,rows:2,frames:7};
+ assert.deepEqual(L.spriteFrame(s,0,400,200),{x:0,y:0,width:100,height:100});
+ assert.deepEqual(L.spriteFrame(s,5,400,200),{x:100,y:100,width:100,height:100});
+ assert.throws(()=>L.spriteFrame(s,7,400,200),/incompatible/);
+ assert.throws(()=>L.spriteFrame(s,0,401,200),/incompatible/);
+});
