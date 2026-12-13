@@ -47,3 +47,6 @@ Déploiement Pages du SHA e47ab29d862427f10197a0add82c6ec816fca667 retrouvé via
 
 ## Ferme — lot cris
 Déploiement Pages 49158805826 réussi, mise à jour confirmée par l’utilisatrice. Lot nourriture/eau et potager validé par CI 49159047519 : 12 Node + 25 Chromium. Jeu des cris raccordé à la bibliothèque locale avec repli ancien pack, niveaux exacts 2/3/4, exclusion mouton/chèvre ensemble et doublons de contenu connus, lecture obligatoire et feedback sans faux son, arrêt sur navigation. Fiches de découverte : cri uniquement pour espèces explicitement disponibles. Noms audio explicites normalisés (accents/espaces) pour import Ferme; noms génériques ambigus non associés automatiquement. Nouveaux tests en attente. Aucun média utilisateur publié, main inchangée.
+
+## Ferme — culture du potager
+CI 49159747448 : 39/39 tests réussis (13 Node, 26 Chromium), lot cris validé sur WAV synthétiques. Nouveau menu potager : tri existant conservé, cycle de plantation/arrosage/croissance/récolte pour cinq cultures et découverte des saisons. Pas de temps imposé ni de sanction; ressources locales avec replis. 29 nouveaux slots déclarés. Tests en cours, main inchangée.
