@@ -68,3 +68,5 @@
 - École non publiée : alphabet 26 lettres, deux écritures, mots illustrés et prénom local à reconstruire. Validation logique : 73/73.
 
 - École non publiée : tracés des 26 capitales, écoute des sons initiaux, rimes et syllabes; correction accès initiales. CI à relever.
+
+- École non publiée : six imagiers, six émotions/ressentis et construction de six phrases. Validation lot précédent : 78/78.
