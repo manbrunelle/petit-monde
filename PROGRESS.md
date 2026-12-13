@@ -71,3 +71,6 @@ Contrôle de la photo tablette : 32 ressources communes classées, 148 ferme cla
 
 ## Préparation 4.3.0-beta.2 — migration des packs locaux
 Version, modules et cache distincts préparés sur refonte-globale. Test de migration depuis le SHA réellement publié de bêta 1, avec 32 ressources communes et 148 ferme en WebP synthétique, vérification des fichiers avant/après, association manuelle, profil, préférence d'animation et relecture hors connexion. Ce test reproduit les nombres observés sur la photo, pas le contenu des archives réelles. Main non modifiée. CI finale à confirmer avant publication.
+
+## École — lot 1 sur branche isolée refonte-ecole-lot1
+Pendant la CI de bêta 2, ajout de 10 couleurs et 8 formes, imagiers parlés, tri manipulable de six objets en trois boîtes, choix explicite sans pénalité ni double comptage. Les 8 entrées historiques et les autres apprentissages restent accessibles. 80 combinaisons formes/couleurs et 10 ballons déclarés. Replis vectoriels si aucune illustration locale. Aucun changement de main ni de refonte-globale par ce lot.
