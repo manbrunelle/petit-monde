@@ -17,3 +17,6 @@ Dernier commit de tests : 087479cb5d033ed87e796ecdf485385c9267bb15. Run 49156461
 
 ## Reprise après associations manuelles
 SVG validé par CI 49156461275. Dernier commit de tests : 01ea0166394d0c4fdf1d937d3112c1cf300e3eb2. Relever son run CI et corriger si nécessaire. Correspondances manuelles limitées au registre initial, stockage localStorage séparé, export JSON, résolution inter-packs avec fallback; import de ces associations et rapports détaillés à compléter. Ensuite : lecture sûre de correspondance_activites.json et animations.json, moteur d’animations, inventaire et non-régression avant bêta. Tâche automatique mise en pause à la demande de l’utilisatrice; reprise manuelle uniquement.
+
+## Reprise après métadonnées v1
+Dernier commit fonctionnel 58055cbe29f0036b28e7662fb51514d19a41ea1e. Vérifier la CI de ce SHA (11 tests Node et 15 scénarios Chromium attendus), corriger si nécessaire. Échec précédent 49156637311 sur libellé Illustration corrigé, pas encore revalidé. Métadonnées v1 lues et exportées, alias déclarés branchés, animations décrites mais pas jouées. Prochaine action : moteur de lecture de spritesheets avec arrêt lors de navigation, réduction des animations, aperçu en espace parents et tests. Mettre à jour rapports. Automatisation en pause; ne pas modifier main avant bêta validée.
