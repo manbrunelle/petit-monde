@@ -1476,7 +1476,95 @@ const schoolLanguageBeforeNext2=schoolLanguageMenuNext;
 schoolLanguageMenuNext=function(){schoolLanguageBeforeNext2();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;for(const [id,label,fn] of [
  ['letterTraceNext','Tracer les lettres capitales',schoolCapitalMenuNext],['letterSoundsNext','Écouter le premier son',()=>schoolOralQuizNext('sound')],['letterSyllablesNext','Taper les syllabes',schoolSyllableNext],['letterRhymesNext','Les mots qui riment',()=>schoolOralQuizNext('rhyme')]
  ]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}};
+
+const schoolThemesNext=[
+ {id:'animaux',title:'Les animaux',items:[['chat','Le chat','🐈'],['chien','Le chien','🐕'],['lapin','Le lapin','🐇'],['tortue','La tortue','🐢'],['dauphin','Le dauphin','🐬'],['mouton','Le mouton','🐑']]},
+ {id:'aliments',title:'Les aliments',items:[['pomme','La pomme','🍎'],['poire','La poire','🍐'],['banane','La banane','🍌'],['pain','Le pain','🍞'],['carotte','La carotte','🥕'],['fromage','Le fromage','🧀']]},
+ {id:'maison',title:'À la maison',items:[['lit','Le lit','🛏️'],['chaise','La chaise','🪑'],['lampe','La lampe','💡'],['bol','Le bol','🥣'],['cuillere','La cuillère','🥄'],['serviette','La serviette','🧺']]},
+ {id:'ecole',title:'À l’école',items:[['crayon','Le crayon','✏️'],['livre','Le livre','📕'],['ciseaux','Les ciseaux','✂️'],['cartable','Le cartable','🎒'],['regle','La règle','📏'],['pinceau','Le pinceau','🖌️']]},
+ {id:'vetements',title:'Les vêtements',items:[['chaussure','La chaussure','👟'],['chaussette','La chaussette','🧦'],['manteau','Le manteau','🧥'],['chapeau','Le chapeau','👒'],['jupe','La jupe','👗'],['pantalon','Le pantalon','👖']]},
+ {id:'transports',title:'Les transports',items:[['bus','Le bus','🚌'],['train','Le train','🚆'],['voiture','La voiture','🚗'],['velo','Le vélo','🚲'],['bateau','Le bateau','⛵'],['avion','L’avion','✈️']]}
+];
+function schoolThemeArtNext(x){return schoolImage53('imagier_'+x[0],'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+x[2]+'</span>')}
+function schoolThemesMenuNext(){
+ const root=schoolScreen42('<h2>Mes imagiers</h2><p>Choisis un univers à explorer.</p><div class="schoolGrid schoolBookNext">'+schoolThemesNext.map(t=>'<button data-theme-book="'+t.id+'">'+schoolThemeArtNext(t.items[0])+'<small>'+t.title+'</small></button>').join('')+'</div><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ root.querySelectorAll('[data-theme-book]').forEach(b=>b.onclick=()=>schoolThemeBookNext(b.dataset.themeBook));root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;
+}
+function schoolThemeBookNext(id){
+ const t=schoolThemesNext.find(x=>x.id===id);if(!t)return schoolThemesMenuNext();
+ const root=schoolScreen42('<h2>'+t.title+'</h2><p>Touche une image pour écouter son nom.</p><div class="schoolGrid schoolBookNext">'+t.items.map(x=>'<button data-theme-word="'+x[0]+'">'+schoolThemeArtNext(x)+'<small>'+x[1]+'</small></button>').join('')+'</div><p id="themeWordLabelNext" aria-live="polite"></p><button id="themeQuizNext">Retrouve les images</button><button id="schoolReturnNext">Choisir un imagier</button>');if(!root)return;
+ root.querySelectorAll('[data-theme-word]').forEach(b=>b.onclick=()=>{const x=t.items.find(y=>y[0]===b.dataset.themeWord);root.querySelector('#themeWordLabelNext').textContent=x[1];say(x[1])});
+ root.querySelector('#themeQuizNext').onclick=()=>schoolThemeQuizNext(id);root.querySelector('#schoolReturnNext').onclick=schoolThemesMenuNext;
+}
+function schoolThemeQuizNext(id){
+ const t=schoolThemesNext.find(x=>x.id===id);if(!t)return schoolThemesMenuNext();
+ const queue=schoolShuffle42(t.items);let round=0,done=false;
+ const root=schoolScreen42('<h2>Retrouve les images</h2><p id="themePromptNext"></p><button id="themeListenNext">Écouter</button><div class="schoolGrid" id="themeOptionsNext"></div><p id="themeFeedbackNext" role="status"></p><button id="themeContinueNext" disabled>Suivant</button><button id="schoolReturnNext">Revenir à l’imagier</button>');if(!root)return;
+ const prompt=root.querySelector('#themePromptNext'),options=root.querySelector('#themeOptionsNext'),feedback=root.querySelector('#themeFeedbackNext'),next=root.querySelector('#themeContinueNext'),listen=root.querySelector('#themeListenNext');
+ function draw(){
+  root.dataset.round=String(round);done=false;next.disabled=true;feedback.textContent='';
+  if(round===queue.length){prompt.textContent='Bravo ! Tu as retrouvé les six images.';listen.disabled=true;options.replaceChildren();schoolNumberReplayNext(feedback,()=>schoolThemeQuizNext(id));return}
+  const x=queue[round];prompt.textContent='Retrouve : '+x[1].toLowerCase()+'.';
+  const picks=schoolShuffle42([x,...schoolShuffle42(t.items.filter(y=>y!==x)).slice(0,2)]);
+  options.innerHTML=picks.map(y=>'<button data-theme-choice="'+y[0]+'" aria-label="'+y[1]+'">'+schoolThemeArtNext(y)+'</button>').join('');
+  options.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.themeChoice!==x[0]){feedback.textContent='Écoute encore le mot et observe les images.';say(feedback.textContent);return}done=true;options.querySelectorAll('button').forEach(y=>y.disabled=true);feedback.textContent='Bravo ! '+x[1]+'.';next.disabled=false;say(feedback.textContent)});say(prompt.textContent);
+ }
+ listen.onclick=()=>say(prompt.textContent);next.onclick=()=>{if(done){round++;draw()}};root.querySelector('#schoolReturnNext').onclick=()=>schoolThemeBookNext(id);draw();
+}
+const schoolEmotionsNext=[
+ {id:'joie',name:'La joie',face:'😊',note:'On peut ressentir de la joie quand quelque chose nous fait plaisir.',scene:'Un enfant retrouve un jouet qu’il aime beaucoup.',tip:'On peut partager ce bon moment.'},
+ {id:'tristesse',name:'La tristesse',face:'😢',note:'On peut ressentir de la tristesse quand quelque chose nous manque.',scene:'Un enfant a perdu son doudou préféré.',tip:'On peut demander un câlin ou de l’aide.'},
+ {id:'colere',name:'La colère',face:'😠',note:'On peut ressentir de la colère quand on est contrarié.',scene:'Un enfant est très contrarié parce que sa tour vient de tomber.',tip:'On peut souffler doucement et parler de ce qui nous contrarie.'},
+ {id:'peur',name:'La peur',face:'😨',note:'On peut ressentir de la peur face à quelque chose qui nous inquiète.',scene:'Un enfant entend un grand bruit qui l’inquiète.',tip:'On peut se rapprocher d’un adulte de confiance.'},
+ {id:'surprise',name:'La surprise',face:'😲',note:'On peut être surpris quand quelque chose arrive sans qu’on s’y attende.',scene:'Un enfant découvre un cadeau inattendu.',tip:'On peut prendre le temps de comprendre ce qui se passe.'},
+ {id:'calme',name:'Le calme',face:'😌',note:'On peut se sentir calme quand on est détendu.',scene:'Un enfant se repose tranquillement dans un endroit où il se sent bien.',tip:'On peut profiter de ce moment tranquille.'}
+];
+function schoolEmotionArtNext(x){return schoolImage53('emotion_'+x.id,'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+x.face+'</span>')}
+function schoolEmotionBookNext(){
+ const root=schoolScreen42('<h2>Les émotions et les ressentis</h2><p>Tous les ressentis sont possibles. Chacun peut réagir différemment à une même situation.</p><div class="schoolGrid schoolBookNext">'+schoolEmotionsNext.map(x=>'<button data-emotion-book="'+x.id+'">'+schoolEmotionArtNext(x)+'<small>'+x.name+'</small></button>').join('')+'</div><p id="emotionNoteNext" aria-live="polite"></p><button id="emotionQuizNext">Les émotions dans les histoires</button><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ root.querySelectorAll('[data-emotion-book]').forEach(b=>b.onclick=()=>{const x=schoolEmotionsNext.find(y=>y.id===b.dataset.emotionBook),note=x.name+'. '+x.note+' '+x.tip;root.querySelector('#emotionNoteNext').textContent=note;say(note)});
+ root.querySelector('#emotionQuizNext').onclick=schoolEmotionQuizNext;root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;
+}
+function schoolEmotionQuizNext(){
+ const queue=schoolShuffle42(schoolEmotionsNext);let round=0,done=false;
+ const root=schoolScreen42('<h2>Que pourrait ressentir cet enfant ?</h2><p>Il peut y avoir plusieurs ressentis. Choisis celui qui correspond à l’exemple proposé.</p><p id="emotionSceneNext"></p><button id="emotionListenNext">Écouter l’histoire</button><div class="schoolGrid" id="emotionOptionsNext"></div><p id="emotionFeedbackNext" role="status"></p><button id="emotionContinueNext" disabled>Suivant</button><button id="schoolReturnNext">Retour aux émotions</button>');if(!root)return;
+ const scene=root.querySelector('#emotionSceneNext'),options=root.querySelector('#emotionOptionsNext'),feedback=root.querySelector('#emotionFeedbackNext'),next=root.querySelector('#emotionContinueNext'),listen=root.querySelector('#emotionListenNext');
+ function draw(){
+  root.dataset.round=String(round);done=false;next.disabled=true;feedback.textContent='';
+  if(round===queue.length){scene.textContent='Bravo ! Tu as découvert six ressentis.';options.replaceChildren();listen.disabled=true;schoolNumberReplayNext(feedback,schoolEmotionQuizNext);return}
+  const x=queue[round];scene.textContent=x.scene;
+  options.innerHTML=schoolShuffle42([x,...schoolShuffle42(schoolEmotionsNext.filter(y=>y!==x)).slice(0,2)]).map(y=>'<button data-emotion-choice="'+y.id+'">'+schoolEmotionArtNext(y)+'<small>'+y.name+'</small></button>').join('');
+  options.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(done)return;if(b.dataset.emotionChoice!==x.id){feedback.textContent='C’est aussi possible de ressentir plusieurs choses. Dans cet exemple, écoute encore les indices.';say(feedback.textContent);return}done=true;options.querySelectorAll('button').forEach(y=>y.disabled=true);feedback.textContent=x.note+' '+x.tip;next.disabled=false;say(feedback.textContent)});say(x.scene);
+ }
+ listen.onclick=()=>say(scene.textContent);next.onclick=()=>{if(done){round++;draw()}};root.querySelector('#schoolReturnNext').onclick=schoolEmotionBookNext;draw();
+}
+const schoolPhrasesNext=[
+ {id:'chat_dort',parts:[['Le chat','🐈'],['dort','💤']]},
+ {id:'chien_court',parts:[['Le chien','🐕'],['court','🏃']]},
+ {id:'lapin_carotte',parts:[['Le lapin','🐇'],['mange','🍽️'],['une carotte','🥕']]},
+ {id:'enfant_livre',parts:[['L’enfant','🧒'],['lit','👀'],['un livre','📕']]},
+ {id:'oiseau_chante',parts:[['L’oiseau','🐦'],['chante','🎵']]},
+ {id:'enfant_plante',parts:[['L’enfant','🧒'],['arrose','💧'],['la plante','🌱']]}
+];
+function schoolPhrasePlanNext(id=null,r=Math.random){
+ const p=schoolPhrasesNext.find(x=>x.id===id)||schoolShuffle42(schoolPhrasesNext,r)[0];return {id:p.id,parts:p.parts,order:schoolShuffle42(p.parts.map((_,i)=>i),r)};
+}
+function schoolPhraseArtNext(id,i,part){return schoolImage53('phrase_'+id+'_'+(i+1),'<span class="schoolEverydayEmojiNext" aria-hidden="true">'+part[1]+'</span>')+'<small>'+part[0]+'</small>'}
+function schoolPhraseGameNext(id=null){
+ const p=schoolPhrasePlanNext(id);let stage=0;
+ const sentence=p.parts.map(x=>x[0]).join(' ')+'.';
+ const root=schoolScreen42('<h2>Construis la phrase</h2><p>Écoute la phrase, puis choisis les groupes de mots dans le même ordre.</p><button id="phraseListenNext">Écouter la phrase</button><p id="phraseModelNext">'+sentence+'</p><div class="schoolModelLineNext" id="phraseBuiltNext">'+p.parts.map(()=>'<span class="schoolModelEmptyNext">?</span>').join('')+'</div><div class="schoolGrid" id="phraseOptionsNext">'+p.order.map(i=>'<div class="schoolOralChoiceNext"><button data-phrase-listen="'+i+'">Écouter</button><button data-phrase-part="'+i+'">'+schoolPhraseArtNext(p.id,i,p.parts[i])+'</button></div>').join('')+'</div><p id="phraseFeedbackNext" role="status"></p><button id="schoolReturnNext">Menu des lettres</button>');if(!root)return;
+ const built=root.querySelector('#phraseBuiltNext'),feedback=root.querySelector('#phraseFeedbackNext');built.dataset.stage='0';
+ root.querySelectorAll('[data-phrase-listen]').forEach(b=>b.onclick=()=>say(p.parts[+b.dataset.phraseListen][0]));
+ root.querySelectorAll('[data-phrase-part]').forEach(b=>b.onclick=()=>{if(stage===p.parts.length||b.disabled)return;const i=+b.dataset.phrasePart;if(i!==stage){feedback.textContent='Écoute encore la phrase modèle.';say(feedback.textContent);return}const span=document.createElement('span');span.className='schoolPhrasePartNext';span.innerHTML=schoolPhraseArtNext(p.id,i,p.parts[i]);built.children[stage].replaceWith(span);b.disabled=true;stage++;built.dataset.stage=String(stage);feedback.textContent=stage===p.parts.length?'Bravo ! Tu as construit la phrase.':'Bien joué !';say(stage===p.parts.length?sentence:p.parts[i][0]);if(stage===p.parts.length)schoolNumberReplayNext(feedback,()=>schoolPhraseGameNext())});
+ root.querySelector('#phraseListenNext').onclick=()=>say(sentence);root.querySelector('#schoolReturnNext').onclick=schoolLanguageMenuNext;say(sentence);
+}
+const schoolLanguageBeforeNext3=schoolLanguageMenuNext;
+schoolLanguageMenuNext=function(){schoolLanguageBeforeNext3();const grid=document.querySelector('#schoolRoot42 .schoolGrid');if(!grid)return;for(const [id,label,fn] of [
+ ['letterThemesNext','Mes imagiers',schoolThemesMenuNext],['letterEmotionsNext','Découvrir les émotions',schoolEmotionBookNext],['letterPhrasesNext','Construire une phrase',()=>schoolPhraseGameNext()]
+ ]){const b=document.createElement('button');b.id=id;b.textContent=label;b.onclick=fn;grid.append(b)}};
 </script><style>
+.schoolPhrasePartNext{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}.schoolPhrasePartNext .schoolToy{width:64px;height:64px}.schoolPhrasePartNext .schoolEverydayEmojiNext{font-size:44px}
 #oralExampleNext,#syllableWordNext,.schoolOralChoiceNext{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolOralChoiceNext>button{width:100%}.schoolSyllableDotNext{width:clamp(35px,8vw,60px);height:clamp(35px,8vw,60px);border-radius:50%;background:#79ba97;border:3px solid #397455}
 .schoolLetterGlyphNext{display:inline-grid;place-items:center;min-width:45px;min-height:48px;color:#234d73;font-size:clamp(34px,8vw,82px);font-weight:750}.schoolAlphabetNext button{min-width:65px!important}.schoolLetterPairNext{display:flex;justify-content:center;gap:24px;margin:12px auto}.schoolLetterPairNext>div,#letterExampleNext,#letterInitialWordNext{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolLetterPairNext .schoolToy{width:clamp(80px,20vw,150px);height:clamp(80px,20vw,150px)}.schoolNameLineNext{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px auto}.schoolNameLineNext span{display:inline-grid;place-items:center;min-width:32px;min-height:48px;font-size:clamp(28px,6vw,48px);font-weight:bold}.schoolNameEmptyNext{border:2px dashed #52778c;border-radius:8px;color:#52778c}.schoolNameSeparatorNext{min-width:8px!important}#nameTilesNext button{font-size:clamp(28px,6vw,48px);min-width:56px}
 .schoolEverydayEmojiNext{display:block;font-size:clamp(50px,13vw,100px)}#everydayExampleNext,#everydayChoicesNext button{display:flex;flex-direction:column;align-items:center;gap:6px}.schoolLogicCorrectNext{outline:4px solid #398b56}.schoolDoubleBinsNext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto}.school42 .schoolDoubleBinsNext button{display:flex;flex-direction:column;align-items:center;min-height:110px;border:3px dashed #52778c!important;background:#fff9e9!important}.school42 #doubleSortItemsNext button:disabled{opacity:.35}
