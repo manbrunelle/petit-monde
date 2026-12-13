@@ -388,7 +388,7 @@ test('ferme : nourriture, eau et paniers des nouveaux packs',async({page})=>{
  await page.evaluate(()=>feed41());await page.locator('#farmWaterNext').click();
  const water=page.getByRole('button',{name:'eau',exact:true});await expect(water.locator('[data-graphic-resolved="ferme_aliment_eau"]')).toBeVisible();
  await water.press('Enter');await page.locator('[data-target43="0"]').click();await expect(water).toBeHidden();
- await page.evaluate(()=>garden41());
+ await page.evaluate(()=>garden41());await page.locator('#gardenSortNext').click();
  await expect(page.locator('[data-graphic-resolved="ferme_panier_fruits"]')).toBeVisible();await expect(page.locator('[data-graphic-resolved="ferme_panier_legumes"]')).toBeVisible();
  const produce=page.locator('[data-item43]').first(),key=await produce.locator('img').getAttribute('data-graphic-slot'),correct=Number(key.slice(7))<10?0:1;
  await produce.press('Enter');await page.locator('[data-target43="'+(1-correct)+'"]').click();await expect(produce).toBeVisible();
@@ -409,4 +409,26 @@ test('cris ferme : ZIP audio local, exclusions, niveaux exacts et lecture réell
  await page.locator('#listen42').click();await expect(page.locator('#cryFeedbackNext')).toHaveText('Quel animal as-tu entendu ?');await expect(page.locator('[data-sound42]').first()).toBeEnabled();
  await page.evaluate(()=>fact41(0));await expect(page.locator('#cry45')).toBeVisible();await page.locator('#cry45').click();await page.evaluate(()=>home());expect(await page.evaluate(()=>farmAudio42===null)).toBe(true);
  await page.evaluate(()=>fact41(2));await expect(page.locator('#cry45')).toHaveCount(0);
+});
+
+test('potager : cycle complet, étapes dans l’ordre et illustrations ZIP',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_carotte_graine.png',png(10)],['ferme_carotte_pousse.png',png(20)],['ferme_outil_arrosoir.png',png(30)]]),'ferme');
+ await page.evaluate(()=>garden41());await page.locator('#gardenGrowNext').click();await page.locator('[data-crop-next="carotte"]').click();
+ const root=page.locator('#gardenCycleNext'),action=i=>root.locator('[data-garden-action="'+i+'"]');
+ await expect(root).toHaveAttribute('data-stage','0');await expect(root.locator('[data-graphic-resolved="ferme_outil_arrosoir"]')).toBeVisible();
+ await action(3).click();await expect(root).toHaveAttribute('data-stage','0');await expect(root.locator('#gardenMessageNext')).toContainText('Pas encore');
+ await action(0).click();await expect(root).toHaveAttribute('data-stage','1');await expect(root.locator('[data-graphic-resolved="ferme_carotte_graine"]')).toBeVisible();
+ await action(0).click();await expect(root).toHaveAttribute('data-stage','1');
+ await action(1).click();await expect(root).toHaveAttribute('data-stage','2');await expect(root.locator('[data-graphic-resolved="ferme_carotte_pousse"]')).toBeVisible();
+ await action(2).click();await expect(root).toHaveAttribute('data-stage','3');await action(3).click();await expect(root).toHaveAttribute('data-stage','4');
+ await expect(root.locator('#gardenInstructionNext')).toContainText('Bravo');await expect(action(3)).toBeDisabled();
+ await root.locator('#gardenChooseAgainNext').click();await page.locator('[data-crop-next="tomate"]').click();await expect(root).toHaveAttribute('data-stage','0');
+});
+test('potager : saisons, exemples et retour au menu',async({page})=>{
+ await open(page);await page.evaluate(()=>garden41());await page.locator('#gardenSeasonNext').click();
+ await page.locator('[data-garden-season="1"]').click();await expect(page.locator('#gardenSeasonResultNext')).toContainText('tomates');
+ await page.locator('[data-garden-season="2"]').click();await expect(page.locator('#gardenSeasonResultNext')).toContainText('potirons');
+ await page.locator('[data-garden-season="3"]').click();await expect(page.locator('#gardenSeasonResultNext')).toContainText('En hiver');
+ await page.locator('#gardenSeasonBackNext').click();await expect(page.locator('#gardenSortNext')).toBeVisible();
 });
