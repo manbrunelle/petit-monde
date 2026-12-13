@@ -2599,6 +2599,62 @@
         "posidonie": [
           "marin_posidonie",
           "posidonie"
+        ],
+        "bateau_peche": [
+          "marin_bateau_peche",
+          "bateau_peche"
+        ],
+        "gilet_sauvetage": [
+          "marin_gilet_sauvetage",
+          "gilet_sauvetage"
+        ],
+        "bottes": [
+          "marin_bottes",
+          "bottes"
+        ],
+        "casquette": [
+          "marin_casquette",
+          "casquette"
+        ],
+        "filet_range": [
+          "marin_filet_range",
+          "filet_range"
+        ],
+        "filet_deploye": [
+          "marin_filet_deploye",
+          "filet_deploye"
+        ],
+        "caisse_vide": [
+          "marin_caisse_vide",
+          "caisse_vide"
+        ],
+        "caisse_pleine": [
+          "marin_caisse_pleine",
+          "caisse_pleine"
+        ],
+        "glaciere": [
+          "marin_glaciere",
+          "glaciere"
+        ],
+        "panier_poisson": [
+          "marin_panier_poisson",
+          "panier_poisson"
+        ],
+        "table_preparation": [
+          "marin_table_preparation",
+          "table_preparation"
+        ],
+        "vehicule_livraison": [
+          "marin_vehicule_livraison",
+          "vehicule_livraison"
+        ],
+        "quai": [
+          "marin_quai",
+          "quai"
+        ],
+        "menu_peche_papa": [
+          "marin_menu_peche_papa",
+          "menu_peche_papa"
         ]
       }
     },
