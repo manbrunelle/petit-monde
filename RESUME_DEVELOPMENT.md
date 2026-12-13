@@ -129,3 +129,6 @@ Bêta 3 publiée sur main (346490e294ef64863292558a1c82267728c4d864), CI 90/90 e
 
 ## Monde marin — reprise après habitats et alimentation
 Dernier SHA tests 023d0968701a464b484d4be1e23cdeab8d911af9, relever CI push (13 Node + 81 Chromium attendus). Lot 1 : 91/92, erreur d'illustration locale corrigée avec GraphicBridge.attach(...,'school'), à revalider. Six habitats, cinq aliments, jeux à indices contextualisés et 11 slots ajoutés. Prochain lot : espèces méditerranéennes et bébés animaux; ensuite compter, camouflage, déchets, pêche artisanale sécurisée. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
+
+## Monde marin — reprise après Méditerranée et bébés
+Dernier SHA tests 40ff4fb998ed533d870c9a95a1fb144b5107008f, relever CI push (13 Node + 84 Chromium attendus). Lot précédent validé CI 49168930069, 94/94. Huit espèces méditerranéennes, 15 bébés et trois cycles de croissance, noms d'illustrations tirés de Giulia_plan.json. Prochain lot : comptage adapté jusqu'à 10, décors et camouflage (conserver les 15 tableaux historiques et accès), puis déchets et pêche artisanale sécurisée. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
