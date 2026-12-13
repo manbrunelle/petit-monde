@@ -39,3 +39,6 @@ Candidat bêta : 34/35 tests réussis, dont migration et cache offline. Ancienne
 35/36 tests réussis au run 49158351658, dont les galeries ferme/mer et la migration. Trois noms dupliqués dans la ferme corrigés sans supprimer de fiches ni modifier les identifiants 0–30. Contrôle renforcé de l'unicité et des cinq faits par animal. Candidat toujours non publié, en attente de CI.
 
 Bêta 4.3.0-beta.1 validée par 36/36 tests automatisés et code placé sur main sans force. Branche de sauvegarde originale vérifiée. Déploiement GitHub Pages à confirmer, puis essais des vrais ZIP sur la tablette. La refonte complète des huit univers reste à poursuivre sur refonte-globale.
+
+## Ferme — lot alimentation et potager
+Bêta 4.3.0-beta.1 sur main, déploiement public non confirmé (version.json inaccessible via outil web). Sur refonte-globale : alimentation et eau séparées, trois choix distincts par consigne, paniers reliés à la bibliothèque, illustrations de secours temporaires pour les aliments et le potager, cibles agrandies, respect du mouvement réduit pour l'effet de dépôt. Test ajouté. Aucun nouveau changement sur main.
