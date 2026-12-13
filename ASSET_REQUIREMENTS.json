@@ -1882,6 +1882,234 @@
         "langage_abricot": [
           "ecole_langage_abricot",
           "langage_abricot"
+        ],
+        "imagier_chat": [
+          "ecole_imagier_chat",
+          "imagier_chat"
+        ],
+        "imagier_chien": [
+          "ecole_imagier_chien",
+          "imagier_chien"
+        ],
+        "imagier_lapin": [
+          "ecole_imagier_lapin",
+          "imagier_lapin"
+        ],
+        "imagier_tortue": [
+          "ecole_imagier_tortue",
+          "imagier_tortue"
+        ],
+        "imagier_dauphin": [
+          "ecole_imagier_dauphin",
+          "imagier_dauphin"
+        ],
+        "imagier_mouton": [
+          "ecole_imagier_mouton",
+          "imagier_mouton"
+        ],
+        "imagier_pomme": [
+          "ecole_imagier_pomme",
+          "imagier_pomme"
+        ],
+        "imagier_poire": [
+          "ecole_imagier_poire",
+          "imagier_poire"
+        ],
+        "imagier_banane": [
+          "ecole_imagier_banane",
+          "imagier_banane"
+        ],
+        "imagier_pain": [
+          "ecole_imagier_pain",
+          "imagier_pain"
+        ],
+        "imagier_carotte": [
+          "ecole_imagier_carotte",
+          "imagier_carotte"
+        ],
+        "imagier_fromage": [
+          "ecole_imagier_fromage",
+          "imagier_fromage"
+        ],
+        "imagier_lit": [
+          "ecole_imagier_lit",
+          "imagier_lit"
+        ],
+        "imagier_chaise": [
+          "ecole_imagier_chaise",
+          "imagier_chaise"
+        ],
+        "imagier_lampe": [
+          "ecole_imagier_lampe",
+          "imagier_lampe"
+        ],
+        "imagier_bol": [
+          "ecole_imagier_bol",
+          "imagier_bol"
+        ],
+        "imagier_cuillere": [
+          "ecole_imagier_cuillere",
+          "imagier_cuillere"
+        ],
+        "imagier_serviette": [
+          "ecole_imagier_serviette",
+          "imagier_serviette"
+        ],
+        "imagier_crayon": [
+          "ecole_imagier_crayon",
+          "imagier_crayon"
+        ],
+        "imagier_livre": [
+          "ecole_imagier_livre",
+          "imagier_livre"
+        ],
+        "imagier_ciseaux": [
+          "ecole_imagier_ciseaux",
+          "imagier_ciseaux"
+        ],
+        "imagier_cartable": [
+          "ecole_imagier_cartable",
+          "imagier_cartable"
+        ],
+        "imagier_regle": [
+          "ecole_imagier_regle",
+          "imagier_regle"
+        ],
+        "imagier_pinceau": [
+          "ecole_imagier_pinceau",
+          "imagier_pinceau"
+        ],
+        "imagier_chaussure": [
+          "ecole_imagier_chaussure",
+          "imagier_chaussure"
+        ],
+        "imagier_chaussette": [
+          "ecole_imagier_chaussette",
+          "imagier_chaussette"
+        ],
+        "imagier_manteau": [
+          "ecole_imagier_manteau",
+          "imagier_manteau"
+        ],
+        "imagier_chapeau": [
+          "ecole_imagier_chapeau",
+          "imagier_chapeau"
+        ],
+        "imagier_jupe": [
+          "ecole_imagier_jupe",
+          "imagier_jupe"
+        ],
+        "imagier_pantalon": [
+          "ecole_imagier_pantalon",
+          "imagier_pantalon"
+        ],
+        "imagier_bus": [
+          "ecole_imagier_bus",
+          "imagier_bus"
+        ],
+        "imagier_train": [
+          "ecole_imagier_train",
+          "imagier_train"
+        ],
+        "imagier_voiture": [
+          "ecole_imagier_voiture",
+          "imagier_voiture"
+        ],
+        "imagier_velo": [
+          "ecole_imagier_velo",
+          "imagier_velo"
+        ],
+        "imagier_bateau": [
+          "ecole_imagier_bateau",
+          "imagier_bateau"
+        ],
+        "imagier_avion": [
+          "ecole_imagier_avion",
+          "imagier_avion"
+        ],
+        "emotion_joie": [
+          "ecole_emotion_joie",
+          "emotion_joie"
+        ],
+        "emotion_tristesse": [
+          "ecole_emotion_tristesse",
+          "emotion_tristesse"
+        ],
+        "emotion_colere": [
+          "ecole_emotion_colere",
+          "emotion_colere"
+        ],
+        "emotion_peur": [
+          "ecole_emotion_peur",
+          "emotion_peur"
+        ],
+        "emotion_surprise": [
+          "ecole_emotion_surprise",
+          "emotion_surprise"
+        ],
+        "emotion_calme": [
+          "ecole_emotion_calme",
+          "emotion_calme"
+        ],
+        "phrase_chat_dort_1": [
+          "ecole_phrase_chat_dort_1",
+          "phrase_chat_dort_1"
+        ],
+        "phrase_chat_dort_2": [
+          "ecole_phrase_chat_dort_2",
+          "phrase_chat_dort_2"
+        ],
+        "phrase_chien_court_1": [
+          "ecole_phrase_chien_court_1",
+          "phrase_chien_court_1"
+        ],
+        "phrase_chien_court_2": [
+          "ecole_phrase_chien_court_2",
+          "phrase_chien_court_2"
+        ],
+        "phrase_lapin_carotte_1": [
+          "ecole_phrase_lapin_carotte_1",
+          "phrase_lapin_carotte_1"
+        ],
+        "phrase_lapin_carotte_2": [
+          "ecole_phrase_lapin_carotte_2",
+          "phrase_lapin_carotte_2"
+        ],
+        "phrase_lapin_carotte_3": [
+          "ecole_phrase_lapin_carotte_3",
+          "phrase_lapin_carotte_3"
+        ],
+        "phrase_enfant_livre_1": [
+          "ecole_phrase_enfant_livre_1",
+          "phrase_enfant_livre_1"
+        ],
+        "phrase_enfant_livre_2": [
+          "ecole_phrase_enfant_livre_2",
+          "phrase_enfant_livre_2"
+        ],
+        "phrase_enfant_livre_3": [
+          "ecole_phrase_enfant_livre_3",
+          "phrase_enfant_livre_3"
+        ],
+        "phrase_oiseau_chante_1": [
+          "ecole_phrase_oiseau_chante_1",
+          "phrase_oiseau_chante_1"
+        ],
+        "phrase_oiseau_chante_2": [
+          "ecole_phrase_oiseau_chante_2",
+          "phrase_oiseau_chante_2"
+        ],
+        "phrase_enfant_plante_1": [
+          "ecole_phrase_enfant_plante_1",
+          "phrase_enfant_plante_1"
+        ],
+        "phrase_enfant_plante_2": [
+          "ecole_phrase_enfant_plante_2",
+          "phrase_enfant_plante_2"
+        ],
+        "phrase_enfant_plante_3": [
+          "ecole_phrase_enfant_plante_3",
+          "phrase_enfant_plante_3"
         ]
       }
     },
