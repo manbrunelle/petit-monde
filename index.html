@@ -39,7 +39,7 @@ const openParents26=parents;parents=function(){if(document.getElementById('pinOv
 async function renameClown26(){try{for(let t of await musicOp('readonly',o=>o.getAll())){if(/^clown[ _-]+sans[ _-]+annonce$/i.test(t.title)){t.title="J’ai un gros nez rouge";await musicOp('readwrite',o=>o.put(t))}}}catch(e){}}
 const list26=privateSongs;privateSongs=async function(){await renameClown26();return list26()};renameClown26();
 </script><style>.songCover{display:block;width:100%;height:22vh;object-fit:contain;border-radius:12px}.parentStatus{font-size:16px;white-space:pre-line}</style><script>
-const version28='4.2.0-beta.1', news28='Import ZIP, illustrations automatiques, tri alphabétique, gestion des titres et mises à jour dans l’espace parents.';
+const version28='4.2.0-beta.2', news28='Import ZIP, illustrations automatiques, tri alphabétique, gestion des titres et mises à jour dans l’espace parents.';
 const key28=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const stem28=s=>s.split('/').pop().replace(/\.[^.]+$/,'');
 const title28=s=>/^clown[ _-]+sans[ _-]+annonce$/i.test(s)?"J’ai un gros nez rouge":s;
@@ -338,4 +338,6 @@ schoolScreen42=function(html){
  const repeat=root.querySelector('#schoolRepeat42');if(repeat)repeat.setAttribute('aria-label','Réécouter la consigne');
  return root;
 };
+</script><script>
+const schoolNavBack56=new MutationObserver(()=>{let root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;let back=root.querySelector('#schoolBack42');nav.onclick=()=>{if(back)back.click();else home()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
 </script></html>
