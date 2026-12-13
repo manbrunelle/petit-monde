@@ -66,3 +66,5 @@
 - École non publiée : associations du quotidien, intrus expliqués, suites et tri à deux critères. Validation lot précédent : 71/71. 8000 plans contrôlés sans erreur.
 
 - École non publiée : alphabet 26 lettres, deux écritures, mots illustrés et prénom local à reconstruire. Validation logique : 73/73.
+
+- École non publiée : tracés des 26 capitales, écoute des sons initiaux, rimes et syllabes; correction accès initiales. CI à relever.
