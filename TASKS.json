@@ -1,0 +1,702 @@
+[
+  {
+    "id": "audit",
+    "univers": "global",
+    "activite": "Audit",
+    "description": "Comparer toutes les branches; inventaire complet des activités, bases, migrations, correctifs et conflits; vérifier les travaux les plus récents",
+    "priorite": "P0",
+    "dependances": [],
+    "statut": "partiel",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "zip",
+    "univers": "parents",
+    "activite": "Bibliothèque graphique",
+    "description": "Onze packs, ZIP global, lots, noms et manifestes, validation progressive, quota, CRC, stockage atomique, rapports",
+    "priorite": "P0",
+    "dependances": [
+      "audit"
+    ],
+    "statut": "partiel",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": "5aa0a4c1dcec8faebbd0476f83fc01ae4c69e510"
+  },
+  {
+    "id": "zip-safety",
+    "univers": "parents",
+    "activite": "Sécurité import",
+    "description": "Tests ZIP malveillants, limites avant décodage JPEG/WebP, SVG sécurisé, validation audio, reprise et nettoyage des stages, concurrence multi-onglets",
+    "priorite": "P0",
+    "dependances": [
+      "zip"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "zip-management",
+    "univers": "parents",
+    "activite": "Gestion packs",
+    "description": "Prévisualisation, état exact, export ZIP, vérification, restauration, suppression confirmée, rapports CSV, métadonnées et animations",
+    "priorite": "P0",
+    "dependances": [
+      "zip"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "mapping",
+    "univers": "global",
+    "activite": "Moteur de ressources",
+    "description": "ASSET_MAPPING, ASSET_REQUIREMENTS, anciens packs mer/ferme/école, résolution mutualisée, associations manuelles, chargement à la demande, rendu et rapport des manquants",
+    "priorite": "P0",
+    "dependances": [
+      "zip"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "beta",
+    "univers": "global",
+    "activite": "Bêta import",
+    "description": "Tests navigateur sur ZIP synthétiques et anciens formats, cache et mise à jour sans perte, installation sur même origine/scope PWA, publication bêta après critères",
+    "priorite": "P0",
+    "dependances": [
+      "zip"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "foundation",
+    "univers": "global",
+    "activite": "Fondations",
+    "description": "Navigation, voix/audio sans chevauchement, interactions tactiles, animations CSS/spritesheets, niveaux, récompenses, progression, données et migrations",
+    "priorite": "P1",
+    "dependances": [
+      "mapping"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-discovery",
+    "univers": "ferme",
+    "activite": "Découverte",
+    "description": "31 animaux, compléments, 5 faits par animal, habitat, alimentation, locomotion, rôle, cris, promenade",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-feed",
+    "univers": "ferme",
+    "activite": "À table",
+    "description": "Nourriture/eau, glisser-déposer, mangeoires, animations, corrections nommées",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-garden",
+    "univers": "ferme",
+    "activite": "Potager",
+    "description": "Paniers agrandis, tri, animations, plantation, croissance, récolte, saisons",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-family",
+    "univers": "ferme",
+    "activite": "Familles",
+    "description": "14 familles, imagier, mâle/femelle/petit, associations, reconstitution",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-count",
+    "univers": "ferme",
+    "activite": "Cherche et compte",
+    "description": "Adultes uniquement, quantité exacte, distracteurs >= 4x total, >=3 espèces, étoiles, pas de double comptage, jusqu’à 10, tests génératifs",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-sounds",
+    "univers": "ferme",
+    "activite": "Cris",
+    "description": "3 niveaux, vrais cris, corrections sonores, exclusion des cris identiques/similaires",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "farm-extra",
+    "univers": "ferme",
+    "activite": "Simulations",
+    "description": "Œufs, traite, cheval, enclos, tracteur avec adulte, cachettes, pain, produits",
+    "priorite": "P1",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "school-colors",
+    "univers": "ecole",
+    "activite": "Couleurs et formes",
+    "description": "10 couleurs, tri, modèles, nuances, mélanges, 8 formes, encastrement, tracés, volumes",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "school-count",
+    "univers": "ecole",
+    "activite": "Nombres",
+    "description": "0–20, quantité, panier, ordre, tracé, comparaisons, boulier, calcul visuel",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "school-logic",
+    "univers": "ecole",
+    "activite": "Grandeurs et logique",
+    "description": "Tailles, balance, associations, intrus expliqués, suites, tri à 2 critères",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "school-language",
+    "univers": "ecole",
+    "activite": "Lettres et langage",
+    "description": "Alphabet, sons, majuscule/minuscule, tracés, prénom local, syllabes, rimes, mots, imagiers, émotions, phrases",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "school-time",
+    "univers": "ecole",
+    "activite": "Temps et espace",
+    "description": "Jours/mois/saisons, calendrier, météo, routines, repères spatiaux, parcours",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "sea-discovery",
+    "univers": "marin",
+    "activite": "Découverte",
+    "description": "25 espèces et compléments, classifications, respiration, habitats, alimentation, Méditerranée, bébés",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "sea-play",
+    "univers": "marin",
+    "activite": "Exploration",
+    "description": "Nourrir, habitats, compter, camouflage, déchets et tri, pêche artisanale sécurisée, carnet/photo virtuelle",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "house-kitchen",
+    "univers": "maison",
+    "activite": "Cuisine et courses",
+    "description": "Recettes, ingrédients, ustensiles, table, vaisselle, pesée, caisse et rangement",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "house-care",
+    "univers": "maison",
+    "activite": "Soins",
+    "description": "Bébé en sécurité, chien avec respect et adulte, hygiène, routines",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "house-home",
+    "univers": "maison",
+    "activite": "Maison",
+    "description": "Ménage et linge avec adulte, rangement, jardin, valise, anniversaire, saison; conserver véhicules hors menu principal",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "art-draw",
+    "univers": "atelier",
+    "activite": "Dessin et coloriage",
+    "description": "Pinceaux, palette, gomme, undo/redo, remplissage, modèles, galerie, sauvegarde/export/impression",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "art-craft",
+    "univers": "atelier",
+    "activite": "Créations",
+    "description": "Gommettes manipulables, graphisme, lettres/chiffres, mosaïque, collage, perles, habillage, cartes, sable",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "music-songs",
+    "univers": "musique",
+    "activite": "Comptines",
+    "description": "Préserver 32 titres locaux, favoris, listes, continu/aléatoire, hors ligne, animations synchronisées sur médias autorisés",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "music-instruments",
+    "univers": "musique",
+    "activite": "Instruments",
+    "description": "15 instruments, sons originaux, rythme, grave/aigu, fort/doux, vitesse, orchestre, enregistrement",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "stories",
+    "univers": "histoires",
+    "activite": "Bibliothèque",
+    "description": "15 histoires prévues, scènes, couvertures, narration, favoris, compréhension, choix interactifs, mode coucher, rôles génériques personnalisables",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "park-puzzles",
+    "univers": "parc",
+    "activite": "Puzzles et memory",
+    "description": "2–20 pièces, images locales, 2–8 paires, sonore, noms, observation, différences, silhouettes",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "park-movement",
+    "univers": "parc",
+    "activite": "Manipulation et mouvement",
+    "description": "Bulles, ballons, tours, anneaux, balle, papillons, assemblage, labyrinthes, mouvement guidé sans caméra",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "parents",
+    "univers": "parents",
+    "activite": "Administration",
+    "description": "Profils indépendants, statistiques non diagnostiques, limites, sécurité interne, audio, personnalisation, diagnostic, sauvegarde/restauration",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "voice",
+    "univers": "parents",
+    "activite": "Studio vocal",
+    "description": "Identifiants de phrases, inventaire dynamique et variantes, enregistrement, import/export, reprise, synthèse de secours",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "seasons",
+    "univers": "saison",
+    "activite": "Personnalisation",
+    "description": "Avatars privés, famille et animaux locaux, Sète, pêche, aviron, saisons et événements facultatifs",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "polish",
+    "univers": "global",
+    "activite": "Finitions",
+    "description": "Immersion, ergonomie paysage, accessibilité, récompenses non addictives, animations, performances et confidentialité",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "audit-visual",
+    "univers": "global",
+    "activite": "Audit 1",
+    "description": "Graphisme/ergonomie, captures paysage/portrait, corriger",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "audit-pedagogy",
+    "univers": "global",
+    "activite": "Audit 2",
+    "description": "Pédagogie, intérêt ludique, niveaux, erreurs, corriger",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "audit-tech",
+    "univers": "global",
+    "activite": "Audit 3",
+    "description": "Stabilité, mémoire, offline, sécurité, migrations et non-régression, corriger",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  },
+  {
+    "id": "release",
+    "univers": "global",
+    "activite": "Livraison",
+    "description": "Tests complets, candidat final, états indépendants des ZIP, visuels, tablette et personnalisation, jamais stable sans validation",
+    "priorite": "P2",
+    "dependances": [
+      "foundation"
+    ],
+    "statut": "a_faire",
+    "criteres_validation": [
+      "Comportement réel conforme au cahier des charges",
+      "Tests adaptés exécutés et documentés",
+      "Aucune perte de données; aucun média privé publié"
+    ],
+    "tests": [],
+    "commit_associe": null
+  }
+]
