@@ -56,3 +56,5 @@
 - École non publiée : mélanges de peinture, nuances, encastrement et reproduction de modèles. CI propre à la branche école.
 
 - École non publiée : tracés guidés de huit formes, découverte de six solides et association de cinq objets. Validation du lot 2 : 61/61.
+
+- École non publiée : imagier 0–20, comptage unique, panier réversible, ordre croissant et cadres de dix. Lot tracés/solides validé : 63/63.
