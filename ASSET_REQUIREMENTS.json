@@ -373,6 +373,125 @@
           "ferme_eau",
           "ferme_abreuvoir",
           "food10"
+        ],
+        "outil_graines": [
+          "ferme_outil_graines",
+          "ferme_graines_a_planter",
+          "ferme_sachet_graines"
+        ],
+        "outil_arrosoir": [
+          "ferme_outil_arrosoir",
+          "ferme_arrosoir"
+        ],
+        "outil_soleil": [
+          "ferme_outil_soleil",
+          "ferme_soleil",
+          "commun_soleil"
+        ],
+        "outil_panier": [
+          "ferme_outil_panier",
+          "ferme_panier_recolte",
+          "ferme_panier_legumes"
+        ],
+        "culture_carotte_terre": [
+          "ferme_culture_carotte_terre",
+          "ferme_carotte_terre"
+        ],
+        "culture_carotte_graine": [
+          "ferme_culture_carotte_graine",
+          "ferme_carotte_graine"
+        ],
+        "culture_carotte_pousse": [
+          "ferme_culture_carotte_pousse",
+          "ferme_carotte_pousse"
+        ],
+        "culture_carotte_adulte": [
+          "ferme_culture_carotte_adulte",
+          "ferme_carotte_adulte"
+        ],
+        "culture_carotte_recolte": [
+          "ferme_culture_carotte_recolte",
+          "ferme_carotte_recolte"
+        ],
+        "culture_radis_terre": [
+          "ferme_culture_radis_terre",
+          "ferme_radis_terre"
+        ],
+        "culture_radis_graine": [
+          "ferme_culture_radis_graine",
+          "ferme_radis_graine"
+        ],
+        "culture_radis_pousse": [
+          "ferme_culture_radis_pousse",
+          "ferme_radis_pousse"
+        ],
+        "culture_radis_adulte": [
+          "ferme_culture_radis_adulte",
+          "ferme_radis_adulte"
+        ],
+        "culture_radis_recolte": [
+          "ferme_culture_radis_recolte",
+          "ferme_radis_recolte"
+        ],
+        "culture_tomate_terre": [
+          "ferme_culture_tomate_terre",
+          "ferme_tomate_terre"
+        ],
+        "culture_tomate_graine": [
+          "ferme_culture_tomate_graine",
+          "ferme_tomate_graine"
+        ],
+        "culture_tomate_pousse": [
+          "ferme_culture_tomate_pousse",
+          "ferme_tomate_pousse"
+        ],
+        "culture_tomate_adulte": [
+          "ferme_culture_tomate_adulte",
+          "ferme_tomate_adulte"
+        ],
+        "culture_tomate_recolte": [
+          "ferme_culture_tomate_recolte",
+          "ferme_tomate_recolte"
+        ],
+        "culture_fraise_terre": [
+          "ferme_culture_fraise_terre",
+          "ferme_fraise_terre"
+        ],
+        "culture_fraise_graine": [
+          "ferme_culture_fraise_graine",
+          "ferme_fraise_graine"
+        ],
+        "culture_fraise_pousse": [
+          "ferme_culture_fraise_pousse",
+          "ferme_fraise_pousse"
+        ],
+        "culture_fraise_adulte": [
+          "ferme_culture_fraise_adulte",
+          "ferme_fraise_adulte"
+        ],
+        "culture_fraise_recolte": [
+          "ferme_culture_fraise_recolte",
+          "ferme_fraise_recolte"
+        ],
+        "culture_potiron_terre": [
+          "ferme_culture_potiron_terre",
+          "ferme_potiron_terre"
+        ],
+        "culture_potiron_graine": [
+          "ferme_culture_potiron_graine",
+          "ferme_potiron_graine"
+        ],
+        "culture_potiron_pousse": [
+          "ferme_culture_potiron_pousse",
+          "ferme_potiron_pousse"
+        ],
+        "culture_potiron_adulte": [
+          "ferme_culture_potiron_adulte",
+          "ferme_potiron_adulte"
+        ],
+        "culture_potiron_recolte": [
+          "ferme_culture_potiron_recolte",
+          "ferme_potiron_recolte"
         ]
       }
     },
