@@ -1139,3 +1139,32 @@ test('marin protection : dix mille plans valides et registre des ressources',asy
  await open(page);const r=await page.evaluate(()=>{let bad=0,clean=0,sort=0;for(let k=0;k<2000;k++){for(const n of [4,6,8]){const p=marineCleanPlanNext(n),w=p.items.filter(v=>v.kind==='waste');clean++;if(w.length!==n||p.items.length!==n+3||new Set(p.items.map(v=>v.uid)).size!==n+3||new Set(w.map(v=>v.id)).size!==n||!w.some(v=>marineWasteNext[v.id][4])||!w.some(v=>!marineWasteNext[v.id][4]))bad++}for(const n of [6,15]){const p=marineSortPlanNext(n);sort++;if(p.length!==n||new Set(p).size!==n||new Set(p.map(i=>marineWasteNext[i][3])).size!==4)bad++}}return {bad,clean,sort,slots:GraphicBridge.aliases.marin}});
  expect(r.bad).toBe(0);expect(r.clean).toBe(6000);expect(r.sort).toBe(4000);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
 });
+
+test('marin pêche : treize équipements, menu et illustrations locales',async({page})=>{
+ await open(page);await install(page,zip([['marin_gilet_sauvetage.png',png()],['marin_menu_peche_papa.png',png()]]),'marin');
+ await page.evaluate(()=>marineLearnMenuNext());await page.locator('#marineFishingNext').click();await expect(page.locator('[data-graphic-resolved="marin_menu_peche_papa"]')).toBeVisible();
+ await page.locator('#marineGearNext').click();await expect(page.locator('[data-marine-gear]')).toHaveCount(5);
+ await page.locator('[data-marine-gear="1"]').click();await expect(page.locator('[data-graphic-resolved="marin_gilet_sauvetage"]')).toBeVisible();
+ await page.locator('.marineBackNext').click();await page.locator('#marineGearPageNext').click();await expect(page.locator('[data-marine-gear]')).toHaveCount(5);await page.locator('#marineGearPageNext').click();await expect(page.locator('[data-marine-gear]')).toHaveCount(3);await expect(page.locator('#marineGearPageNext')).toBeDisabled();
+});
+test('marin pêche : sécurité et journée de six étapes',async({page})=>{
+ await open(page);await page.evaluate(()=>marineFishingMenuNext());await page.locator('#marineFishingSafetyNext').click();
+ const expected=await page.evaluate(()=>marineFishingSafetyNext.map(d=>d[2]));
+ for(let i=0;i<4;i++){await page.locator('[data-marine-fish-safe="'+(expected[i]===0?1:0)+'"]').click();await expect(page.locator('#marineFishSafeNext')).toBeHidden();await page.locator('[data-marine-fish-safe="'+expected[i]+'"]').click();await expect(page.locator('#marineFishSafeFeedbackNext')).toContainText('Bravo');await page.locator('#marineFishSafeNext').click()}
+ await page.locator('#marineFishingDayNext').click();await page.locator('#marineFishStoryNext').click();await expect(page.locator('#marineFishStoryPrevNext')).toBeDisabled();for(let i=0;i<6;i++)await page.locator('#marineFishStoryMoreNext').click();
+ await page.locator('#marineFishOrderNext').click();await page.locator('[data-marine-fish-step="5"]').click();await expect(page.locator('#marineFishOrderScoreNext')).toHaveText('0 / 6');
+ for(let i=0;i<6;i++)await page.locator('[data-marine-fish-step="'+i+'"]').click();await expect(page.locator('#marineFishOrderScoreNext')).toHaveText('6 / 6');await expect(page.locator('#marineFishOrderLineNext span')).toHaveCount(6);
+});
+test('marin pêche : panier réversible, quantité exacte, validation unique',async({page})=>{
+ await open(page);await page.evaluate(()=>marineFishingMenuNext());await page.locator('#marineFishingBasketNext').click();await expect(page.locator('[data-marine-basket-n]')).toHaveCount(3);
+ await page.evaluate(()=>marineFishingBasketGameNext(3,{n:3,target:0,items:[{id:0,uid:0},{id:1,uid:1},{id:0,uid:2},{id:0,uid:3},{id:2,uid:4},{id:3,uid:5}]}));
+ await page.locator('[data-marine-basket-uid="1"]').click();await expect(page.locator('#marineFishBasketScoreNext')).toHaveText('0 / 3');
+ await page.locator('[data-marine-basket-uid="0"]').click();await expect(page.locator('#marineFishBasketScoreNext')).toHaveText('1 / 3');await page.locator('[data-marine-basket-uid="0"]').click();await expect(page.locator('#marineFishBasketScoreNext')).toHaveText('0 / 3');
+ for(const i of [0,2,3])await page.locator('[data-marine-basket-uid="'+i+'"]').click();
+ await expect(page.locator('#marineFishBasketDoneNext')).toBeEnabled();await page.locator('#marineFishBasketDoneNext').click();await expect(page.locator('#marineFishBasketFeedbackNext')).toContainText('Bravo');await expect(page.locator('[data-marine-basket-uid]:disabled')).toHaveCount(6);
+ await page.locator('#marineFishBasketReplayNext').click();await expect(page.locator('#marineFishBasketScoreNext')).toHaveText('0 / 3');
+});
+test('marin pêche : 8000 plans valides et registre des équipements',async({page})=>{
+ await open(page);const r=await page.evaluate(()=>{let bad=0,baskets=0,orders=0;for(let k=0;k<2000;k++){const a=marineFishingOrderPlanNext();orders++;if(a.length!==6||new Set(a).size!==6||a.some(i=>i<0||i>5))bad++;for(const n of [2,3,5]){const p=marineFishingBasketPlanNext(n);baskets++;if(p.items.filter(v=>v.id===p.target).length!==n||new Set(p.items.map(v=>v.uid)).size!==n+3||p.items.some(v=>marineMedNext[v.id][0]==='langouste'))bad++}}return {bad,baskets,orders,slots:GraphicBridge.aliases.marin}});
+ expect(r.bad).toBe(0);expect(r.baskets).toBe(6000);expect(r.orders).toBe(2000);expect(r.slots).toEqual(JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs.find(p=>p.id==='marin').slots);
+});
