@@ -18,3 +18,6 @@
 
 - Correction des libellés accessibles de l'association manuelle.
 - Lecture et validation des métadonnées d'animations et de correspondances, compléments, rapports, export et restauration. Lecture animée encore à développer.
+
+- Validation CI des associations manuelles et des métadonnées.
+- Moteur de lecture de spritesheets avec aperçu, boucle, déclencheurs, réduction et arrêt/suspension. Test du dernier SHA en attente.
