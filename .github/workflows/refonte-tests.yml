@@ -2,12 +2,21 @@ name: Tests refonte
 on:
   push:
     branches: [refonte-globale]
+    paths:
+      - 'graphic-library.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/**'
+      - '.github/workflows/refonte-tests.yml'
   workflow_dispatch:
+concurrency:
+  group: refonte-tests-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   zip-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,7 +25,7 @@ jobs:
       - run: node --check graphic-library.js
       - run: node --test tests/graphic-library.test.cjs
   browser-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
