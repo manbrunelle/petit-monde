@@ -1,6 +1,112 @@
 /* Correspondances initiales, uniquement pour les identifiants existants vérifiés. */
 (function(G){'use strict';
 const aliases={
+  "maison": {
+  "decor_exterieur": [
+    "maison_decor_exterieur",
+    "decor_exterieur"
+  ],
+  "decor_cuisine": [
+    "maison_decor_cuisine",
+    "decor_cuisine"
+  ],
+  "menu_cuisine": [
+    "maison_menu_cuisine",
+    "menu_cuisine"
+  ],
+  "saladier": [
+    "maison_saladier",
+    "saladier"
+  ],
+  "fouet": [
+    "maison_fouet",
+    "fouet"
+  ],
+  "spatule": [
+    "maison_spatule",
+    "spatule"
+  ],
+  "moule": [
+    "maison_moule",
+    "moule"
+  ],
+  "poele": [
+    "maison_poele",
+    "poele"
+  ],
+  "casserole": [
+    "maison_casserole",
+    "casserole"
+  ],
+  "assiette": [
+    "maison_assiette",
+    "assiette"
+  ],
+  "verre": [
+    "maison_verre",
+    "verre"
+  ],
+  "planche": [
+    "maison_planche",
+    "planche"
+  ],
+  "four_ferme": [
+    "maison_four_ferme",
+    "four_ferme"
+  ],
+  "frigo_ferme": [
+    "maison_frigo_ferme",
+    "frigo_ferme"
+  ],
+  "sucre": [
+    "maison_sucre",
+    "sucre"
+  ],
+  "beurre": [
+    "maison_beurre",
+    "beurre"
+  ],
+  "chocolat": [
+    "maison_chocolat",
+    "chocolat"
+  ],
+  "levure": [
+    "maison_levure",
+    "levure"
+  ],
+  "pate_gateau": [
+    "maison_pate_gateau",
+    "pate_gateau"
+  ],
+  "gateau_cru": [
+    "maison_gateau_cru",
+    "gateau_cru"
+  ],
+  "gateau_cuit": [
+    "maison_gateau_cuit",
+    "gateau_cuit"
+  ],
+  "gateau_decore": [
+    "maison_gateau_decore",
+    "gateau_decore"
+  ],
+  "pate_crepes": [
+    "maison_pate_crepes",
+    "pate_crepes"
+  ],
+  "crepe": [
+    "maison_crepe",
+    "crepe"
+  ],
+  "sandwich": [
+    "maison_sandwich",
+    "sandwich"
+  ],
+  "salade_fruits": [
+    "maison_salade_fruits",
+    "salade_fruits"
+  ]
+},
   "ferme": {
     "a0": [
       "ferme_vache_adulte",
