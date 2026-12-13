@@ -635,3 +635,33 @@ test('école : tri de six objets par couleur puis par forme, sans double comptag
   await expect(page.locator('#schoolSortAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();await expect(page.locator('#schoolPaletteNext')).toBeVisible();
  }
 });
+
+test('école : mélanges de peinture, nuances et retour atelier',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolWorkshopMenuNext());await page.locator('#schoolMixNext').click();
+ await expect(page.locator('#schoolMixDoNext')).toBeDisabled();
+ for(const [a,b,result] of [['rouge','jaune','orange'],['jaune','bleu','vert'],['bleu','rouge','violet'],['blanc','rouge','rose'],['blanc','noir','gris']]){
+  await page.locator('#schoolMixResetNext').click();
+  await page.locator('[data-paint-next="'+a+'"]').click();await page.locator('[data-paint-next="'+b+'"]').click();await page.locator('#schoolMixDoNext').click();
+  await expect(page.locator('#schoolMixBowlNext strong')).toHaveText(result);
+ }
+ await page.locator('#schoolReturnNext').click();await page.locator('#schoolShadeNext').click();
+ const line=page.locator('#schoolShadeLineNext');await page.locator('[data-shade-next="3"]').click();await expect(line).toHaveAttribute('data-stage','0');
+ for(let i=0;i<4;i++){await page.locator('[data-shade-next="'+i+'"]').click();await expect(line).toHaveAttribute('data-stage',String(i+1))}
+ await expect(page.locator('#schoolShadeAgainNext')).toBeVisible();
+});
+test('école : encastrement sans erreur comptabilisée et modèle reproduit',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolFitNext());const pieces=page.locator('[data-fit-piece]');
+ for(let i=0;i<4;i++){
+  const piece=pieces.nth(i),shape=await piece.getAttribute('data-fit-piece');await piece.click();
+  const wrong=page.locator('[data-fit-slot]:not([data-fit-slot="'+shape+'"]):not([disabled])').first();if(await wrong.count())await wrong.click();
+  await expect(piece).toBeEnabled();await page.locator('[data-fit-slot="'+shape+'"]').click();await expect(piece).toBeDisabled();
+ }
+ await expect(page.locator('#schoolFitFeedbackNext')).toHaveText('4 / 4');await expect(page.locator('#schoolFitAgainNext')).toBeVisible();
+ await page.locator('#schoolReturnNext').click();await page.locator('#schoolModelNext').click();const ref=page.locator('#schoolModelRefNext'),built=page.locator('#schoolModelBuiltNext');
+ for(let i=0;i<4;i++){
+  const key=await ref.locator(':scope > span').nth(i).getAttribute('data-graphic-slot');
+  const match=page.locator('[data-model-piece]').filter({has:page.locator('[data-graphic-slot="'+key+'"]')});
+  await expect(match).toHaveCount(1);await match.click();await expect(built).toHaveAttribute('data-stage',String(i+1));
+ }
+ await expect(page.locator('#schoolModelAgainNext')).toBeVisible();
+});
