@@ -493,6 +493,18 @@ function candidates(pack,id){
  if(pack==='ecole')return ['ecole_'+id,id];
  return aliases[pack]?.[id]||[pack+'_'+id,id];
 }
+function knownGroups(pack){
+ if(pack==='ecole'){
+  const colors=['rouge','bleu','jaune','vert','orange','violet'],shapes=['rond','carre','triangle','rectangle','etoile'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon'];
+  return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
+ }
+ return aliases[pack]||{};
+}
+function summary(pack,items){
+ const keys=new Set(Object.keys(items||{})),matched=new Set(),missing=[];
+ for(const [slot,ids] of Object.entries(knownGroups(pack))){const hits=ids.filter(id=>keys.has(id));if(!hits.length)missing.push(slot);else hits.forEach(id=>matched.add(id))}
+ return {inventory:'partiel',knownSlots:Object.keys(knownGroups(pack)).length,matchedResources:[...matched],missingKnownSlots:missing};
+}
 const mounted=new Map(),sources=new Map();
 function attach(markup,pack,id,kind='image'){
  const keys=candidates(pack,id);if(!keys.length)return markup;
@@ -526,5 +538,5 @@ function start(root){
  G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()])release(node);scan(root)});
  scan(root);return observer;
 }
-G.GraphicBridge=Object.freeze({aliases,candidates,attach,start});
+G.GraphicBridge=Object.freeze({aliases,candidates,knownGroups,summary,attach,start});
 })(globalThis);
