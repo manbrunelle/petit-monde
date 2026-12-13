@@ -827,3 +827,37 @@ test('école prénom : donnée locale, accents, séparateurs, répétitions et v
  await page.evaluate(()=>{localStorage.setItem('childName','<img src=x onerror=alert(1)>');schoolNameGameNext()});await expect(root).toContainText('Demande à un parent');await expect(root.locator('img')).toHaveCount(0);
  const rules=await page.evaluate(()=>{let errors=0;for(let i=0;i<1000;i++){const p=schoolLetterPlanNext();if(p.options.length!==3||!p.options.includes(p.target)||new Set(p.options).size!==3||!schoolAlphabetNext.includes(p.target))errors++}return errors});expect(rules).toBe(0);
 });
+
+test('école : 26 capitales guidées, plusieurs traits et accès au jeu des initiales',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolLanguageMenuNext());await page.locator('#letterInitialNext').click();await expect(page.locator('[data-initial-choice]')).toHaveCount(3);
+ await page.evaluate(()=>schoolCapitalMenuNext());await expect(page.locator('[data-capital-trace]')).toHaveCount(26);
+ const valid=await page.evaluate(()=>schoolAlphabetNext.every(l=>Array.isArray(schoolCapitalPathsNext[l])&&schoolCapitalPathsNext[l].length>0));expect(valid).toBe(true);
+ await page.locator('[data-capital-trace="H"]').click();
+ for(let part=0;part<3;part++){
+  const assist=page.locator('#schoolTraceAssistNext');for(let i=0;i<200;i++){if(await assist.isDisabled())break;await assist.click()}await expect(page.locator('#schoolTraceProgressNext')).toHaveText('100 %');
+  if(part<2){await expect(page.locator('#capitalNextStroke')).toBeEnabled();await page.locator('#capitalNextStroke').click();await expect(page.locator('#schoolTraceProgressNext')).toHaveText('0 %')}
+ }
+ await page.locator('#schoolTraceBackNext').click();await expect(page.locator('[data-capital-trace]')).toHaveCount(26);
+});
+test('école langage : sons initiaux et rimes, écoute et explications avant la suite',async({page})=>{
+ await open(page);await install(page,zip([['ecole_langage_chat.png',png(10)]]),'ecole');
+ for(const kind of ['sound','rhyme']){
+  await page.evaluate(k=>schoolOralQuizNext(k),kind);
+  for(let i=0;i<(kind==='sound'?6:4);i++){
+   const word=await page.locator('#oralExampleNext small').textContent();const p=await page.evaluate(({kind,word})=>(kind==='rhyme'?schoolRhymeDataNext:schoolListeningDataNext).find(x=>x.word===word),{kind,word});
+   await page.locator('#oralListenNext').click();await page.locator('[data-oral-listen="'+p.answer+'"]').click();await expect(page.locator('#oralContinueNext')).toBeDisabled();
+   await page.locator('[data-oral-choice="'+p.others[0]+'"]').click();await expect(page.locator('#oralContinueNext')).toBeDisabled();
+   await page.locator('[data-oral-choice="'+p.answer+'"]').click();await expect(page.locator('#oralFeedbackNext')).toHaveText(p.note);await page.locator('#oralContinueNext').click();
+  }
+  await expect(page.locator('#numberAgainNext')).toBeVisible();
+ }
+});
+test('école langage : syllabes, frappes réversibles et mots de une à trois syllabes',async({page})=>{
+ await open(page);
+ for(const [word,n] of [['chat',1],['ballon',2],['chocolat',3]]){
+  await page.evaluate(w=>schoolSyllableNext(w),word);await expect(page.locator('#syllableWordNext strong')).toHaveText(word);
+  await page.locator('#syllableCheckNext').click();await expect(page.locator('#numberAgainNext')).toHaveCount(0);await expect(page.locator('#syllableUndoNext')).toBeDisabled();
+  for(let i=0;i<n+1;i++)await page.locator('#syllableTapNext').click();await page.locator('#syllableUndoNext').click();await expect(page.locator('#syllableDotsNext')).toHaveAttribute('data-count',String(n));
+  await page.locator('#syllableCheckNext').click();await expect(page.locator('#numberAgainNext')).toBeVisible();await expect(page.locator('#syllableTapNext')).toBeDisabled();
+ }
+});
