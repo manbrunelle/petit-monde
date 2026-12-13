@@ -33,3 +33,5 @@ Slots complémentaires pour les adultes dont le sexe n’est pas explicitement r
 
 ### Simulations de la ferme
 17 slots complémentaires `simulation_*`, avec alias `ferme_simulation_*` et `ferme_*` (ex. `ferme_oeuf`, `ferme_nid`, `ferme_brosse`, `ferme_pain`). Foin et eau réutilisent aussi les ressources d’alimentation. Inventaire dans ASSET_MAPPING.json; pas de confirmation que ces illustrations sont présentes dans les archives réelles.
+
+22 slots de simulation supplémentaires pour abris, lieux, cachettes, tracteur et produits (ex. `ferme_poulailler`, `ferme_tracteur`, `ferme_cachette_foin`, `ferme_fromage`). Alias proposés dans ASSET_MAPPING.json; à vérifier contre les ZIP définitifs.
