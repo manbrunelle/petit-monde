@@ -899,3 +899,36 @@ test('école phrases : six modèles, deux ou trois groupes de mots, écoute et o
  }
  const errors=await page.evaluate(()=>{let e=0;for(let i=0;i<1000;i++){const p=schoolPhrasePlanNext();if(p.order.length!==p.parts.length||new Set(p.order).size!==p.parts.length||p.order.some(n=>n<0||n>=p.parts.length))e++}return e});expect(errors).toBe(0);
 });
+
+test('école temps : calendrier local, transitions de semaine et année, jours et mois',async({page})=>{
+ await open(page);await page.evaluate(()=>learn());await page.locator('#schoolTimeNext').click();await page.locator('#timeCalendarNext').click();
+ const info=await page.evaluate(()=>schoolDateInfoNext());await expect(page.locator('#calendarDateNext')).toHaveText(info.today+' '+info.date+' '+info.monthName+' '+info.year);await expect(page.locator('[aria-current="date"]')).toHaveText(info.today);
+ const boundaries=await page.evaluate(()=>[schoolDateInfoNext(new Date(2026,11,13,12)),schoolDateInfoNext(new Date(2027,0,1,12))]);expect(boundaries[0]).toMatchObject({today:'dimanche',tomorrow:'lundi',yesterday:'samedi'});expect(boundaries[1]).toMatchObject({today:'vendredi',monthName:'janvier',year:2027});
+ await page.locator('#schoolReturnNext').click();
+ for(const [id,n] of [['timeDaysNext',7],['timeMonthsNext',12]]){
+  await page.locator('#'+id).click();await expect(page.locator('[data-time-word]')).toHaveCount(n);await page.locator('#timeOrderNext').click();const line=page.locator('#timeOrderLineNext');
+  await page.locator('[data-time-choice="1"]').click();await expect(line).toHaveAttribute('data-stage','0');
+  for(let i=0;i<n;i++){await page.locator('[data-time-choice="'+i+'"]').click();await expect(line).toHaveAttribute('data-stage',String(i+1))}
+  await expect(page.locator('#numberAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();await page.locator('#schoolReturnNext').click();
+ }
+});
+test('école temps : cycle des saisons, météo observée et choix multiples réversibles',async({page})=>{
+ await open(page);await install(page,zip([['ecole_temps_saison_ete.png',png(10)]]),'ecole');
+ await page.evaluate(()=>schoolSeasonBookNext());await expect(page.locator('[data-time-season]')).toHaveCount(4);await expect(page.locator('[data-graphic-resolved="ecole_temps_saison_ete"]')).toBeVisible();
+ await page.locator('#seasonOrderNext').click();const line=page.locator('#seasonLineNext');await page.locator('[data-season-order="3"]').click();await expect(line).toHaveAttribute('data-stage','0');
+ for(let i=0;i<4;i++){await page.locator('[data-season-order="'+i+'"]').click();await expect(line).toHaveAttribute('data-stage',String(i+1))}
+ await expect(page.locator('#timeFeedbackNext')).toContainText('recommence au printemps');
+ await page.evaluate(()=>schoolWeatherGameNext());await expect(page.locator('[data-weather-choice]')).toHaveCount(6);
+ await page.locator('[data-weather-choice="soleil"]').click();await page.locator('[data-weather-choice="vent"]').click();await expect(page.locator('[data-weather-choice][aria-pressed=true]')).toHaveCount(2);
+ await page.locator('[data-weather-choice="soleil"]').click();await expect(page.locator('[data-weather-choice][aria-pressed=true]')).toHaveCount(1);await expect(page.locator('#weatherSummaryNext')).toContainText('vent');
+ await page.locator('#weatherResetNext').click();await expect(page.locator('[data-weather-choice][aria-pressed=true]')).toHaveCount(0);
+});
+test('école temps : deux routines à reconstruire sans imposer une habitude familiale',async({page})=>{
+ await open(page);await page.evaluate(()=>schoolRoutineMenuNext());await expect(page.locator('[data-routine-kind]')).toHaveCount(2);await expect(page.locator('#schoolRoot42')).toContainText('Chaque famille peut avoir une routine différente');
+ for(const id of ['matin','soir']){
+  await page.locator('[data-routine-kind="'+id+'"]').click();const line=page.locator('#routineBuiltNext');await page.locator('#routineListenNext').click();await expect(page.locator('[data-routine-step]')).toHaveCount(4);
+  await page.locator('[data-routine-step="2"]').click();await expect(line).toHaveAttribute('data-stage','0');
+  for(let i=0;i<4;i++){await page.locator('[data-routine-step="'+i+'"]').click();await expect(line).toHaveAttribute('data-stage',String(i+1))}
+  await expect(page.locator('#numberAgainNext')).toBeVisible();await page.locator('#schoolReturnNext').click();
+ }
+});
