@@ -98,3 +98,21 @@ test('correspondance préfixée et rendu dans les anciens composants sans écras
  await expect(page.locator('img[data-graphic-pack="ferme"]')).toHaveAttribute('src',/^blob:/);
  await expect(page.locator('[data-graphic-resolved]')).toHaveCount(0);
 });
+
+test('export ZIP réimportable, contrôle, restauration et suppression isolée',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_vache_adulte.png',png(10)],['ecole_rond.png',png(20)]]));
+ const before=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())));
+ await install(page,zip([['ferme_vache_adulte.png',png(180)],['ferme_veau.png',png(40)]]),'ferme');
+ const changed=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())));expect(changed).not.toEqual(before);
+ const check=await page.evaluate(()=>GraphicLibrary.verifyPack('ferme'));expect(check.verified).toHaveLength(2);expect(check.damaged).toHaveLength(0);
+ const archive=await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.exportPack('ferme')).arrayBuffer())));
+ await page.evaluate(()=>GraphicLibrary.restorePack('ferme'));
+ expect(await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())))).toEqual(before);
+ expect(await size(page,'ferme','ferme_veau')).toBeNull();
+ await page.evaluate(()=>GraphicLibrary.deletePack('ferme'));
+ expect(await size(page,'ferme','ferme_vache_adulte')).toBeNull();expect(await size(page,'ecole','ecole_rond')).toBe(png(20).length);
+ await install(page,Buffer.from(archive),'ferme');
+ expect(await size(page,'ferme','ferme_veau')).toBe(png(40).length);
+ expect(await page.evaluate(async()=>Array.from(new Uint8Array(await (await GraphicLibrary.asset('ferme','ferme_vache_adulte')).arrayBuffer())))).toEqual(changed);
+});
