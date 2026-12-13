@@ -1,3 +1,6 @@
 # Reprise
 
 Branche refonte-globale; sauvegarde backup-pre-refonte-20261213. Dernier commit fonctionnel au moment de ce document : 5aa0a4c1dcec8faebbd0476f83fc01ae4c69e510. Lire la tête réelle avant toute écriture. Première tâche partielle : audit, puis import ZIP. Prochaine action concrète : tests exécutables du parseur ZIP (fixtures stockées/deflate, CRC, traversée, limites), durcissement, test IndexedDB navigateur, raccordement des ressources existantes. Ne pas modifier main avant bêta validée. Mettre à jour TASKS/PROGRESS/TEST_REPORT après chaque lot. Aucun ZIP réel disponible sur le runtime, aucun essai tablette.
+
+## Dernière reprise
+Commit fonctionnel d3eed2302826412890cc74a857f09389be9f9f13 (récupération des stages). La suite 10 tests Node a réussi avant ce commit; vérifier le run 49115674304 puis ajouter tests navigateur IndexedDB. Audit des branches : lire les différences de fonctions et tests, documenter précisément les corrections à intégrer. Prochaine tâche import : migration non destructive et associations avec les anciens identifiants ferme/école/mer, tests réels import complet/complémentaire/erreur, rapport des manquants et validation PWA. Ne pas associer un menu illustré arbitraire aux anciennes zones tactiles à coordonnées fixes. La tâche automatique existante est adaptée à refonte-globale, aucun deuxième agent planifié.
