@@ -53,3 +53,6 @@ CI 49159747448 : 39/39 tests réussis (13 Node, 26 Chromium), lot cris validé s
 
 ## Ferme — lot familles
 CI 49160322658 : 40/41 (13 Node, 27 Chromium). Cycle plantation/récolte validé; dernier échec sur bouton contextuel du menu des saisons masqué par nav39. Retour explicite visible et flèche contextuelle corrigés. Familles : 14 fiches avec vocabulaire mâle/femelle/petit, reconstruction en trois étapes, écoute des choix pour prélecteurs, jeu bébé et association conservée. 20 slots complémentaires pour adultes spécifiques, repli textuel/illustration générique en absence du bon média. Aucun changement de main. Tests à relever.
+
+## Ferme — lot comptage
+CI 49160634957 : 44/44 tests réussis (13 Node, 31 Chromium), familles et retour du potager validés. Comptage 1 à 10 ajouté : adultes seulement, exactement n cibles et 3n distracteurs (4n animaux au total), au moins trois familles de distracteurs, zones de 12 animaux maximum pour faciliter les interactions, étoiles de progression, sélection unique persistante lors des changements de zone, erreurs sans sanction et nouvelle partie volontaire. Tests génératifs et parcours 10 ajoutés. Visuels réels et confort tablette à vérifier. Main inchangée.
