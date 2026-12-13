@@ -380,9 +380,10 @@
       "Aucune perte de données; aucun média privé publié"
     ],
     "tests": [
-      "Alphabet, deux écritures, initiales et prénom local; tests 2cf9e2a148e2efbdde5f924dd9226585bcd23469 à relever."
+      "Alphabet, deux écritures, initiales et prénom local; tests 2cf9e2a148e2efbdde5f924dd9226585bcd23469 à relever.",
+      "26 capitales, sons initiaux, rimes et syllabes; tests 57adcffe239b4a62d7cbe8e81b8c1ebe45ba99b0 à relever."
     ],
-    "commit_associe": "6ccb8a9d511de4c2e389648933010ffe129fd58a"
+    "commit_associe": "892a093d96688690c8d5ad2a9253945b47a3d5bb"
   },
   {
     "id": "school-time",
