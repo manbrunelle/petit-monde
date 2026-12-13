@@ -19,3 +19,9 @@ CI 49158111232 valide migration et cache, un défaut d'accès galerie mer avec n
 Run 49158351658 : accès aux galeries ferme/mer corrigé et validé; dernier échec dû à trois doublons historiques de noms, supprimés. Suite renforcée en attente; tablette et ZIP réels non testés.
 
 - Photo tablette : packs 00 et 01 présents, mais le registre bêta est partiel; 148 ressources classées dans ferme ne prouvent pas 148 illustrations utilisables. Les 8 références connues manquantes sont celles de l'ancien registre, et leur nombre peut évoluer avec les nouveaux slots. Les manifestes réels ne sont pas disponibles. L'absence de déclaration d'animations ne prouve pas l'absence de spritesheets. Rendus et correspondances doivent être vérifiés. Ne pas supprimer ni réimporter les packs pour un simple changement de registre.
+
+## École, audit initial (non publié)
+- CI 49167242166 : échec retour calendrier masqué par navigation historique; correction codée, nouvelle CI à relever. Pas de publication tant que ce contrôle échoue.
+- 336 emplacements documentés concordants, mais contenu des ZIP réels absent; pictogrammes/SVG provisoires et illustrations non vérifiées en situation. Solides en perspective 2D, pas de rotation 3D interactive; gestes de tri/encastrement par sélection et non glisser-déposer continu. Animations personnalisées école non raccordées. Audit visuel physique reste ouvert.
+- Répertoire vocal initial 361 phrases et 6 modèles dynamiques, aucun enregistrement associé; synthèse vocale existante (disponibilité hors connexion dépend de la voix locale). Pas de contrôle des phonèmes isolés, ni de validation pédagogique externe. Prénom reste local.
+- Migration bêta 2→3 et affichage réel tablette non validés; ne pas demander de réimportation des packs.
