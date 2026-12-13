@@ -50,3 +50,5 @@
 - Audit initial de la ferme : images de secours des animaux, corrections pédagogiques, navigation et gestes, diagnostic des packs clarifié. CI à relever.
 
 - Candidat 4.3.0-beta.2 : ferme enrichie, cache versionné distinct, test de migration depuis bêta 1 avec 32 + 148 ressources locales WebP fictives. Publication suspendue jusqu'à validation des tests.
+
+- École (branche isolée non publiée) : 10 couleurs, 8 formes, imagiers et tri par couleur/forme, 80 combinaisons graphiques. Contrôle génératif réussi; tests navigateur à exécuter.
