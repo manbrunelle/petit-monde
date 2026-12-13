@@ -15,3 +15,6 @@
 - Deux scénarios Chromium ajoutés, résultats à relever.
 
 - Associations manuelles entre packs, aperçu, filtre de fichiers, remise à zéro, export JSON et fallback ajoutés; tests d’intégration en attente de résultat.
+
+- Correction des libellés accessibles de l'association manuelle.
+- Lecture et validation des métadonnées d'animations et de correspondances, compléments, rapports, export et restauration. Lecture animée encore à développer.
