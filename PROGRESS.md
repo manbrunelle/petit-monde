@@ -74,3 +74,6 @@ Version, modules et cache distincts préparés sur refonte-globale. Test de migr
 
 ## École — lot 1 sur branche isolée refonte-ecole-lot1
 Pendant la CI de bêta 2, ajout de 10 couleurs et 8 formes, imagiers parlés, tri manipulable de six objets en trois boîtes, choix explicite sans pénalité ni double comptage. Les 8 entrées historiques et les autres apprentissages restent accessibles. 80 combinaisons formes/couleurs et 10 ballons déclarés. Replis vectoriels si aucune illustration locale. Aucun changement de main ni de refonte-globale par ce lot.
+
+## École — lot 2
+Atelier enrichi de quatre activités : mélanges de peinture (six exemples de pigments, teintes indicatives), nuances du clair au foncé, encastrement de quatre formes, reproduction d'un modèle de quatre pièces. Sélection volontaire, retour sans pénalité. Tests navigateur ajoutés et workflow déclenché sur la branche école, sans publication.
