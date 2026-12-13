@@ -566,3 +566,10 @@ test('ferme : animation du potager déclenchée par le geste et libérée à la 
  await expect(root.locator('.farmMotionNext canvas')).toHaveAttribute('data-playing','true');
  await page.evaluate(()=>gardenMenuNext());await expect.poll(()=>page.evaluate(()=>GraphicLibrary.animationStats().mounted)).toBe(0);
 });
+
+test('ferme : décor du nouveau menu sans perdre les accès aux activités',async({page})=>{
+ await open(page);await install(page,zip([['ferme_menu.png',png(10)]]),'ferme');
+ await page.evaluate(()=>ferme3());const grid=page.locator('.farmMenuDecorNext');await expect(grid).toHaveAttribute('data-graphic-resolved','ferme_menu');
+ await expect(grid.getByRole('button')).toHaveCount(7);
+ await grid.getByRole('button',{name:/Les activités de la ferme/}).click();await expect(page.locator('[data-farm-sim]')).toHaveCount(8);
+});
