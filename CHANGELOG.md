@@ -21,3 +21,7 @@
 
 - Validation CI des associations manuelles et des métadonnées.
 - Moteur de lecture de spritesheets avec aperçu, boucle, déclencheurs, réduction et arrêt/suspension. Test du dernier SHA en attente.
+
+- Diagnostic des correspondances actualisé et export CSV/JSON.
+- Collecte des blobs inutilisés sans supprimer la version restaurable.
+- Accès aux galeries ferme/mer même sans ancien pack de menu. CI de ces ajouts en attente.
