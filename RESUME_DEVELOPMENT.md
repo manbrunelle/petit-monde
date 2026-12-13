@@ -141,3 +141,6 @@ Dernier SHA tests a675c67b94faf7e62290a48f91871506ab150d55, relever CI push (13 
 
 ## Monde marin — reprise après pêche artisanale
 Dernier SHA tests 63e5bf0908a58b43e7bb2ec532c4052256d19aff, relever CI push (13 Node + 96 Chromium attendus). Lot précédent validé CI 49169955926, 105/105. Imagier de 13 équipements, sécurité, journée possible en six étapes, paniers de poissons. Prochain lot : carnet de découvertes et photo virtuelle sans caméra, puis audits pédagogique/graphique/technique, couverture des ressources et noms exacts, migration hors ligne et bêta suivante si validée. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
+
+## Monde marin — reprise après carnet
+Dernier SHA tests 2e46bbd0978a3b50645ae2f63f1b61f4858ce165, relever CI push (13 Node + 100 Chromium attendus). Lot précédent 108/109, correction du conflit navFix39 intégrée, à revalider. Carnet de 48 découvertes et photo virtuelle sans caméra, sept groupes, stockage local des clés; 111 slots. Prochain lot : audit pédagogique, graphique et technique, contrôle des correspondances à l'inventaire exact, voix, décors et parcours; test de migration bêta 3→4 et publication uniquement après validation. Main bêta 3 inchangée; développement sur refonte-marin-lot1; médias réels et tablette non contrôlés; automatisation en pause.
