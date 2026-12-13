@@ -525,6 +525,66 @@ const aliases={
   "decor_entree": [
     "maison_decor_entree",
     "decor_entree"
+  ],
+  "decor_terrasse": [
+    "maison_decor_terrasse",
+    "decor_terrasse"
+  ],
+  "four_ouvert": [
+    "maison_four_ouvert",
+    "four_ouvert"
+  ],
+  "frigo_ouvert": [
+    "maison_frigo_ouvert",
+    "frigo_ouvert"
+  ],
+  "billet_fictif": [
+    "maison_billet_fictif",
+    "billet_fictif"
+  ],
+  "carte_bancaire": [
+    "maison_carte_bancaire",
+    "carte_bancaire"
+  ],
+  "pot_fleurs": [
+    "maison_pot_fleurs",
+    "pot_fleurs"
+  ],
+  "terreau": [
+    "maison_terreau",
+    "terreau"
+  ],
+  "valise_ouverte": [
+    "maison_valise_ouverte",
+    "valise_ouverte"
+  ],
+  "valise_fermee": [
+    "maison_valise_fermee",
+    "valise_fermee"
+  ],
+  "gateau_anniversaire": [
+    "maison_gateau_anniversaire",
+    "gateau_anniversaire"
+  ],
+  "bougie": [
+    "maison_bougie",
+    "bougie"
+  ],
+  "sapin": [
+    "maison_sapin",
+    "sapin"
+  ],
+  "boule_noel": [
+    "maison_boule_noel",
+    "boule_noel"
+  ],
+  "guirlande_noel": [
+    "maison_guirlande_noel",
+    "guirlande_noel"
+  ],
+  "menu_jardin": [
+    "maison_menu_jardin",
+    "menu_jardin"
   ]
 },
   "ferme": {
