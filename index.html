@@ -500,8 +500,8 @@ if(window.GraphicLibrary&&window.GraphicBridge){
  // New library users must be able to reach games without an old hotspot menu.
  const legacyFarmMenu=ferme3,legacySeaMenu=mer3;
  ferme3=function(){
-  if(locked)return;if(farmArt41['menu.jpg'])return legacyFarmMenu();
-  menu('La ferme',[['🐮','Les animaux','gallery41()'],['🌾','Nourrir les animaux','feed41()'],['🥕','Le potager','garden41()'],['🐣','Les familles','babies41()'],['🔢','Compter','count41()'],['🔊','Les cris','sound41()']]);
+  if(locked)return;if(farmArt41['menu.jpg']){legacyFarmMenu();const root=m.querySelector('#farmMenu41');if(root){const b=document.createElement('button');b.className='farmNewActivityNext';b.textContent='Les activités de la ferme';b.onclick=farmSimMenuNext;root.append(b);return}}
+  menu('La ferme',[['🐮','Les animaux','gallery41()'],['🌾','Nourrir les animaux','feed41()'],['🥕','Le potager','garden41()'],['🐣','Les familles','babies41()'],['🔢','Compter','count41()'],['🔊','Les cris','sound41()'],['🧺','Les activités de la ferme','farmSimMenuNext()']]);
  };
  mer3=function(){
   if(locked)return;if(art33['menu.jpg'])return legacySeaMenu();
@@ -653,7 +653,83 @@ function familyRebuildNext(id){
  document.getElementById('familyBackNext').onclick=familyRebuildMenuNext;draw();say(prompt.textContent)
 }
 familyMenu48=familyMenuNext;familyBook48=familyBookNext;babies41=familyMenuNext;
+</script><script>
+// Short farm routines: deliberate gestures, clear feedback, no countdown or penalty.
+const farmSimCardsNext=[
+ ['eggs','Ramasser les œufs','oeuf','🥚'],
+ ['milk','Découvrir la traite','seau_lait','🥛'],
+ ['horse','Prendre soin du cheval','brosse','🐴'],
+ ['bread','Fabriquer du pain','pain','🍞']
+];
+function farmSimVisualNext(id,icon,label){return gardenVisualNext('simulation_'+id,icon,label)}
+function farmSimMenuNext(){
+ farmScreen41('Les activités de la ferme','<div class="farmSimCardsNext">'+farmSimCardsNext.map(([id,label,key,icon])=>'<button data-farm-sim="'+id+'">'+farmSimVisualNext(key,icon,label)+'<span>'+label+'</span></button>').join('')+'</div>');
+ m.querySelectorAll('[data-farm-sim]').forEach(b=>b.onclick=()=>({eggs:farmEggsNext,milk:()=>farmRoutineNext('milk'),horse:()=>farmRoutineNext('horse'),bread:()=>farmRoutineNext('bread')})[b.dataset.farmSim]());
+}
+function farmEggsNext(){
+ const total=5,found=new Set();
+ const nest=shuffle41([true,true,true,true,true,false,false,false]);
+ farmScreen41('Ramasse les œufs','<div class="farmSimNext" id="farmEggsNext"><p id="simPromptNext" aria-live="polite">Cherche les œufs dans les nids et mets-les dans le panier.</p><div class="simBasketNext">'+farmSimVisualNext('panier_oeufs','🧺','Panier')+'<strong id="eggCountNext">0 / 5</strong></div><div class="simNestGridNext">'+nest.map((egg,i)=>'<button data-egg-nest="'+i+'" aria-label="Nid '+(i+1)+'">'+farmSimVisualNext('nid','🪹','Nid')+'</button>').join('')+'</div><div id="eggFoundNext" class="simEggsFoundNext"></div><p id="simFeedbackNext" role="status"></p><button id="simListenNext">Écouter</button><button id="simBackNext" data-farm-parent>Les activités de la ferme</button></div>');
+ const root=document.getElementById('farmEggsNext'),feedback=document.getElementById('simFeedbackNext'),count=document.getElementById('eggCountNext'),basket=document.getElementById('eggFoundNext');
+ root.querySelectorAll('[data-egg-nest]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.eggNest;if(found.has(i)||b.disabled||!root.isConnected)return;
+  b.disabled=true;
+  if(!nest[i]){b.innerHTML=farmSimVisualNext('nid_vide','🪹','Nid vide');feedback.textContent='Ce nid est vide. Essaie un autre nid.';say(feedback.textContent);return}
+  found.add(i);b.innerHTML=farmSimVisualNext('nid_vide','🪹','Nid vide');basket.insertAdjacentHTML('beforeend',farmSimVisualNext('oeuf','🥚','Œuf'));count.textContent=found.size+' / '+total;
+  feedback.textContent=found.size===total?'Bravo ! Tu as ramassé cinq œufs.':'Tu as trouvé '+found.size+' œuf'+(found.size>1?'s':'')+'.';say(feedback.textContent);
+  if(found.size===total){root.querySelectorAll('[data-egg-nest]').forEach(x=>x.disabled=true);const again=document.createElement('button');again.id='simAgainNext';again.textContent='Chercher encore des œufs';again.onclick=farmEggsNext;feedback.after(again)}
+ });
+ document.getElementById('simListenNext').onclick=()=>say(document.getElementById('simPromptNext').textContent);document.getElementById('simBackNext').onclick=farmSimMenuNext;
+ say(document.getElementById('simPromptNext').textContent)
+}
+const farmRoutinesNext={
+ milk:{title:'Découvrir la traite',intro:'On prend soin de la vache. La traite réelle se fait avec un adulte et du matériel propre.',finish:'Le lait est recueilli. Avant de le boire, il faut respecter les règles d’hygiène et de conservation.',animal:0,steps:[
+ ['mains_propres','🧼','Se laver les mains','Lave les mains avant de commencer.'],
+ ['seau_propre','🪣','Préparer le seau','Prépare un récipient propre.'],
+ ['traite','🥛','Observer la traite','Imagine que l’adulte trait la vache avec le matériel adapté.'],
+ ['seau_lait','🥛','Recueillir le lait','Le lait est recueilli dans le récipient.']
+ ]},
+ horse:{title:'Prendre soin du cheval',intro:'Le cheval a besoin de soins, de nourriture et d’eau. Dans la vraie vie, reste avec un adulte.',finish:'Bravo ! Le cheval a reçu des soins. Un adulte vérifie toujours ses besoins.',animal:10,steps:[
+ ['approche_cheval','🐴','Approcher doucement','Avec un adulte, approche doucement du cheval.'],
+ ['brosse','🪮','Brosser','Brosse doucement le cheval.'],
+ ['foin','🌾','Donner du foin','Donne du foin adapté au cheval.'],
+ ['eau','💧','Donner de l’eau','Vérifie que le cheval a de l’eau propre.']
+ ]},
+ bread:{title:'Fabriquer du pain',intro:'Le pain se prépare avec de la farine, de l’eau, du sel et de la levure. Le four est utilisé par un adulte.',finish:'Bravo ! La pâte a levé et le pain a cuit. Il faut le laisser refroidir avant de le manger.',steps:[
+ ['ingredients_pain','🌾','Rassembler les ingrédients','Rassemble farine, eau, sel et levure.'],
+ ['pate_pain','🥣','Mélanger et pétrir','Mélange et pétris pour former une pâte.'],
+ ['levee_pain','🫓','Laisser lever','Imagine que du temps passe et que la pâte gonfle.'],
+ ['four_pain','♨️','Cuire avec un adulte','Un adulte met le pain au four.'],
+ ['pain','🍞','Laisser refroidir','Attends que le pain refroidisse avant de le manger.']
+ ]}
+};
+function farmRoutineNext(id){
+ const routine=farmRoutinesNext[id];if(!routine)return;let stage=0;
+ const {steps}=routine;
+ farmScreen41(routine.title,'<div class="farmSimNext" id="farmRoutineNext"><p>'+routine.intro+'</p><div class="simSceneNext" id="simSceneNext"></div><p id="simPromptNext" aria-live="polite"></p><div id="simStepsNext" class="simStepsNext"></div><p id="simFeedbackNext" role="status"></p><div class="countActionsNext"><button id="simListenNext">Écouter</button><button id="simBackNext" data-farm-parent>Les activités de la ferme</button></div></div>');
+ const root=document.getElementById('farmRoutineNext'),scene=document.getElementById('simSceneNext'),prompt=document.getElementById('simPromptNext'),options=document.getElementById('simStepsNext'),feedback=document.getElementById('simFeedbackNext');
+ function draw(){
+  root.dataset.stage=String(stage);root.dataset.total=String(steps.length);
+  const completed=stage===steps.length,show=steps[Math.max(0,stage-1)];
+  scene.innerHTML=(routine.animal!==undefined?farmPic41(routine.animal):'')+farmSimVisualNext(show[0],show[1],stage===0?'Préparation':show[2])+'<strong>'+stage+' / '+steps.length+'</strong>';
+  prompt.textContent=completed?routine.finish:steps[stage][3];
+  if(completed){options.innerHTML='<button id="simAgainNext">Une autre activité</button>';document.getElementById('simAgainNext').onclick=farmSimMenuNext;return}
+  const indices=shuffle41([stage,...shuffle41(steps.map((_,i)=>i).filter(i=>i!==stage)).slice(0,2)]);
+  options.innerHTML=indices.map(i=>'<div class="simChoiceNext"><button data-sim-hear="'+i+'" aria-label="Écouter : '+steps[i][2]+'">🔊 Écouter</button><button data-sim-step="'+i+'">'+farmSimVisualNext(steps[i][0],steps[i][1],steps[i][2])+'<span>'+steps[i][2]+'</span></button></div>').join('');
+  options.querySelectorAll('[data-sim-hear]').forEach(b=>b.onclick=()=>say(steps[+b.dataset.simHear][2]));
+  options.querySelectorAll('[data-sim-step]').forEach(b=>b.onclick=()=>{if(!root.isConnected)return;if(+b.dataset.simStep!==stage){feedback.textContent='Pas encore. '+steps[stage][3];say(feedback.textContent);return}stage++;feedback.textContent='Bien joué !';draw();say(prompt.textContent)})
+ }
+ document.getElementById('simListenNext').onclick=()=>say(prompt.textContent);document.getElementById('simBackNext').onclick=farmSimMenuNext;draw();say(routine.intro+' '+prompt.textContent)
+}
 </script><style>
+.farmNewActivityNext{position:absolute!important;left:25%!important;top:3%!important;width:50%!important;min-height:44px;background:#fff8df!important;color:#654325!important;font-size:clamp(15px,2.5vw,25px)!important;z-index:5}
+.farmSimCardsNext,.simStepsNext,.simEggsFoundNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.farmSimCardsNext button,.simChoiceNext{width:clamp(120px,22vw,250px);display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px}
+.farmSimCardsNext img,.simChoiceNext img{width:100%;height:clamp(80px,18vh,160px);object-fit:contain}
+.farmSimNext{background:#fff8df;border-radius:20px;padding:12px;text-align:center}.simSceneNext{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;background:#e2efd2;border-radius:18px;padding:8px}
+.simSceneNext img,.simBasketNext img{width:clamp(90px,18vw,180px);height:clamp(90px,21vh,170px);object-fit:contain}
+.simNestGridNext{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.simNestGridNext button{min-height:85px;background:#f8e6c6!important}.simNestGridNext img{height:clamp(60px,13vh,130px);width:100%;object-fit:contain}.simEggsFoundNext img{width:48px;height:48px;object-fit:contain}.simBasketNext{display:flex;align-items:center;justify-content:center;gap:10px}
+
 .familyPageNext{text-align:center;font-weight:600}
 .familyRolesNext,.familyNavNext{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0}
 .familyRolesNext button,.familySlotNext{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(110px,26vw,260px);min-height:110px;padding:8px;background:#fff8df;border:2px solid #d6aa70;border-radius:20px;gap:5px}
