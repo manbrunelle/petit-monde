@@ -2182,6 +2182,10 @@
         "temps_routine_coucher": [
           "ecole_temps_routine_coucher",
           "temps_routine_coucher"
+        ],
+        "temps_parcours_personnage": [
+          "ecole_temps_parcours_personnage",
+          "temps_parcours_personnage"
         ]
       }
     },
