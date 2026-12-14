@@ -2384,6 +2384,13 @@ function houseSeasonGameNext(from='garden',order=houseSeasonPlanNext(),index=0){
 function houseAppliancesNext(){const r=houseScreenNext('Observer les appareils','<p>Observe les images. Un adulte utilise le four et surveille les appareils.</p><div class="houseCardsNext">'+['four_ouvert','four_ferme','frigo_ouvert','frigo_ferme'].map(k=>'<button data-house-appliance="'+k+'">'+houseArtNext(k)+'<span>'+({four_ouvert:'Four ouvert',four_ferme:'Four fermé',frigo_ouvert:'Réfrigérateur ouvert',frigo_ferme:'Réfrigérateur fermé'})[k]+'</span></button>').join('')+'</div><p id="houseApplianceNoteNext" aria-live="polite"></p>',houseKitchenMenuNext);if(r)r.querySelectorAll('[data-house-appliance]').forEach(b=>b.onclick=()=>{const t=b.dataset.houseAppliance.startsWith('four')?'Un adulte utilise le four. Ne touche jamais un four chaud.':'Le réfrigérateur conserve certains aliments au froid. On referme sa porte.';r.querySelector('#houseApplianceNoteNext').textContent=t;say(t)})}
 function houseMoneyBookNext(){const r=houseScreenNext('Les moyens de paiement','<p>Les images représentent des objets de jeu. Aucun achat ni paiement réel.</p><div class="houseCardsNext">'+['piece','billet_fictif','carte_bancaire'].map(k=>'<button data-house-money="'+k+'">'+houseArtNext(k)+'<span>'+houseItemByKeyNext[k][1]+'</span></button>').join('')+'</div><p id="houseMoneyNoteNext" aria-live="polite"></p>',houseShopMenuNext,'decor_caisse');if(r)r.querySelectorAll('[data-house-money]').forEach(b=>b.onclick=()=>{const t=houseItemByKeyNext[b.dataset.houseMoney][1]+'. Dans notre jeu de caisse, on compte seulement des jetons imaginaires.';r.querySelector('#houseMoneyNoteNext').textContent=t;say(t)})}
 </script><style>.houseRootNext{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}.houseRootNext button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}.houseRootNext .houseCardsNext,.houseRootNext .houseTargetNext,.houseRootNext .houseBigArtNext{min-width:0;max-width:100%;box-sizing:border-box}.houseRootNext .schoolToy img{max-width:100%;max-height:100%}.houseRootNext .houseInstructionNext{font-size:clamp(14px,2.4vw,18px)}.houseRootNext [aria-pressed=true]{outline:3px solid #38804d;outline-offset:1px}.houseRootNext .houseCardsNext button:focus-visible{outline:3px solid #185a78;outline-offset:2px}.houseRootNext .housePlaceGridNext button{min-height:70px}@media(max-width:480px){.houseRootNext{padding:8px}.houseRootNext .houseCardsNext{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.houseRootNext .houseCardsNext button{padding:7px;font-size:clamp(13px,3.8vw,18px)}.houseRootNext .houseCardsNext .schoolToy{width:min(72px,100%);height:65px}.houseRootNext .houseTargetNext>span{max-width:100%}.houseRootNext .houseBigArtNext{padding:8px}}@media(prefers-reduced-motion:reduce){.houseRootNext *{animation:none!important;transition:none!important}}</style><style>
+#studioG .artBooksG svg,#studioG .artCardG svg{width:100%;height:118px;display:block;margin:auto}
+#studioG .paintSheetG svg{display:block;width:min(100%,78vh);background:white;border-radius:20px;margin:10px auto;touch-action:manipulation}
+#studioG [data-paint-zone]{cursor:pointer}
+#studioG [data-paint-zone]:focus-visible{outline:3px dashed #6337b4}
+#studioG .paintColorsG{display:grid;grid-template-columns:repeat(10,1fr);margin:auto;max-width:660px}
+#studioG .paintColorsG button{min-width:0;padding:0;min-height:44px;border:1px solid #2224}
+@media(max-width:600px){#studioG .paintColorsG{grid-template-columns:repeat(5,1fr)}}
 #studioG{max-width:1024px;margin:auto;padding:10px;border-radius:26px;background:#fff2db center/cover;color:#30375b}
 #studioG button{min-width:48px;min-height:48px;font-size:17px;margin:4px;padding:8px 12px;border-radius:16px}
 #studioG button[aria-pressed=true]{outline:3px solid #34296a;box-shadow:inset 0 0 0 3px white}
@@ -2419,7 +2426,7 @@ function button(parent,label,fn){
 atelier3=function(){
  const root=screen('<h2>Mon atelier</h2><div class="artGridG"></div>',home);if(!root)return;
  GraphicBridge.background(root,'atelier','decor_atelier');
- for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',paintPick3],['✏️','Je trace',traceMenu],['🖼️','Mon carnet',album]]){
+ for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',pickerG],['✏️','Je trace',traceMenu],['🖼️','Mon carnet',album]]){
  const b=button(root.querySelector('.artGridG'),label,fn),i=document.createElement('span');i.textContent=icon;i.setAttribute('aria-hidden','true');b.prepend(i)}
 };
 function book(mode,action){
@@ -2435,7 +2442,13 @@ function book(mode,action){
 async function album(){
  const root=screen('<h2>Mon carnet</h2><div class="artGridG"></div><span role="status"></span>',atelier3);if(!root)return;
  const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
- function card(url,label){if(!/^data:image\/(png|jpeg|webp);base64,/.test(url))return;
+ function card(url,label){
+ if(url?.type==='coloring-v1'&&Object.hasOwn(motifsG,url.id)&&Array.isArray(url.values)){
+ const model=motifsG[url.id],b=button(grid,model.title,()=>paintG(url.id,url.values));
+ b.className='artCardG';b.insertAdjacentHTML('afterbegin',artSvgG(model,url.values));return
+ }
+ if(typeof url!=='string')return;
+ if(!/^data:image\/(png|jpeg|webp);base64,/.test(url))return;
  const img=new Image();img.alt='';img.src=url;
  button(grid,label,()=>studio('pen',url)).prepend(img)}
  try{const old=localStorage.getItem('drawing');if(old)card(old,'Dernier dessin classique');
@@ -2443,6 +2456,115 @@ async function album(){
  status.textContent=grid.children.length?'Touche un dessin pour en faire une copie.':'Ton carnet est vide. Fais ton premier dessin !'
  }catch{status.textContent='Le carnet est indisponible sur cet appareil.'}
  button(root,'Nouveau dessin',()=>studio())
+}
+
+// Les dessins du carnet sont reconstruits à partir des modèles locaux et d'une liste de couleurs.
+const inkG='#253552',whiteG='#ffffff';
+function templateG(title,parts,details=''){return {title,parts,details}}
+function ovalG(x,y,a,b=a){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'"/>'}
+function pathG(d){return '<path d="'+d+'Z"/>'}
+function boxG(x,y,w,h,r=6){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>'}
+function eyesG(x,y,d){return '<g fill="'+inkG+'" stroke="none">'+ovalG(x,y,5)+ovalG(x+d,y,5)+'</g>'}
+function smileG(x,y){return '<path fill="none" d="M'+x+' '+y+'q12 14 24 0"/>'}
+const motifsG={
+ poisson:templateG('Le poisson',[
+ ['queue',pathG('M202 100Q240 45 279 39Q264 100 279 161Q240 155 202 100')],
+ ['nageoire du haut',pathG('M96 62Q122 4 191 20L178 60')],
+ ['corps',ovalG(126,103,103,63)],['tête',pathG('M94 43Q60 102 94 163C-1 144-1 63 94 43')],
+ ['rayure',pathG('M168 46Q204 103 168 160L194 150Q226 103 194 56')],
+ ['nageoire',pathG('M102 102Q130 69 155 85Q151 128 112 126')]],eyesG(53,92,0)+smileG(35,114)),
+ requin:templateG('Le requin',[
+ ['queue',pathG('M214 103Q250 65 270 24L267 89L287 143Q247 139 214 103')],
+ ['aileron',pathG('M91 69Q143 13 169 13L167 77')],
+ ['corps',pathG('M14 110Q62 23 215 88L239 104Q65 196 14 110')],
+ ['ventre',pathG('M14 110Q80 136 229 108Q71 195 14 110')],
+ ['nageoire',pathG('M115 108Q154 117 181 175Q124 164 115 108')]],eyesG(66,88,0)+'<path fill="none" d="M35 105q16 13 31-4 M88 82l-3 15 M99 82l-3 15"/>'),
+ tortue:templateG('La tortue',[
+ ['patte avant gauche',ovalG(88,46,43,29)],['patte avant droite',ovalG(88,154,43,29)],
+ ['patte arrière gauche',ovalG(198,46,32,24)],['patte arrière droite',ovalG(198,154,32,24)],
+ ['tête',ovalG(48,100,38,34)],['carapace',ovalG(158,100,90,64)],['écaille centrale',pathG('M116 100L136 65H180L200 100L180 135H136')]],eyesG(30,93,26)+smileG(29,108)),
+ bateau:templateG('Le voilier',[
+ ['soleil',ovalG(245,42,29)],['grande voile',pathG('M141 21V123H36Q105 76 141 21')],['petite voile',pathG('M154 45L233 123H154')],
+ ['drapeau',pathG('M154 10L207 23L154 38')],['coque',pathG('M23 132H277L235 178H65')],
+ ['mer',pathG('M6 169Q30 151 54 169T102 169T150 169T198 169T246 169T294 169V194H6')]],'<path d="M148 12V132"/>'),
+ fleur:templateG('La fleur',[
+ ['tige',boxG(140,90,20,104)],['feuille gauche',pathG('M140 183Q65 188 42 129Q116 119 140 183')],['feuille droite',pathG('M160 183Q235 188 258 129Q184 119 160 183')],
+ ...Array.from({length:6},(_,i)=>['pétale '+(i+1),ovalG(150+45*Math.cos(i*Math.PI/3),73+45*Math.sin(i*Math.PI/3),26)]),['cœur',ovalG(150,73,28)]]),
+ papillon:templateG('Le papillon',[
+ ['aile du haut à gauche',pathG('M150 103C-11 -105 -41 168 150 103')],['aile du haut à droite',pathG('M150 103C311 -105 341 168 150 103')],
+ ['aile du bas à gauche',pathG('M145 107C-17 68 64 272 145 107')],['aile du bas à droite',pathG('M155 107C317 68 236 272 155 107')],
+ ['rond gauche',ovalG(72,66,21)],['rond droit',ovalG(228,66,21)],['corps',ovalG(150,113,17,60)],['tête',ovalG(150,49,21)]],eyesG(142,46,16)+'<path fill="none" d="M141 30Q133 10 119 10M159 30Q167 10 181 10"/>'),
+ maison:templateG('La maison',[
+ ['cheminée',boxG(184,21,34,58)],['mur',boxG(55,76,190,110)],['toit',pathG('M26 84L150 10L274 84')],
+ ['porte',boxG(126,117,48,69)],['fenêtre gauche',boxG(70,102,40,43)],['fenêtre droite',boxG(190,102,40,43)]],'<circle cx="163" cy="152" r="3" fill="'+inkG+'"/>'),
+ voiture:templateG('La voiture',[
+ ['carrosserie',pathG('M13 144V105Q13 85 60 85L97 33H190L232 85Q284 85 284 112V144')],
+ ['vitre gauche',pathG('M78 85L105 46H137V85')],['vitre droite',pathG('M151 46H184L214 85H151')],
+ ['roue gauche',ovalG(74,146,33)],['roue droite',ovalG(223,146,33)],['phare',boxG(249,97,35,26)]]),
+ chien:templateG('Arlo',[
+ ['tête',ovalG(150,100,87,86)],['oreille gauche',pathG('M92 32Q18 20 17 137Q73 176 92 32')],['oreille droite',pathG('M208 32Q282 20 283 137Q227 176 208 32')],
+ ['tache',ovalG(110,79,29,34)],['museau',ovalG(150,132,51,39)],['truffe',ovalG(150,119,23,16)]],eyesG(111,79,78)+'<path fill="none" d="M150 135V145q-12 15-24 0M150 145q12 15 24 0"/>'),
+ chat:templateG('Le chat',[
+ ['oreille gauche',pathG('M50 93L52 9L125 51')],['oreille droite',pathG('M250 93L248 9L175 51')],['tête',ovalG(150,108,108,78)],['œil gauche',ovalG(103,95,21,24)],['œil droit',ovalG(197,95,21,24)],['nez',pathG('M130 118Q150 110 170 118L150 138')]],eyesG(103,95,94)+'<path fill="none" d="M150 138q-12 20-30 6M150 138q12 20 30 6M90 128L13 116M90 140L16 153M210 128L287 116M210 140L284 153"/>'),
+ glace:templateG('La glace',[
+ ['cornet',pathG('M83 96H217L150 192')],['boule gauche',ovalG(108,86,43)],['boule droite',ovalG(192,86,43)],['boule du haut',ovalG(150,47,40)],['cerise',ovalG(180,26,17)]],'<path fill="none" d="M180 11q9-8 22-4M120 144l32 32M180 144l-32 32"/>'),
+ gateau:templateG('Le gâteau',[
+ ['bougie',boxG(136,39,28,58)],['flamme',pathG('M150 5Q114 41 150 41Q186 41 150 5')],
+ ['gâteau',boxG(43,85,214,99,15)],['crème',boxG(43,135,214,26)],['glaçage',pathG('M43 112Q60 134 78 112T114 112T150 112T186 112T222 112T257 112V94Q257 76 234 76H66Q43 76 43 94')]])
+};
+
+const paintsG=colors.map(v=>v.split(':')).map(([name,value])=>[name,'#'+value]);
+function artSvgG(model,values=[],live=false){
+ const parts=model.parts.map(([label,geometry],i)=>{
+ const fill=paintsG.some(p=>p[1]===values[i])?values[i]:whiteG;
+ return '<g fill="'+fill+'" '+(live?'data-paint-zone="'+i+'" role="button" tabindex="0" aria-label="'+label+'"':'')+'>'+geometry+'</g>'
+ }).join('');
+ return '<svg viewBox="0 0 300 200" stroke="'+inkG+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" '+(live?'aria-label="'+model.title+'"':'aria-hidden="true"')+'>'+parts+'<g pointer-events="none">'+model.details+'</g></svg>'
+}
+function pickerG(){
+ const root=screen('<h2>Coloriages magiques</h2><div class="artGridG artBooksG"></div>',atelier3);if(!root)return;
+ for(const [id,model] of Object.entries(motifsG)){
+ const b=button(root.querySelector('.artGridG'),model.title,()=>paintG(id));
+ b.dataset.motif=id;b.insertAdjacentHTML('afterbegin',artSvgG(model))
+ }
+}
+function paintG(id,saved){
+ const model=motifsG[id];
+ const root=screen('<h2>'+model.title+'</h2><div class="paintColorsG"></div><div class="paintSheetG">'+artSvgG(model,saved,true)+'</div><div class="paintActionsG"></div><span role="status"></span>',saved?album:pickerG);if(!root)return;
+ const zones=Array.from(root.querySelectorAll('[data-paint-zone]')),palette=root.querySelector('.paintColorsG'),actions=root.querySelector('.paintActionsG'),status=root.querySelector('[role=status]');
+ const snapshot=()=>zones.map(z=>z.getAttribute('fill'));
+ const undo=[],redo=[];
+ let color=paintsG[0][1];
+ function update(){
+ previous.disabled=!undo.length;next.disabled=!redo.length;
+ for(const b of palette.children)b.setAttribute('aria-pressed',String(color===b.dataset.paint));
+ status.textContent=snapshot().every(x=>x!==whiteG)?'Toutes les zones sont en couleur !':'Choisis une couleur et touche le dessin.'
+ }
+ function apply(values){zones.forEach((z,i)=>z.setAttribute('fill',values[i]));update()}
+ function edit(values){
+ const old=snapshot();if(old.every((v,i)=>v===values[i]))return;
+ undo.push(old);redo.length=0;apply(values)
+ }
+ function move(from,to){if(from.length){to.push(snapshot());apply(from.pop())}}
+ for(const [name,value] of paintsG){
+ const b=button(palette,'',()=>{color=value;update();say(name)});
+ b.dataset.paint=value;b.style.backgroundColor=value;b.setAttribute('aria-label',name)
+ }
+ zones.forEach((z,i)=>{
+ function fill(){const values=snapshot();values[i]=color;edit(values)}
+ z.onclick=fill;z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fill()}}
+ });
+ const previous=button(actions,'↶ Annuler',()=>move(undo,redo)),next=button(actions,'↷ Rétablir',()=>move(redo,undo));
+ button(actions,'Effacer',()=>edit(zones.map(()=>whiteG)));
+ const save=button(actions,'Garder',async()=>{
+ save.disabled=true;
+ try{await book('readwrite',s=>s.add({type:'coloring-v1',id,values:snapshot()}));status.textContent='Ton coloriage est dans le carnet !';if(root.isConnected)say(status.textContent)}
+ catch{status.textContent='Impossible de garder ce coloriage. Vérifie la place disponible.'}
+ finally{save.disabled=false}
+ });
+ button(actions,'Autre dessin',pickerG);button(actions,'Mon carnet',album);
+ button(actions,'🔊 Écouter',()=>say(model.title+'. Choisis une couleur et touche le dessin. Pour la changer, touche une autre couleur puis le dessin.'));
+ update()
 }
 function studio(mode='pen',source){
  const root=screen('<div id="artToolsG"></div><div class="artStripG"></div><div class="artPaperG"><canvas width="900" height="600" aria-label="Feuille de dessin"></canvas></div><div id="artActionsG"></div><span role="status"></span>',atelier3);if(!root)return;

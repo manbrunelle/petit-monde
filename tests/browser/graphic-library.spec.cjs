@@ -1465,3 +1465,56 @@ test('Atelier : 24 gommettes avec et sans pack',async({page})=>{
  const c=page.locator('#studioG canvas'),image=()=>c.evaluate(el=>el.toDataURL());const initial=await image();await c.click();expect(await image()).not.toBe(initial);
  await page.getByRole('button',{name:'Retour',exact:true}).click();await expect(page.getByText('Coloriages magiques',{exact:false})).toBeVisible()
 });
+
+test('Coloriages : tous les modèles et leurs zones sont accessibles à la souris',async({page})=>{
+ await open(page);await page.evaluate(()=>atelier3());
+ await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
+ const models=page.locator('[data-motif]');await expect(models).toHaveCount(12);
+ for(let i=0;i<12;i++){
+ await models.nth(i).click();const zones=page.locator('[data-paint-zone]');
+ expect(await zones.count()).toBeGreaterThanOrEqual(5);
+ await page.locator('.paintSheetG svg').scrollIntoViewIfNeeded();
+ const points=await zones.evaluateAll(nodes=>nodes.map(n=>{
+ const b=n.getBoundingClientRect();
+ for(let j=1;j<20;j++)for(let k=1;k<20;k++){
+ const x=Math.floor(b.x+b.width*k/20),y=Math.floor(b.y+b.height*j/20);
+ if([[0,0],[3,0],[-3,0],[0,3],[0,-3]].every(([u,v])=>n.contains(document.elementFromPoint(x+u,y+v))))return [x,y]
+ }
+ return n.getAttribute('aria-label')
+ }));
+ for(const [j,p] of points.entries()){
+ expect(Array.isArray(p),i+' / '+p).toBe(true);await page.mouse.click(...p);
+ await expect(zones.nth(j)).toHaveAttribute('fill','#e43649')
+ }
+ await expect(page.locator('#studioG [role=status]')).toContainText('Toutes les zones');
+ await page.getByRole('button',{name:'Autre dessin',exact:true}).click()
+ }
+});
+test('Coloriages : toucher, recolorer, effacer et annuler sur écran étroit',async({browser})=>{
+ const context=await browser.newContext({hasTouch:true,viewport:{width:390,height:840}});
+ try{const page=await context.newPage();await open(page);await page.evaluate(()=>atelier3());
+ const tap=name=>page.getByRole('button',{name,exact:true}).tap();
+ await tap('Coloriages magiques');await tap('Arlo');await expect(page.locator('[data-paint]')).toHaveCount(20);
+ const nose=page.locator('[aria-label="truffe"]');
+ await tap('marron');await nose.tap();await expect(nose).toHaveAttribute('fill','#905231');
+ await tap('bleu');await nose.tap();await expect(nose).toHaveAttribute('fill','#2474e2');
+ await tap('↶ Annuler');await expect(nose).toHaveAttribute('fill','#905231');
+ await tap('↷ Rétablir');await tap('Effacer');await expect(nose).toHaveAttribute('fill','#ffffff');
+ await tap('↶ Annuler');await expect(nose).toHaveAttribute('fill','#2474e2');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }finally{await context.close()}
+});
+test('Coloriages : reprendre les zones hors ligne sans écraser l’original',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ await page.evaluate(()=>atelier3());await click('Coloriages magiques');await click('La maison');await click('rose');
+ const door=page.locator('[aria-label="porte"]');await door.click();await click('Garder');
+ await expect(page.locator('#studioG [role=status]')).toContainText('dans le carnet');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
+ await page.evaluate(()=>atelier3());await click('Mon carnet');await click('La maison');
+ await expect(door).toHaveAttribute('fill','#f45b9d');await click('vert');await door.press('Enter');await click('Garder');
+ await expect(page.locator('#studioG [role=status]')).toContainText('dans le carnet');await click('Mon carnet');
+ const cards=page.locator('.artCardG');await expect(cards).toHaveCount(2);
+ await cards.first().click();await expect(door).toHaveAttribute('fill','#49b849');await click('Mon carnet');
+ await cards.last().click();await expect(door).toHaveAttribute('fill','#f45b9d')
+});
