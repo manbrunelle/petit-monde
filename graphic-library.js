@@ -139,7 +139,12 @@ function validateSVG(bytes){
    if(node.localName==='use'&&a.namespaceURI==='http://www.w3.org/1999/xlink'&&a.name==='xlink:href')continue;
    if(node===root&&((a.name==='xmlns:xlink'&&a.value==='http://www.w3.org/1999/xlink')||(a.name==='role'&&a.value==='img')||(a.name==='aria-label'&&/^[\p{L}\p{N} ’-]{1,80}$/u.test(a.value))||(a.name==='color'&&/^#[a-f0-9]{6}$/i.test(a.value))))continue;
    if(a.name==='xmlns'&&node===root&&a.value===ns)continue;
-   if(a.namespaceURI||!attrs.has(a.name)||a.value.length>64000)fail('SVG : attribut interdit.');
+   // Inert, explicitly enumerated coloring-zone markers. No arbitrary data attributes or CSS.
+   if(!a.namespaceURI&&['data-zone','data-region','data-paint-zone','data-color-zone','data-colorable'].includes(a.name)){
+    if(!['g','path','rect','circle','ellipse','polygon','polyline'].includes(node.localName)||!/^[-\p{L}\p{N}_ ]{1,80}$/u.test(a.value))fail('SVG : zone de coloriage invalide.');
+    continue;
+   }
+   if(a.namespaceURI||!attrs.has(a.name)||a.value.length>64000)fail('SVG : attribut interdit : '+a.name.slice(0,80)+'.');
    const v=a.value.trim();
    if(a.name==='id'){if(!/^[A-Za-z_][A-Za-z0-9_.-]{0,80}$/.test(v)||knownIds.has(v))fail('SVG : identifiant invalide.');knownIds.set(v,node.localName);continue}
    if(paint.has(a.name)){
@@ -222,8 +227,8 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   for(const e of entries.filter(e=>base(e.path)==='manifest.json')){
    if(e.size>1024*1024)fail('Manifeste trop volumineux.');
    const j=JSON.parse(new TextDecoder().decode(await e.read()));
-   if(j.schemaVersion===undefined&&[2,3].includes(j.univers)&&j.ressources&&typeof j.ressources==='object'&&!Array.isArray(j.ressources)){
-    const pack=j.univers===2?'ecole':'marin';
+   if(j.schemaVersion===undefined&&Number.isInteger(j.univers)&&j.univers>=0&&j.univers<PACKS.length&&j.ressources&&typeof j.ressources==='object'&&!Array.isArray(j.ressources)){
+    const pack=PACKS[j.univers][0];
     if(selected&&pack!==selected)fail('Le ZIP correspond à un autre univers.');
     const assets=[];
     for(const [id,path] of Object.entries(j.ressources)){
@@ -624,8 +629,8 @@ async function render(root,back){
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
    if(p){
     if(p.metadata?.['animations.json']?.length)card.append(button('Aperçu des animations',()=>animationPanel(card,id,p.metadata['animations.json'],status)));
-    card.append(button('Exporter le rapport',()=>download(p.report||{},id+'-rapport.json')),
-     button('Vérifier les fichiers',async()=>{try{status.textContent='Vérification en cours…';const v=await verifyPack(id);status.textContent=v.verified.length+' vérifiés, '+v.missing.length+' absents, '+v.damaged.length+' endommagés.';root.append(button('Exporter la vérification',()=>download(v,id+'-verification.json')))}catch(e){status.textContent=e.message}}),
+    card.append(button('Exporter le rapport d’import — '+title,()=>download(p.report||{},id+'-rapport.json')),
+     button('Vérifier les fichiers',async()=>{try{status.textContent='Vérification en cours…';const v=await verifyPack(id);status.textContent=v.verified.length+' vérifiés, '+v.missing.length+' absents, '+v.damaged.length+' endommagés.';card.querySelector('.graphic-verification-export')?.remove();const exportButton=button('Exporter la vérification — '+title,()=>download(v,id+'-verification.json'));exportButton.className='graphic-verification-export';card.append(exportButton)}catch(e){status.textContent=e.message}}),
      button('Exporter le pack installé',async()=>{try{status.textContent='Préparation du ZIP…';downloadBlob(await exportPack(id),filename);status.textContent='Export demandé : '+filename}catch(e){status.textContent=e.message}}),
      button('Consulter les fichiers',async()=>{let list=card.querySelector('ul');if(list){list.remove();return}list=el('ul');for(const [k,v] of Object.entries(p.items)){const item=el('li',k+' — '+v.type+(v.width?' — '+v.width+' × '+v.height:''));if(v.type.startsWith('image/'))item.append(button('Afficher',async()=>{try{const old=item.querySelector('img');if(old){old.remove();return}const b=await asset(id,k);if(!b)fail('Illustration absente.');const img=el('img');img.alt=k;img.style.cssText='display:block;max-width:180px;max-height:140px;object-fit:contain';const url=URL.createObjectURL(b);img.onload=img.onerror=()=>URL.revokeObjectURL(url);img.src=url;item.append(img)}catch(e){status.textContent=e.message}}));list.append(item)}card.append(list)}));
     if(p.previous)card.append(button('Restaurer la version précédente',async()=>{if(!confirm('Restaurer uniquement ce pack ?'))return;try{await restorePack(id);await refresh();status.textContent='Version précédente restaurée.'}catch(e){status.textContent=e.message}}));
@@ -634,9 +639,9 @@ async function render(root,back){
    if(Object.keys(G.GraphicBridge?.knownGroups(id)||{}).length)card.append(button('Associer manuellement une illustration',()=>{try{mappingPanel(card,id,packs,status)}catch(e){status.textContent=e.message}}));
    cards.append(card);
   }
-  status.textContent='11 emplacements • '+packs.length+' packs présents. Certaines activités de la ferme, de l’école et de la mer sont reliées au registre initial.';
+  status.textContent='11 emplacements • '+packs.length+' packs présents. Le diagnostic distingue les associations du registre partiel; un pack présent ne garantit pas que tous ses jeux sont raccordés.';
  }
- input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.append(button('Exporter ce rapport',()=>download(r,'rapport-import.json')))}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
+ input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.querySelector('.graphic-last-import-export')?.remove();const exportButton=button('Exporter le dernier import — '+(PACKS.find(p=>p[0]===selected)?.[1]||'ZIP global'),()=>download(r,'rapport-import.json'));exportButton.className='graphic-last-import-export';root.append(exportButton)}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
 G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});

@@ -1727,3 +1727,18 @@ test('Audit Atelier : portrait et paysage, six entrées et boutons accessibles',
  }
  }
 });
+
+test('Bêta 7 : catalogue atelier, SVG avec zones inertes et import complémentaire',async({page})=>{
+ await open(page);
+ const json=x=>Buffer.from(JSON.stringify(x));
+ const valid=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect data-zone="corps" x="1" y="1" width="30" height="30" fill="#ffffff"/><circle data-region="2" cx="16" cy="16" r="4"/></svg>');
+ await install(page,zip([['atelier_craie.png',png(13)]]),'atelier');
+ const before=await page.evaluate(async()=>(await GraphicLibrary.resolve('atelier',['atelier_craie'])).metadata.hash);
+ const r=await install(page,zip([['manifest.json',json({univers:5,ressources:{atelier_coloriage_test:'atelier_coloriage_test.svg'}})],['atelier_coloriage_test.svg',valid]]),'atelier');
+ expect(r.incompatible).toEqual([]);expect(r.warnings).not.toContain('Manifeste non reconnu : manifest.json');
+ expect((await page.evaluate(()=>GraphicLibrary.verifyPack('atelier'))).verified).toEqual(expect.arrayContaining(['atelier_craie','atelier_coloriage_test']));
+ expect(await page.evaluate(async()=>(await GraphicLibrary.resolve('atelier',['atelier_craie'])).metadata.hash)).toBe(before);
+ expect(await page.evaluate(()=>['onclick="alert(1)"','style="fill:red"','data-zone="url(https://example.invalid)"','data-surprise="x"'].map(attr=>{
+  try{GraphicLibrary.validateSVG(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect '+attr+' width="30" height="30"/></svg>'));return false}catch{return true}
+ }))).toEqual([true,true,true,true]);
+});
