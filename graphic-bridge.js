@@ -1,6 +1,36 @@
 /* Correspondances initiales, uniquement pour les identifiants existants vérifiés. */
 (function(G){'use strict';
 const aliases={
+  "musique":{
+  "decor_musique": [
+    "musique_decor_musique",
+    "decor_musique"
+  ],
+  "piano": [
+    "musique_piano",
+    "piano"
+  ],
+  "xylophone": [
+    "musique_xylophone",
+    "xylophone"
+  ],
+  "cloches": [
+    "musique_cloches",
+    "cloches"
+  ],
+  "melodies": [
+    "musique_melodies",
+    "melodies"
+  ],
+  "echo": [
+    "musique_echo",
+    "echo"
+  ],
+  "comptines": [
+    "musique_comptines",
+    "comptines"
+  ]
+},
   "atelier": {
     "decor_atelier": [
       "atelier_decor_atelier",

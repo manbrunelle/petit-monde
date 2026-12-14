@@ -1727,3 +1727,59 @@ test('Audit Atelier : portrait et paysage, six entrées et boutons accessibles',
  }
  }
 });
+
+test('Musique : accueil, comptines et trois instruments tactiles sans toucher aux chansons',async({browser})=>{
+ const context=await browser.newContext({hasTouch:true,viewport:{width:390,height:840}});
+ try{
+ const page=await context.newPage();await open(page);
+ const tap=name=>page.getByRole('button',{name,exact:true}).tap();
+ await page.evaluate(()=>home());await tap('La musique');await expect(page.locator('.musicGridG button')).toHaveCount(6);
+ await tap('Mes comptines');await expect(page.getByText('Mes chansons musicales',{exact:false})).toBeVisible();await tap('Retour');
+ for(const name of ['Mon piano','Mon xylophone','Mes cloches']){
+  await tap(name);await expect(page.locator('[data-key-g]')).toHaveCount(8);
+  await tap('Do');await tap('Mi');await tap('Do aigu');
+  await expect(page.locator('.musicLineG span')).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await tap('Enlever une note');await expect(page.locator('.musicLineG span')).toHaveCount(2);
+  await tap('Nouvelle mélodie');await expect(page.locator('.musicLineG span')).toHaveCount(0);await tap('Retour')
+ }
+ }finally{await context.close()}
+});
+test('Musique : création, réécoute hors ligne, limite de 16 et arrêt des sons',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ await page.evaluate(()=>{window.pitches=[];const old=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.pitches.push(this.frequency.value);return old.apply(this,args)};musique3()});
+ await click('Mon piano');await click('Do');await click('Sol');
+ const pitches=await page.evaluate(()=>window.pitches);expect(pitches[0]).toBeCloseTo(261.63,1);expect(pitches[3]).toBeCloseTo(392,1);
+ await click('Garder');await expect(page.locator('#musicRoomG [role=status]')).toContainText('gardée');
+ await page.evaluate(()=>{for(let i=0;i<18;i++)document.querySelector('[data-key-g="2"]').click()});
+ await expect(page.locator('.musicLineG span')).toHaveCount(16);await click('Réécouter');await click('Arrêter');await expect(page.locator('#musicRoomG')).toHaveAttribute('data-playing','false');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);await page.evaluate(()=>musique3());await click('Mes mélodies');
+ await page.locator('.musicGridG button').click();await expect(page.locator('.musicLineG span')).toHaveText(['Do','Sol']);await click('Réécouter');await expect(page.locator('#musicRoomG')).toHaveAttribute('data-playing','true');await expect(page.locator('#musicRoomG')).toHaveAttribute('data-playing','false')
+});
+test('Musique : écho progressif et nouvel essai sans pénalité',async({page})=>{
+ await open(page);await page.evaluate(()=>musique3());
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ await click('Le jeu de l’écho');
+ for(let size=2;size<=4;size++){
+ await expect(page.locator('.musicLineG span')).toHaveCount(size);
+ await page.evaluate(()=>{window.listened=[];new MutationObserver(records=>{for(const r of records)if(r.target.classList.contains('isOnG'))window.listened.push(r.target.dataset.keyG)}).observe(document.querySelector('.musicKeysG'),{subtree:true,attributes:true,attributeFilter:['class']})});
+ await click('Écouter');await expect(page.locator('#musicRoomG [role=status]')).toHaveText('À toi de jouer !');
+ const notes=await page.evaluate(()=>window.listened.slice());expect(notes.length).toBe(size);
+ const key=n=>page.locator('[data-key-g="'+n+'"]');await key(notes[0]==='0'?'2':'0').click();
+ await expect(page.locator('#musicRoomG [role=status]')).toContainText('Essaie');
+ for(const note of notes)await key(note).click();
+ await expect(page.locator('#musicRoomG [role=status]')).toContainText('Bravo');
+ if(size<4)await click('Encore')
+ }
+});
+test('Musique : pack graphique facultatif et sortie pendant la lecture',async({page})=>{
+ await open(page);await install(page,zip([['musique_piano.png',png()],['musique_decor_musique.png',png()]]),'musique');
+ await page.evaluate(()=>musique3());await expect(page.locator('[data-graphic-resolved="musique_piano"] img')).toBeVisible();
+ await expect(page.locator('#musicRoomG')).toHaveAttribute('data-graphic-resolved','musique_decor_musique');
+ await page.getByRole('button',{name:'Mon piano',exact:true}).click();
+ await page.evaluate(()=>{window.started=0;const old=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.started++;return old.apply(this,args)};
+ const b=document.querySelector('[data-key-g]');b.click();b.click();b.click()});
+ await page.getByRole('button',{name:'Réécouter',exact:true}).click();await page.getByRole('button',{name:'Accueil',exact:true}).click();
+ const atExit=await page.evaluate(()=>window.started);await page.waitForTimeout(650);expect(await page.evaluate(()=>window.started)).toBe(atExit);await expect(page.locator('#musicRoomG')).toHaveCount(0)
+});

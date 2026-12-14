@@ -4005,7 +4005,36 @@
     {
       "id": "musique",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "decor_musique": [
+          "musique_decor_musique",
+          "decor_musique"
+        ],
+        "piano": [
+          "musique_piano",
+          "piano"
+        ],
+        "xylophone": [
+          "musique_xylophone",
+          "xylophone"
+        ],
+        "cloches": [
+          "musique_cloches",
+          "cloches"
+        ],
+        "melodies": [
+          "musique_melodies",
+          "melodies"
+        ],
+        "echo": [
+          "musique_echo",
+          "echo"
+        ],
+        "comptines": [
+          "musique_comptines",
+          "comptines"
+        ]
+      }
     },
     {
       "id": "histoires",
