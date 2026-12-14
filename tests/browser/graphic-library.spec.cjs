@@ -2233,7 +2233,8 @@ test('Diagnostic lot 7 : gommettes libres, vrai déplacement tactile, annulation
  await open(page);await install(page,zip([['atelier_papillon.png',png(74)],['atelier_papier_colore.png',png(75)]]),'atelier');
  await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="stickers"]').click();
  const root=page.locator('#freeCraftEditorNext'),c=root.locator('canvas');await root.locator('[data-free-value="gommette_papillon"]').click();
- const b=await c.boundingBox(),x=b.x+b.width*.28,y=b.y+b.height*.33;
+ await c.scrollIntoViewIfNeeded();const b=await c.boundingBox(),x=b.x+b.width*.28,y=b.y+b.height*.33;
+ expect(await c.evaluate((el,p)=>document.elementFromPoint(p.x,p.y)===el,{x,y})).toBe(true);
  const session=await page.context().newCDPSession(page);
  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
@@ -2255,7 +2256,16 @@ test('Diagnostic lot 7 : sable tactile, limites du modèle et export',async({pag
  const d=page.waitForEvent('download');await root.getByRole('button',{name:'Exporter en PNG'}).click();expect((await d).suggestedFilename()).toBe('giulia-sand.png')
 });
 test('Diagnostic lot 7 : palette vers feuille et export des cinq ateliers précédents',async({page})=>{
- await open(page);await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="collage"]').click();const root=page.locator('#freeCraftEditorNext'),button=root.locator('[data-free-value="plume"]'),c=root.locator('canvas');await c.scrollIntoViewIfNeeded();const a=await button.boundingBox(),b=await c.boundingBox();
+ await open(page);await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="collage"]').click();const root=page.locator('#freeCraftEditorNext'),button=root.locator('[data-free-value="plume"]'),c=root.locator('canvas');await c.scrollIntoViewIfNeeded();await button.scrollIntoViewIfNeeded();const a=await button.boundingBox(),b=await c.boundingBox();
+ expect(await button.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})).toBe(true);
+ expect(await c.evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el})).toBe(true);
  await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5,{steps:8});await page.mouse.up();await expect(root).toHaveAttribute('data-free-craft-count','1');
  await page.evaluate(()=>atelier3());await page.locator('#craftEntryNext').click();await page.locator('[data-craft-mode="mosaic"]').click();await page.locator('[data-craft-cell="0"]').click();const d=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter en PNG'}).click();const download=await d;expect(download.suggestedFilename()).toBe('giulia-mosaic.png');expect(fs.readFileSync(await download.path()).subarray(0,8)).toEqual(Buffer.from([137,80,78,71,13,10,26,10]));
 });
+
+ test('Diagnostic lot 8 : palette paginée, sélection et retour sur la première page',async({page})=>{
+ await open(page);await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="stickers"]').click();
+ const root=page.locator('#freeCraftEditorNext');await expect(root.locator('[data-free-value="gommette_soleil"]')).toBeVisible();await expect(root.locator('[data-free-value="gommette_poisson"]')).toBeHidden();
+ await root.getByRole('button',{name:'Images suivantes'}).click();await expect(root.locator('[data-free-value="gommette_poisson"]')).toBeVisible();await root.locator('[data-free-value="gommette_poisson"]').click();await root.getByRole('button',{name:'Poser au centre'}).click();await expect(root).toHaveAttribute('data-free-craft-count','1');
+ await root.getByRole('button',{name:'Images précédentes'}).click();await expect(root.locator('[data-free-value="gommette_soleil"]')).toBeVisible();await expect(root.getByRole('button',{name:'Images précédentes'})).toBeDisabled();
+ });
