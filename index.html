@@ -39,7 +39,7 @@ const openParents26=parents;parents=function(){if(document.getElementById('pinOv
 async function renameClown26(){try{for(let t of await musicOp('readonly',o=>o.getAll())){if(/^clown[ _-]+sans[ _-]+annonce$/i.test(t.title)){t.title="J’ai un gros nez rouge";await musicOp('readwrite',o=>o.put(t))}}}catch(e){}}
 const list26=privateSongs;privateSongs=async function(){await renameClown26();return list26()};renameClown26();
 </script><style>.songCover{display:block;width:100%;height:22vh;object-fit:contain;border-radius:12px}.parentStatus{font-size:16px;white-space:pre-line}</style><script>
-const version28='4.3.0-beta.6', news28='Mon atelier : dessin miroir, gommettes, coloriages, tracés guidés et carnet hors ligne. Meilleure reconnaissance des packs. Pour un ancien import incomplet, ajoute à nouveau le ZIP sans supprimer le pack.';
+const version28='4.3.0-beta.7', news28='Intégration graphique : correspondances entre univers, variantes générées, coloriages SVG interactifs et diagnostics détaillés. Pour les fichiers refusés auparavant, ajouter le ZIP sans supprimer le pack.';
 const key28=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const stem28=s=>s.split('/').pop().replace(/\.[^.]+$/,'');
 const title28=s=>/^clown[ _-]+sans[ _-]+annonce$/i.test(s)?"J’ai un gros nez rouge":s;
@@ -492,12 +492,12 @@ schoolScreen42=function(html){
 };
 </script><script>
 const schoolNavBack56=new MutationObserver(()=>{let root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;let back=root.querySelector('#schoolReturnNext,#schoolTraceBackNext,#schoolBack42');nav.onclick=()=>{if(back?.isConnected)back.click();else home()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
-</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-beta.6"></script><script>
+</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-beta.7"></script><script>
 const parentsGraphicBase=safeParents402;
 safeParents402=function(){parentsGraphicBase();m.classList.remove('graphic-library');const root=document.getElementById('safe402');if(!root)return;const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('button');s.textContent='Bibliothèque graphique';b.textContent='Ouvrir les onze packs';b.onclick=()=>{if(!window.GraphicLibrary){alert('Bibliothèque indisponible.');return}GraphicLibrary.render(m,()=>safeParents402())};d.append(s,b);root.prepend(d)};
 parentPanel28=safeParents402;
 new MutationObserver(()=>{if(!m.querySelector('.graphic-pack')&&!m.querySelector('input[accept=".zip,application/zip"]'))m.classList.remove('graphic-library')}).observe(m,{childList:true});
-</script><script src="graphic-bridge.js?v=4.3.0-beta.6"></script><script>
+</script><script src="graphic-bridge.js?v=4.3.0-beta.7"></script><script>
 if(window.GraphicLibrary&&window.GraphicBridge){
  const bridgeFarmPic=farmPic41;
  const animalFallbackNext=['🐄','🐂','🐄','🐖','🐗','🐑','🐑','🐐','🐐','🫏','🐎','🐎','🐔','🐓','🐤','🦆','🦆','🪿','🦃','🐇','🐈','🐕','🦃','🐈','🐕','🐎','🫏','🐗','🐖','🐇','🪿'];

@@ -1,4 +1,4 @@
 {
-  "version": "4.3.0-beta.6",
-  "news": "Mon atelier : dessin miroir, gommettes, coloriages, tracés guidés et carnet hors ligne. Meilleure reconnaissance des packs. Pour un ancien import incomplet, ajoute à nouveau le ZIP sans supprimer le pack."
+  "version": "4.3.0-beta.7",
+  "news": "Intégration graphique : correspondances entre univers, variantes générées, coloriages SVG interactifs et diagnostics détaillés. Pour les fichiers refusés auparavant, ajouter le ZIP sans supprimer le pack."
 }

@@ -140,10 +140,10 @@ test('migration depuis main 4.2.0-beta.2 sur la même origine, sans perte des an
  },[...png()]);
  serveRoot=root;
  await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();
- await expect(page.locator('#status403')).toContainText('4.3.0-beta.6');
+ await expect(page.locator('#status403')).toContainText('4.3.0-beta.7');
  await page.getByRole('button',{name:'Installer la mise à jour'}).click();
  await page.waitForFunction(()=>!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-beta.6')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
+ await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-beta.7')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
  await page.waitForFunction(()=>!!farmArt41['sprite0.png']&&!!art33['a0.png']&&!!schoolAssets52.forme_rond_rouge);
  const oldData=await page.evaluate(async()=>{
   async function get(dbName,store,key){return new Promise((ok,no)=>{const q=indexedDB.open(dbName,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).get(key);a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)})}
@@ -360,10 +360,10 @@ test('non-régression : huit univers, véhicules accessibles, école et comptage
 test('cache bêta : shell et modules versionnés disponibles hors connexion',async({page,context})=>{
  await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const data=await page.evaluate(async()=>{
-  const keys=await caches.keys(),cache=await caches.open('petit-monde-v4.3.0-beta.6');
+  const keys=await caches.keys(),cache=await caches.open('petit-monde-v4.3.0-beta.7');
   return {keys,files:(await cache.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search),version:await new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>{c.port1.close();ok(e.data.version)};navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'},[c.port2])})};
  });
- expect(data.version).toBe('4.3.0-beta.6');expect(data.files).toContain('/graphic-library.js?v=4.3.0-beta.6');expect(data.files).toContain('/graphic-bridge.js?v=4.3.0-beta.6');
+ expect(data.version).toBe('4.3.0-beta.7');expect(data.files).toContain('/graphic-library.js?v=4.3.0-beta.7');expect(data.files).toContain('/graphic-bridge.js?v=4.3.0-beta.7');
  await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary&&!!window.GraphicBridge);
  expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png(10).length);
@@ -603,10 +603,10 @@ test('migration bêta 1 vers le candidat : 32 + 148 ressources WebP et associati
  const before=await page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.mapping).toHaveLength(1);
  serveRoot=root;
- await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
+ await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
  await page.getByRole('button',{name:'Installer la mise à jour'}).click();
- await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.1')});
+ await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.1')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
  const after=await page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  expect(after).toEqual(before);
@@ -986,7 +986,7 @@ test('audit école : écrans accessibles, illustrations de secours, contrôle de
  }
 });
 
-test('migration bêta 2 vers bêta 6 : packs locaux, préférences et école hors ligne',async({page,context})=>{
+test('migration bêta 2 vers bêta 7 : packs locaux, préférences et école hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta2');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.2');
@@ -998,9 +998,9 @@ test('migration bêta 2 vers bêta 6 : packs locaux, préférences et école hor
  await page.evaluate(async()=>{localStorage.setItem('childName','Profil test');GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test')});
  const snapshot=async()=>page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.2')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.2')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>learn());await page.locator('#schoolLanguageNext').click();await page.locator('#letterBookNext').click();await page.locator('[data-letter-book="0"]').click();await expect(page.locator('[data-graphic-resolved="ecole_lettre_a_majuscule"]')).toBeVisible();
  await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();await expect(page.locator('[data-number-token]')).toHaveCount(20);
@@ -1229,7 +1229,7 @@ test('audit marin : trois SVG statiques, variantes de mouvement et perle',async(
  await page.locator('[data-marine-new-choice="2"]').click();await expect(page.locator('#marineNewFeedbackNext')).toContainText('Bravo');
  for(let i=0;i<3;i++){await page.evaluate(i=>marineMotionDetailNext(i),i);await page.locator('#marineMotionToggleNext').click();const key=['poulpe_propulsion','meduse_contractee','coquillage_ouvert'][i];await expect(page.locator('#marineMotionArtNext [data-graphic-resolved="marin_'+key+'"]')).toBeVisible();if(i===2)await expect(page.locator('[data-graphic-resolved="marin_perle"]')).toBeVisible();await page.locator('#marineMotionToggleNext').click();await expect(page.locator('#marineMotionToggleNext')).toHaveText('Observer l’autre état')}
 });
-test('migration bêta 3 vers bêta 6 : quatre packs, associations, préférences et carnet hors ligne',async({page,context})=>{
+test('migration bêta 3 vers bêta 7 : quatre packs, associations, préférences et carnet hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta3');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.3');
@@ -1239,9 +1239,9 @@ test('migration bêta 3 vers bêta 6 : quatre packs, associations, préférences
  await page.evaluate(async()=>{localStorage.setItem('childName','Profil test');GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test')});
  const snapshot=async()=>page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.3')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.3')});
  await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
@@ -1400,7 +1400,7 @@ test('audit maison : catalogue, registre et inventaire vocal unique',async({page
  const rows=fs.readFileSync(path.join(root,'VOICE_RECORDINGS.csv'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('"maison_'));expect(rows.filter(l=>l.endsWith('"a_enregistrer"'))).toHaveLength(453);expect(rows.filter(l=>l.endsWith('"dynamique_tts"'))).toHaveLength(10);expect(new Set(rows.map(l=>l.split(',')[0])).size).toBe(rows.length);
 });
 
-test('migration bêta 4 vers bêta 6 : cinq packs, associations, préférences et carnet hors ligne',async({page,context})=>{
+test('migration bêta 4 vers bêta 7 : cinq packs, associations, préférences et carnet hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta4');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.4');
@@ -1411,9 +1411,9 @@ test('migration bêta 4 vers bêta 6 : cinq packs, associations, préférences e
  await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
  const snapshot=async()=>page.evaluate(async()=>({house:(await GraphicLibrary.verifyPack('maison')).verified.sort(),common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.house).toHaveLength(2);expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.4')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.4')});
 
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
@@ -1643,7 +1643,7 @@ test('Packs : associations réelles sur les inventaires WebP, sans inventer les 
  expect(summary.map(s=>s.knownSlots-s.missingKnownSlots.length)).toEqual([158,210,135]);expect(summary[2].missingKnownSlots).toEqual(['habitat_anemone'])
 });
 
-test('migration bêta 5 vers bêta 6 : six packs et dessin classique, associations, préférences et carnet hors ligne',async({page,context})=>{
+test('migration bêta 5 vers bêta 7 : six packs et dessin classique, associations, préférences et carnet hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta5');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.5');
@@ -1654,9 +1654,9 @@ test('migration bêta 5 vers bêta 6 : six packs et dessin classique, associatio
  await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
  const snapshot=async()=>page.evaluate(async()=>({drawing:localStorage.getItem('drawing'),atelier:(await GraphicLibrary.verifyPack('atelier')).verified.sort(),house:(await GraphicLibrary.verifyPack('maison')).verified.sort(),common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.atelier).toHaveLength(2);expect(before.drawing).toMatch(/^data:image/);expect(before.house).toHaveLength(2);expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.5')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.5')});
 
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
@@ -1796,4 +1796,81 @@ test('Bêta 7 : memory conserve le secret des cartes et utilise les animaux mutu
  await expect(page.getByRole('button',{name:'Carte cachée'})).toHaveCount(6);
  await cards.first().click();await expect(cards.first().locator('[data-graphic-resolved]')).toBeVisible();
  await expect(page.getByRole('button',{name:'Carte cachée'})).toHaveCount(5);
+});
+
+test('Bêta 7 : mutualisation des variantes canoniques et diagnostic sans faux positifs',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_chat_adulte.png',png(10)],['ferme_fruit_poire.png',png(11)]]),'ferme');
+ await install(page,zip([['ecole_forme_rond.png',png(20)]]),'ecole');
+ await install(page,zip([['marin_poulpe_adulte.png',png(30)]]),'marin');
+ const d=await page.evaluate(()=>GraphicLibrary.associationReport());
+ const row=(p,s)=>d.rows.find(x=>x.pack===p&&x.slot===s);
+ expect(row('ecole','imagier_chat')).toMatchObject({sourcePack:'ferme',sourceId:'ferme_chat_adulte'});
+ expect(row('ecole','imagier_poire')).toMatchObject({sourcePack:'ferme',sourceId:'ferme_fruit_poire'});
+ expect(row('parc','memory_poulpe')).toMatchObject({sourcePack:'marin',sourceId:'marin_poulpe_adulte'});
+ expect(row('ecole','forme_rond_bleu')).toMatchObject({dynamic:true,sourceId:null});
+ expect(await page.evaluate(()=>GraphicLibrary.resolveSlot('ecole','forme_rond_bleu',GraphicBridge.candidates('ecole','forme_rond_bleu')))).toBeNull();
+});
+test('migration réelle bêta 6 vers bêta 7 : onze packs, historiques, données et jeux hors connexion',async({page,context})=>{
+ test.setTimeout(120000);
+ const baseline=path.join(root,'baseline-beta6');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
+ serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.6');
+ const packs={
+ commun:['commun_menu_musique','commun_test'],ferme:['ferme_chat_adulte','ferme_vache_adulte'],
+ ecole:['ecole_lettre_a_majuscule','ecole_chiffre_20'],marin:['marin_poulpe_adulte','marin_bebe_poulpe'],
+ maison:['maison_decor_cuisine','maison_fouet'],atelier:['atelier_decor_atelier','atelier_gommette_requin'],
+ musique:['musique_piano','musique_xylophone'],histoires:['histoires_menu_promenade','histoires_menu_petit_requin'],
+ parc:['parc_menu_memory','parc_menu_puzzles'],parents:['parents_icone_bibliotheque','parents_icone_application'],
+ saison:['saison_printemps','saison_hiver']};
+ let color=1;
+ for(const [pack,ids] of Object.entries(packs)){
+  const r=await install(page,zip(ids.map(id=>[id+'.png',png(color++)])),pack);expect(r.installed).toHaveLength(ids.length);
+ }
+ // Create an older restorable pack revision and a declared association.
+ const manifest=Buffer.from(JSON.stringify({schemaVersion:1,pack:'ferme',version:'migration-test',assets:[{path:'ferme_vache_adulte.png',id:'ferme_vache_adulte'}]}));
+ const associations=Buffer.from(JSON.stringify({schemaVersion:1,pack:'ferme',associations:[{id:'a0',resourceId:'ferme_vache_adulte'}]}));
+ await install(page,zip([['manifest.json',manifest],['correspondance_activites.json',associations],['ferme_vache_adulte.png',png(199)]]),'ferme');
+ const rejected=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect data-zone="corps" x="5" y="5" width="90" height="90" fill="#ffffff"/></svg>');
+ // The actual beta 6 refused these SVG; simulate a complementary ZIP containing an accepted image as well.
+ const initial=await install(page,zip([['atelier_craie.png',png(66)],['atelier_coloriage_chat.svg',rejected]]),'atelier');
+ expect(initial.incompatible.some(x=>x.path==='atelier_coloriage_chat.svg')).toBe(true);
+ await page.evaluate(async()=>{
+  localStorage.setItem('childName','Profil migration');
+  localStorage.setItem('pin','1234');
+  localStorage.setItem('role:chien','Chien test');
+  localStorage.setItem('voice36','voix-test');
+  localStorage.setItem('drawing',document.createElement('canvas').toDataURL());
+  GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test');
+  marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0');
+  await musicOp('readwrite',o=>o.put({id:9001,title:'Audio local de test',blob:new Blob(['audio-fixture'],{type:'audio/mpeg'}),kind:'audio'}));
+  await new Promise((ok,no)=>{const q=indexedDB.open('giulia-atelier-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('pictures',{autoIncrement:true});q.onsuccess=()=>{const d=q.result,t=d.transaction('pictures','readwrite');t.objectStore('pictures').add(localStorage.getItem('drawing'));t.oncomplete=()=>{d.close();ok()};t.onerror=()=>no(t.error)};q.onerror=()=>no(q.error)});
+ });
+ const snapshot=()=>page.evaluate(async()=>{
+  const read=(name,store)=>new Promise((ok,no)=>{const q=indexedDB.open(name,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).getAll();a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)});
+  const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  const records=await read('giulia-graphic-library-v1','packs');
+  const assets=await read('giulia-graphic-library-v1','assets');
+  const files=await Promise.all(assets.map(async x=>({key:x.key,hash:await digest(x.blob),type:x.blob.type})));
+  const music=await read('private-music','tracks');
+  return {records,files:files.sort((a,b)=>a.key.localeCompare(b.key)),music:await Promise.all(music.map(async x=>({id:x.id,title:x.title,hash:await digest(x.blob)}))),pictures:await read('giulia-atelier-v1','pictures'),settings:Object.fromEntries(['childName','pin','role:chien','voice36','drawing','giulia-reduce-motion-v1','marine_discoveries_v1','giulia-graphic-mappings-v1'].map(k=>[k,localStorage.getItem(k)]))};
+ });
+ const before=await snapshot();expect(before.records).toHaveLength(11);expect(before.records.find(p=>p.id==='ferme').previous).toBeTruthy();expect(before.music).toHaveLength(1);expect(before.pictures).toHaveLength(1);
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.7')&&!k.includes('petit-monde-v4.3.0-beta.6')});
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
+ expect(await snapshot()).toEqual(before);
+ for(const pack of Object.keys(packs)){const r=await page.evaluate(p=>GraphicLibrary.verifyPack(p),pack);expect(r.missing).toEqual([]);expect(r.damaged).toEqual([])}
+ await page.evaluate(()=>musique3());await expect(page.locator('[data-graphic-resolved="musique_piano"]')).toBeVisible();
+ await page.evaluate(()=>stories());await expect(page.locator('[data-graphic-resolved="histoires_menu_promenade"]')).toBeVisible();
+ await page.evaluate(()=>parc3());await expect(page.locator('[data-graphic-resolved="parc_menu_memory"]')).toBeVisible();
+ await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();
+ await page.evaluate(()=>atelier3());await expect(page.locator('#studioG')).toHaveAttribute('data-graphic-resolved','atelier_decor_atelier');
+ const added=await install(page,zip([['atelier_coloriage_chat.svg',rejected],['atelier_craie.png',png(66)]]),'atelier');
+ expect(added.incompatible).toEqual([]);expect(added.installed).toHaveLength(1);expect(added.duplicates).toHaveLength(1);
+ const after=await snapshot();expect(after.records.filter(p=>p.id!=='atelier')).toEqual(before.records.filter(p=>p.id!=='atelier'));expect(after.music).toEqual(before.music);expect(after.pictures).toEqual(before.pictures);expect(after.settings).toEqual(before.settings);
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
+ await page.getByRole('button',{name:'Pack · chat',exact:true}).click();await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);
+ await page.getByRole('button',{name:'rouge',exact:true}).click();await page.locator('.paintSheetG rect').click();await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','#e43649');
 });

@@ -1,7 +1,7 @@
 name: Tests refonte
 on:
   push:
-    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique]
+    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique, beta7-migration]
     paths:
       - 'graphic-library.js'
       - 'graphic-bridge.js'
@@ -58,6 +58,11 @@ jobs:
         with:
           ref: f9e55f34a2b647da964e94679e6046154cf7b2e8
           path: baseline-beta5
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fe8dc183d4dca986e76623e53e8e210d0a0722ea
+          path: baseline-beta6
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:

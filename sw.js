@@ -1,5 +1,5 @@
 /* Cache de version complet : le shell et ses modules restent cohérents. */
-const VERSION='4.3.0-beta.6',CACHE='petit-monde-v'+VERSION;
+const VERSION='4.3.0-beta.7',CACHE='petit-monde-v'+VERSION;
 const scope=new URL(self.registration.scope);
 const shell=new URL('index.html',scope).href;
 const ASSETS=['index.html','manifest.webmanifest','icon.svg','graphic-library.js?v='+VERSION,'graphic-bridge.js?v='+VERSION].map(p=>new URL(p,scope).href);

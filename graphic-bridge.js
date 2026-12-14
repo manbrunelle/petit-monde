@@ -2198,11 +2198,27 @@ const coloringSlots=Object.freeze(["coloriage_arbre","coloriage_astronaute","col
 const atelierShared={poisson:'marin_poisson_clown',requin:'marin_requin',poulpe:'marin_poulpe',dauphin:'marin_dauphin',tortue:'marin_tortue',baleine:'marin_baleine',chien:'ferme_chien',chat:'ferme_chat',lapin:'ferme_lapin',vache:'ferme_vache',cheval:'ferme_cheval',poussin:'ferme_poussin',pomme:'ferme_pomme',fraise:'ferme_fraise'};
 const additionalSlots={"musique":["decor_salle_musique","decor_comptines","menu_comptines","menu_instruments","notes","clown_entier","accordeon","batterie","cloches","cymbales","flute","guitare","harpe","maracas","piano","saxophone","tambour","tambourin","triangle","trompette","violon","xylophone"],"histoires":["menu_petit_requin","menu_promenade","menu_chien_aventurier","menu_peche_famille","menu_chateau_magique","menu_chiots_sauveteurs"],"parc":["menu_puzzles","menu_memory","menu_bulles","menu_le_meme","menu_suites_logiques","memory_poulpe","memory_dauphin","memory_requin"],"commun":["menu_atelier","menu_marin","menu_ferme","menu_ecole","menu_musique","menu_maison","menu_histoires","menu_parc"],"parents":["icone_application","icone_packs","icone_comptines","icone_controle_parental","icone_personnalisation","icone_bibliotheque"],"saison":[]};
 const additionalShared={"histoires":{"menu_petit_requin":["marin_requin"],"menu_chien_aventurier":["ferme_chien"],"menu_peche_famille":[]},"parc":{"memory_poulpe":["marin_poulpe"],"memory_dauphin":["marin_dauphin"],"memory_requin":["marin_requin"]}};
+const explicitSharedAliases={
+ ferme_chat:['ferme','a20'],ferme_chien:['ferme','a21'],ferme_lapin:['ferme','a19'],
+ ferme_pomme:['ferme','produce0'],ferme_poire:['ferme','produce1'],ferme_carotte:['ferme','produce10'],
+ ferme_arrosoir:['ferme','outil_arrosoir'],ferme_pain:['ferme','simulation_pain'],ferme_fromage:['ferme','simulation_fromage'],
+ marin_poulpe:['marin','a0'],marin_dauphin:['marin','a1'],marin_requin:['marin','a2']
+};
 function sharedCandidates(pack,slot,ids){
+ const result=sharedCandidatesBase(pack,slot,ids),out=[];
+ for(const id of result){
+  out.push(id);
+  const x=explicitSharedAliases[id];
+  if(x)out.push(...(aliases[x[0]]?.[x[1]]||[]).filter(v=>v.startsWith(x[0]+'_')));
+ }
+ return [...new Set(out)];
+}
+function sharedCandidatesBase(pack,slot,ids){
  if(Object.hasOwn(additionalShared,pack)&&Object.hasOwn(additionalShared[pack],slot))return additionalShared[pack][slot];
  if(pack==='ecole'){
   const season=/^temps_saison_(printemps|ete|automne|hiver)$/.exec(slot);
-  return [...new Set([...ids.filter(id=>/^(ferme|marin|musique|parc)_/.test(id)),...(season?['saison_'+season[1]]:[])])];
+  const exact={imagier_poire:'ferme_poire',logique_poire:'ferme_poire',imagier_carotte:'ferme_carotte',imagier_pain:'ferme_pain',imagier_fromage:'ferme_fromage',logique_arrosoir:'ferme_arrosoir',imagier_serviette:'maison_serviette'};
+  return [...new Set([...ids.filter(id=>/^(ferme|marin|musique|parc)_/.test(id)),...(Object.hasOwn(exact,slot)?[exact[slot]]:[]),...(season?['saison_'+season[1]]:[])])];
  }
  if(pack==='atelier'&&slot.startsWith('gommette_')){
   const name=slot.slice(9);

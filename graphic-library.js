@@ -439,13 +439,22 @@ async function resolveSlot(pack,slot,candidates){
  if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
  const meta=await packMetadata(pack);
  for(const name of ['correspondance_activites.json','references_mutualisees.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
- const hit=await resolve(pack,candidates,true);
- if(hit)return {...hit,pack,manual:false};
+ for(const id of candidates){
+  const hit=await resolve(pack,[id],true);
+  if(hit&&await compatibleAutomatic(pack,slot,id,hit.blob))return {...hit,pack,manual:false};
+ }
  for(const [sourcePack,id] of borrowed(pack,slot,candidates)){
   const shared=await resolve(sourcePack,[id],true);
   if(shared)return {...shared,pack:sourcePack,manual:false,shared:true}
  }
  return null;
+}
+function needsRecolor(pack,slot,id){
+ return pack==='ecole'&&/^((?:forme_[a-z]+)|ballon)_[a-z]+$/.test(slot)&&id==='ecole_'+slot.slice(0,slot.lastIndexOf('_'));
+}
+async function compatibleAutomatic(pack,slot,id,blob){
+ if(!needsRecolor(pack,slot,id))return true;
+ return blob?.type==='image/svg+xml'&&(await blob.text()).includes('currentColor');
 }
 function borrowed(pack,slot,candidates){
  if(!Array.isArray(candidates))return [];
@@ -477,6 +486,10 @@ async function associationReport(){
     for(const [sourcePack,sourceId] of borrowed(pack,slot,candidates))attempts.push({origin:'automatique',sourcePack,sourceId});
     for(const a of attempts)a.status=check(a.sourcePack,a.sourceId);
     const coloring=pack==='atelier'&&slot.startsWith('coloriage_');
+    for(const a of attempts)if(a.status==='disponible'&&a.origin==='automatique'&&needsRecolor(pack,slot,a.sourceId)){
+     const item=byPack.get(a.sourcePack)?.items?.[a.sourceId],stored=await get('assets',item.key);
+     if(!await compatibleAutomatic(pack,slot,a.sourceId,stored?.blob))a.status='variante non recolorable';
+    }
     const chosen=attempts.find(a=>{
      if(a.status!=='disponible')return false;
      const item=byPack.get(a.sourcePack)?.items?.[a.sourceId];
@@ -492,7 +505,7 @@ async function associationReport(){
   const animations=new Set(packs.flatMap(p=>(p.metadata?.['animations.json']||[]).map(a=>p.id+':'+a.resourceId)));
   const unassigned=[];for(const p of packs)for(const [id,item] of Object.entries(p.items||{}))if(item.type.startsWith('image/')&&!used.has(p.id+':'+id)&&!animations.has(p.id+':'+id))unassigned.push({pack:p.id,id,source:item.source});
   const summary=PACKS.map(([pack,title])=>{const r=rows.filter(x=>x.pack===pack);return {pack,title,known:r.length,associated:r.filter(x=>x.sourceId).length,generated:r.filter(x=>x.dynamic).length,missing:r.filter(x=>!x.sourceId&&!x.dynamic).length,shared:r.filter(x=>x.shared).length,pending:r.filter(x=>x.pending.length).length}});
-  return {at:new Date().toISOString(),inventory:'partiel : registre initial seulement; anciennes images de secours non comptabilisées',summary,rows,unknownDeclarations,unassigned};
+  return {at:new Date().toISOString(),inventory:'partiel : usages recensés, variantes générées séparées; anciennes images de secours non comptabilisées',summary,rows,unknownDeclarations,unassigned};
  });
 }
 function associationCSV(report){
