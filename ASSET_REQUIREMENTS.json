@@ -32,7 +32,8 @@
           "ferme_cochon_adulte",
           "ferme_cochon",
           "sprite3",
-          "a3"
+          "a3",
+          "ferme_verrat"
         ],
         "a4": [
           "ferme_sanglier_adulte",
@@ -71,7 +72,8 @@
           "ferme_cheval_adulte",
           "ferme_cheval",
           "sprite10",
-          "a10"
+          "a10",
+          "ferme_etalon"
         ],
         "a11": [
           "ferme_poney",
@@ -224,7 +226,8 @@
           "ferme_aliment_lait",
           "ferme_lait",
           "ferme_food7",
-          "food7"
+          "food7",
+          "ferme_bouteille_lait"
         ],
         "food8": [
           "ferme_aliment_poisson",
@@ -397,15 +400,18 @@
         ],
         "culture_carotte_terre": [
           "ferme_culture_carotte_terre",
-          "ferme_carotte_terre"
+          "ferme_carotte_terre",
+          "ferme_terre"
         ],
         "culture_carotte_graine": [
           "ferme_culture_carotte_graine",
-          "ferme_carotte_graine"
+          "ferme_carotte_graine",
+          "ferme_graine"
         ],
         "culture_carotte_pousse": [
           "ferme_culture_carotte_pousse",
-          "ferme_carotte_pousse"
+          "ferme_carotte_pousse",
+          "ferme_pousse"
         ],
         "culture_carotte_adulte": [
           "ferme_culture_carotte_adulte",
@@ -417,15 +423,18 @@
         ],
         "culture_radis_terre": [
           "ferme_culture_radis_terre",
-          "ferme_radis_terre"
+          "ferme_radis_terre",
+          "ferme_terre"
         ],
         "culture_radis_graine": [
           "ferme_culture_radis_graine",
-          "ferme_radis_graine"
+          "ferme_radis_graine",
+          "ferme_graine"
         ],
         "culture_radis_pousse": [
           "ferme_culture_radis_pousse",
-          "ferme_radis_pousse"
+          "ferme_radis_pousse",
+          "ferme_pousse"
         ],
         "culture_radis_adulte": [
           "ferme_culture_radis_adulte",
@@ -437,11 +446,13 @@
         ],
         "culture_tomate_terre": [
           "ferme_culture_tomate_terre",
-          "ferme_tomate_terre"
+          "ferme_tomate_terre",
+          "ferme_terre"
         ],
         "culture_tomate_graine": [
           "ferme_culture_tomate_graine",
-          "ferme_tomate_graine"
+          "ferme_tomate_graine",
+          "ferme_graine"
         ],
         "culture_tomate_pousse": [
           "ferme_culture_tomate_pousse",
@@ -455,39 +466,48 @@
         ],
         "culture_tomate_recolte": [
           "ferme_culture_tomate_recolte",
-          "ferme_tomate_recolte"
+          "ferme_tomate_recolte",
+          "ferme_tomate_recoltee"
         ],
         "culture_fraise_terre": [
           "ferme_culture_fraise_terre",
-          "ferme_fraise_terre"
+          "ferme_fraise_terre",
+          "ferme_terre"
         ],
         "culture_fraise_graine": [
           "ferme_culture_fraise_graine",
-          "ferme_fraise_graine"
+          "ferme_fraise_graine",
+          "ferme_graine"
         ],
         "culture_fraise_pousse": [
           "ferme_culture_fraise_pousse",
-          "ferme_fraise_pousse"
+          "ferme_fraise_pousse",
+          "ferme_fraisier_croissance"
         ],
         "culture_fraise_adulte": [
           "ferme_culture_fraise_adulte",
-          "ferme_fraise_adulte"
+          "ferme_fraise_adulte",
+          "ferme_fraisier_fruits"
         ],
         "culture_fraise_recolte": [
           "ferme_culture_fraise_recolte",
-          "ferme_fraise_recolte"
+          "ferme_fraise_recolte",
+          "ferme_fraisier_recolte"
         ],
         "culture_potiron_terre": [
           "ferme_culture_potiron_terre",
-          "ferme_potiron_terre"
+          "ferme_potiron_terre",
+          "ferme_terre"
         ],
         "culture_potiron_graine": [
           "ferme_culture_potiron_graine",
-          "ferme_potiron_graine"
+          "ferme_potiron_graine",
+          "ferme_graine"
         ],
         "culture_potiron_pousse": [
           "ferme_culture_potiron_pousse",
-          "ferme_potiron_pousse"
+          "ferme_potiron_pousse",
+          "ferme_pousse"
         ],
         "culture_potiron_adulte": [
           "ferme_culture_potiron_adulte",
@@ -523,7 +543,8 @@
         ],
         "famille_anes_male": [
           "ferme_famille_anes_male",
-          "ferme_ane_male"
+          "ferme_ane_male",
+          "ferme_ane"
         ],
         "famille_anes_female": [
           "ferme_famille_anes_female",
@@ -539,7 +560,8 @@
         ],
         "famille_canards_male": [
           "ferme_famille_canards_male",
-          "ferme_canard_male"
+          "ferme_canard_male",
+          "ferme_canard"
         ],
         "famille_canards_female": [
           "ferme_famille_canards_female",
@@ -555,7 +577,8 @@
         ],
         "famille_lapins_male": [
           "ferme_famille_lapins_male",
-          "ferme_lapin_male"
+          "ferme_lapin_male",
+          "ferme_lapin"
         ],
         "famille_lapins_female": [
           "ferme_famille_lapins_female",
@@ -563,7 +586,8 @@
         ],
         "famille_chats_male": [
           "ferme_famille_chats_male",
-          "ferme_chat_male"
+          "ferme_chat_male",
+          "ferme_chat"
         ],
         "famille_chats_female": [
           "ferme_famille_chats_female",
@@ -571,7 +595,8 @@
         ],
         "famille_chiens_male": [
           "ferme_famille_chiens_male",
-          "ferme_chien_male"
+          "ferme_chien_male",
+          "ferme_chien"
         ],
         "famille_chiens_female": [
           "ferme_famille_chiens_female",
@@ -603,7 +628,8 @@
         ],
         "simulation_nid_vide": [
           "ferme_simulation_nid_vide",
-          "ferme_nid_vide"
+          "ferme_nid_vide",
+          "ferme_nid"
         ],
         "simulation_mains_propres": [
           "ferme_simulation_mains_propres",
@@ -611,15 +637,18 @@
         ],
         "simulation_seau_propre": [
           "ferme_simulation_seau_propre",
-          "ferme_seau_propre"
+          "ferme_seau_propre",
+          "ferme_seau_vide"
         ],
         "simulation_traite": [
           "ferme_simulation_traite",
-          "ferme_traite"
+          "ferme_traite",
+          "ferme_vache_traite"
         ],
         "simulation_approche_cheval": [
           "ferme_simulation_approche_cheval",
-          "ferme_approche_cheval"
+          "ferme_approche_cheval",
+          "ferme_cheval_repos"
         ],
         "simulation_foin": [
           "ferme_simulation_foin",
@@ -659,23 +688,28 @@
         ],
         "simulation_poulailler": [
           "ferme_simulation_poulailler",
-          "ferme_poulailler"
+          "ferme_poulailler",
+          "ferme_decor_poulailler"
         ],
         "simulation_etable": [
           "ferme_simulation_etable",
-          "ferme_etable"
+          "ferme_etable",
+          "ferme_decor_etable"
         ],
         "simulation_ecurie": [
           "ferme_simulation_ecurie",
-          "ferme_ecurie"
+          "ferme_ecurie",
+          "ferme_decor_ecurie"
         ],
         "simulation_bergerie": [
           "ferme_simulation_bergerie",
-          "ferme_bergerie"
+          "ferme_bergerie",
+          "ferme_decor_bergerie"
         ],
         "simulation_porcherie": [
           "ferme_simulation_porcherie",
-          "ferme_porcherie"
+          "ferme_porcherie",
+          "ferme_decor_porcherie"
         ],
         "simulation_clapier": [
           "ferme_simulation_clapier",
@@ -683,23 +717,28 @@
         ],
         "simulation_cour": [
           "ferme_simulation_cour",
-          "ferme_cour"
+          "ferme_cour",
+          "ferme_decor_cour"
         ],
         "simulation_champ": [
           "ferme_simulation_champ",
-          "ferme_champ"
+          "ferme_champ",
+          "ferme_decor_champ"
         ],
         "simulation_verger": [
           "ferme_simulation_verger",
-          "ferme_verger"
+          "ferme_verger",
+          "ferme_decor_verger"
         ],
         "simulation_grange": [
           "ferme_simulation_grange",
-          "ferme_grange"
+          "ferme_grange",
+          "ferme_decor_grange"
         ],
         "simulation_cachette_foin": [
           "ferme_simulation_cachette_foin",
-          "ferme_cachette_foin"
+          "ferme_cachette_foin",
+          "ferme_foin"
         ],
         "simulation_cachette_arbre": [
           "ferme_simulation_cachette_arbre",
@@ -715,7 +754,8 @@
         ],
         "simulation_cachette_barriere": [
           "ferme_simulation_cachette_barriere",
-          "ferme_cachette_barriere"
+          "ferme_cachette_barriere",
+          "ferme_barriere_fermee"
         ],
         "simulation_cachette_buisson": [
           "ferme_simulation_cachette_buisson",
@@ -742,7 +782,8 @@
         "menu": [
           "ferme_menu",
           "ferme_decor_menu",
-          "menu"
+          "menu",
+          "ferme_decor_ferme_principale"
         ],
         "decor_potager": [
           "ferme_decor_potager",
@@ -776,72 +817,104 @@
         "d0": [
           "ferme_decor_d0",
           "ferme_d0",
-          "d0"
+          "d0",
+          "ferme_decor_prairie"
         ],
         "d1": [
           "ferme_decor_d1",
           "ferme_d1",
-          "d1"
+          "d1",
+          "ferme_decor_cour"
         ],
         "d2": [
           "ferme_decor_d2",
           "ferme_d2",
-          "d2"
+          "d2",
+          "ferme_decor_grange"
         ],
         "d3": [
           "ferme_decor_d3",
           "ferme_d3",
-          "d3"
+          "d3",
+          "ferme_decor_prairie"
         ],
         "d4": [
           "ferme_decor_d4",
           "ferme_d4",
-          "d4"
+          "d4",
+          "ferme_decor_champ"
         ],
         "d5": [
           "ferme_decor_d5",
           "ferme_d5",
-          "d5"
+          "d5",
+          "ferme_decor_chevrerie"
         ],
         "d6": [
           "ferme_decor_d6",
           "ferme_d6",
-          "d6"
+          "d6",
+          "ferme_decor_poulailler"
         ],
         "d7": [
           "ferme_decor_d7",
           "ferme_d7",
-          "d7"
+          "d7",
+          "ferme_decor_ecurie"
         ],
         "d8": [
           "ferme_decor_d8",
           "ferme_d8",
-          "d8"
+          "d8",
+          "ferme_decor_prairie"
         ],
         "d9": [
           "ferme_decor_d9",
           "ferme_d9",
-          "d9"
+          "d9",
+          "ferme_decor_mare"
         ],
         "d10": [
           "ferme_decor_d10",
           "ferme_d10",
-          "d10"
+          "d10",
+          "ferme_decor_cour"
         ],
         "d11": [
           "ferme_decor_d11",
           "ferme_d11",
-          "d11"
+          "d11",
+          "ferme_decor_prairie"
         ],
         "d12": [
           "ferme_decor_d12",
           "ferme_d12",
-          "d12"
+          "d12",
+          "ferme_decor_champ"
         ],
         "d13": [
           "ferme_decor_d13",
           "ferme_d13",
-          "d13"
+          "d13",
+          "ferme_decor_mare"
+        ],
+        "menu_decouverte": [
+          "ferme_menu_decouverte"
+        ],
+        "menu_alimentation": [
+          "ferme_menu_alimentation"
+        ],
+        "menu_potager": [
+          "ferme_menu_potager"
+        ],
+        "menu_familles": [
+          "ferme_menu_familles"
+        ],
+        "menu_comptage": [
+          "ferme_menu_comptage"
+        ],
+        "menu_cris": [
+          "ferme_menu_cris"
         ]
       }
     },
@@ -851,371 +924,462 @@
       "slots": {
         "forme_rond_rouge": [
           "ecole_forme_rond_rouge",
-          "forme_rond_rouge"
+          "forme_rond_rouge",
+          "ecole_forme_rond"
         ],
         "forme_rond_bleu": [
           "ecole_forme_rond_bleu",
-          "forme_rond_bleu"
+          "forme_rond_bleu",
+          "ecole_forme_rond"
         ],
         "forme_rond_jaune": [
           "ecole_forme_rond_jaune",
-          "forme_rond_jaune"
+          "forme_rond_jaune",
+          "ecole_forme_rond"
         ],
         "forme_rond_vert": [
           "ecole_forme_rond_vert",
-          "forme_rond_vert"
+          "forme_rond_vert",
+          "ecole_forme_rond"
         ],
         "forme_rond_orange": [
           "ecole_forme_rond_orange",
-          "forme_rond_orange"
+          "forme_rond_orange",
+          "ecole_forme_rond"
         ],
         "forme_rond_violet": [
           "ecole_forme_rond_violet",
-          "forme_rond_violet"
+          "forme_rond_violet",
+          "ecole_forme_rond"
+        ],
+        "forme_rond_rose": [
+          "ecole_forme_rond_rose",
+          "forme_rond_rose",
+          "ecole_forme_rond"
+        ],
+        "forme_rond_marron": [
+          "ecole_forme_rond_marron",
+          "forme_rond_marron",
+          "ecole_forme_rond"
+        ],
+        "forme_rond_noir": [
+          "ecole_forme_rond_noir",
+          "forme_rond_noir",
+          "ecole_forme_rond"
+        ],
+        "forme_rond_blanc": [
+          "ecole_forme_rond_blanc",
+          "forme_rond_blanc",
+          "ecole_forme_rond"
         ],
         "forme_carre_rouge": [
           "ecole_forme_carre_rouge",
-          "forme_carre_rouge"
+          "forme_carre_rouge",
+          "ecole_forme_carre"
         ],
         "forme_carre_bleu": [
           "ecole_forme_carre_bleu",
-          "forme_carre_bleu"
+          "forme_carre_bleu",
+          "ecole_forme_carre"
         ],
         "forme_carre_jaune": [
           "ecole_forme_carre_jaune",
-          "forme_carre_jaune"
+          "forme_carre_jaune",
+          "ecole_forme_carre"
         ],
         "forme_carre_vert": [
           "ecole_forme_carre_vert",
-          "forme_carre_vert"
+          "forme_carre_vert",
+          "ecole_forme_carre"
         ],
         "forme_carre_orange": [
           "ecole_forme_carre_orange",
-          "forme_carre_orange"
+          "forme_carre_orange",
+          "ecole_forme_carre"
         ],
         "forme_carre_violet": [
           "ecole_forme_carre_violet",
-          "forme_carre_violet"
+          "forme_carre_violet",
+          "ecole_forme_carre"
+        ],
+        "forme_carre_rose": [
+          "ecole_forme_carre_rose",
+          "forme_carre_rose",
+          "ecole_forme_carre"
+        ],
+        "forme_carre_marron": [
+          "ecole_forme_carre_marron",
+          "forme_carre_marron",
+          "ecole_forme_carre"
+        ],
+        "forme_carre_noir": [
+          "ecole_forme_carre_noir",
+          "forme_carre_noir",
+          "ecole_forme_carre"
+        ],
+        "forme_carre_blanc": [
+          "ecole_forme_carre_blanc",
+          "forme_carre_blanc",
+          "ecole_forme_carre"
         ],
         "forme_triangle_rouge": [
           "ecole_forme_triangle_rouge",
-          "forme_triangle_rouge"
+          "forme_triangle_rouge",
+          "ecole_forme_triangle"
         ],
         "forme_triangle_bleu": [
           "ecole_forme_triangle_bleu",
-          "forme_triangle_bleu"
+          "forme_triangle_bleu",
+          "ecole_forme_triangle"
         ],
         "forme_triangle_jaune": [
           "ecole_forme_triangle_jaune",
-          "forme_triangle_jaune"
+          "forme_triangle_jaune",
+          "ecole_forme_triangle"
         ],
         "forme_triangle_vert": [
           "ecole_forme_triangle_vert",
-          "forme_triangle_vert"
+          "forme_triangle_vert",
+          "ecole_forme_triangle"
         ],
         "forme_triangle_orange": [
           "ecole_forme_triangle_orange",
-          "forme_triangle_orange"
+          "forme_triangle_orange",
+          "ecole_forme_triangle"
         ],
         "forme_triangle_violet": [
           "ecole_forme_triangle_violet",
-          "forme_triangle_violet"
+          "forme_triangle_violet",
+          "ecole_forme_triangle"
+        ],
+        "forme_triangle_rose": [
+          "ecole_forme_triangle_rose",
+          "forme_triangle_rose",
+          "ecole_forme_triangle"
+        ],
+        "forme_triangle_marron": [
+          "ecole_forme_triangle_marron",
+          "forme_triangle_marron",
+          "ecole_forme_triangle"
+        ],
+        "forme_triangle_noir": [
+          "ecole_forme_triangle_noir",
+          "forme_triangle_noir",
+          "ecole_forme_triangle"
+        ],
+        "forme_triangle_blanc": [
+          "ecole_forme_triangle_blanc",
+          "forme_triangle_blanc",
+          "ecole_forme_triangle"
         ],
         "forme_rectangle_rouge": [
           "ecole_forme_rectangle_rouge",
-          "forme_rectangle_rouge"
+          "forme_rectangle_rouge",
+          "ecole_forme_rectangle"
         ],
         "forme_rectangle_bleu": [
           "ecole_forme_rectangle_bleu",
-          "forme_rectangle_bleu"
+          "forme_rectangle_bleu",
+          "ecole_forme_rectangle"
         ],
         "forme_rectangle_jaune": [
           "ecole_forme_rectangle_jaune",
-          "forme_rectangle_jaune"
+          "forme_rectangle_jaune",
+          "ecole_forme_rectangle"
         ],
         "forme_rectangle_vert": [
           "ecole_forme_rectangle_vert",
-          "forme_rectangle_vert"
+          "forme_rectangle_vert",
+          "ecole_forme_rectangle"
         ],
         "forme_rectangle_orange": [
           "ecole_forme_rectangle_orange",
-          "forme_rectangle_orange"
+          "forme_rectangle_orange",
+          "ecole_forme_rectangle"
         ],
         "forme_rectangle_violet": [
           "ecole_forme_rectangle_violet",
-          "forme_rectangle_violet"
+          "forme_rectangle_violet",
+          "ecole_forme_rectangle"
+        ],
+        "forme_rectangle_rose": [
+          "ecole_forme_rectangle_rose",
+          "forme_rectangle_rose",
+          "ecole_forme_rectangle"
+        ],
+        "forme_rectangle_marron": [
+          "ecole_forme_rectangle_marron",
+          "forme_rectangle_marron",
+          "ecole_forme_rectangle"
+        ],
+        "forme_rectangle_noir": [
+          "ecole_forme_rectangle_noir",
+          "forme_rectangle_noir",
+          "ecole_forme_rectangle"
+        ],
+        "forme_rectangle_blanc": [
+          "ecole_forme_rectangle_blanc",
+          "forme_rectangle_blanc",
+          "ecole_forme_rectangle"
         ],
         "forme_etoile_rouge": [
           "ecole_forme_etoile_rouge",
-          "forme_etoile_rouge"
+          "forme_etoile_rouge",
+          "ecole_forme_etoile"
         ],
         "forme_etoile_bleu": [
           "ecole_forme_etoile_bleu",
-          "forme_etoile_bleu"
+          "forme_etoile_bleu",
+          "ecole_forme_etoile"
         ],
         "forme_etoile_jaune": [
           "ecole_forme_etoile_jaune",
-          "forme_etoile_jaune"
+          "forme_etoile_jaune",
+          "ecole_forme_etoile"
         ],
         "forme_etoile_vert": [
           "ecole_forme_etoile_vert",
-          "forme_etoile_vert"
+          "forme_etoile_vert",
+          "ecole_forme_etoile"
         ],
         "forme_etoile_orange": [
           "ecole_forme_etoile_orange",
-          "forme_etoile_orange"
+          "forme_etoile_orange",
+          "ecole_forme_etoile"
         ],
         "forme_etoile_violet": [
           "ecole_forme_etoile_violet",
-          "forme_etoile_violet"
+          "forme_etoile_violet",
+          "ecole_forme_etoile"
+        ],
+        "forme_etoile_rose": [
+          "ecole_forme_etoile_rose",
+          "forme_etoile_rose",
+          "ecole_forme_etoile"
+        ],
+        "forme_etoile_marron": [
+          "ecole_forme_etoile_marron",
+          "forme_etoile_marron",
+          "ecole_forme_etoile"
+        ],
+        "forme_etoile_noir": [
+          "ecole_forme_etoile_noir",
+          "forme_etoile_noir",
+          "ecole_forme_etoile"
+        ],
+        "forme_etoile_blanc": [
+          "ecole_forme_etoile_blanc",
+          "forme_etoile_blanc",
+          "ecole_forme_etoile"
+        ],
+        "forme_ovale_rouge": [
+          "ecole_forme_ovale_rouge",
+          "forme_ovale_rouge",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_bleu": [
+          "ecole_forme_ovale_bleu",
+          "forme_ovale_bleu",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_jaune": [
+          "ecole_forme_ovale_jaune",
+          "forme_ovale_jaune",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_vert": [
+          "ecole_forme_ovale_vert",
+          "forme_ovale_vert",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_orange": [
+          "ecole_forme_ovale_orange",
+          "forme_ovale_orange",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_violet": [
+          "ecole_forme_ovale_violet",
+          "forme_ovale_violet",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_rose": [
+          "ecole_forme_ovale_rose",
+          "forme_ovale_rose",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_marron": [
+          "ecole_forme_ovale_marron",
+          "forme_ovale_marron",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_noir": [
+          "ecole_forme_ovale_noir",
+          "forme_ovale_noir",
+          "ecole_forme_ovale"
+        ],
+        "forme_ovale_blanc": [
+          "ecole_forme_ovale_blanc",
+          "forme_ovale_blanc",
+          "ecole_forme_ovale"
+        ],
+        "forme_losange_rouge": [
+          "ecole_forme_losange_rouge",
+          "forme_losange_rouge",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_bleu": [
+          "ecole_forme_losange_bleu",
+          "forme_losange_bleu",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_jaune": [
+          "ecole_forme_losange_jaune",
+          "forme_losange_jaune",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_vert": [
+          "ecole_forme_losange_vert",
+          "forme_losange_vert",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_orange": [
+          "ecole_forme_losange_orange",
+          "forme_losange_orange",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_violet": [
+          "ecole_forme_losange_violet",
+          "forme_losange_violet",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_rose": [
+          "ecole_forme_losange_rose",
+          "forme_losange_rose",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_marron": [
+          "ecole_forme_losange_marron",
+          "forme_losange_marron",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_noir": [
+          "ecole_forme_losange_noir",
+          "forme_losange_noir",
+          "ecole_forme_losange"
+        ],
+        "forme_losange_blanc": [
+          "ecole_forme_losange_blanc",
+          "forme_losange_blanc",
+          "ecole_forme_losange"
+        ],
+        "forme_coeur_rouge": [
+          "ecole_forme_coeur_rouge",
+          "forme_coeur_rouge",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_bleu": [
+          "ecole_forme_coeur_bleu",
+          "forme_coeur_bleu",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_jaune": [
+          "ecole_forme_coeur_jaune",
+          "forme_coeur_jaune",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_vert": [
+          "ecole_forme_coeur_vert",
+          "forme_coeur_vert",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_orange": [
+          "ecole_forme_coeur_orange",
+          "forme_coeur_orange",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_violet": [
+          "ecole_forme_coeur_violet",
+          "forme_coeur_violet",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_rose": [
+          "ecole_forme_coeur_rose",
+          "forme_coeur_rose",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_marron": [
+          "ecole_forme_coeur_marron",
+          "forme_coeur_marron",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_noir": [
+          "ecole_forme_coeur_noir",
+          "forme_coeur_noir",
+          "ecole_forme_coeur"
+        ],
+        "forme_coeur_blanc": [
+          "ecole_forme_coeur_blanc",
+          "forme_coeur_blanc",
+          "ecole_forme_coeur"
         ],
         "ballon_rouge": [
           "ecole_ballon_rouge",
-          "ballon_rouge"
+          "ballon_rouge",
+          "ecole_ballon"
         ],
         "ballon_bleu": [
           "ecole_ballon_bleu",
-          "ballon_bleu"
+          "ballon_bleu",
+          "ecole_ballon"
         ],
         "ballon_jaune": [
           "ecole_ballon_jaune",
-          "ballon_jaune"
+          "ballon_jaune",
+          "ecole_ballon"
         ],
         "ballon_vert": [
           "ecole_ballon_vert",
-          "ballon_vert"
+          "ballon_vert",
+          "ecole_ballon"
         ],
         "ballon_orange": [
           "ecole_ballon_orange",
-          "ballon_orange"
+          "ballon_orange",
+          "ecole_ballon"
         ],
         "ballon_violet": [
           "ecole_ballon_violet",
-          "ballon_violet"
+          "ballon_violet",
+          "ecole_ballon"
+        ],
+        "ballon_rose": [
+          "ecole_ballon_rose",
+          "ballon_rose",
+          "ecole_ballon"
+        ],
+        "ballon_marron": [
+          "ecole_ballon_marron",
+          "ballon_marron",
+          "ecole_ballon"
+        ],
+        "ballon_noir": [
+          "ecole_ballon_noir",
+          "ballon_noir",
+          "ecole_ballon"
+        ],
+        "ballon_blanc": [
+          "ecole_ballon_blanc",
+          "ballon_blanc",
+          "ecole_ballon"
         ],
         "ballon": [
           "ecole_ballon",
           "ballon"
         ],
-        "forme_ovale_rouge": [
-          "ecole_forme_ovale_rouge",
-          "forme_ovale_rouge"
-        ],
-        "forme_losange_rouge": [
-          "ecole_forme_losange_rouge",
-          "forme_losange_rouge"
-        ],
-        "forme_coeur_rouge": [
-          "ecole_forme_coeur_rouge",
-          "forme_coeur_rouge"
-        ],
-        "forme_ovale_bleu": [
-          "ecole_forme_ovale_bleu",
-          "forme_ovale_bleu"
-        ],
-        "forme_losange_bleu": [
-          "ecole_forme_losange_bleu",
-          "forme_losange_bleu"
-        ],
-        "forme_coeur_bleu": [
-          "ecole_forme_coeur_bleu",
-          "forme_coeur_bleu"
-        ],
-        "forme_ovale_jaune": [
-          "ecole_forme_ovale_jaune",
-          "forme_ovale_jaune"
-        ],
-        "forme_losange_jaune": [
-          "ecole_forme_losange_jaune",
-          "forme_losange_jaune"
-        ],
-        "forme_coeur_jaune": [
-          "ecole_forme_coeur_jaune",
-          "forme_coeur_jaune"
-        ],
-        "forme_ovale_vert": [
-          "ecole_forme_ovale_vert",
-          "forme_ovale_vert"
-        ],
-        "forme_losange_vert": [
-          "ecole_forme_losange_vert",
-          "forme_losange_vert"
-        ],
-        "forme_coeur_vert": [
-          "ecole_forme_coeur_vert",
-          "forme_coeur_vert"
-        ],
-        "forme_ovale_orange": [
-          "ecole_forme_ovale_orange",
-          "forme_ovale_orange"
-        ],
-        "forme_losange_orange": [
-          "ecole_forme_losange_orange",
-          "forme_losange_orange"
-        ],
-        "forme_coeur_orange": [
-          "ecole_forme_coeur_orange",
-          "forme_coeur_orange"
-        ],
-        "forme_ovale_violet": [
-          "ecole_forme_ovale_violet",
-          "forme_ovale_violet"
-        ],
-        "forme_losange_violet": [
-          "ecole_forme_losange_violet",
-          "forme_losange_violet"
-        ],
-        "forme_coeur_violet": [
-          "ecole_forme_coeur_violet",
-          "forme_coeur_violet"
-        ],
-        "forme_rond_rose": [
-          "ecole_forme_rond_rose",
-          "forme_rond_rose"
-        ],
-        "forme_carre_rose": [
-          "ecole_forme_carre_rose",
-          "forme_carre_rose"
-        ],
-        "forme_triangle_rose": [
-          "ecole_forme_triangle_rose",
-          "forme_triangle_rose"
-        ],
-        "forme_rectangle_rose": [
-          "ecole_forme_rectangle_rose",
-          "forme_rectangle_rose"
-        ],
-        "forme_etoile_rose": [
-          "ecole_forme_etoile_rose",
-          "forme_etoile_rose"
-        ],
-        "forme_ovale_rose": [
-          "ecole_forme_ovale_rose",
-          "forme_ovale_rose"
-        ],
-        "forme_losange_rose": [
-          "ecole_forme_losange_rose",
-          "forme_losange_rose"
-        ],
-        "forme_coeur_rose": [
-          "ecole_forme_coeur_rose",
-          "forme_coeur_rose"
-        ],
-        "ballon_rose": [
-          "ecole_ballon_rose",
-          "ballon_rose"
-        ],
-        "forme_rond_marron": [
-          "ecole_forme_rond_marron",
-          "forme_rond_marron"
-        ],
-        "forme_carre_marron": [
-          "ecole_forme_carre_marron",
-          "forme_carre_marron"
-        ],
-        "forme_triangle_marron": [
-          "ecole_forme_triangle_marron",
-          "forme_triangle_marron"
-        ],
-        "forme_rectangle_marron": [
-          "ecole_forme_rectangle_marron",
-          "forme_rectangle_marron"
-        ],
-        "forme_etoile_marron": [
-          "ecole_forme_etoile_marron",
-          "forme_etoile_marron"
-        ],
-        "forme_ovale_marron": [
-          "ecole_forme_ovale_marron",
-          "forme_ovale_marron"
-        ],
-        "forme_losange_marron": [
-          "ecole_forme_losange_marron",
-          "forme_losange_marron"
-        ],
-        "forme_coeur_marron": [
-          "ecole_forme_coeur_marron",
-          "forme_coeur_marron"
-        ],
-        "ballon_marron": [
-          "ecole_ballon_marron",
-          "ballon_marron"
-        ],
-        "forme_rond_noir": [
-          "ecole_forme_rond_noir",
-          "forme_rond_noir"
-        ],
-        "forme_carre_noir": [
-          "ecole_forme_carre_noir",
-          "forme_carre_noir"
-        ],
-        "forme_triangle_noir": [
-          "ecole_forme_triangle_noir",
-          "forme_triangle_noir"
-        ],
-        "forme_rectangle_noir": [
-          "ecole_forme_rectangle_noir",
-          "forme_rectangle_noir"
-        ],
-        "forme_etoile_noir": [
-          "ecole_forme_etoile_noir",
-          "forme_etoile_noir"
-        ],
-        "forme_ovale_noir": [
-          "ecole_forme_ovale_noir",
-          "forme_ovale_noir"
-        ],
-        "forme_losange_noir": [
-          "ecole_forme_losange_noir",
-          "forme_losange_noir"
-        ],
-        "forme_coeur_noir": [
-          "ecole_forme_coeur_noir",
-          "forme_coeur_noir"
-        ],
-        "ballon_noir": [
-          "ecole_ballon_noir",
-          "ballon_noir"
-        ],
-        "forme_rond_blanc": [
-          "ecole_forme_rond_blanc",
-          "forme_rond_blanc"
-        ],
-        "forme_carre_blanc": [
-          "ecole_forme_carre_blanc",
-          "forme_carre_blanc"
-        ],
-        "forme_triangle_blanc": [
-          "ecole_forme_triangle_blanc",
-          "forme_triangle_blanc"
-        ],
-        "forme_rectangle_blanc": [
-          "ecole_forme_rectangle_blanc",
-          "forme_rectangle_blanc"
-        ],
-        "forme_etoile_blanc": [
-          "ecole_forme_etoile_blanc",
-          "forme_etoile_blanc"
-        ],
-        "forme_ovale_blanc": [
-          "ecole_forme_ovale_blanc",
-          "forme_ovale_blanc"
-        ],
-        "forme_losange_blanc": [
-          "ecole_forme_losange_blanc",
-          "forme_losange_blanc"
-        ],
-        "forme_coeur_blanc": [
-          "ecole_forme_coeur_blanc",
-          "forme_coeur_blanc"
-        ],
-        "ballon_blanc": [
-          "ecole_ballon_blanc",
-          "ballon_blanc"
-        ],
         "solide_cube": [
           "ecole_solide_cube",
-          "solide_cube"
+          "solide_cube",
+          "ecole_cube"
         ],
         "objet_solide_cube": [
           "ecole_objet_solide_cube",
@@ -1223,7 +1387,8 @@
         ],
         "solide_sphere": [
           "ecole_solide_sphere",
-          "solide_sphere"
+          "solide_sphere",
+          "ecole_sphere"
         ],
         "objet_solide_sphere": [
           "ecole_objet_solide_sphere",
@@ -1231,7 +1396,8 @@
         ],
         "solide_cylindre": [
           "ecole_solide_cylindre",
-          "solide_cylindre"
+          "solide_cylindre",
+          "ecole_cylindre"
         ],
         "objet_solide_cylindre": [
           "ecole_objet_solide_cylindre",
@@ -1239,7 +1405,8 @@
         ],
         "solide_cone": [
           "ecole_solide_cone",
-          "solide_cone"
+          "solide_cone",
+          "ecole_cone"
         ],
         "objet_solide_cone": [
           "ecole_objet_solide_cone",
@@ -1247,7 +1414,8 @@
         ],
         "solide_pave": [
           "ecole_solide_pave",
-          "solide_pave"
+          "solide_pave",
+          "ecole_pave"
         ],
         "objet_solide_pave": [
           "ecole_objet_solide_pave",
@@ -1255,7 +1423,8 @@
         ],
         "solide_pyramide": [
           "ecole_solide_pyramide",
-          "solide_pyramide"
+          "solide_pyramide",
+          "ecole_pyramide"
         ],
         "chiffre_0": [
           "ecole_chiffre_0",
@@ -1353,39 +1522,48 @@
         "logique_brosse": [
           "ecole_logique_brosse",
           "logique_brosse",
-          "ecole_brosse_dents"
+          "ecole_brosse_dents",
+          "ecole_brosse"
         ],
         "logique_crayon": [
           "ecole_logique_crayon",
-          "logique_crayon"
+          "logique_crayon",
+          "ecole_crayon"
         ],
         "logique_papier": [
           "ecole_logique_papier",
-          "logique_papier"
+          "logique_papier",
+          "ecole_papier"
         ],
         "logique_chaussure": [
           "ecole_logique_chaussure",
-          "logique_chaussure"
+          "logique_chaussure",
+          "ecole_chaussure"
         ],
         "logique_chaussette": [
           "ecole_logique_chaussette",
-          "logique_chaussette"
+          "logique_chaussette",
+          "ecole_chaussette"
         ],
         "logique_cle": [
           "ecole_logique_cle",
-          "logique_cle"
+          "logique_cle",
+          "ecole_cle"
         ],
         "logique_serrure": [
           "ecole_logique_serrure",
-          "logique_serrure"
+          "logique_serrure",
+          "ecole_serrure"
         ],
         "logique_arrosoir": [
           "ecole_logique_arrosoir",
-          "logique_arrosoir"
+          "logique_arrosoir",
+          "ecole_arrosoir"
         ],
         "logique_plante": [
           "ecole_logique_plante",
-          "logique_plante"
+          "logique_plante",
+          "ecole_plante"
         ],
         "logique_cuillere": [
           "ecole_logique_cuillere",
@@ -1395,55 +1573,72 @@
         "logique_bol": [
           "ecole_logique_bol",
           "logique_bol",
-          "ecole_bol_vide"
+          "ecole_bol_vide",
+          "ecole_bol"
         ],
         "logique_pomme": [
           "ecole_logique_pomme",
-          "logique_pomme"
+          "logique_pomme",
+          "ecole_pomme",
+          "ferme_pomme"
         ],
         "logique_poire": [
           "ecole_logique_poire",
-          "logique_poire"
+          "logique_poire",
+          "ecole_poire"
         ],
         "logique_banane": [
           "ecole_logique_banane",
-          "logique_banane"
+          "logique_banane",
+          "ecole_banane",
+          "ferme_banane"
         ],
         "logique_voiture": [
           "ecole_logique_voiture",
-          "logique_voiture"
+          "logique_voiture",
+          "ecole_voiture"
         ],
         "logique_bus": [
           "ecole_logique_bus",
-          "logique_bus"
+          "logique_bus",
+          "ecole_bus"
         ],
         "logique_train": [
           "ecole_logique_train",
-          "logique_train"
+          "logique_train",
+          "ecole_train"
         ],
         "logique_chat": [
           "ecole_logique_chat",
-          "logique_chat"
+          "logique_chat",
+          "ecole_chat",
+          "ferme_chat"
         ],
         "logique_chien": [
           "ecole_logique_chien",
-          "logique_chien"
+          "logique_chien",
+          "ecole_chien"
         ],
         "logique_lapin": [
           "ecole_logique_lapin",
-          "logique_lapin"
+          "logique_lapin",
+          "ecole_lapin",
+          "ferme_lapin"
         ],
         "logique_chapeau": [
           "ecole_logique_chapeau",
-          "logique_chapeau"
+          "logique_chapeau",
+          "ecole_chapeau"
         ],
         "logique_manteau": [
           "ecole_logique_manteau",
-          "logique_manteau"
+          "logique_manteau",
+          "ecole_manteau"
         ],
         "logique_livre": [
           "ecole_logique_livre",
-          "logique_livre"
+          "logique_livre",
+          "ecole_livre"
         ],
         "lettre_a_majuscule": [
           "ecole_lettre_a_majuscule",
@@ -1655,308 +1850,401 @@
         ],
         "alphabet_abricot": [
           "ecole_alphabet_abricot",
-          "alphabet_abricot"
+          "alphabet_abricot",
+          "ecole_abricot"
         ],
         "alphabet_ballon": [
           "ecole_alphabet_ballon",
-          "alphabet_ballon"
+          "alphabet_ballon",
+          "ecole_ballon"
         ],
         "alphabet_chat": [
           "ecole_alphabet_chat",
-          "alphabet_chat"
+          "alphabet_chat",
+          "ecole_chat",
+          "ferme_chat"
         ],
         "alphabet_dauphin": [
           "ecole_alphabet_dauphin",
-          "alphabet_dauphin"
+          "alphabet_dauphin",
+          "ecole_dauphin",
+          "marin_dauphin"
         ],
         "alphabet_escargot": [
           "ecole_alphabet_escargot",
-          "alphabet_escargot"
+          "alphabet_escargot",
+          "ecole_escargot"
         ],
         "alphabet_fleur": [
           "ecole_alphabet_fleur",
-          "alphabet_fleur"
+          "alphabet_fleur",
+          "ecole_fleur"
         ],
         "alphabet_gare": [
           "ecole_alphabet_gare",
-          "alphabet_gare"
+          "alphabet_gare",
+          "ecole_gare"
         ],
         "alphabet_hibou": [
           "ecole_alphabet_hibou",
-          "alphabet_hibou"
+          "alphabet_hibou",
+          "ecole_hibou"
         ],
         "alphabet_image": [
           "ecole_alphabet_image",
-          "alphabet_image"
+          "alphabet_image",
+          "ecole_image"
         ],
         "alphabet_jupe": [
           "ecole_alphabet_jupe",
-          "alphabet_jupe"
+          "alphabet_jupe",
+          "ecole_jupe"
         ],
         "alphabet_kiwi": [
           "ecole_alphabet_kiwi",
-          "alphabet_kiwi"
+          "alphabet_kiwi",
+          "ecole_kiwi"
         ],
         "alphabet_lapin": [
           "ecole_alphabet_lapin",
-          "alphabet_lapin"
+          "alphabet_lapin",
+          "ecole_lapin",
+          "ferme_lapin"
         ],
         "alphabet_mouton": [
           "ecole_alphabet_mouton",
-          "alphabet_mouton"
+          "alphabet_mouton",
+          "ecole_mouton"
         ],
         "alphabet_nuage": [
           "ecole_alphabet_nuage",
-          "alphabet_nuage"
+          "alphabet_nuage",
+          "ecole_nuage"
         ],
         "alphabet_orange": [
           "ecole_alphabet_orange",
-          "alphabet_orange"
+          "alphabet_orange",
+          "ecole_orange",
+          "ferme_orange"
         ],
         "alphabet_pomme": [
           "ecole_alphabet_pomme",
-          "alphabet_pomme"
+          "alphabet_pomme",
+          "ecole_pomme",
+          "ferme_pomme"
         ],
         "alphabet_quille": [
           "ecole_alphabet_quille",
-          "alphabet_quille"
+          "alphabet_quille",
+          "ecole_quilles",
+          "parc_quilles"
         ],
         "alphabet_robot": [
           "ecole_alphabet_robot",
-          "alphabet_robot"
+          "alphabet_robot",
+          "ecole_robot"
         ],
         "alphabet_soleil": [
           "ecole_alphabet_soleil",
-          "alphabet_soleil"
+          "alphabet_soleil",
+          "ecole_soleil"
         ],
         "alphabet_tortue": [
           "ecole_alphabet_tortue",
-          "alphabet_tortue"
+          "alphabet_tortue",
+          "ecole_tortue"
         ],
         "alphabet_usine": [
           "ecole_alphabet_usine",
-          "alphabet_usine"
+          "alphabet_usine",
+          "ecole_usine"
         ],
         "alphabet_velo": [
           "ecole_alphabet_velo",
-          "alphabet_velo"
+          "alphabet_velo",
+          "ecole_velo"
         ],
         "alphabet_wagon": [
           "ecole_alphabet_wagon",
-          "alphabet_wagon"
+          "alphabet_wagon",
+          "ecole_wagon"
         ],
         "alphabet_xylophone": [
           "ecole_alphabet_xylophone",
-          "alphabet_xylophone"
+          "alphabet_xylophone",
+          "ecole_xylophone",
+          "musique_xylophone"
         ],
         "alphabet_yaourt": [
           "ecole_alphabet_yaourt",
-          "alphabet_yaourt"
+          "alphabet_yaourt",
+          "ecole_yaourt"
         ],
         "alphabet_zebre": [
           "ecole_alphabet_zebre",
-          "alphabet_zebre"
+          "alphabet_zebre",
+          "ecole_zebre"
         ],
         "langage_chat": [
           "ecole_langage_chat",
-          "langage_chat"
+          "langage_chat",
+          "ecole_chat",
+          "ferme_chat"
         ],
         "langage_chapeau": [
           "ecole_langage_chapeau",
-          "langage_chapeau"
+          "langage_chapeau",
+          "ecole_chapeau"
         ],
         "langage_chocolat": [
           "ecole_langage_chocolat",
-          "langage_chocolat"
+          "langage_chocolat",
+          "ecole_chocolat"
         ],
         "langage_chien": [
           "ecole_langage_chien",
-          "langage_chien"
+          "langage_chien",
+          "ecole_chien"
         ],
         "langage_bateau": [
           "ecole_langage_bateau",
-          "langage_bateau"
+          "langage_bateau",
+          "ecole_bateau"
         ],
         "langage_ballon": [
           "ecole_langage_ballon",
-          "langage_ballon"
+          "langage_ballon",
+          "ecole_ballon"
         ],
         "langage_banane": [
           "ecole_langage_banane",
-          "langage_banane"
+          "langage_banane",
+          "ecole_banane",
+          "ferme_banane"
         ],
         "langage_moto": [
           "ecole_langage_moto",
-          "langage_moto"
+          "langage_moto",
+          "ecole_moto"
         ],
         "langage_mouton": [
           "ecole_langage_mouton",
-          "langage_mouton"
+          "langage_mouton",
+          "ecole_mouton"
         ],
         "langage_maison": [
           "ecole_langage_maison",
-          "langage_maison"
+          "langage_maison",
+          "ecole_maison_miniature"
         ],
         "langage_lapin": [
           "ecole_langage_lapin",
-          "langage_lapin"
+          "langage_lapin",
+          "ecole_lapin",
+          "ferme_lapin"
         ],
         "langage_lune": [
           "ecole_langage_lune",
-          "langage_lune"
+          "langage_lune",
+          "ecole_lune"
         ],
         "langage_livre": [
           "ecole_langage_livre",
-          "langage_livre"
+          "langage_livre",
+          "ecole_livre"
         ],
         "langage_tortue": [
           "ecole_langage_tortue",
-          "langage_tortue"
+          "langage_tortue",
+          "ecole_tortue"
         ],
         "langage_tapis": [
           "ecole_langage_tapis",
-          "langage_tapis"
+          "langage_tapis",
+          "ecole_tapis"
         ],
         "langage_tomate": [
           "ecole_langage_tomate",
-          "langage_tomate"
+          "langage_tomate",
+          "ecole_tomate",
+          "ferme_tomate"
         ],
         "langage_souris": [
           "ecole_langage_souris",
-          "langage_souris"
+          "langage_souris",
+          "ecole_souris"
         ],
         "langage_soleil": [
           "ecole_langage_soleil",
-          "langage_soleil"
+          "langage_soleil",
+          "ecole_soleil"
         ],
         "langage_salade": [
           "ecole_langage_salade",
-          "langage_salade"
+          "langage_salade",
+          "ecole_salade",
+          "ferme_salade"
         ],
         "langage_rat": [
           "ecole_langage_rat",
-          "langage_rat"
+          "langage_rat",
+          "ecole_rat"
         ],
         "langage_bras": [
           "ecole_langage_bras",
-          "langage_bras"
+          "langage_bras",
+          "ecole_bras"
         ],
         "langage_pluie": [
           "ecole_langage_pluie",
-          "langage_pluie"
+          "langage_pluie",
+          "ecole_pluie"
         ],
         "langage_nuit": [
           "ecole_langage_nuit",
-          "langage_nuit"
+          "langage_nuit",
+          "ecole_nuit"
         ],
         "langage_roi": [
           "ecole_langage_roi",
-          "langage_roi"
+          "langage_roi",
+          "ecole_roi"
         ],
         "langage_trois": [
           "ecole_langage_trois",
-          "langage_trois"
+          "langage_trois",
+          "ecole_trois"
         ],
         "langage_velo": [
           "ecole_langage_velo",
-          "langage_velo"
+          "langage_velo",
+          "ecole_velo"
         ],
         "langage_gateau": [
           "ecole_langage_gateau",
-          "langage_gateau"
+          "langage_gateau",
+          "ecole_gateau"
         ],
         "langage_cadeau": [
           "ecole_langage_cadeau",
-          "langage_cadeau"
+          "langage_cadeau",
+          "ecole_cadeau"
         ],
         "langage_panda": [
           "ecole_langage_panda",
-          "langage_panda"
+          "langage_panda",
+          "ecole_panda"
         ],
         "langage_koala": [
           "ecole_langage_koala",
-          "langage_koala"
+          "langage_koala",
+          "ecole_koala"
         ],
         "langage_elephant": [
           "ecole_langage_elephant",
-          "langage_elephant"
+          "langage_elephant",
+          "ecole_elephant"
         ],
         "langage_escargot": [
           "ecole_langage_escargot",
-          "langage_escargot"
+          "langage_escargot",
+          "ecole_escargot"
         ],
         "langage_ananas": [
           "ecole_langage_ananas",
-          "langage_ananas"
+          "langage_ananas",
+          "ecole_ananas"
         ],
         "langage_abricot": [
           "ecole_langage_abricot",
-          "langage_abricot"
+          "langage_abricot",
+          "ecole_abricot"
         ],
         "imagier_chat": [
           "ecole_imagier_chat",
-          "imagier_chat"
+          "imagier_chat",
+          "ecole_chat",
+          "ferme_chat"
         ],
         "imagier_chien": [
           "ecole_imagier_chien",
-          "imagier_chien"
+          "imagier_chien",
+          "ecole_chien"
         ],
         "imagier_lapin": [
           "ecole_imagier_lapin",
-          "imagier_lapin"
+          "imagier_lapin",
+          "ecole_lapin",
+          "ferme_lapin"
         ],
         "imagier_tortue": [
           "ecole_imagier_tortue",
-          "imagier_tortue"
+          "imagier_tortue",
+          "ecole_tortue"
         ],
         "imagier_dauphin": [
           "ecole_imagier_dauphin",
-          "imagier_dauphin"
+          "imagier_dauphin",
+          "ecole_dauphin",
+          "marin_dauphin"
         ],
         "imagier_mouton": [
           "ecole_imagier_mouton",
-          "imagier_mouton"
+          "imagier_mouton",
+          "ecole_mouton"
         ],
         "imagier_pomme": [
           "ecole_imagier_pomme",
-          "imagier_pomme"
+          "imagier_pomme",
+          "ecole_pomme",
+          "ferme_pomme"
         ],
         "imagier_poire": [
           "ecole_imagier_poire",
-          "imagier_poire"
+          "imagier_poire",
+          "ecole_poire"
         ],
         "imagier_banane": [
           "ecole_imagier_banane",
-          "imagier_banane"
+          "imagier_banane",
+          "ecole_banane",
+          "ferme_banane"
         ],
         "imagier_pain": [
           "ecole_imagier_pain",
-          "imagier_pain"
+          "imagier_pain",
+          "ecole_pain"
         ],
         "imagier_carotte": [
           "ecole_imagier_carotte",
-          "imagier_carotte"
+          "imagier_carotte",
+          "ecole_carotte"
         ],
         "imagier_fromage": [
           "ecole_imagier_fromage",
-          "imagier_fromage"
+          "imagier_fromage",
+          "ecole_fromage"
         ],
         "imagier_lit": [
           "ecole_imagier_lit",
-          "imagier_lit"
+          "imagier_lit",
+          "ecole_lit"
         ],
         "imagier_chaise": [
           "ecole_imagier_chaise",
-          "imagier_chaise"
+          "imagier_chaise",
+          "ecole_chaise"
         ],
         "imagier_lampe": [
           "ecole_imagier_lampe",
-          "imagier_lampe"
+          "imagier_lampe",
+          "ecole_lampe"
         ],
         "imagier_bol": [
           "ecole_imagier_bol",
           "imagier_bol",
-          "ecole_bol_vide"
+          "ecole_bol_vide",
+          "ecole_bol"
         ],
         "imagier_cuillere": [
           "ecole_imagier_cuillere",
@@ -1965,31 +2253,38 @@
         ],
         "imagier_serviette": [
           "ecole_imagier_serviette",
-          "imagier_serviette"
+          "imagier_serviette",
+          "ecole_serviette"
         ],
         "imagier_crayon": [
           "ecole_imagier_crayon",
-          "imagier_crayon"
+          "imagier_crayon",
+          "ecole_crayon"
         ],
         "imagier_livre": [
           "ecole_imagier_livre",
-          "imagier_livre"
+          "imagier_livre",
+          "ecole_livre"
         ],
         "imagier_ciseaux": [
           "ecole_imagier_ciseaux",
-          "imagier_ciseaux"
+          "imagier_ciseaux",
+          "ecole_ciseaux"
         ],
         "imagier_cartable": [
           "ecole_imagier_cartable",
-          "imagier_cartable"
+          "imagier_cartable",
+          "ecole_cartable_vide"
         ],
         "imagier_regle": [
           "ecole_imagier_regle",
-          "imagier_regle"
+          "imagier_regle",
+          "ecole_regle"
         ],
         "imagier_pinceau": [
           "ecole_imagier_pinceau",
-          "imagier_pinceau"
+          "imagier_pinceau",
+          "ecole_pinceau"
         ],
         "imagier_chaussure": [
           "ecole_imagier_chaussure",
@@ -2003,67 +2298,83 @@
         ],
         "imagier_manteau": [
           "ecole_imagier_manteau",
-          "imagier_manteau"
+          "imagier_manteau",
+          "ecole_manteau"
         ],
         "imagier_chapeau": [
           "ecole_imagier_chapeau",
-          "imagier_chapeau"
+          "imagier_chapeau",
+          "ecole_chapeau"
         ],
         "imagier_jupe": [
           "ecole_imagier_jupe",
-          "imagier_jupe"
+          "imagier_jupe",
+          "ecole_jupe"
         ],
         "imagier_pantalon": [
           "ecole_imagier_pantalon",
-          "imagier_pantalon"
+          "imagier_pantalon",
+          "ecole_pantalon"
         ],
         "imagier_bus": [
           "ecole_imagier_bus",
-          "imagier_bus"
+          "imagier_bus",
+          "ecole_bus"
         ],
         "imagier_train": [
           "ecole_imagier_train",
-          "imagier_train"
+          "imagier_train",
+          "ecole_train"
         ],
         "imagier_voiture": [
           "ecole_imagier_voiture",
-          "imagier_voiture"
+          "imagier_voiture",
+          "ecole_voiture"
         ],
         "imagier_velo": [
           "ecole_imagier_velo",
-          "imagier_velo"
+          "imagier_velo",
+          "ecole_velo"
         ],
         "imagier_bateau": [
           "ecole_imagier_bateau",
-          "imagier_bateau"
+          "imagier_bateau",
+          "ecole_bateau"
         ],
         "imagier_avion": [
           "ecole_imagier_avion",
-          "imagier_avion"
+          "imagier_avion",
+          "ecole_avion"
         ],
         "emotion_joie": [
           "ecole_emotion_joie",
-          "emotion_joie"
+          "emotion_joie",
+          "ecole_joie"
         ],
         "emotion_tristesse": [
           "ecole_emotion_tristesse",
-          "emotion_tristesse"
+          "emotion_tristesse",
+          "ecole_tristesse"
         ],
         "emotion_colere": [
           "ecole_emotion_colere",
-          "emotion_colere"
+          "emotion_colere",
+          "ecole_colere"
         ],
         "emotion_peur": [
           "ecole_emotion_peur",
-          "emotion_peur"
+          "emotion_peur",
+          "ecole_peur"
         ],
         "emotion_surprise": [
           "ecole_emotion_surprise",
-          "emotion_surprise"
+          "emotion_surprise",
+          "ecole_surprise"
         ],
         "emotion_calme": [
           "ecole_emotion_calme",
-          "emotion_calme"
+          "emotion_calme",
+          "ecole_calme"
         ],
         "phrase_chat_dort_1": [
           "ecole_phrase_chat_dort_1",
@@ -2127,43 +2438,53 @@
         ],
         "temps_saison_printemps": [
           "ecole_temps_saison_printemps",
-          "temps_saison_printemps"
+          "temps_saison_printemps",
+          "ecole_printemps"
         ],
         "temps_saison_ete": [
           "ecole_temps_saison_ete",
-          "temps_saison_ete"
+          "temps_saison_ete",
+          "ecole_ete"
         ],
         "temps_saison_automne": [
           "ecole_temps_saison_automne",
-          "temps_saison_automne"
+          "temps_saison_automne",
+          "ecole_automne"
         ],
         "temps_saison_hiver": [
           "ecole_temps_saison_hiver",
-          "temps_saison_hiver"
+          "temps_saison_hiver",
+          "ecole_hiver"
         ],
         "temps_meteo_soleil": [
           "ecole_temps_meteo_soleil",
-          "temps_meteo_soleil"
+          "temps_meteo_soleil",
+          "ecole_soleil"
         ],
         "temps_meteo_nuages": [
           "ecole_temps_meteo_nuages",
-          "temps_meteo_nuages"
+          "temps_meteo_nuages",
+          "ecole_nuages"
         ],
         "temps_meteo_pluie": [
           "ecole_temps_meteo_pluie",
-          "temps_meteo_pluie"
+          "temps_meteo_pluie",
+          "ecole_pluie"
         ],
         "temps_meteo_vent": [
           "ecole_temps_meteo_vent",
-          "temps_meteo_vent"
+          "temps_meteo_vent",
+          "ecole_vent"
         ],
         "temps_meteo_neige": [
           "ecole_temps_meteo_neige",
-          "temps_meteo_neige"
+          "temps_meteo_neige",
+          "ecole_neige"
         ],
         "temps_meteo_orage": [
           "ecole_temps_meteo_orage",
-          "temps_meteo_orage"
+          "temps_meteo_orage",
+          "ecole_orage"
         ],
         "temps_routine_reveil": [
           "ecole_temps_routine_reveil",
@@ -2200,6 +2521,200 @@
         "temps_parcours_personnage": [
           "ecole_temps_parcours_personnage",
           "temps_parcours_personnage"
+        ],
+        "decor_classe": [
+          "ecole_decor_classe",
+          "decor_classe"
+        ],
+        "decor_couleurs": [
+          "ecole_decor_couleurs",
+          "decor_couleurs"
+        ],
+        "decor_formes": [
+          "ecole_decor_formes",
+          "decor_formes"
+        ],
+        "decor_chiffres": [
+          "ecole_decor_chiffres",
+          "decor_chiffres"
+        ],
+        "decor_lecture": [
+          "ecole_decor_lecture",
+          "decor_lecture"
+        ],
+        "decor_graphisme": [
+          "ecole_decor_graphisme",
+          "decor_graphisme"
+        ],
+        "decor_emotions": [
+          "ecole_decor_emotions",
+          "decor_emotions"
+        ],
+        "decor_bibliotheque": [
+          "ecole_decor_bibliotheque",
+          "decor_bibliotheque"
+        ],
+        "menu_couleurs": [
+          "ecole_menu_couleurs",
+          "menu_couleurs"
+        ],
+        "menu_formes": [
+          "ecole_menu_formes",
+          "menu_formes"
+        ],
+        "menu_chiffres": [
+          "ecole_menu_chiffres",
+          "menu_chiffres"
+        ],
+        "menu_grandeurs": [
+          "ecole_menu_grandeurs",
+          "menu_grandeurs"
+        ],
+        "menu_associations": [
+          "ecole_menu_associations",
+          "menu_associations"
+        ],
+        "menu_intrus": [
+          "ecole_menu_intrus",
+          "menu_intrus"
+        ],
+        "menu_suites": [
+          "ecole_menu_suites",
+          "menu_suites"
+        ],
+        "menu_tri": [
+          "ecole_menu_tri",
+          "menu_tri"
+        ],
+        "mot_a": [
+          "ecole_mot_a",
+          "mot_a",
+          "ferme_ane"
+        ],
+        "mot_b": [
+          "ecole_mot_b",
+          "mot_b",
+          "ferme_banane"
+        ],
+        "mot_c": [
+          "ecole_mot_c",
+          "mot_c",
+          "ferme_chat"
+        ],
+        "mot_d": [
+          "ecole_mot_d",
+          "mot_d",
+          "marin_dauphin"
+        ],
+        "mot_e": [
+          "ecole_mot_e",
+          "mot_e",
+          "marin_etoile_mer"
+        ],
+        "mot_f": [
+          "ecole_mot_f",
+          "mot_f",
+          "ferme_fraise"
+        ],
+        "mot_g": [
+          "ecole_mot_g",
+          "mot_g",
+          "ferme_graine"
+        ],
+        "mot_h": [
+          "ecole_mot_h",
+          "mot_h",
+          "marin_hippocampe"
+        ],
+        "mot_i": [
+          "ecole_mot_i",
+          "mot_i",
+          "ecole_igloo"
+        ],
+        "mot_j": [
+          "ecole_mot_j",
+          "mot_j",
+          "ferme_jument"
+        ],
+        "mot_k": [
+          "ecole_mot_k",
+          "mot_k",
+          "ecole_koala"
+        ],
+        "mot_l": [
+          "ecole_mot_l",
+          "mot_l",
+          "ferme_lapin"
+        ],
+        "mot_m": [
+          "ecole_mot_m",
+          "mot_m",
+          "ferme_mais"
+        ],
+        "mot_n": [
+          "ecole_mot_n",
+          "mot_n",
+          "ferme_nid"
+        ],
+        "mot_o": [
+          "ecole_mot_o",
+          "mot_o",
+          "ferme_orange"
+        ],
+        "mot_p": [
+          "ecole_mot_p",
+          "mot_p",
+          "ferme_pomme"
+        ],
+        "mot_q": [
+          "ecole_mot_q",
+          "mot_q",
+          "parc_quilles"
+        ],
+        "mot_r": [
+          "ecole_mot_r",
+          "mot_r",
+          "ferme_raisin"
+        ],
+        "mot_s": [
+          "ecole_mot_s",
+          "mot_s",
+          "ferme_salade"
+        ],
+        "mot_t": [
+          "ecole_mot_t",
+          "mot_t",
+          "ferme_tomate"
+        ],
+        "mot_u": [
+          "ecole_mot_u",
+          "mot_u",
+          "ecole_ukulele"
+        ],
+        "mot_v": [
+          "ecole_mot_v",
+          "mot_v",
+          "ferme_vache"
+        ],
+        "mot_w": [
+          "ecole_mot_w",
+          "mot_w",
+          "ecole_wagon"
+        ],
+        "mot_x": [
+          "ecole_mot_x",
+          "mot_x",
+          "musique_xylophone"
+        ],
+        "mot_y": [
+          "ecole_mot_y",
+          "mot_y",
+          "ecole_yak"
+        ],
+        "mot_z": [
+          "ecole_mot_z",
+          "mot_z",
+          "ecole_zebre"
         ]
       }
     },

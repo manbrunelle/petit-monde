@@ -120,16 +120,24 @@ function validateSVG(bytes){
  if(/<!\s*(?:DOCTYPE|ENTITY)/i.test(xml)||/<\?(?!xml\s)/i.test(xml))fail('SVG : déclaration interdite.');
  const ns='http://www.w3.org/2000/svg',doc=new DOMParser().parseFromString(xml,'image/svg+xml'),root=doc.documentElement;
  if(doc.doctype||root.namespaceURI!==ns||root.localName!=='svg'||doc.getElementsByTagName('parsererror').length)fail('SVG invalide.');
- const tags=new Set('svg g defs path rect circle ellipse line polyline polygon linearGradient radialGradient stop title desc'.split(' '));
+ const tags=new Set('svg g defs use path rect circle ellipse line polyline polygon linearGradient radialGradient stop title desc'.split(' '));
  const attrs=new Set('id width height viewBox preserveAspectRatio x y x1 y1 x2 y2 cx cy r rx ry fx fy fr d points transform fill stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset fill-rule clip-rule opacity fill-opacity stroke-opacity offset stop-color stop-opacity gradientUnits gradientTransform spreadMethod'.split(' '));
- const paint=new Set(['fill','stroke','stop-color']),knownIds=new Map(),refs=[];
+ const paint=new Set(['fill','stroke','stop-color']),knownIds=new Map(),refs=[],localUses=[],primitives=new Set();
  let count=0;
  function visit(node,depth){
   if(depth>32||++count>4000)fail('SVG trop complexe.');
   if(node.nodeType===3||node.nodeType===4){if(node.textContent.trim()&&!['title','desc'].includes(node.parentNode.localName))fail('SVG : texte non autorisé.');return}
   if(node.nodeType===8)return;
   if(node.nodeType!==1||node.namespaceURI!==ns||!tags.has(node.localName)||(node.localName==='svg'&&node!==root))fail('SVG : élément interdit.');
+  if(node.localName==='use'){
+   const link=node.getAttributeNS('http://www.w3.org/1999/xlink','href');
+   if(!/^#[a-zA-Z_][a-zA-Z0-9_.-]{0,80}$/.test(link||'')||node.childNodes.length||localUses.length>=32)fail('SVG : réutilisation locale invalide.');
+   localUses.push(link.slice(1))
+  }
+  if(node.parentNode?.localName==='defs'&&['circle','ellipse','rect','path','polygon','polyline'].includes(node.localName)&&!node.childNodes.length)primitives.add(node.getAttribute('id'));
   for(const a of node.attributes){
+   if(node.localName==='use'&&a.namespaceURI==='http://www.w3.org/1999/xlink'&&a.name==='xlink:href')continue;
+   if(node===root&&((a.name==='xmlns:xlink'&&a.value==='http://www.w3.org/1999/xlink')||(a.name==='role'&&a.value==='img')||(a.name==='aria-label'&&/^[\p{L}\p{N} ’-]{1,80}$/u.test(a.value))||(a.name==='color'&&/^#[a-f0-9]{6}$/i.test(a.value))))continue;
    if(a.name==='xmlns'&&node===root&&a.value===ns)continue;
    if(a.namespaceURI||!attrs.has(a.name)||a.value.length>64000)fail('SVG : attribut interdit.');
    const v=a.value.trim();
@@ -146,6 +154,7 @@ function validateSVG(bytes){
  }
  for(const node of doc.childNodes)if(node!==root&&node.nodeType!==8)fail('SVG : contenu externe à la racine.');
  visit(root,0);
+ for(const id of localUses)if(!primitives.has(id))fail('SVG : seule une forme simple locale peut être réutilisée.');
  for(const id of refs)if(!['linearGradient','radialGradient'].includes(knownIds.get(id)))fail('SVG : référence locale invalide.');
  const dim=s=>{if(!/^\d+(?:\.\d+)?(?:px)?$/.test(s||''))fail('SVG : largeur et hauteur en pixels obligatoires.');return Number(s.replace(/px$/,''))};
  const width=dim(root.getAttribute('width')),height=dim(root.getAttribute('height'));checkDimensions(width,height);
@@ -193,6 +202,14 @@ function readPackMetadata(name,j,selected){
 async function packMetadata(pack){
  if(!ids.has(pack))return null;const p=await get('packs',pack);return p?.metadata||{};
 }
+// Les trois modèles marins contiennent une image PNG. Ne jamais rendre leur XML filtré.
+function embeddedFishPNG(bytes,id){
+ if(bytes.length>512*1024||!/^marin_poisson_(raye|rond|long)$/.test(id))return null;
+ const xml=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ const data=/<image\s[^<>]*?xlink:href="data:image\/png;base64,([A-Za-z0-9+/]+=*)"\s*\/>\s*<\/svg>\s*$/.exec(xml);
+ if(!data)return null;
+ return Uint8Array.from(atob(data[1]),c=>c.charCodeAt(0))
+}
 async function installUnlocked(file,selected,onProgress=()=>{}){
  if(busy)fail('Une installation est déjà en cours.');
  busy=true;let stage=crypto.randomUUID(),report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],metadataAccepted:[],metadataRejected:[],animationsMissing:[],warnings:[]},changed=new Map(),old=new Map();
@@ -201,10 +218,23 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   const entries=await zipEntries(file),estimate=await navigator.storage?.estimate?.(),sum=entries.reduce((s,e)=>s+e.size,0);
   if(estimate&&estimate.quota-estimate.usage<sum)fail('Espace de stockage insuffisant.');
   for(const p of await all('packs'))old.set(p.id,p);
-  const manifestByPath=new Map(),versions={};
+  const manifestByPath=new Map(),versions={},catalogs=new Map();
   for(const e of entries.filter(e=>base(e.path)==='manifest.json')){
    if(e.size>1024*1024)fail('Manifeste trop volumineux.');
    const j=JSON.parse(new TextDecoder().decode(await e.read()));
+   if(j.schemaVersion===undefined&&[2,3].includes(j.univers)&&j.ressources&&typeof j.ressources==='object'&&!Array.isArray(j.ressources)){
+    const pack=j.univers===2?'ecole':'marin';
+    if(selected&&pack!==selected)fail('Le ZIP correspond à un autre univers.');
+    const assets=[];
+    for(const [id,path] of Object.entries(j.ressources)){
+     if(!validId(id)||typeof path!=='string'||!pathOK(path)||stem(path)!==id)fail('Ressource invalide dans le catalogue.');
+     const shared=pack==='ecole'&&path.startsWith('mutualisees/')&&/^(ferme|marin|musique|parc)_/.test(id);
+     if(!shared&&!id.startsWith(pack+'_'))fail('Univers incompatible dans le catalogue.');
+     assets.push({id,path})
+    }
+    catalogs.set(e.path.slice(0,e.path.length-base(e.path).length),pack);
+    Object.assign(j,{pack,assets,schemaVersion:1})
+   }
    if(j.schemaVersion!==1||!Array.isArray(j.assets)){report.warnings.push('Manifeste non reconnu : '+e.path);continue}
    const prefix=e.path.slice(0,e.path.length-base(e.path).length);
    if(ids.has(j.pack)&&typeof j.version==='string')versions[j.pack]=j.version.slice(0,80);
@@ -212,7 +242,21 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   }
   const incomingMetadata=[];
   for(const e of entries.filter(e=>metadataNames.has(base(e.path)))){
-   try{if(e.size>512*1024)fail('Métadonnées trop volumineuses.');const j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.read()));incomingMetadata.push({path:e.path,name:base(e.path),...readPackMetadata(base(e.path),j,selected)})}catch(err){report.metadataRejected.push({path:e.path,reason:err.message})}
+   try{if(e.size>512*1024)fail('Métadonnées trop volumineuses.');const j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.read()));const catalog=catalogs.get(e.path.slice(0,e.path.length-base(e.path).length));
+   if(catalog&&j&&typeof j==='object'&&!Array.isArray(j)&&j.schemaVersion===undefined){
+    const name=base(e.path),rows=Object.entries(j);
+    if(rows.length>2000)fail('Catalogue trop long.');
+    if(name==='correspondance_activites.json'&&rows.every(([,v])=>Array.isArray(v)&&v.every(validId))){
+     report.catalogActivities=rows.length;continue
+    }
+    if(name==='animations.json'&&rows.every(([k,v])=>validId(k)&&typeof v==='string')){
+     report.codeAnimationNotes=rows.length;continue
+    }
+    if(name==='correspondance_anciens_fichiers.json'&&rows.every(([,v])=>typeof v?.ancien==='string')){
+     report.catalogNames=rows.length;continue
+    }
+   }
+   incomingMetadata.push({path:e.path,name:base(e.path),...readPackMetadata(base(e.path),j,selected)})}catch(err){report.metadataRejected.push({path:e.path,reason:err.message})}
   }
   await put('staging',{id:stage,at:report.at});
   for(let i=0;i<entries.length;i++){
@@ -222,7 +266,10 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
    const a=identify(e.path,selected,manifestByPath.get(e.path));
    if(!a||!types[ext]||(selected&&selected!==a.pack)){report.incompatible.push({path:e.path,reason:'Format ou univers non reconnu'});continue}
    try{
-    const bytes=await e.read(),check=await verify(bytes,types[ext]),meta=manifestByPath.get(e.path);
+    const raw=await e.read(),meta=manifestByPath.get(e.path);
+    const fish=ext==='svg'&&a.pack==='marin'&&meta?embeddedFishPNG(raw,a.id):null;
+    const bytes=fish||raw,mediaType=fish?'image/png':types[ext],check=await verify(bytes,mediaType);
+    if(fish)report.warnings.push(e.path+' : image PNG intégrée conservée sans filtre SVG.');
     if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
     const hash=hex(await crypto.subtle.digest('SHA-256',bytes));
     const prior=old.get(a.pack),p=changed.get(a.pack)||{id:a.pack,version:versions[a.pack]||prior?.version||'non renseignée',at:report.at,items:{...(prior?.items||{})},metadata:{...(prior?.metadata||{})},previous:prior?{version:prior.version,at:prior.at,items:prior.items,metadata:prior.metadata,report:prior.report}:null};
@@ -231,7 +278,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     if(former&&former.source!==e.path&&report.installed.some(x=>x.pack===a.pack&&x.id===a.id)){if(ext!=='webp'||former.type==='image/webp'){report.incompatible.push({path:e.path,reason:'Identifiant en double'});continue}}
     const key=stage+':'+a.pack+':'+a.id+':'+hash;
     await put('assets',{key,blob:check.blob});
-    p.items[a.id]={key,hash,source:e.path,type:types[ext],size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped};
+    p.items[a.id]={key,hash,source:e.path,type:mediaType,size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped};
     changed.set(a.pack,p);report.installed.push({pack:a.pack,id:a.id,path:e.path});(a.unmapped?report.unmapped:report.recognized).push(e.path);
    }catch(e2){if(e2.name==='QuotaExceededError'||e2.name==='AbortError')throw e2;report.incompatible.push({path:e.path,reason:e2.message})}
   }
@@ -551,10 +598,12 @@ async function render(root,back){
  async function refresh(){
   root.querySelector('.graphic-diagnostic')?.remove();cards.replaceChildren();const packs=await all('packs'),map=new Map(packs.map(p=>[p.id,p]));
   for(const [id,title,filename] of PACKS){
-   const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Pack enregistré sur cet appareil — associations à vérifier':'Non installé'));
+   const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Pack enregistré sur cet appareil':'Non installé'));
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' classées par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
-   if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?(s.knownSlots-s.missingKnownSlots.length)+' / '+s.knownSlots+' emplacements repérés par nom • '+s.matchedResources.length+' fichiers correspondants • '+s.missingKnownSlots.length+' emplacements à vérifier (inventaire évolutif)':'Associations : inventaire à compléter'))}
-   if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',anims.length===0?'Aucune animation déclarée dans un manifeste compatible.':(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles'),el('p',((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' correspondances déclarées'))}
+   if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?(s.knownSlots-s.missingKnownSlots.length)+' / '+s.knownSlots+' usages possibles par nom • '+s.matchedResources.length+' fichiers correspondants • '+s.missingKnownSlots.length+' emplacements à vérifier (variantes facultatives comprises)':'Associations : inventaire à compléter'))}
+   if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',anims.length===0?'Aucune animation déclarée par planche. Les mouvements intégrés au jeu sont indépendants.':(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles'),el('p',((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' associations explicites en plus des associations automatiques'))}
+   if(p?.report?.catalogActivities)card.append(el('p',p.report.catalogActivities+' activités décrites dans le catalogue.'));
+   if(id==='ecole'&&p&&!p.items.ecole_forme_rond&&p.items.ecole_decor_classe)card.append(el('p','Ancien import partiel. Ajoute à nouveau le ZIP de la Petite école pour récupérer les formes et images partagées. Les images déjà installées sont conservées.'));
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
    if(p){
     if(p.metadata?.['animations.json']?.length)card.append(button('Aperçu des animations',()=>animationPanel(card,id,p.metadata['animations.json'],status)));

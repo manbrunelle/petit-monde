@@ -475,6 +475,16 @@ const schoolScreen54=schoolScreen42;schoolScreen42=function(html){let root=schoo
 const schoolScreen55=schoolScreen42;
 schoolScreen42=function(html){
  const root=schoolScreen55(html);if(!root)return root;
+ if(window.GraphicBridge){
+  const title=root.querySelector('h2')?.textContent||'',mode=schoolModes42.indexOf(title);
+  const scene=title==='La petite école'?'classe':['couleurs','formes','chiffres'][mode]||(/trac/i.test(title)?'graphisme':/émotion/i.test(title)?'emotions':/imagier/i.test(title)?'bibliotheque':/lettre|alphabet/i.test(title)?'lecture':null);
+  if(scene)GraphicBridge.background(root,'ecole','decor_'+scene);
+  const icons=["couleurs","formes","chiffres","grandeurs","associations","intrus","suites","tri"];
+  root.querySelectorAll('.schoolMenu [data-school]').forEach(btn=>{
+   const name=icons[Number(btn.dataset.school)],icon=btn.firstElementChild;
+   if(name&&icon&&icon.tagName!=='SMALL')icon.outerHTML=GraphicBridge.attach(icon.outerHTML,'ecole','menu_'+name,'school')
+  })
+ }
  const progress=root.querySelector('.schoolProgress54');
  if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','5');progress.setAttribute('aria-valuenow',String(progress.querySelectorAll('.done54').length));}
  const repeat=root.querySelector('#schoolRepeat42');if(repeat)repeat.setAttribute('aria-label','Réécouter la consigne');
@@ -505,7 +515,9 @@ if(window.GraphicLibrary&&window.GraphicBridge){
  ferme3=function(){
   if(locked)return;if(farmArt41['menu.jpg']){legacyFarmMenu();const root=m.querySelector('#farmMenu41');if(root){const b=document.createElement('button');b.className='farmNewActivityNext';b.textContent='Les activités de la ferme';b.onclick=farmSimMenuNext;root.append(b);return}}
   menu('La ferme',[['🐮','Les animaux','gallery41()'],['🌾','Nourrir les animaux','feed41()'],['🥕','Le potager','garden41()'],['🐣','Les familles','babies41()'],['🔢','Compter','count41()'],['🔊','Les cris','sound41()'],['🧺','Les activités de la ferme','farmSimMenuNext()']]);
-  const grid=m.querySelector('.grid');if(grid){grid.classList.add('farmMenuDecorNext');farmDecorNext(grid,'menu')}
+  const grid=m.querySelector('.grid');if(grid){grid.classList.add('farmMenuDecorNext');farmDecorNext(grid,'menu');
+   const icons=["decouverte","alimentation","potager","familles","comptage","cris"];
+   grid.querySelectorAll('.emoji').forEach((el,i)=>{if(icons[i])el.innerHTML=GraphicBridge.attach(el.innerHTML,'ferme','menu_'+icons[i],'school')})}
  };
  mer3=function(){
   if(locked)return;if(art33['menu.jpg'])return legacySeaMenu();
@@ -1363,6 +1375,13 @@ function schoolLetterBookNext(i){
  if(!Number.isInteger(i)||i<0||i>25)return schoolLetterMenuNext();
  const l=schoolAlphabetNext[i],x=schoolLetterExamplesNext[i];
  const root=schoolScreen42('<h2>La lettre '+l+'</h2><div class="schoolLetterPairNext"><div>'+schoolLetterArtNext(l)+'<small>Majuscule</small></div><div>'+schoolLetterArtNext(l,true)+'<small>Minuscule</small></div></div><div id="letterExampleNext">'+schoolLetterExampleArtNext(i)+'<strong>'+x[0]+'</strong></div><p>'+x[2]+'</p><div class="schoolGrid"><button id="letterSayNext">Écouter la lettre</button><button id="letterWordNext">Écouter le mot</button><button id="letterPrevNext" '+(i===0?'disabled':'')+'>Précédente</button><button id="letterForwardNext" '+(i===25?'disabled':'')+'>Suivante</button></div><button id="schoolReturnNext">Toutes les lettres</button>');if(!root)return;
+ if(window.GraphicBridge?.alphabetPack){
+  const [word]=GraphicBridge.alphabetPack[i],extra=document.createElement('button');
+  extra.className='schoolPackWord';extra.hidden=true;
+  extra.innerHTML=GraphicBridge.attach('','ecole','mot_'+l.toLowerCase(),'school')+'<strong>'+word+'</strong>';
+  extra.onclick=()=>say(l+' comme '+word+'.');
+  root.querySelector('#letterExampleNext').after(extra)
+ }
  root.dataset.letter=l;root.querySelector('#letterSayNext').onclick=()=>say('La lettre '+l+'.');root.querySelector('#letterWordNext').onclick=()=>say(x[0]+'. '+x[2]);root.querySelector('#letterPrevNext').onclick=()=>schoolLetterBookNext(i-1);root.querySelector('#letterForwardNext').onclick=()=>schoolLetterBookNext(i+1);root.querySelector('#schoolReturnNext').onclick=schoolLetterMenuNext;say('La lettre '+l+'. '+x[0]+'.');
 }
 function schoolLetterPlanNext(r=Math.random){
@@ -2769,4 +2788,4 @@ function studio(mode='pen',source){
  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId)active=null};
 }
 })();
-</script></html>
+</script><style>.schoolPackWord[hidden]{display:none!important}.schoolPackWord{display:inline-flex;align-items:center;gap:12px}.farmMenuDecorNext .schoolToy img{width:72px!important;height:72px!important}#schoolRoot42[data-graphic-kind=background]{background-size:cover;background-position:center;background-color:#fffd;background-blend-mode:screen}</style></html>

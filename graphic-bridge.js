@@ -2,693 +2,693 @@
 (function(G){'use strict';
 const aliases={
   "atelier": {
-  "decor_atelier": [
-    "atelier_decor_atelier",
-    "decor_atelier"
-  ],
-  "gommette_soleil": [
-    "atelier_gommette_soleil",
-    "gommette_soleil"
-  ],
-  "gommette_etoile": [
-    "atelier_gommette_etoile",
-    "gommette_etoile"
-  ],
-  "gommette_coeur": [
-    "atelier_gommette_coeur",
-    "gommette_coeur"
-  ],
-  "gommette_fleur": [
-    "atelier_gommette_fleur",
-    "gommette_fleur"
-  ],
-  "gommette_papillon": [
-    "atelier_gommette_papillon",
-    "gommette_papillon"
-  ],
-  "gommette_arc_en_ciel": [
-    "atelier_gommette_arc_en_ciel",
-    "gommette_arc_en_ciel"
-  ],
-  "gommette_poisson": [
-    "atelier_gommette_poisson",
-    "gommette_poisson"
-  ],
-  "gommette_requin": [
-    "atelier_gommette_requin",
-    "gommette_requin"
-  ],
-  "gommette_poulpe": [
-    "atelier_gommette_poulpe",
-    "gommette_poulpe"
-  ],
-  "gommette_dauphin": [
-    "atelier_gommette_dauphin",
-    "gommette_dauphin"
-  ],
-  "gommette_tortue": [
-    "atelier_gommette_tortue",
-    "gommette_tortue"
-  ],
-  "gommette_baleine": [
-    "atelier_gommette_baleine",
-    "gommette_baleine"
-  ],
-  "gommette_chien": [
-    "atelier_gommette_chien",
-    "gommette_chien"
-  ],
-  "gommette_chat": [
-    "atelier_gommette_chat",
-    "gommette_chat"
-  ],
-  "gommette_lapin": [
-    "atelier_gommette_lapin",
-    "gommette_lapin"
-  ],
-  "gommette_vache": [
-    "atelier_gommette_vache",
-    "gommette_vache"
-  ],
-  "gommette_cheval": [
-    "atelier_gommette_cheval",
-    "gommette_cheval"
-  ],
-  "gommette_poussin": [
-    "atelier_gommette_poussin",
-    "gommette_poussin"
-  ],
-  "gommette_pomme": [
-    "atelier_gommette_pomme",
-    "gommette_pomme"
-  ],
-  "gommette_fraise": [
-    "atelier_gommette_fraise",
-    "gommette_fraise"
-  ],
-  "gommette_voiture": [
-    "atelier_gommette_voiture",
-    "gommette_voiture"
-  ],
-  "gommette_velo": [
-    "atelier_gommette_velo",
-    "gommette_velo"
-  ],
-  "gommette_bateau": [
-    "atelier_gommette_bateau",
-    "gommette_bateau"
-  ],
-  "gommette_ballon": [
-    "atelier_gommette_ballon",
-    "gommette_ballon"
-  ]
-},
+    "decor_atelier": [
+      "atelier_decor_atelier",
+      "decor_atelier"
+    ],
+    "gommette_soleil": [
+      "atelier_gommette_soleil",
+      "gommette_soleil"
+    ],
+    "gommette_etoile": [
+      "atelier_gommette_etoile",
+      "gommette_etoile"
+    ],
+    "gommette_coeur": [
+      "atelier_gommette_coeur",
+      "gommette_coeur"
+    ],
+    "gommette_fleur": [
+      "atelier_gommette_fleur",
+      "gommette_fleur"
+    ],
+    "gommette_papillon": [
+      "atelier_gommette_papillon",
+      "gommette_papillon"
+    ],
+    "gommette_arc_en_ciel": [
+      "atelier_gommette_arc_en_ciel",
+      "gommette_arc_en_ciel"
+    ],
+    "gommette_poisson": [
+      "atelier_gommette_poisson",
+      "gommette_poisson"
+    ],
+    "gommette_requin": [
+      "atelier_gommette_requin",
+      "gommette_requin"
+    ],
+    "gommette_poulpe": [
+      "atelier_gommette_poulpe",
+      "gommette_poulpe"
+    ],
+    "gommette_dauphin": [
+      "atelier_gommette_dauphin",
+      "gommette_dauphin"
+    ],
+    "gommette_tortue": [
+      "atelier_gommette_tortue",
+      "gommette_tortue"
+    ],
+    "gommette_baleine": [
+      "atelier_gommette_baleine",
+      "gommette_baleine"
+    ],
+    "gommette_chien": [
+      "atelier_gommette_chien",
+      "gommette_chien"
+    ],
+    "gommette_chat": [
+      "atelier_gommette_chat",
+      "gommette_chat"
+    ],
+    "gommette_lapin": [
+      "atelier_gommette_lapin",
+      "gommette_lapin"
+    ],
+    "gommette_vache": [
+      "atelier_gommette_vache",
+      "gommette_vache"
+    ],
+    "gommette_cheval": [
+      "atelier_gommette_cheval",
+      "gommette_cheval"
+    ],
+    "gommette_poussin": [
+      "atelier_gommette_poussin",
+      "gommette_poussin"
+    ],
+    "gommette_pomme": [
+      "atelier_gommette_pomme",
+      "gommette_pomme"
+    ],
+    "gommette_fraise": [
+      "atelier_gommette_fraise",
+      "gommette_fraise"
+    ],
+    "gommette_voiture": [
+      "atelier_gommette_voiture",
+      "gommette_voiture"
+    ],
+    "gommette_velo": [
+      "atelier_gommette_velo",
+      "gommette_velo"
+    ],
+    "gommette_bateau": [
+      "atelier_gommette_bateau",
+      "gommette_bateau"
+    ],
+    "gommette_ballon": [
+      "atelier_gommette_ballon",
+      "gommette_ballon"
+    ]
+  },
   "maison": {
-  "decor_exterieur": [
-    "maison_decor_exterieur",
-    "decor_exterieur"
-  ],
-  "decor_cuisine": [
-    "maison_decor_cuisine",
-    "decor_cuisine"
-  ],
-  "menu_cuisine": [
-    "maison_menu_cuisine",
-    "menu_cuisine"
-  ],
-  "saladier": [
-    "maison_saladier",
-    "saladier"
-  ],
-  "fouet": [
-    "maison_fouet",
-    "fouet"
-  ],
-  "spatule": [
-    "maison_spatule",
-    "spatule"
-  ],
-  "moule": [
-    "maison_moule",
-    "moule"
-  ],
-  "poele": [
-    "maison_poele",
-    "poele"
-  ],
-  "casserole": [
-    "maison_casserole",
-    "casserole"
-  ],
-  "assiette": [
-    "maison_assiette",
-    "assiette"
-  ],
-  "verre": [
-    "maison_verre",
-    "verre"
-  ],
-  "planche": [
-    "maison_planche",
-    "planche"
-  ],
-  "four_ferme": [
-    "maison_four_ferme",
-    "four_ferme"
-  ],
-  "frigo_ferme": [
-    "maison_frigo_ferme",
-    "frigo_ferme"
-  ],
-  "sucre": [
-    "maison_sucre",
-    "sucre"
-  ],
-  "beurre": [
-    "maison_beurre",
-    "beurre"
-  ],
-  "chocolat": [
-    "maison_chocolat",
-    "chocolat"
-  ],
-  "levure": [
-    "maison_levure",
-    "levure"
-  ],
-  "pate_gateau": [
-    "maison_pate_gateau",
-    "pate_gateau"
-  ],
-  "gateau_cru": [
-    "maison_gateau_cru",
-    "gateau_cru"
-  ],
-  "gateau_cuit": [
-    "maison_gateau_cuit",
-    "gateau_cuit"
-  ],
-  "gateau_decore": [
-    "maison_gateau_decore",
-    "gateau_decore"
-  ],
-  "pate_crepes": [
-    "maison_pate_crepes",
-    "pate_crepes"
-  ],
-  "crepe": [
-    "maison_crepe",
-    "crepe"
-  ],
-  "sandwich": [
-    "maison_sandwich",
-    "sandwich"
-  ],
-  "salade_fruits": [
-    "maison_salade_fruits",
-    "salade_fruits"
-  ],
-  "serviette": [
-    "maison_serviette",
-    "serviette"
-  ],
-  "eponge": [
-    "maison_eponge",
-    "eponge"
-  ],
-  "chiffon": [
-    "maison_chiffon",
-    "chiffon"
-  ],
-  "gobelet": [
-    "maison_gobelet",
-    "gobelet"
-  ],
-  "yaourt": [
-    "maison_yaourt",
-    "yaourt"
-  ],
-  "paquet_pates": [
-    "maison_paquet_pates",
-    "paquet_pates"
-  ],
-  "boite_oeufs": [
-    "maison_boite_oeufs",
-    "boite_oeufs"
-  ],
-  "panier_courses_vide": [
-    "maison_panier_courses_vide",
-    "panier_courses_vide"
-  ],
-  "panier_courses_plein": [
-    "maison_panier_courses_plein",
-    "panier_courses_plein"
-  ],
-  "chariot": [
-    "maison_chariot",
-    "chariot"
-  ],
-  "sac_courses": [
-    "maison_sac_courses",
-    "sac_courses"
-  ],
-  "caisse_enregistreuse": [
-    "maison_caisse_enregistreuse",
-    "caisse_enregistreuse"
-  ],
-  "tapis_caisse": [
-    "maison_tapis_caisse",
-    "tapis_caisse"
-  ],
-  "piece": [
-    "maison_piece",
-    "piece"
-  ],
-  "menu_courses": [
-    "maison_menu_courses",
-    "menu_courses"
-  ],
-  "decor_supermarche": [
-    "maison_decor_supermarche",
-    "decor_supermarche"
-  ],
-  "decor_rayon_primeur": [
-    "maison_decor_rayon_primeur",
-    "decor_rayon_primeur"
-  ],
-  "decor_caisse": [
-    "maison_decor_caisse",
-    "decor_caisse"
-  ],
-  "bebe_eveille": [
-    "maison_bebe_eveille",
-    "bebe_eveille"
-  ],
-  "bebe_souriant": [
-    "maison_bebe_souriant",
-    "bebe_souriant"
-  ],
-  "bebe_pleure": [
-    "maison_bebe_pleure",
-    "bebe_pleure"
-  ],
-  "bebe_endormi": [
-    "maison_bebe_endormi",
-    "bebe_endormi"
-  ],
-  "bebe_couche": [
-    "maison_bebe_couche",
-    "bebe_couche"
-  ],
-  "bebe_habille": [
-    "maison_bebe_habille",
-    "bebe_habille"
-  ],
-  "bebe_pyjama": [
-    "maison_bebe_pyjama",
-    "bebe_pyjama"
-  ],
-  "couche_propre": [
-    "maison_couche_propre",
-    "couche_propre"
-  ],
-  "couche_sale": [
-    "maison_couche_sale",
-    "couche_sale"
-  ],
-  "biberon": [
-    "maison_biberon",
-    "biberon"
-  ],
-  "bavoir": [
-    "maison_bavoir",
-    "bavoir"
-  ],
-  "tetine": [
-    "maison_tetine",
-    "tetine"
-  ],
-  "baignoire_bebe": [
-    "maison_baignoire_bebe",
-    "baignoire_bebe"
-  ],
-  "lit_bebe": [
-    "maison_lit_bebe",
-    "lit_bebe"
-  ],
-  "table_langer": [
-    "maison_table_langer",
-    "table_langer"
-  ],
-  "sac_langer": [
-    "maison_sac_langer",
-    "sac_langer"
-  ],
-  "arlo_debout": [
-    "maison_arlo_debout",
-    "arlo_debout"
-  ],
-  "arlo_assis": [
-    "maison_arlo_assis",
-    "arlo_assis"
-  ],
-  "arlo_couche": [
-    "maison_arlo_couche",
-    "arlo_couche"
-  ],
-  "arlo_endormi": [
-    "maison_arlo_endormi",
-    "arlo_endormi"
-  ],
-  "arlo_joyeux": [
-    "maison_arlo_joyeux",
-    "arlo_joyeux"
-  ],
-  "arlo_mouille": [
-    "maison_arlo_mouille",
-    "arlo_mouille"
-  ],
-  "gamelle_vide": [
-    "maison_gamelle_vide",
-    "gamelle_vide"
-  ],
-  "gamelle_pleine": [
-    "maison_gamelle_pleine",
-    "gamelle_pleine"
-  ],
-  "bol_eau": [
-    "maison_bol_eau",
-    "bol_eau"
-  ],
-  "shampoing_chien": [
-    "maison_shampoing_chien",
-    "shampoing_chien"
-  ],
-  "balle": [
-    "maison_balle",
-    "balle"
-  ],
-  "panier_chien": [
-    "maison_panier_chien",
-    "panier_chien"
-  ],
-  "laisse": [
-    "maison_laisse",
-    "laisse"
-  ],
-  "collier": [
-    "maison_collier",
-    "collier"
-  ],
-  "lavabo": [
-    "maison_lavabo",
-    "lavabo"
-  ],
-  "robinet": [
-    "maison_robinet",
-    "robinet"
-  ],
-  "savon": [
-    "maison_savon",
-    "savon"
-  ],
-  "mains_seches": [
-    "maison_mains_seches",
-    "mains_seches"
-  ],
-  "mains_mouillees": [
-    "maison_mains_mouillees",
-    "mains_mouillees"
-  ],
-  "mains_savonneuses": [
-    "maison_mains_savonneuses",
-    "mains_savonneuses"
-  ],
-  "mains_propres": [
-    "maison_mains_propres",
-    "mains_propres"
-  ],
-  "brosse_cheveux": [
-    "maison_brosse_cheveux",
-    "brosse_cheveux"
-  ],
-  "peigne": [
-    "maison_peigne",
-    "peigne"
-  ],
-  "mouchoir": [
-    "maison_mouchoir",
-    "mouchoir"
-  ],
-  "baignoire": [
-    "maison_baignoire",
-    "baignoire"
-  ],
-  "toilettes": [
-    "maison_toilettes",
-    "toilettes"
-  ],
-  "menu_bebe": [
-    "maison_menu_bebe",
-    "menu_bebe"
-  ],
-  "menu_arlo": [
-    "maison_menu_arlo",
-    "menu_arlo"
-  ],
-  "menu_hygiene": [
-    "maison_menu_hygiene",
-    "menu_hygiene"
-  ],
-  "decor_chambre_bebe": [
-    "maison_decor_chambre_bebe",
-    "decor_chambre_bebe"
-  ],
-  "decor_jardin": [
-    "maison_decor_jardin",
-    "decor_jardin"
-  ],
-  "decor_salle_bain": [
-    "maison_decor_salle_bain",
-    "decor_salle_bain"
-  ],
-  "panier_linge": [
-    "maison_panier_linge",
-    "panier_linge"
-  ],
-  "linge_sale": [
-    "maison_linge_sale",
-    "linge_sale"
-  ],
-  "linge_propre": [
-    "maison_linge_propre",
-    "linge_propre"
-  ],
-  "lave_linge_ouvert": [
-    "maison_lave_linge_ouvert",
-    "lave_linge_ouvert"
-  ],
-  "lave_linge_ferme": [
-    "maison_lave_linge_ferme",
-    "lave_linge_ferme"
-  ],
-  "etendoir_vide": [
-    "maison_etendoir_vide",
-    "etendoir_vide"
-  ],
-  "etendoir_rempli": [
-    "maison_etendoir_rempli",
-    "etendoir_rempli"
-  ],
-  "pince_linge": [
-    "maison_pince_linge",
-    "pince_linge"
-  ],
-  "vetement_plie": [
-    "maison_vetement_plie",
-    "vetement_plie"
-  ],
-  "vetement_deplie": [
-    "maison_vetement_deplie",
-    "vetement_deplie"
-  ],
-  "aspirateur": [
-    "maison_aspirateur",
-    "aspirateur"
-  ],
-  "pelle_menage": [
-    "maison_pelle_menage",
-    "pelle_menage"
-  ],
-  "table_sale": [
-    "maison_table_sale",
-    "table_sale"
-  ],
-  "coffre_jouets_rempli": [
-    "maison_coffre_jouets_rempli",
-    "coffre_jouets_rempli"
-  ],
-  "bibliotheque": [
-    "maison_bibliotheque",
-    "bibliotheque"
-  ],
-  "armoire": [
-    "maison_armoire",
-    "armoire"
-  ],
-  "tiroir": [
-    "maison_tiroir",
-    "tiroir"
-  ],
-  "lit_defait": [
-    "maison_lit_defait",
-    "lit_defait"
-  ],
-  "lit_fait": [
-    "maison_lit_fait",
-    "lit_fait"
-  ],
-  "couverture": [
-    "maison_couverture",
-    "couverture"
-  ],
-  "oreiller": [
-    "maison_oreiller",
-    "oreiller"
-  ],
-  "rideaux_ouverts": [
-    "maison_rideaux_ouverts",
-    "rideaux_ouverts"
-  ],
-  "rideaux_fermes": [
-    "maison_rideaux_fermes",
-    "rideaux_fermes"
-  ],
-  "fenetre": [
-    "maison_fenetre",
-    "fenetre"
-  ],
-  "reveil": [
-    "maison_reveil",
-    "reveil"
-  ],
-  "lampe_allumee": [
-    "maison_lampe_allumee",
-    "lampe_allumee"
-  ],
-  "lampe_eteinte": [
-    "maison_lampe_eteinte",
-    "lampe_eteinte"
-  ],
-  "boite_cereales": [
-    "maison_boite_cereales",
-    "boite_cereales"
-  ],
-  "bol_plein": [
-    "maison_bol_plein",
-    "bol_plein"
-  ],
-  "cartable_plein": [
-    "maison_cartable_plein",
-    "cartable_plein"
-  ],
-  "cahier": [
-    "maison_cahier",
-    "cahier"
-  ],
-  "porte_manteau": [
-    "maison_porte_manteau",
-    "porte_manteau"
-  ],
-  "menu_menage": [
-    "maison_menu_menage",
-    "menu_menage"
-  ],
-  "menu_rangement": [
-    "maison_menu_rangement",
-    "menu_rangement"
-  ],
-  "menu_routines": [
-    "maison_menu_routines",
-    "menu_routines"
-  ],
-  "decor_buanderie": [
-    "maison_decor_buanderie",
-    "decor_buanderie"
-  ],
-  "decor_salon": [
-    "maison_decor_salon",
-    "decor_salon"
-  ],
-  "decor_chambre_enfant": [
-    "maison_decor_chambre_enfant",
-    "decor_chambre_enfant"
-  ],
-  "decor_entree": [
-    "maison_decor_entree",
-    "decor_entree"
-  ],
-  "decor_terrasse": [
-    "maison_decor_terrasse",
-    "decor_terrasse"
-  ],
-  "four_ouvert": [
-    "maison_four_ouvert",
-    "four_ouvert"
-  ],
-  "frigo_ouvert": [
-    "maison_frigo_ouvert",
-    "frigo_ouvert"
-  ],
-  "billet_fictif": [
-    "maison_billet_fictif",
-    "billet_fictif"
-  ],
-  "carte_bancaire": [
-    "maison_carte_bancaire",
-    "carte_bancaire"
-  ],
-  "pot_fleurs": [
-    "maison_pot_fleurs",
-    "pot_fleurs"
-  ],
-  "terreau": [
-    "maison_terreau",
-    "terreau"
-  ],
-  "valise_ouverte": [
-    "maison_valise_ouverte",
-    "valise_ouverte"
-  ],
-  "valise_fermee": [
-    "maison_valise_fermee",
-    "valise_fermee"
-  ],
-  "gateau_anniversaire": [
-    "maison_gateau_anniversaire",
-    "gateau_anniversaire"
-  ],
-  "bougie": [
-    "maison_bougie",
-    "bougie"
-  ],
-  "sapin": [
-    "maison_sapin",
-    "sapin"
-  ],
-  "boule_noel": [
-    "maison_boule_noel",
-    "boule_noel"
-  ],
-  "guirlande_noel": [
-    "maison_guirlande_noel",
-    "guirlande_noel"
-  ],
-  "menu_jardin": [
-    "maison_menu_jardin",
-    "menu_jardin"
-  ]
-},
+    "decor_exterieur": [
+      "maison_decor_exterieur",
+      "decor_exterieur"
+    ],
+    "decor_cuisine": [
+      "maison_decor_cuisine",
+      "decor_cuisine"
+    ],
+    "menu_cuisine": [
+      "maison_menu_cuisine",
+      "menu_cuisine"
+    ],
+    "saladier": [
+      "maison_saladier",
+      "saladier"
+    ],
+    "fouet": [
+      "maison_fouet",
+      "fouet"
+    ],
+    "spatule": [
+      "maison_spatule",
+      "spatule"
+    ],
+    "moule": [
+      "maison_moule",
+      "moule"
+    ],
+    "poele": [
+      "maison_poele",
+      "poele"
+    ],
+    "casserole": [
+      "maison_casserole",
+      "casserole"
+    ],
+    "assiette": [
+      "maison_assiette",
+      "assiette"
+    ],
+    "verre": [
+      "maison_verre",
+      "verre"
+    ],
+    "planche": [
+      "maison_planche",
+      "planche"
+    ],
+    "four_ferme": [
+      "maison_four_ferme",
+      "four_ferme"
+    ],
+    "frigo_ferme": [
+      "maison_frigo_ferme",
+      "frigo_ferme"
+    ],
+    "sucre": [
+      "maison_sucre",
+      "sucre"
+    ],
+    "beurre": [
+      "maison_beurre",
+      "beurre"
+    ],
+    "chocolat": [
+      "maison_chocolat",
+      "chocolat"
+    ],
+    "levure": [
+      "maison_levure",
+      "levure"
+    ],
+    "pate_gateau": [
+      "maison_pate_gateau",
+      "pate_gateau"
+    ],
+    "gateau_cru": [
+      "maison_gateau_cru",
+      "gateau_cru"
+    ],
+    "gateau_cuit": [
+      "maison_gateau_cuit",
+      "gateau_cuit"
+    ],
+    "gateau_decore": [
+      "maison_gateau_decore",
+      "gateau_decore"
+    ],
+    "pate_crepes": [
+      "maison_pate_crepes",
+      "pate_crepes"
+    ],
+    "crepe": [
+      "maison_crepe",
+      "crepe"
+    ],
+    "sandwich": [
+      "maison_sandwich",
+      "sandwich"
+    ],
+    "salade_fruits": [
+      "maison_salade_fruits",
+      "salade_fruits"
+    ],
+    "serviette": [
+      "maison_serviette",
+      "serviette"
+    ],
+    "eponge": [
+      "maison_eponge",
+      "eponge"
+    ],
+    "chiffon": [
+      "maison_chiffon",
+      "chiffon"
+    ],
+    "gobelet": [
+      "maison_gobelet",
+      "gobelet"
+    ],
+    "yaourt": [
+      "maison_yaourt",
+      "yaourt"
+    ],
+    "paquet_pates": [
+      "maison_paquet_pates",
+      "paquet_pates"
+    ],
+    "boite_oeufs": [
+      "maison_boite_oeufs",
+      "boite_oeufs"
+    ],
+    "panier_courses_vide": [
+      "maison_panier_courses_vide",
+      "panier_courses_vide"
+    ],
+    "panier_courses_plein": [
+      "maison_panier_courses_plein",
+      "panier_courses_plein"
+    ],
+    "chariot": [
+      "maison_chariot",
+      "chariot"
+    ],
+    "sac_courses": [
+      "maison_sac_courses",
+      "sac_courses"
+    ],
+    "caisse_enregistreuse": [
+      "maison_caisse_enregistreuse",
+      "caisse_enregistreuse"
+    ],
+    "tapis_caisse": [
+      "maison_tapis_caisse",
+      "tapis_caisse"
+    ],
+    "piece": [
+      "maison_piece",
+      "piece"
+    ],
+    "menu_courses": [
+      "maison_menu_courses",
+      "menu_courses"
+    ],
+    "decor_supermarche": [
+      "maison_decor_supermarche",
+      "decor_supermarche"
+    ],
+    "decor_rayon_primeur": [
+      "maison_decor_rayon_primeur",
+      "decor_rayon_primeur"
+    ],
+    "decor_caisse": [
+      "maison_decor_caisse",
+      "decor_caisse"
+    ],
+    "bebe_eveille": [
+      "maison_bebe_eveille",
+      "bebe_eveille"
+    ],
+    "bebe_souriant": [
+      "maison_bebe_souriant",
+      "bebe_souriant"
+    ],
+    "bebe_pleure": [
+      "maison_bebe_pleure",
+      "bebe_pleure"
+    ],
+    "bebe_endormi": [
+      "maison_bebe_endormi",
+      "bebe_endormi"
+    ],
+    "bebe_couche": [
+      "maison_bebe_couche",
+      "bebe_couche"
+    ],
+    "bebe_habille": [
+      "maison_bebe_habille",
+      "bebe_habille"
+    ],
+    "bebe_pyjama": [
+      "maison_bebe_pyjama",
+      "bebe_pyjama"
+    ],
+    "couche_propre": [
+      "maison_couche_propre",
+      "couche_propre"
+    ],
+    "couche_sale": [
+      "maison_couche_sale",
+      "couche_sale"
+    ],
+    "biberon": [
+      "maison_biberon",
+      "biberon"
+    ],
+    "bavoir": [
+      "maison_bavoir",
+      "bavoir"
+    ],
+    "tetine": [
+      "maison_tetine",
+      "tetine"
+    ],
+    "baignoire_bebe": [
+      "maison_baignoire_bebe",
+      "baignoire_bebe"
+    ],
+    "lit_bebe": [
+      "maison_lit_bebe",
+      "lit_bebe"
+    ],
+    "table_langer": [
+      "maison_table_langer",
+      "table_langer"
+    ],
+    "sac_langer": [
+      "maison_sac_langer",
+      "sac_langer"
+    ],
+    "arlo_debout": [
+      "maison_arlo_debout",
+      "arlo_debout"
+    ],
+    "arlo_assis": [
+      "maison_arlo_assis",
+      "arlo_assis"
+    ],
+    "arlo_couche": [
+      "maison_arlo_couche",
+      "arlo_couche"
+    ],
+    "arlo_endormi": [
+      "maison_arlo_endormi",
+      "arlo_endormi"
+    ],
+    "arlo_joyeux": [
+      "maison_arlo_joyeux",
+      "arlo_joyeux"
+    ],
+    "arlo_mouille": [
+      "maison_arlo_mouille",
+      "arlo_mouille"
+    ],
+    "gamelle_vide": [
+      "maison_gamelle_vide",
+      "gamelle_vide"
+    ],
+    "gamelle_pleine": [
+      "maison_gamelle_pleine",
+      "gamelle_pleine"
+    ],
+    "bol_eau": [
+      "maison_bol_eau",
+      "bol_eau"
+    ],
+    "shampoing_chien": [
+      "maison_shampoing_chien",
+      "shampoing_chien"
+    ],
+    "balle": [
+      "maison_balle",
+      "balle"
+    ],
+    "panier_chien": [
+      "maison_panier_chien",
+      "panier_chien"
+    ],
+    "laisse": [
+      "maison_laisse",
+      "laisse"
+    ],
+    "collier": [
+      "maison_collier",
+      "collier"
+    ],
+    "lavabo": [
+      "maison_lavabo",
+      "lavabo"
+    ],
+    "robinet": [
+      "maison_robinet",
+      "robinet"
+    ],
+    "savon": [
+      "maison_savon",
+      "savon"
+    ],
+    "mains_seches": [
+      "maison_mains_seches",
+      "mains_seches"
+    ],
+    "mains_mouillees": [
+      "maison_mains_mouillees",
+      "mains_mouillees"
+    ],
+    "mains_savonneuses": [
+      "maison_mains_savonneuses",
+      "mains_savonneuses"
+    ],
+    "mains_propres": [
+      "maison_mains_propres",
+      "mains_propres"
+    ],
+    "brosse_cheveux": [
+      "maison_brosse_cheveux",
+      "brosse_cheveux"
+    ],
+    "peigne": [
+      "maison_peigne",
+      "peigne"
+    ],
+    "mouchoir": [
+      "maison_mouchoir",
+      "mouchoir"
+    ],
+    "baignoire": [
+      "maison_baignoire",
+      "baignoire"
+    ],
+    "toilettes": [
+      "maison_toilettes",
+      "toilettes"
+    ],
+    "menu_bebe": [
+      "maison_menu_bebe",
+      "menu_bebe"
+    ],
+    "menu_arlo": [
+      "maison_menu_arlo",
+      "menu_arlo"
+    ],
+    "menu_hygiene": [
+      "maison_menu_hygiene",
+      "menu_hygiene"
+    ],
+    "decor_chambre_bebe": [
+      "maison_decor_chambre_bebe",
+      "decor_chambre_bebe"
+    ],
+    "decor_jardin": [
+      "maison_decor_jardin",
+      "decor_jardin"
+    ],
+    "decor_salle_bain": [
+      "maison_decor_salle_bain",
+      "decor_salle_bain"
+    ],
+    "panier_linge": [
+      "maison_panier_linge",
+      "panier_linge"
+    ],
+    "linge_sale": [
+      "maison_linge_sale",
+      "linge_sale"
+    ],
+    "linge_propre": [
+      "maison_linge_propre",
+      "linge_propre"
+    ],
+    "lave_linge_ouvert": [
+      "maison_lave_linge_ouvert",
+      "lave_linge_ouvert"
+    ],
+    "lave_linge_ferme": [
+      "maison_lave_linge_ferme",
+      "lave_linge_ferme"
+    ],
+    "etendoir_vide": [
+      "maison_etendoir_vide",
+      "etendoir_vide"
+    ],
+    "etendoir_rempli": [
+      "maison_etendoir_rempli",
+      "etendoir_rempli"
+    ],
+    "pince_linge": [
+      "maison_pince_linge",
+      "pince_linge"
+    ],
+    "vetement_plie": [
+      "maison_vetement_plie",
+      "vetement_plie"
+    ],
+    "vetement_deplie": [
+      "maison_vetement_deplie",
+      "vetement_deplie"
+    ],
+    "aspirateur": [
+      "maison_aspirateur",
+      "aspirateur"
+    ],
+    "pelle_menage": [
+      "maison_pelle_menage",
+      "pelle_menage"
+    ],
+    "table_sale": [
+      "maison_table_sale",
+      "table_sale"
+    ],
+    "coffre_jouets_rempli": [
+      "maison_coffre_jouets_rempli",
+      "coffre_jouets_rempli"
+    ],
+    "bibliotheque": [
+      "maison_bibliotheque",
+      "bibliotheque"
+    ],
+    "armoire": [
+      "maison_armoire",
+      "armoire"
+    ],
+    "tiroir": [
+      "maison_tiroir",
+      "tiroir"
+    ],
+    "lit_defait": [
+      "maison_lit_defait",
+      "lit_defait"
+    ],
+    "lit_fait": [
+      "maison_lit_fait",
+      "lit_fait"
+    ],
+    "couverture": [
+      "maison_couverture",
+      "couverture"
+    ],
+    "oreiller": [
+      "maison_oreiller",
+      "oreiller"
+    ],
+    "rideaux_ouverts": [
+      "maison_rideaux_ouverts",
+      "rideaux_ouverts"
+    ],
+    "rideaux_fermes": [
+      "maison_rideaux_fermes",
+      "rideaux_fermes"
+    ],
+    "fenetre": [
+      "maison_fenetre",
+      "fenetre"
+    ],
+    "reveil": [
+      "maison_reveil",
+      "reveil"
+    ],
+    "lampe_allumee": [
+      "maison_lampe_allumee",
+      "lampe_allumee"
+    ],
+    "lampe_eteinte": [
+      "maison_lampe_eteinte",
+      "lampe_eteinte"
+    ],
+    "boite_cereales": [
+      "maison_boite_cereales",
+      "boite_cereales"
+    ],
+    "bol_plein": [
+      "maison_bol_plein",
+      "bol_plein"
+    ],
+    "cartable_plein": [
+      "maison_cartable_plein",
+      "cartable_plein"
+    ],
+    "cahier": [
+      "maison_cahier",
+      "cahier"
+    ],
+    "porte_manteau": [
+      "maison_porte_manteau",
+      "porte_manteau"
+    ],
+    "menu_menage": [
+      "maison_menu_menage",
+      "menu_menage"
+    ],
+    "menu_rangement": [
+      "maison_menu_rangement",
+      "menu_rangement"
+    ],
+    "menu_routines": [
+      "maison_menu_routines",
+      "menu_routines"
+    ],
+    "decor_buanderie": [
+      "maison_decor_buanderie",
+      "decor_buanderie"
+    ],
+    "decor_salon": [
+      "maison_decor_salon",
+      "decor_salon"
+    ],
+    "decor_chambre_enfant": [
+      "maison_decor_chambre_enfant",
+      "decor_chambre_enfant"
+    ],
+    "decor_entree": [
+      "maison_decor_entree",
+      "decor_entree"
+    ],
+    "decor_terrasse": [
+      "maison_decor_terrasse",
+      "decor_terrasse"
+    ],
+    "four_ouvert": [
+      "maison_four_ouvert",
+      "four_ouvert"
+    ],
+    "frigo_ouvert": [
+      "maison_frigo_ouvert",
+      "frigo_ouvert"
+    ],
+    "billet_fictif": [
+      "maison_billet_fictif",
+      "billet_fictif"
+    ],
+    "carte_bancaire": [
+      "maison_carte_bancaire",
+      "carte_bancaire"
+    ],
+    "pot_fleurs": [
+      "maison_pot_fleurs",
+      "pot_fleurs"
+    ],
+    "terreau": [
+      "maison_terreau",
+      "terreau"
+    ],
+    "valise_ouverte": [
+      "maison_valise_ouverte",
+      "valise_ouverte"
+    ],
+    "valise_fermee": [
+      "maison_valise_fermee",
+      "valise_fermee"
+    ],
+    "gateau_anniversaire": [
+      "maison_gateau_anniversaire",
+      "gateau_anniversaire"
+    ],
+    "bougie": [
+      "maison_bougie",
+      "bougie"
+    ],
+    "sapin": [
+      "maison_sapin",
+      "sapin"
+    ],
+    "boule_noel": [
+      "maison_boule_noel",
+      "boule_noel"
+    ],
+    "guirlande_noel": [
+      "maison_guirlande_noel",
+      "guirlande_noel"
+    ],
+    "menu_jardin": [
+      "maison_menu_jardin",
+      "menu_jardin"
+    ]
+  },
   "ferme": {
     "a0": [
       "ferme_vache_adulte",
@@ -711,7 +711,8 @@ const aliases={
       "ferme_cochon_adulte",
       "ferme_cochon",
       "sprite3",
-      "a3"
+      "a3",
+      "ferme_verrat"
     ],
     "a4": [
       "ferme_sanglier_adulte",
@@ -750,7 +751,8 @@ const aliases={
       "ferme_cheval_adulte",
       "ferme_cheval",
       "sprite10",
-      "a10"
+      "a10",
+      "ferme_etalon"
     ],
     "a11": [
       "ferme_poney",
@@ -903,7 +905,8 @@ const aliases={
       "ferme_aliment_lait",
       "ferme_lait",
       "ferme_food7",
-      "food7"
+      "food7",
+      "ferme_bouteille_lait"
     ],
     "food8": [
       "ferme_aliment_poisson",
@@ -1076,15 +1079,18 @@ const aliases={
     ],
     "culture_carotte_terre": [
       "ferme_culture_carotte_terre",
-      "ferme_carotte_terre"
+      "ferme_carotte_terre",
+      "ferme_terre"
     ],
     "culture_carotte_graine": [
       "ferme_culture_carotte_graine",
-      "ferme_carotte_graine"
+      "ferme_carotte_graine",
+      "ferme_graine"
     ],
     "culture_carotte_pousse": [
       "ferme_culture_carotte_pousse",
-      "ferme_carotte_pousse"
+      "ferme_carotte_pousse",
+      "ferme_pousse"
     ],
     "culture_carotte_adulte": [
       "ferme_culture_carotte_adulte",
@@ -1096,15 +1102,18 @@ const aliases={
     ],
     "culture_radis_terre": [
       "ferme_culture_radis_terre",
-      "ferme_radis_terre"
+      "ferme_radis_terre",
+      "ferme_terre"
     ],
     "culture_radis_graine": [
       "ferme_culture_radis_graine",
-      "ferme_radis_graine"
+      "ferme_radis_graine",
+      "ferme_graine"
     ],
     "culture_radis_pousse": [
       "ferme_culture_radis_pousse",
-      "ferme_radis_pousse"
+      "ferme_radis_pousse",
+      "ferme_pousse"
     ],
     "culture_radis_adulte": [
       "ferme_culture_radis_adulte",
@@ -1116,11 +1125,13 @@ const aliases={
     ],
     "culture_tomate_terre": [
       "ferme_culture_tomate_terre",
-      "ferme_tomate_terre"
+      "ferme_tomate_terre",
+      "ferme_terre"
     ],
     "culture_tomate_graine": [
       "ferme_culture_tomate_graine",
-      "ferme_tomate_graine"
+      "ferme_tomate_graine",
+      "ferme_graine"
     ],
     "culture_tomate_pousse": [
       "ferme_culture_tomate_pousse",
@@ -1134,39 +1145,48 @@ const aliases={
     ],
     "culture_tomate_recolte": [
       "ferme_culture_tomate_recolte",
-      "ferme_tomate_recolte"
+      "ferme_tomate_recolte",
+      "ferme_tomate_recoltee"
     ],
     "culture_fraise_terre": [
       "ferme_culture_fraise_terre",
-      "ferme_fraise_terre"
+      "ferme_fraise_terre",
+      "ferme_terre"
     ],
     "culture_fraise_graine": [
       "ferme_culture_fraise_graine",
-      "ferme_fraise_graine"
+      "ferme_fraise_graine",
+      "ferme_graine"
     ],
     "culture_fraise_pousse": [
       "ferme_culture_fraise_pousse",
-      "ferme_fraise_pousse"
+      "ferme_fraise_pousse",
+      "ferme_fraisier_croissance"
     ],
     "culture_fraise_adulte": [
       "ferme_culture_fraise_adulte",
-      "ferme_fraise_adulte"
+      "ferme_fraise_adulte",
+      "ferme_fraisier_fruits"
     ],
     "culture_fraise_recolte": [
       "ferme_culture_fraise_recolte",
-      "ferme_fraise_recolte"
+      "ferme_fraise_recolte",
+      "ferme_fraisier_recolte"
     ],
     "culture_potiron_terre": [
       "ferme_culture_potiron_terre",
-      "ferme_potiron_terre"
+      "ferme_potiron_terre",
+      "ferme_terre"
     ],
     "culture_potiron_graine": [
       "ferme_culture_potiron_graine",
-      "ferme_potiron_graine"
+      "ferme_potiron_graine",
+      "ferme_graine"
     ],
     "culture_potiron_pousse": [
       "ferme_culture_potiron_pousse",
-      "ferme_potiron_pousse"
+      "ferme_potiron_pousse",
+      "ferme_pousse"
     ],
     "culture_potiron_adulte": [
       "ferme_culture_potiron_adulte",
@@ -1202,7 +1222,8 @@ const aliases={
     ],
     "famille_anes_male": [
       "ferme_famille_anes_male",
-      "ferme_ane_male"
+      "ferme_ane_male",
+      "ferme_ane"
     ],
     "famille_anes_female": [
       "ferme_famille_anes_female",
@@ -1218,7 +1239,8 @@ const aliases={
     ],
     "famille_canards_male": [
       "ferme_famille_canards_male",
-      "ferme_canard_male"
+      "ferme_canard_male",
+      "ferme_canard"
     ],
     "famille_canards_female": [
       "ferme_famille_canards_female",
@@ -1234,7 +1256,8 @@ const aliases={
     ],
     "famille_lapins_male": [
       "ferme_famille_lapins_male",
-      "ferme_lapin_male"
+      "ferme_lapin_male",
+      "ferme_lapin"
     ],
     "famille_lapins_female": [
       "ferme_famille_lapins_female",
@@ -1242,7 +1265,8 @@ const aliases={
     ],
     "famille_chats_male": [
       "ferme_famille_chats_male",
-      "ferme_chat_male"
+      "ferme_chat_male",
+      "ferme_chat"
     ],
     "famille_chats_female": [
       "ferme_famille_chats_female",
@@ -1250,7 +1274,8 @@ const aliases={
     ],
     "famille_chiens_male": [
       "ferme_famille_chiens_male",
-      "ferme_chien_male"
+      "ferme_chien_male",
+      "ferme_chien"
     ],
     "famille_chiens_female": [
       "ferme_famille_chiens_female",
@@ -1282,7 +1307,8 @@ const aliases={
     ],
     "simulation_nid_vide": [
       "ferme_simulation_nid_vide",
-      "ferme_nid_vide"
+      "ferme_nid_vide",
+      "ferme_nid"
     ],
     "simulation_mains_propres": [
       "ferme_simulation_mains_propres",
@@ -1290,15 +1316,18 @@ const aliases={
     ],
     "simulation_seau_propre": [
       "ferme_simulation_seau_propre",
-      "ferme_seau_propre"
+      "ferme_seau_propre",
+      "ferme_seau_vide"
     ],
     "simulation_traite": [
       "ferme_simulation_traite",
-      "ferme_traite"
+      "ferme_traite",
+      "ferme_vache_traite"
     ],
     "simulation_approche_cheval": [
       "ferme_simulation_approche_cheval",
-      "ferme_approche_cheval"
+      "ferme_approche_cheval",
+      "ferme_cheval_repos"
     ],
     "simulation_foin": [
       "ferme_simulation_foin",
@@ -1338,23 +1367,28 @@ const aliases={
     ],
     "simulation_poulailler": [
       "ferme_simulation_poulailler",
-      "ferme_poulailler"
+      "ferme_poulailler",
+      "ferme_decor_poulailler"
     ],
     "simulation_etable": [
       "ferme_simulation_etable",
-      "ferme_etable"
+      "ferme_etable",
+      "ferme_decor_etable"
     ],
     "simulation_ecurie": [
       "ferme_simulation_ecurie",
-      "ferme_ecurie"
+      "ferme_ecurie",
+      "ferme_decor_ecurie"
     ],
     "simulation_bergerie": [
       "ferme_simulation_bergerie",
-      "ferme_bergerie"
+      "ferme_bergerie",
+      "ferme_decor_bergerie"
     ],
     "simulation_porcherie": [
       "ferme_simulation_porcherie",
-      "ferme_porcherie"
+      "ferme_porcherie",
+      "ferme_decor_porcherie"
     ],
     "simulation_clapier": [
       "ferme_simulation_clapier",
@@ -1362,23 +1396,28 @@ const aliases={
     ],
     "simulation_cour": [
       "ferme_simulation_cour",
-      "ferme_cour"
+      "ferme_cour",
+      "ferme_decor_cour"
     ],
     "simulation_champ": [
       "ferme_simulation_champ",
-      "ferme_champ"
+      "ferme_champ",
+      "ferme_decor_champ"
     ],
     "simulation_verger": [
       "ferme_simulation_verger",
-      "ferme_verger"
+      "ferme_verger",
+      "ferme_decor_verger"
     ],
     "simulation_grange": [
       "ferme_simulation_grange",
-      "ferme_grange"
+      "ferme_grange",
+      "ferme_decor_grange"
     ],
     "simulation_cachette_foin": [
       "ferme_simulation_cachette_foin",
-      "ferme_cachette_foin"
+      "ferme_cachette_foin",
+      "ferme_foin"
     ],
     "simulation_cachette_arbre": [
       "ferme_simulation_cachette_arbre",
@@ -1394,7 +1433,8 @@ const aliases={
     ],
     "simulation_cachette_barriere": [
       "ferme_simulation_cachette_barriere",
-      "ferme_cachette_barriere"
+      "ferme_cachette_barriere",
+      "ferme_barriere_fermee"
     ],
     "simulation_cachette_buisson": [
       "ferme_simulation_cachette_buisson",
@@ -1421,7 +1461,8 @@ const aliases={
     "menu": [
       "ferme_menu",
       "ferme_decor_menu",
-      "menu"
+      "menu",
+      "ferme_decor_ferme_principale"
     ],
     "decor_potager": [
       "ferme_decor_potager",
@@ -1455,72 +1496,86 @@ const aliases={
     "d0": [
       "ferme_decor_d0",
       "ferme_d0",
-      "d0"
+      "d0",
+      "ferme_decor_prairie"
     ],
     "d1": [
       "ferme_decor_d1",
       "ferme_d1",
-      "d1"
+      "d1",
+      "ferme_decor_cour"
     ],
     "d2": [
       "ferme_decor_d2",
       "ferme_d2",
-      "d2"
+      "d2",
+      "ferme_decor_grange"
     ],
     "d3": [
       "ferme_decor_d3",
       "ferme_d3",
-      "d3"
+      "d3",
+      "ferme_decor_prairie"
     ],
     "d4": [
       "ferme_decor_d4",
       "ferme_d4",
-      "d4"
+      "d4",
+      "ferme_decor_champ"
     ],
     "d5": [
       "ferme_decor_d5",
       "ferme_d5",
-      "d5"
+      "d5",
+      "ferme_decor_chevrerie"
     ],
     "d6": [
       "ferme_decor_d6",
       "ferme_d6",
-      "d6"
+      "d6",
+      "ferme_decor_poulailler"
     ],
     "d7": [
       "ferme_decor_d7",
       "ferme_d7",
-      "d7"
+      "d7",
+      "ferme_decor_ecurie"
     ],
     "d8": [
       "ferme_decor_d8",
       "ferme_d8",
-      "d8"
+      "d8",
+      "ferme_decor_prairie"
     ],
     "d9": [
       "ferme_decor_d9",
       "ferme_d9",
-      "d9"
+      "d9",
+      "ferme_decor_mare"
     ],
     "d10": [
       "ferme_decor_d10",
       "ferme_d10",
-      "d10"
+      "d10",
+      "ferme_decor_cour"
     ],
     "d11": [
       "ferme_decor_d11",
       "ferme_d11",
-      "d11"
+      "d11",
+      "ferme_decor_prairie"
     ],
     "d12": [
       "ferme_decor_d12",
       "ferme_d12",
-      "d12"
+      "d12",
+      "ferme_decor_champ"
     ],
     "d13": [
       "ferme_decor_d13",
       "ferme_d13",
-      "d13"
+      "d13",
+      "ferme_decor_mare"
     ]
   },
   "marin": {
@@ -2108,14 +2163,45 @@ const aliases={
     ]
   }
 };
+for(const name of ["decouverte","alimentation","potager","familles","comptage","cris"])aliases.ferme['menu_'+name]=['ferme_menu_'+name];
+const schoolWords={"ane":"ferme_ane","banane":"ferme_banane","chat":"ferme_chat","dauphin":"marin_dauphin","etoile_mer":"marin_etoile_mer","fraise":"ferme_fraise","graine":"ferme_graine","hippocampe":"marin_hippocampe","igloo":"ecole_igloo","jument":"ferme_jument","koala":"ecole_koala","lapin":"ferme_lapin","mais":"ferme_mais","nid":"ferme_nid","orange":"ferme_orange","pomme":"ferme_pomme","quilles":"parc_quilles","raisin":"ferme_raisin","salade":"ferme_salade","tomate":"ferme_tomate","ukulele":"ecole_ukulele","vache":"ferme_vache","wagon":"ecole_wagon","xylophone":"musique_xylophone","yak":"ecole_yak","zebre":"ecole_zebre"};
+const schoolColors={rouge:'#ef4444',bleu:'#287de0',jaune:'#f9ca24',vert:'#32aa65',orange:'#f28b29',violet:'#9360ce',rose:'#ec4899',marron:'#865537',noir:'#202124',blanc:'#ffffff'};
+const alphabetPack=[["Âne","ferme_ane"],["Banane","ferme_banane"],["Chat","ferme_chat"],["Dauphin","marin_dauphin"],["Étoile de mer","marin_etoile_mer"],["Fraise","ferme_fraise"],["Graine","ferme_graine"],["Hippocampe","marin_hippocampe"],["Igloo","ecole_igloo"],["Jument","ferme_jument"],["Koala","ecole_koala"],["Lapin","ferme_lapin"],["Maïs","ferme_mais"],["Nid","ferme_nid"],["Orange","ferme_orange"],["Pomme","ferme_pomme"],["Quilles","parc_quilles"],["Raisin","ferme_raisin"],["Salade","ferme_salade"],["Tomate","ferme_tomate"],["Ukulélé","ecole_ukulele"],["Vache","ferme_vache"],["Wagon","ecole_wagon"],["Xylophone","musique_xylophone"],["Yak","ecole_yak"],["Zèbre","ecole_zebre"]];
+function schoolExtra(slot){
+ if(/^mot_[a-z]$/.test(slot))return [alphabetPack[slot.charCodeAt(4)-97][1]];
+ const colored=/^(forme_[a-z]+|ballon)_([a-z]+)$/.exec(slot);
+ if(colored&&Object.hasOwn(schoolColors,colored[2]))return ['ecole_'+colored[1]];
+ const key=slot.replace(/^(?:alphabet|imagier|langage|logique|emotion|solide|temps_saison|temps_meteo)_/,'');
+ if(key===slot)return [];
+ const name=({cartable:'cartable_vide',maison:'maison_miniature',quille:'quilles'})[key]||key;
+ return ['ecole_'+name,...(Object.hasOwn(schoolWords,name)&&schoolWords[name]!=='ecole_'+name?[schoolWords[name]]:[])]
+}
+async function resolveArt(pack,slot,ids){
+ const hit=await G.GraphicLibrary.resolveSlot(pack,slot,ids);
+ if(!hit||!hit.blob.type.startsWith('image/'))return null;
+ let blob=hit.blob;
+ if(pack==='ecole'&&!hit.manual&&/^((?:forme_[a-z]+)|ballon)_([a-z]+)$/.test(slot)){
+  const color=schoolColors[slot.split('_').pop()];
+  if(color&&hit.id==='ecole_'+slot.slice(0,slot.lastIndexOf('_'))){
+   if(blob.type!=='image/svg+xml')return null;
+   const xml=await blob.text();
+   if(!xml.includes('currentColor'))return null;
+   const doc=new DOMParser().parseFromString(xml,'image/svg+xml');
+   doc.documentElement.setAttribute('color',color);
+   blob=new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'})
+  }
+ }
+ return {id:hit.id,url:URL.createObjectURL(blob),type:blob.type}
+}
 function candidates(pack,id){
  if(!/^[a-z0-9_]+$/.test(id))return [];
- if(pack==='ecole')return ['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[])];
+ if(pack==='ecole')return [...new Set(['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[]),...schoolExtra(id)])];
  return aliases[pack]?.[id]||[pack+'_'+id,id];
 }
 function knownGroups(pack){
  if(pack==='ecole'){
   const colors=['rouge','bleu','jaune','vert','orange','violet','rose','marron','noir','blanc'],shapes=['rond','carre','triangle','rectangle','etoile','ovale','losange','coeur'],keys=[...shapes.flatMap(s=>colors.map(c=>'forme_'+s+'_'+c)),...colors.map(c=>'ballon_'+c),'ballon',...["solide_cube","objet_solide_cube","solide_sphere","objet_solide_sphere","solide_cylindre","objet_solide_cylindre","solide_cone","objet_solide_cone","solide_pave","objet_solide_pave","solide_pyramide"],...Array.from({length:21},(_,i)=>"chiffre_"+i),"balance_masse",...["logique_dentifrice","logique_brosse","logique_crayon","logique_papier","logique_chaussure","logique_chaussette","logique_cle","logique_serrure","logique_arrosoir","logique_plante","logique_cuillere","logique_bol","logique_pomme","logique_poire","logique_banane","logique_voiture","logique_bus","logique_train","logique_chat","logique_chien","logique_lapin","logique_chapeau","logique_manteau","logique_livre"],...["lettre_a_majuscule","lettre_a_minuscule","lettre_b_majuscule","lettre_b_minuscule","lettre_c_majuscule","lettre_c_minuscule","lettre_d_majuscule","lettre_d_minuscule","lettre_e_majuscule","lettre_e_minuscule","lettre_f_majuscule","lettre_f_minuscule","lettre_g_majuscule","lettre_g_minuscule","lettre_h_majuscule","lettre_h_minuscule","lettre_i_majuscule","lettre_i_minuscule","lettre_j_majuscule","lettre_j_minuscule","lettre_k_majuscule","lettre_k_minuscule","lettre_l_majuscule","lettre_l_minuscule","lettre_m_majuscule","lettre_m_minuscule","lettre_n_majuscule","lettre_n_minuscule","lettre_o_majuscule","lettre_o_minuscule","lettre_p_majuscule","lettre_p_minuscule","lettre_q_majuscule","lettre_q_minuscule","lettre_r_majuscule","lettre_r_minuscule","lettre_s_majuscule","lettre_s_minuscule","lettre_t_majuscule","lettre_t_minuscule","lettre_u_majuscule","lettre_u_minuscule","lettre_v_majuscule","lettre_v_minuscule","lettre_w_majuscule","lettre_w_minuscule","lettre_x_majuscule","lettre_x_minuscule","lettre_y_majuscule","lettre_y_minuscule","lettre_z_majuscule","lettre_z_minuscule","alphabet_abricot","alphabet_ballon","alphabet_chat","alphabet_dauphin","alphabet_escargot","alphabet_fleur","alphabet_gare","alphabet_hibou","alphabet_image","alphabet_jupe","alphabet_kiwi","alphabet_lapin","alphabet_mouton","alphabet_nuage","alphabet_orange","alphabet_pomme","alphabet_quille","alphabet_robot","alphabet_soleil","alphabet_tortue","alphabet_usine","alphabet_velo","alphabet_wagon","alphabet_xylophone","alphabet_yaourt","alphabet_zebre"],...["langage_chat","langage_chapeau","langage_chocolat","langage_chien","langage_bateau","langage_ballon","langage_banane","langage_moto","langage_mouton","langage_maison","langage_lapin","langage_lune","langage_livre","langage_tortue","langage_tapis","langage_tomate","langage_souris","langage_soleil","langage_salade","langage_rat","langage_bras","langage_pluie","langage_nuit","langage_roi","langage_trois","langage_velo","langage_gateau","langage_cadeau","langage_panda","langage_koala","langage_elephant","langage_escargot","langage_ananas","langage_abricot"],...["imagier_chat","imagier_chien","imagier_lapin","imagier_tortue","imagier_dauphin","imagier_mouton","imagier_pomme","imagier_poire","imagier_banane","imagier_pain","imagier_carotte","imagier_fromage","imagier_lit","imagier_chaise","imagier_lampe","imagier_bol","imagier_cuillere","imagier_serviette","imagier_crayon","imagier_livre","imagier_ciseaux","imagier_cartable","imagier_regle","imagier_pinceau","imagier_chaussure","imagier_chaussette","imagier_manteau","imagier_chapeau","imagier_jupe","imagier_pantalon","imagier_bus","imagier_train","imagier_voiture","imagier_velo","imagier_bateau","imagier_avion","emotion_joie","emotion_tristesse","emotion_colere","emotion_peur","emotion_surprise","emotion_calme","phrase_chat_dort_1","phrase_chat_dort_2","phrase_chien_court_1","phrase_chien_court_2","phrase_lapin_carotte_1","phrase_lapin_carotte_2","phrase_lapin_carotte_3","phrase_enfant_livre_1","phrase_enfant_livre_2","phrase_enfant_livre_3","phrase_oiseau_chante_1","phrase_oiseau_chante_2","phrase_enfant_plante_1","phrase_enfant_plante_2","phrase_enfant_plante_3"],...["temps_saison_printemps","temps_saison_ete","temps_saison_automne","temps_saison_hiver","temps_meteo_soleil","temps_meteo_nuages","temps_meteo_pluie","temps_meteo_vent","temps_meteo_neige","temps_meteo_orage","temps_routine_reveil","temps_routine_petit_dejeuner","temps_routine_habillage","temps_routine_depart","temps_routine_diner","temps_routine_dents","temps_routine_histoire","temps_routine_coucher"],"temps_parcours_personnage"];
+  keys.push(...["decor_classe","decor_couleurs","decor_formes","decor_chiffres","decor_lecture","decor_graphisme","decor_emotions","decor_bibliotheque","menu_couleurs","menu_formes","menu_chiffres","menu_grandeurs","menu_associations","menu_intrus","menu_suites","menu_tri","mot_a","mot_b","mot_c","mot_d","mot_e","mot_f","mot_g","mot_h","mot_i","mot_j","mot_k","mot_l","mot_m","mot_n","mot_o","mot_p","mot_q","mot_r","mot_s","mot_t","mot_u","mot_v","mot_w","mot_x","mot_y","mot_z"]);
   return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
  }
  return aliases[pack]||{};
@@ -2143,7 +2229,7 @@ function mount(node){
  if(!originals.has(node))originals.set(node,{html:node.dataset.graphicKind==='school'?node.innerHTML:null,src:node.getAttribute('src'),transparent:node.hasAttribute('data-transparent50'),background:node.style.backgroundImage});
  if(!ids.length)return;
  let entry=sources.get(key);
- if(!entry){entry={key,refs:0,promise:G.GraphicLibrary.resolveSlot(pack,slot,ids).then(result=>result&&result.blob.type.startsWith('image/')?{id:result.id,url:URL.createObjectURL(result.blob),type:result.blob.type}:null)};sources.set(key,entry)}
+ if(!entry){entry={key,refs:0,promise:resolveArt(pack,slot,ids)};sources.set(key,entry)}
  entry.refs++;mounted.set(node,entry);
  entry.promise.then(result=>{
   if(!result||!node.isConnected||mounted.get(node)!==entry)return;
@@ -2151,6 +2237,7 @@ function mount(node){
    const wrap=document.createElement('span'),img=document.createElement('img');wrap.className='schoolToy';img.alt='';img.src=result.url;img.style.cssText='width:100%;height:100%;object-fit:contain';wrap.append(img);node.replaceChildren(wrap);
   }else if(node.dataset.graphicKind==='background'){node.style.backgroundImage='url("'+result.url+'")'}else if(node instanceof HTMLImageElement){node.src=result.url;if(pack==='ferme'&&result.type==='image/png')node.setAttribute('data-transparent50','')}
   node.dataset.graphicResolved=result.id;
+  const word=node.closest('.schoolPackWord');if(word)word.hidden=false;
  }).catch(()=>{});
 }
 function scan(root){for(const node of [...mounted.keys()])if(!node.isConnected)release(node);for(const node of root.querySelectorAll('[data-graphic-pack]'))mount(node)}
@@ -2161,8 +2248,8 @@ function background(node,pack,id){
 }
 function start(root){
  const observer=new MutationObserver(()=>scan(root));observer.observe(root,{childList:true,subtree:true});
- G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(node.dataset.graphicKind==='background')node.style.backgroundImage=original.background;else if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved}}scan(root)});
+ G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(node.dataset.graphicKind==='background')node.style.backgroundImage=original.background;else if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved;const word=node.closest('.schoolPackWord');if(word)word.hidden=true}}scan(root)});
  scan(root);return observer;
 }
-G.GraphicBridge=Object.freeze({aliases,candidates,knownGroups,summary,attach,background,start});
+G.GraphicBridge=Object.freeze({alphabetPack,aliases,candidates,knownGroups,summary,attach,background,start});
 })(globalThis);
