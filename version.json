@@ -1,4 +1,4 @@
 {
-  "version": "4.3.0-beta.7",
-  "news": "Intégration graphique : correspondances entre univers, variantes générées, coloriages SVG interactifs et diagnostics détaillés. Pour les fichiers refusés auparavant, ajouter le ZIP sans supprimer le pack."
+  "version": "4.3.0-rc.1",
+  "news": "Version candidate : huit univers enrichis, profils, studio vocal, calendrier familial, sauvegarde intégrale et audit des onze packs. Validation sur tablette avant la version stable."
 }
