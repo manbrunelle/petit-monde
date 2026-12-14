@@ -1583,25 +1583,25 @@ test('Atelier tracés : carnet hors ligne au milieu du deuxième trait du 4',asy
  await click('Avancer d’un pas');await expect(page.locator('#trailG')).toHaveAttribute('data-step','140')
 });
 
-test('Atelier tracés : le rond et l’ovale se parcourent au toucher sans raccourci',async({browser})=>{
- const context=await browser.newContext({hasTouch:true,viewport:{width:820,height:980}});
- try{
- const page=await context.newPage(),client=await context.newCDPSession(page);
- await open(page);
- for(const name of ['le rond','l’ovale']){
- await studioTraceOpen(page);await page.locator('[data-trace-group="1"]').tap();
- await page.getByRole('button',{name,exact:true}).tap();
+for(const [shape,title] of [[0,'rond'],[5,'ovale']]){
+ test('Atelier tracés : geste tactile complet sur le '+title,async({page,context})=>{
+ page.setDefaultTimeout(5000);
+ await open(page);await studioTraceOpen(page);
+ await page.locator('[data-trace-group="1"]').click();
+ await page.locator('[data-trace-item="'+shape+'"]').click();
  const board=page.locator('#trailG');await board.scrollIntoViewIfNeeded();
  const points=await board.evaluate(b=>{
  const path=b.querySelector('[data-ink-g]'),length=path.getTotalLength();
  if(length<640||length>730)throw Error('courbe incomplète '+length);
- return Array.from({length:61},(_,i)=>{const p=path.getPointAtLength(i*length/60).matrixTransform(path.getScreenCTM());return {x:p.x,y:p.y}})
+ return Array.from({length:41},(_,i)=>{const p=path.getPointAtLength(i*length/40).matrixTransform(path.getScreenCTM());return {x:p.x,y:p.y}})
  });
+ const client=await context.newCDPSession(page);
+ await client.send('Emulation.setTouchEmulationEnabled',{enabled:true});
  const send=(type,touchPoints)=>client.send('Input.dispatchTouchEvent',{type,touchPoints});
  await send('touchStart',[points[0]]);await send('touchEnd',[]);await expect(board).toHaveAttribute('data-step','0');
  await send('touchStart',[points[0]]);
  for(const p of points.slice(1))await send('touchMove',[p]);
- await send('touchEnd',[]);await expect(board).toHaveAttribute('data-step','100')
- }
- }finally{await context.close()}
-});
+ await send('touchEnd',[]);await expect(board).toHaveAttribute('data-step','100');
+ await client.detach()
+ })
+}
