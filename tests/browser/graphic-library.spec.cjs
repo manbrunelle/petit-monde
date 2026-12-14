@@ -1535,7 +1535,7 @@ test('Atelier tracés : les 54 modèles et chaque trait se terminent dans l’or
  for(let i=0;i<n;i++){
  document.querySelector('[data-trace-item="'+i+'"]').click();
  const board=document.querySelector('#trailG'),paths=[...board.querySelectorAll('[data-ink-g]')];
- if(paths.some(p=>!(p.getTotalLength()>0)))throw Error('trait vide');
+ if(paths.some(p=>!(p.getTotalLength()>100)))throw Error('trait vide');
  if(group===2&&i===4&&paths.length!==2)throw Error('chiffre 4');
  if(group===3&&paths.length!==schoolCapitalPathsNext[String.fromCharCode(65+i)].length)throw Error('lettre');
  for(let k=0;k<paths.length*10;k++){tap('Avancer d’un pas');if(+board.dataset.step!==(k+1)*10)throw Error('progression')}
@@ -1581,4 +1581,27 @@ test('Atelier tracés : carnet hors ligne au milieu du deuxième trait du 4',asy
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);await page.evaluate(()=>atelier3());await click('Mon carnet');await click('Tracé · 4');
  await expect(page.locator('#trailG')).toHaveAttribute('data-step','130');await expect(page.locator('.traceCountG')).toHaveText('Trait 2 sur 2');
  await click('Avancer d’un pas');await expect(page.locator('#trailG')).toHaveAttribute('data-step','140')
+});
+
+test('Atelier tracés : le rond et l’ovale se parcourent au toucher sans raccourci',async({browser})=>{
+ const context=await browser.newContext({hasTouch:true,viewport:{width:820,height:980}});
+ try{
+ const page=await context.newPage(),client=await context.newCDPSession(page);
+ await open(page);
+ for(const name of ['le rond','l’ovale']){
+ await studioTraceOpen(page);await page.locator('[data-trace-group="1"]').tap();
+ await page.getByRole('button',{name,exact:true}).tap();
+ const board=page.locator('#trailG');await board.scrollIntoViewIfNeeded();
+ const points=await board.evaluate(b=>{
+ const path=b.querySelector('[data-ink-g]'),length=path.getTotalLength();
+ if(length<640||length>730)throw Error('courbe incomplète '+length);
+ return Array.from({length:61},(_,i)=>{const p=path.getPointAtLength(i*length/60).matrixTransform(path.getScreenCTM());return {x:p.x,y:p.y}})
+ });
+ const send=(type,touchPoints)=>client.send('Input.dispatchTouchEvent',{type,touchPoints});
+ await send('touchStart',[points[0]]);await send('touchEnd',[]);await expect(board).toHaveAttribute('data-step','0');
+ await send('touchStart',[points[0]]);
+ for(const p of points.slice(1))await send('touchMove',[p]);
+ await send('touchEnd',[]);await expect(board).toHaveAttribute('data-step','100')
+ }
+ }finally{await context.close()}
 });
