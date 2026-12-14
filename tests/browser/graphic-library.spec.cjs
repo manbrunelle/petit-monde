@@ -1775,3 +1775,25 @@ test('Bêta 7 : coloriage SVG du pack, toucher, annulation et carnet local',asyn
  await page.getByRole('button',{name:'Mon carnet',exact:true}).click();await page.getByRole('button',{name:'Pack · chat',exact:true}).click();
  await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','#e43649');
 });
+
+test('Bêta 7 : catalogue français, référence déclarée et instruments installés',async({page})=>{
+ await open(page);
+ const json=x=>Buffer.from(JSON.stringify(x));
+ await install(page,zip([['ferme_chien.png',png(13)]]),'ferme');
+ const r=await install(page,zip([['manifest.json',json({univers:'06',fichiers:[{id:'musique_piano',fichier:'musique_piano.png',largeur:2,hauteur:2},'musique_xylophone.png']})],['musique_piano.png',png(19)],['musique_xylophone.png',png(30)]]),'musique');
+ expect(r.incompatible).toEqual([]);expect(r.manifestAccepted).toHaveLength(1);
+ const h=await install(page,zip([['manifest.json',json({pack:'histoires',ressources:['histoires_menu_promenade.png']})],['references_mutualisees.json',json({menu_chien_aventurier:['ferme_chien']})],['histoires_menu_promenade.png',png(80)]]),'histoires');
+ expect(h.metadataRejected).toEqual([]);expect(h.metadataAccepted).toHaveLength(1);
+ await page.evaluate(()=>musique3());await expect(page.locator('[data-graphic-resolved="musique_piano"]')).toBeVisible();
+ await page.getByRole('button',{name:'Les instruments'}).click();await expect(page.locator('[data-instrument]')).toHaveCount(16);await expect(page.locator('[data-instrument="piano"] [data-graphic-resolved="musique_piano"]')).toBeVisible();
+ await page.evaluate(()=>stories());await expect(page.locator('[data-graphic-resolved="ferme_chien"]')).toBeVisible();
+ const d=await page.evaluate(()=>GraphicLibrary.associationReport());
+ expect(d.rows.find(x=>x.pack==='histoires'&&x.slot==='menu_chien_aventurier')).toMatchObject({origin:'mutualisation déclarée',shared:true});
+});
+test('Bêta 7 : memory conserve le secret des cartes et utilise les animaux mutualisés',async({page})=>{
+ await open(page);await install(page,zip([['marin_poulpe.png',png(20)],['marin_dauphin.png',png(40)],['marin_requin.png',png(60)]]),'marin');
+ await page.evaluate(()=>memory());const cards=page.locator('#cards button');await expect(cards).toHaveCount(6);
+ await expect(page.getByRole('button',{name:'Carte cachée'})).toHaveCount(6);
+ await cards.first().click();await expect(cards.first().locator('[data-graphic-resolved]')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Carte cachée'})).toHaveCount(5);
+});

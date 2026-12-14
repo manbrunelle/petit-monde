@@ -981,5 +981,94 @@
     "school": "school-pack52",
     "sea": "sea-pack33"
   },
-  "notes": "Ne pas faire correspondre les nouveaux menus aux anciennes zones tactiles à coordonnées fixes."
+  "notes": "Ne pas faire correspondre les nouveaux menus aux anciennes zones tactiles à coordonnées fixes.",
+  "additionalRegistry": {
+    "status": "partiel",
+    "slots": {
+      "musique": [
+        "decor_salle_musique",
+        "decor_comptines",
+        "menu_comptines",
+        "menu_instruments",
+        "notes",
+        "clown_entier",
+        "accordeon",
+        "batterie",
+        "cloches",
+        "cymbales",
+        "flute",
+        "guitare",
+        "harpe",
+        "maracas",
+        "piano",
+        "saxophone",
+        "tambour",
+        "tambourin",
+        "triangle",
+        "trompette",
+        "violon",
+        "xylophone"
+      ],
+      "histoires": [
+        "menu_petit_requin",
+        "menu_promenade",
+        "menu_chien_aventurier",
+        "menu_peche_famille",
+        "menu_chateau_magique",
+        "menu_chiots_sauveteurs"
+      ],
+      "parc": [
+        "menu_puzzles",
+        "menu_memory",
+        "menu_bulles",
+        "menu_le_meme",
+        "menu_suites_logiques",
+        "memory_poulpe",
+        "memory_dauphin",
+        "memory_requin"
+      ],
+      "commun": [
+        "menu_atelier",
+        "menu_marin",
+        "menu_ferme",
+        "menu_ecole",
+        "menu_musique",
+        "menu_maison",
+        "menu_histoires",
+        "menu_parc"
+      ],
+      "parents": [
+        "icone_application",
+        "icone_packs",
+        "icone_comptines",
+        "icone_controle_parental",
+        "icone_personnalisation",
+        "icone_bibliotheque"
+      ],
+      "saison": []
+    },
+    "shared": {
+      "histoires": {
+        "menu_petit_requin": [
+          "marin_requin"
+        ],
+        "menu_chien_aventurier": [
+          "ferme_chien"
+        ],
+        "menu_peche_famille": []
+      },
+      "parc": {
+        "memory_poulpe": [
+          "marin_poulpe"
+        ],
+        "memory_dauphin": [
+          "marin_dauphin"
+        ],
+        "memory_requin": [
+          "marin_requin"
+        ]
+      }
+    },
+    "notes": "Noms des slots proposés pour commun, parents, histoires et parc; musique issue du rapport, pas un inventaire exhaustif. Saison : partage explicite avec école."
+  }
 }

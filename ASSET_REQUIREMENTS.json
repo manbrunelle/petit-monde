@@ -5,7 +5,41 @@
     {
       "id": "commun",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "menu_atelier": [
+          "commun_menu_atelier",
+          "menu_atelier"
+        ],
+        "menu_marin": [
+          "commun_menu_marin",
+          "menu_marin"
+        ],
+        "menu_ferme": [
+          "commun_menu_ferme",
+          "menu_ferme"
+        ],
+        "menu_ecole": [
+          "commun_menu_ecole",
+          "menu_ecole"
+        ],
+        "menu_musique": [
+          "commun_menu_musique",
+          "menu_musique"
+        ],
+        "menu_maison": [
+          "commun_menu_maison",
+          "menu_maison"
+        ],
+        "menu_histoires": [
+          "commun_menu_histoires",
+          "menu_histoires"
+        ],
+        "menu_parc": [
+          "commun_menu_parc",
+          "menu_parc"
+        ]
+      },
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
     },
     {
       "id": "ferme",
@@ -4187,27 +4221,204 @@
     {
       "id": "musique",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "decor_salle_musique": [
+          "musique_decor_salle_musique",
+          "decor_salle_musique"
+        ],
+        "decor_comptines": [
+          "musique_decor_comptines",
+          "decor_comptines"
+        ],
+        "menu_comptines": [
+          "musique_menu_comptines",
+          "menu_comptines"
+        ],
+        "menu_instruments": [
+          "musique_menu_instruments",
+          "menu_instruments"
+        ],
+        "notes": [
+          "musique_notes",
+          "notes"
+        ],
+        "clown_entier": [
+          "musique_clown_entier",
+          "clown_entier"
+        ],
+        "accordeon": [
+          "musique_accordeon",
+          "accordeon"
+        ],
+        "batterie": [
+          "musique_batterie",
+          "batterie"
+        ],
+        "cloches": [
+          "musique_cloches",
+          "cloches"
+        ],
+        "cymbales": [
+          "musique_cymbales",
+          "cymbales"
+        ],
+        "flute": [
+          "musique_flute",
+          "flute"
+        ],
+        "guitare": [
+          "musique_guitare",
+          "guitare"
+        ],
+        "harpe": [
+          "musique_harpe",
+          "harpe"
+        ],
+        "maracas": [
+          "musique_maracas",
+          "maracas"
+        ],
+        "piano": [
+          "musique_piano",
+          "piano"
+        ],
+        "saxophone": [
+          "musique_saxophone",
+          "saxophone"
+        ],
+        "tambour": [
+          "musique_tambour",
+          "tambour"
+        ],
+        "tambourin": [
+          "musique_tambourin",
+          "tambourin"
+        ],
+        "triangle": [
+          "musique_triangle",
+          "triangle"
+        ],
+        "trompette": [
+          "musique_trompette",
+          "trompette"
+        ],
+        "violon": [
+          "musique_violon",
+          "violon"
+        ],
+        "xylophone": [
+          "musique_xylophone",
+          "xylophone"
+        ]
+      },
+      "note": "Slots actifs : menus, comptines, clown et imagier. Noms confirmés dans le rapport d'import; les 22 autres images ne sont pas déclarées comme utilisées."
     },
     {
       "id": "histoires",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "menu_petit_requin": [
+          "histoires_menu_petit_requin",
+          "menu_petit_requin"
+        ],
+        "menu_promenade": [
+          "histoires_menu_promenade",
+          "menu_promenade"
+        ],
+        "menu_chien_aventurier": [
+          "histoires_menu_chien_aventurier",
+          "menu_chien_aventurier"
+        ],
+        "menu_peche_famille": [
+          "histoires_menu_peche_famille",
+          "menu_peche_famille"
+        ],
+        "menu_chateau_magique": [
+          "histoires_menu_chateau_magique",
+          "menu_chateau_magique"
+        ],
+        "menu_chiots_sauveteurs": [
+          "histoires_menu_chiots_sauveteurs",
+          "menu_chiots_sauveteurs"
+        ]
+      },
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
     },
     {
       "id": "parc",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "menu_puzzles": [
+          "parc_menu_puzzles",
+          "menu_puzzles"
+        ],
+        "menu_memory": [
+          "parc_menu_memory",
+          "menu_memory"
+        ],
+        "menu_bulles": [
+          "parc_menu_bulles",
+          "menu_bulles"
+        ],
+        "menu_le_meme": [
+          "parc_menu_le_meme",
+          "menu_le_meme"
+        ],
+        "menu_suites_logiques": [
+          "parc_menu_suites_logiques",
+          "menu_suites_logiques"
+        ],
+        "memory_poulpe": [
+          "parc_memory_poulpe",
+          "memory_poulpe"
+        ],
+        "memory_dauphin": [
+          "parc_memory_dauphin",
+          "memory_dauphin"
+        ],
+        "memory_requin": [
+          "parc_memory_requin",
+          "memory_requin"
+        ]
+      },
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
     },
     {
       "id": "parents",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "icone_application": [
+          "parents_icone_application",
+          "icone_application"
+        ],
+        "icone_packs": [
+          "parents_icone_packs",
+          "icone_packs"
+        ],
+        "icone_comptines": [
+          "parents_icone_comptines",
+          "icone_comptines"
+        ],
+        "icone_controle_parental": [
+          "parents_icone_controle_parental",
+          "icone_controle_parental"
+        ],
+        "icone_personnalisation": [
+          "parents_icone_personnalisation",
+          "icone_personnalisation"
+        ],
+        "icone_bibliotheque": [
+          "parents_icone_bibliotheque",
+          "icone_bibliotheque"
+        ]
+      },
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
     },
     {
       "id": "saison",
       "status": "partiel",
-      "slots": {}
+      "slots": {},
+      "note": "Sources saison réutilisables depuis les quatre slots temps_saison de l'école; aucun jeu autonome déclaré."
     }
   ]
 }

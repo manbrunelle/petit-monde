@@ -2859,4 +2859,99 @@ function studio(mode='pen',source){
  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId)active=null};
 }
 })();
+
+</script><style>
+.beta7MenuArt{background-size:cover;background-position:center;background-color:#ffffffb8;background-blend-mode:screen;border-radius:20px;padding:8px}
+.beta7MenuArt .schoolToy img{max-width:100%;height:68px;object-fit:contain}
+.beta7InstrumentGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.beta7InstrumentGrid button{min-height:110px}
+.beta7InstrumentGrid .schoolToy{display:block;width:75px;height:75px;margin:auto}
+.beta7HomeArt{display:block;width:100%;height:23vh}
+.beta7HomeArt .schoolToy{display:block;width:100%;height:100%}
+.beta7ParentArt{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px}
+.beta7ParentArt .schoolToy{display:block;width:100%;height:100%}
+.beta7MemoryArt .schoolToy{display:block;width:70px;height:70px;margin:auto}
+</style><script>
+(function(){
+if(!window.GraphicBridge||!window.GraphicLibrary)return;
+const B=GraphicBridge;
+function decorateMenu(pack,slots,decor){
+ const grid=m.querySelector('.grid');if(!grid)return;
+ grid.classList.add('beta7MenuArt');
+ if(decor)B.background(grid,pack,decor);
+ for(const b of grid.querySelectorAll('button.tile')){
+  const slot=slots[b.getAttribute('onclick')],icon=b.querySelector('.emoji');
+  if(slot&&icon)icon.innerHTML=B.attach(icon.innerHTML,pack,slot,'school');
+ }
+}
+const musicBase=musique3;
+musique3=function(){
+ if(locked)return;musicBase();
+ const grid=m.querySelector('.grid');if(!grid)return;
+ const b=document.createElement('button');b.className='tile';b.style.background='#f0d9ff';
+ b.innerHTML='<span class="emoji">🎺</span>Les instruments';b.setAttribute('onclick','musicInstrumentsBeta7()');grid.append(b);
+ decorateMenu('musique',{'songs()':'menu_comptines','piano3()':'piano','piano3(true)':'xylophone','musicInstrumentsBeta7()':'menu_instruments'},'decor_salle_musique');
+};
+const instrumentItems=[["accordeon","Accordéon","🪗"],["batterie","Batterie","🥁"],["cloches","Cloches","🔔"],["cymbales","Cymbales","🥁"],["flute","Flûte","🎵"],["guitare","Guitare","🎸"],["harpe","Harpe","🎵"],["maracas","Maracas","🪇"],["piano","Piano","🎹"],["saxophone","Saxophone","🎷"],["tambour","Tambour","🥁"],["tambourin","Tambourin","🎵"],["triangle","Triangle","🔺"],["trompette","Trompette","🎺"],["violon","Violon","🎻"],["xylophone","Xylophone","🎶"]];
+window.musicInstrumentsBeta7=function(){
+ if(locked)return;show('<h2>Les instruments</h2><p>Touche un instrument pour entendre son nom.</p><div class="beta7InstrumentGrid beta7MenuArt"></div><button id="musicBackBeta7">Retour</button>');
+ const grid=m.querySelector('.beta7InstrumentGrid');if(!grid)return;
+ B.background(grid,'musique','decor_salle_musique');
+ for(const [id,label,emoji] of instrumentItems){
+  const b=document.createElement('button');b.dataset.instrument=id;
+  b.innerHTML=B.attach('<span class="emoji" aria-hidden="true">'+emoji+'</span>','musique',id,'school')+'<span>'+label+'</span>';b.onclick=()=>say(label);grid.append(b);
+ }
+ m.querySelector('#musicBackBeta7').onclick=musique3;
+};
+const songsBase=songs;songs=function(){
+ if(locked)return;songsBase();decorateMenu('musique',{'privateSongs()':'notes','priorSongs()':'menu_comptines'},'decor_comptines');
+};
+const clownBase=clown;clown=function(){if(locked)return;clownBase();const stage=m.querySelector('.dance');if(stage)stage.innerHTML=B.attach(stage.innerHTML,'musique','clown_entier','school')};
+const privateBase=playPrivate;playPrivate=function(t){
+ if(locked)return;privateBase(t);const stage=m.querySelector('#musicStage');
+ if(stage){const isClown=/nez rouge|clown/i.test(t.title);
+  if(isClown&&localStorage.getItem('clownCover')){const im=new Image();im.alt='';im.src=localStorage.getItem('clownCover');im.style.cssText='max-width:100%;height:24vh;object-fit:contain';stage.replaceChildren(im)}
+  else stage.innerHTML=B.attach(stage.innerHTML,'musique',isClown?'clown_entier':'notes','school');
+ }
+};
+const storyBase=stories;stories=function(){
+ if(locked)return;storyBase();decorateMenu('histoires',{'page(0,0)':'menu_petit_requin','page(1,0)':'menu_promenade','familyStory(0,0)':'menu_chien_aventurier','familyStory(1,0)':'menu_peche_famille','familyStory(2,0)':'menu_chateau_magique','familyStory(3,0)':'menu_chiots_sauveteurs'});
+};
+const parcBase=parc3;parc3=function(){
+ if(locked)return;parcBase();decorateMenu('parc',{'puzzle3()':'menu_puzzles','memory()':'menu_memory','bubbles()':'menu_bulles','match()':'menu_le_meme','pattern29()':'menu_suites_logiques'});
+};
+// Keep the same three-pair game, with images revealed only after a choice.
+memory=function(){
+ if(locked)return;
+ show('<h2>Retrouve les paires</h2><div class="grid" id="cards"></div>');
+ const grid=m.querySelector('#cards');if(!grid)return;let first=null,busy=false,n=0;
+ const emojis={poulpe:'🐙',dauphin:'🐬',requin:'🦈'};
+ const names={poulpe:'Poulpe',dauphin:'Dauphin',requin:'Requin'};
+ function hide(b){b.textContent='❓';b.setAttribute('aria-label','Carte cachée')}
+ function reveal(b,id){b.innerHTML=B.attach('<span aria-hidden="true">'+emojis[id]+'</span>','parc','memory_'+id,'school');b.setAttribute('aria-label',names[id])}
+ for(const id of shuffle(['poulpe','poulpe','dauphin','dauphin','requin','requin'])){
+  const b=document.createElement('button');b.className='tile beta7MemoryArt';b.style.fontSize='55px';hide(b);
+  b.onclick=()=>{if(busy||b.disabled||first?.b===b||!grid.isConnected)return;reveal(b,id);if(!first){first={id,b};return}
+   const old=first;first=null;if(old.id===id){old.b.disabled=b.disabled=true;say(++n===3?'Bravo, tu as gagné !':'Super !')}
+   else{busy=true;setTimeout(()=>{if(!grid.isConnected)return;hide(old.b);hide(b);busy=false},700)}
+  };grid.append(b);
+ }
+};
+const homeBase=home;home=function(){
+ homeBase();const grid=m.querySelector('#world3');if(!grid||locked)return;
+ const slots={'Mon atelier':'menu_atelier','Le monde marin':'menu_marin','La ferme':'menu_ferme','La petite école':'menu_ecole','La musique':'menu_musique','La maison':'menu_maison','Les histoires':'menu_histoires','Le parc des jeux':'menu_parc'};
+ for(const b of grid.querySelectorAll('button')){const slot=slots[b.textContent.trim()],icon=b.querySelector('img,.houseHomeIconNext');if(!slot||!icon)continue;
+  const wrap=document.createElement('span');wrap.className='beta7HomeArt';wrap.setAttribute('aria-hidden','true');wrap.innerHTML=B.attach(icon.outerHTML,'commun',slot,'school');icon.replaceWith(wrap);
+ }
+};
+const parentBase=safeParents402;safeParents402=function(){
+ parentBase();const root=m.querySelector('#safe402');if(!root)return;
+ const slots={'Application':'icone_application','Packs et illustrations':'icone_packs','Comptines':'icone_comptines','Contrôle parental':'icone_controle_parental','Personnalisation':'icone_personnalisation','Bibliothèque graphique':'icone_bibliotheque'};
+ for(const h of root.querySelectorAll('summary')){const slot=slots[h.textContent.trim()];if(!slot)continue;const icon=document.createElement('span');icon.className='beta7ParentArt';icon.setAttribute('aria-hidden','true');icon.innerHTML=B.attach('','parents',slot,'school');h.prepend(icon)}
+};parentPanel28=safeParents402;
+const seasonBase=schoolSeasonBookNext;schoolSeasonBookNext=function(){
+ seasonBase();const root=m.querySelector('#schoolRoot42');if(!root)return;
+ // The actual season cards already use the school registry. Shared pack references are resolved there, not by guessing DOM text.
+};
+})();
 </script><style>.schoolPackWord[hidden]{display:none!important}.schoolPackWord{display:inline-flex;align-items:center;gap:12px}.farmMenuDecorNext .schoolToy img{width:72px!important;height:72px!important}#schoolRoot42[data-graphic-kind=background]{background-size:cover;background-position:center;background-color:#fffd;background-blend-mode:screen}</style></html>

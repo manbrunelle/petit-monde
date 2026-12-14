@@ -38,3 +38,7 @@ Slots complémentaires pour les adultes dont le sexe n’est pas explicitement r
 
 ### Décors de ferme
 24 slots supplémentaires : menu, d0 à d13 et neuf décors nommés (potager, poulailler, étable, écurie, boulangerie, cour, champ, verger, grange). Les anciens dN restent utilisables. Exemple `ferme_decor_potager` ou `ferme_decor_d2` selon le slot; voir ASSET_MAPPING.json. Le menu utilise des boutons indépendants du décor; aucun emplacement de hotspot supposé.
+
+
+## Adaptateurs de catalogues bêta 7
+En plus du format v1, les catalogues non versionnés peuvent identifier l'univers par son numéro 0–10, chaîne numérique (06), ou ID canonique (musique). La clé ressources ou fichiers contient soit un dictionnaire ID → chemin (ou objet), soit une liste de chemins/objets {id,fichier,largeur,hauteur}. Le chemin est local, l'ID correspond au nom du fichier et au préfixe de l'univers. Les copies d'autres univers ne sont admises dans un catalogue que sous mutualisees/ avec préfixe canonique. Les références absentes sont signalées, pas téléchargées. references_mutualisees.json accepte le même schéma v1 associations que les déclarations d'activité. Les dictionnaires non versionnés de listes d'IDs ne deviennent des associations que pour un slot connu et un seul ID résoluble; les autres sont des notes. Les données restent locales, les formats non reconnus sont signalés. Aucun format externe non inspecté n'est déclaré validé.

@@ -221,7 +221,7 @@ async function verify(bytes,type){
 }
 let busy=false;
 // Déclarations de ressources v1 : données seules, jamais de code ni de chemins réseau.
-const metadataNames=new Set(['animations.json','correspondance_activites.json','correspondance_anciens_fichiers.json']);
+const metadataNames=new Set(['animations.json','correspondance_activites.json','correspondance_anciens_fichiers.json','references_mutualisees.json']);
 function readPackMetadata(name,j,selected){
  if(!j||typeof j!=='object'||Array.isArray(j)||j.schemaVersion!==1||!ids.has(j.pack)||selected&&j.pack!==selected)fail('Métadonnées : version ou univers incompatible.');
  const list=name==='animations.json'?j.animations:j.associations;
@@ -252,9 +252,53 @@ function embeddedFishPNG(bytes,id){
  if(!data)return null;
  return Uint8Array.from(atob(data[1]),c=>c.charCodeAt(0))
 }
+function catalogPack(value){
+ if(ids.has(value))return value;
+ if(typeof value==='string'&&/^(?:0[0-9]|[0-9]|10)$/.test(value))value=Number(value);
+ return Number.isInteger(value)&&value>=0&&value<PACKS.length?PACKS[value][0]:null;
+}
+function readCatalogManifest(j,selected){
+ if(!j||typeof j!=='object'||Array.isArray(j)||j.schemaVersion!==undefined)return null;
+ const resources=j.ressources??j.fichiers;
+ if(!resources||typeof resources!=='object'||!Object.hasOwn(j,'univers')&&!Object.hasOwn(j,'pack'))return null;
+ const pack=catalogPack(j.univers??j.pack);
+ if(!pack||Object.hasOwn(j,'univers')&&Object.hasOwn(j,'pack')&&catalogPack(j.pack)!==pack)fail('Univers invalide dans le catalogue.');
+ if(selected&&pack!==selected)fail('Le ZIP correspond à un autre univers.');
+ const entries=Array.isArray(resources)?resources.map(v=>[null,v]):Object.entries(resources);
+ if(entries.length>MAX_ENTRIES)fail('Catalogue trop long.');
+ const assets=[],seen=new Set(),paths=new Set();
+ for(const [key,value] of entries){
+  const record=typeof value==='string'?{path:value}:value;
+  if(!record||typeof record!=='object'||Array.isArray(record))fail('Ressource invalide dans le catalogue.');
+  const path=record.path??record.fichier??record.chemin;
+  if(!pathOK(path)||!Object.hasOwn(types,base(path).split('.').pop().toLowerCase()))fail('Chemin ou format invalide dans le catalogue.');
+  const id=key??record.id??stem(path);
+  if(!validId(id)||stem(path)!==id||record.id!==undefined&&record.id!==id||seen.has(id)||paths.has(path))fail('Ressource invalide ou dupliquée dans le catalogue.');
+  const source=id.split('_')[0],shared=source!==pack&&ids.has(source)&&path.startsWith('mutualisees/');
+  if(!shared&&!id.startsWith(pack+'_'))fail('Univers incompatible dans le catalogue.');
+  const width=record.width??record.largeur,height=record.height??record.hauteur;
+  if(width!=null&&(!Number.isInteger(width)||width<1||width>8192)||height!=null&&(!Number.isInteger(height)||height<1||height>8192))fail('Dimensions invalides dans le catalogue.');
+  seen.add(id);paths.add(path);assets.push({id,path,width,height});
+ }
+ return {schemaVersion:1,pack,assets,version:typeof j.version==='string'?j.version:undefined};
+}
+function catalogAssociations(j,pack,localIds,known){
+ if(!j||typeof j!=='object'||Array.isArray(j)||j.schemaVersion!==undefined||!ids.has(pack))return null;
+ const entries=Object.entries(j);
+ if(entries.length>2000)fail('Catalogue trop long.');
+ if(!entries.every(([key,list])=>key.length<=160&&Array.isArray(list)&&list.length<=256&&list.every(validId)))return null;
+ const records=[];
+ for(const [slot,list] of entries){
+  if(!validId(slot)||!Object.hasOwn(known,slot)||list.length!==1||pack==='atelier'&&slot.startsWith('coloriage_'))continue;
+  const resourceId=list[0],source=resourceId.split('_')[0];
+  const sourcePack=localIds.has(resourceId)?pack:ids.has(source)?source:null;
+  if(sourcePack)records.push({id:slot,resourceId,sourcePack});
+ }
+ return {count:entries.length,records};
+}
 async function installUnlocked(file,selected,onProgress=()=>{}){
  if(busy)fail('Une installation est déjà en cours.');
- busy=true;let stage=crypto.randomUUID(),report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],metadataAccepted:[],metadataRejected:[],animationsMissing:[],warnings:[]},changed=new Map(),old=new Map();
+ busy=true;let stage=crypto.randomUUID(),report={archive:file.name,at:new Date().toISOString(),installed:[],recognized:[],unmapped:[],incompatible:[],duplicates:[],metadata:[],metadataAccepted:[],metadataRejected:[],manifestAccepted:[],manifestUnrecognized:[],manifestMissing:[],animationsMissing:[],warnings:[]},changed=new Map(),old=new Map();
  try{
   await recoverStages();await collectOrphanAssets();
   const entries=await zipEntries(file),estimate=await navigator.storage?.estimate?.(),sum=entries.reduce((s,e)=>s+e.size,0);
@@ -263,33 +307,35 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
   const manifestByPath=new Map(),versions={},catalogs=new Map();
   for(const e of entries.filter(e=>base(e.path)==='manifest.json')){
    if(e.size>1024*1024)fail('Manifeste trop volumineux.');
-   const j=JSON.parse(new TextDecoder().decode(await e.read()));
-   if(j.schemaVersion===undefined&&Number.isInteger(j.univers)&&j.univers>=0&&j.univers<PACKS.length&&j.ressources&&typeof j.ressources==='object'&&!Array.isArray(j.ressources)){
-    const pack=PACKS[j.univers][0];
-    if(selected&&pack!==selected)fail('Le ZIP correspond à un autre univers.');
-    const assets=[];
-    for(const [id,path] of Object.entries(j.ressources)){
-     if(!validId(id)||typeof path!=='string'||!pathOK(path)||stem(path)!==id)fail('Ressource invalide dans le catalogue.');
-     const shared=pack==='ecole'&&path.startsWith('mutualisees/')&&/^(ferme|marin|musique|parc)_/.test(id);
-     if(!shared&&!id.startsWith(pack+'_'))fail('Univers incompatible dans le catalogue.');
-     assets.push({id,path})
-    }
-    catalogs.set(e.path.slice(0,e.path.length-base(e.path).length),pack);
-    Object.assign(j,{pack,assets,schemaVersion:1})
-   }
-   if(j.schemaVersion!==1||!Array.isArray(j.assets)){report.warnings.push('Manifeste non reconnu : '+e.path);continue}
+   const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.read()));
+   const normalized=readCatalogManifest(raw,selected),j=normalized||raw;
+   if(normalized)catalogs.set(e.path.slice(0,e.path.length-base(e.path).length),normalized.pack);
+   if(!j||j.schemaVersion!==1||!Array.isArray(j.assets)){report.warnings.push('Manifeste non reconnu : '+e.path);report.manifestUnrecognized.push(e.path);continue}
+   if(j.assets.length>MAX_ENTRIES)fail('Manifeste trop long.');
+   report.manifestAccepted.push({path:e.path,pack:ids.has(j.pack)?j.pack:null,format:normalized?'catalogue':'v1',count:j.assets.length});
    const prefix=e.path.slice(0,e.path.length-base(e.path).length);
    if(ids.has(j.pack)&&typeof j.version==='string')versions[j.pack]=j.version.slice(0,80);
    for(const a of j.assets){const pack=a.pack||j.pack;if(!pathOK(a.path)||!validId(a.id)||!ids.has(pack))fail('Correspondance invalide dans le manifeste.');const key=prefix+a.path;if(manifestByPath.has(key))fail('Correspondance en double : '+key);manifestByPath.set(key,{pack,id:a.id,width:a.width,height:a.height})}
   }
+  const archivePaths=new Set(entries.map(e=>e.path));
+  report.manifestMissing=[...manifestByPath.keys()].filter(path=>!archivePaths.has(path));
+  if(report.manifestMissing.length)report.warnings.push(report.manifestMissing.length+' fichiers déclarés absents de cette archive.');
   const incomingMetadata=[];
   for(const e of entries.filter(e=>metadataNames.has(base(e.path)))){
-   try{if(e.size>512*1024)fail('Métadonnées trop volumineuses.');const j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.read()));const catalog=catalogs.get(e.path.slice(0,e.path.length-base(e.path).length));
+   try{if(e.size>512*1024)fail('Métadonnées trop volumineuses.');const j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await e.read()));const catalog=catalogs.get(e.path.slice(0,e.path.length-base(e.path).length))||selected;
    if(catalog&&j&&typeof j==='object'&&!Array.isArray(j)&&j.schemaVersion===undefined){
     const name=base(e.path),rows=Object.entries(j);
     if(rows.length>2000)fail('Catalogue trop long.');
-    if(name==='correspondance_activites.json'&&rows.every(([,v])=>Array.isArray(v)&&v.every(validId))){
-     report.catalogActivities=rows.length;continue
+    if(name==='correspondance_activites.json'||name==='references_mutualisees.json'){
+     const local=new Set(Object.keys(old.get(catalog)?.items||{}));
+     for(const a of manifestByPath.values())if(a.pack===catalog)local.add(a.id);
+     const normalized=catalogAssociations(j,catalog,local,G.GraphicBridge?.knownGroups(catalog)||{});
+     if(normalized){
+      if(name==='correspondance_activites.json')report.catalogActivities=(report.catalogActivities||0)+normalized.count;
+      else report.catalogSharedNotes=(report.catalogSharedNotes||0)+normalized.count;
+      if(normalized.records.length)incomingMetadata.push({path:e.path,name,pack:catalog,records:normalized.records});
+      continue;
+     }
     }
     if(name==='animations.json'&&rows.every(([k,v])=>validId(k)&&typeof v==='string')){
      report.codeAnimationNotes=rows.length;continue
@@ -392,7 +438,7 @@ async function resolveSlot(pack,slot,candidates){
  let override=null;try{override=mappings().find(x=>x.targetPack===pack&&x.slot===slot)}catch(e){}
  if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
  const meta=await packMetadata(pack);
- for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
+ for(const name of ['correspondance_activites.json','references_mutualisees.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
  const hit=await resolve(pack,candidates,true);
  if(hit)return {...hit,pack,manual:false};
  for(const [sourcePack,id] of borrowed(pack,slot,candidates)){
@@ -420,11 +466,11 @@ async function associationReport(){
   }
   for(const [pack] of PACKS){
    const p=byPack.get(pack),groups=G.GraphicBridge?.knownGroups(pack)||{},metadata=p?.metadata||{};
-   for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json'])for(const x of metadata[name]||[])if(!Object.hasOwn(groups,x.id))unknownDeclarations.push({pack,slot:x.id,sourcePack:x.sourcePack,sourceId:x.resourceId,origin:name});
+   for(const name of ['correspondance_activites.json','references_mutualisees.json','correspondance_anciens_fichiers.json'])for(const x of metadata[name]||[])if(!Object.hasOwn(groups,x.id))unknownDeclarations.push({pack,slot:x.id,sourcePack:x.sourcePack,sourceId:x.resourceId,origin:name});
    for(const [slot,candidates] of Object.entries(groups)){
     const attempts=[],m=manual.find(x=>x.targetPack===pack&&x.slot===slot);
     if(m)attempts.push({origin:'manuelle',sourcePack:m.sourcePack,sourceId:m.sourceId});
-    for(const [name,origin] of [['correspondance_activites.json','déclarée'],['correspondance_anciens_fichiers.json','ancien identifiant']]){
+    for(const [name,origin] of [['correspondance_activites.json','déclarée'],['references_mutualisees.json','mutualisation déclarée'],['correspondance_anciens_fichiers.json','ancien identifiant']]){
      const x=metadata[name]?.find(x=>x.id===slot);if(x)attempts.push({origin,sourcePack:x.sourcePack,sourceId:x.resourceId})
     }
     for(const id of candidates)attempts.push({origin:'automatique',sourcePack:pack,sourceId:id});
@@ -664,6 +710,7 @@ async function render(root,back){
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' classées par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
    if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?(s.knownSlots-s.missingKnownSlots.length)+' / '+s.knownSlots+' usages reconnus dans ce pack • '+s.matchedResources.length+' fichiers correspondants • '+s.missingKnownSlots.length+' emplacements à vérifier (variantes facultatives comprises)':'Associations : inventaire à compléter'))}
    if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',anims.length===0?'Aucune animation déclarée par planche. Les mouvements intégrés au jeu sont indépendants.':(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles'),el('p',((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' associations explicites en plus des associations automatiques. Une même image peut servir dans plusieurs jeux.'))}
+   if(p?.report?.manifestAccepted?.length)card.append(el('p',p.report.manifestAccepted.length+' manifeste(s) reconnus lors du dernier import.'));
    if(p?.report?.catalogActivities)card.append(el('p',p.report.catalogActivities+' activités décrites dans le catalogue. '+(p.report.codeAnimationNotes||0)+' indications de mouvement par code.'));
    if(p&&id==='ecole'&&p.items.ecole_decor_classe){
     const vector=items.filter(x=>x.type==='image/svg+xml').length;
@@ -689,5 +736,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.querySelector('.graphic-last-import-export')?.remove();const exportButton=button('Exporter le dernier import — '+(PACKS.find(p=>p[0]===selected)?.[1]||'ZIP global'),()=>download(r,'rapport-import.json'));exportButton.className='graphic-last-import-export';root.append(exportButton)}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG,coloringModel,listColorings});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG,coloringModel,listColorings,readCatalogManifest,catalogAssociations});
 })(globalThis);

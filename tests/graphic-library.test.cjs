@@ -54,3 +54,21 @@ test('noms de cris explicites : accents et espaces, sans déduction de noms ambi
  assert.equal(L.identify('Bruit porcins.m4a','ferme'),null);
  assert.equal(L.identify('Bruit Âne.png','ferme'),null);
 });
+
+test('catalogues : onze univers et formats explicites, sans traversée ni confusion',()=>{
+ const L=globalThis.GraphicLibrary;
+ for(let i=0;i<L.PACKS.length;i++){
+  const p=L.PACKS[i][0],id=p+'_test',path=id+'.png';
+  for(const manifest of [{univers:i,ressources:{[id]:path}},{univers:String(i).padStart(2,'0'),fichiers:[path]},{pack:p,ressources:[{id,fichier:path,largeur:2,hauteur:2}]}]){
+   const m=L.readCatalogManifest(manifest,p);assert.equal(m.pack,p);assert.equal(m.assets[0].id,id);
+  }
+ }
+ assert.throws(()=>L.readCatalogManifest({univers:6,ressources:['../musique_test.png']},'musique'),/Chemin/);
+ assert.throws(()=>L.readCatalogManifest({univers:6,ressources:['atelier_test.png']},'musique'),/Univers/);
+ assert.throws(()=>L.readCatalogManifest({univers:6,ressources:['musique_test.png']},'atelier'),/autre univers/);
+ assert.throws(()=>L.readCatalogManifest({univers:6,ressources:['musique_test.png','musique_test.png']},'musique'),/dupliquée/);
+ assert.equal(L.readCatalogManifest({version:'unknown',files:[]},'musique'),null);
+ const m=L.readCatalogManifest({univers:7,ressources:{ferme_chien:'mutualisees/ferme_chien.png'}},'histoires');assert.equal(m.assets[0].id,'ferme_chien');
+ const c=L.catalogAssociations({menu_test:['ferme_chien'],Activity:['ferme_chat','ferme_chien']},'histoires',new Set(),{menu_test:[]});
+ assert.deepEqual(c.records,[{id:'menu_test',resourceId:'ferme_chien',sourcePack:'ferme'}]);assert.equal(c.count,2);
+});
