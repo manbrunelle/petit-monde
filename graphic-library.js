@@ -252,7 +252,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     if(name==='animations.json'&&rows.every(([k,v])=>validId(k)&&typeof v==='string')){
      report.codeAnimationNotes=rows.length;continue
     }
-    if(name==='correspondance_anciens_fichiers.json'&&rows.every(([,v])=>typeof v?.ancien==='string')){
+    if(name==='correspondance_anciens_fichiers.json'&&rows.every(([,v])=>typeof v?.ancien==='string'||(Array.isArray(v?.ancien)&&v.ancien.length<=256&&v.ancien.every(x=>typeof x==='string')))){
      report.catalogNames=rows.length;continue
     }
    }
@@ -350,7 +350,18 @@ async function resolveSlot(pack,slot,candidates){
  if(override){const hit=await resolve(override.sourcePack,[override.sourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:override.sourcePack,manual:true}}
  const meta=await packMetadata(pack);
  for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
- const hit=await resolve(pack,candidates,true);return hit?{...hit,pack,manual:false}:null;
+ const hit=await resolve(pack,candidates,true);
+ if(hit)return {...hit,pack,manual:false};
+ for(const [sourcePack,id] of borrowed(pack,candidates)){
+  const shared=await resolve(sourcePack,[id],true);
+  if(shared)return {...shared,pack:sourcePack,manual:false,shared:true}
+ }
+ return null;
+}
+function borrowed(pack,candidates){
+ if(pack!=='ecole'||!Array.isArray(candidates))return [];
+ const allowed=G.GraphicBridge?.alphabetPack||[];
+ return allowed.filter(([,id])=>!id.startsWith('ecole_')&&candidates.includes(id)).map(([,id])=>[id.split('_')[0],id]);
 }
 // Diagnostic from a consistent snapshot; no decoding or loading all media into memory.
 async function associationReport(){
@@ -375,6 +386,7 @@ async function associationReport(){
      const x=metadata[name]?.find(x=>x.id===slot);if(x)attempts.push({origin,sourcePack:x.sourcePack,sourceId:x.resourceId})
     }
     for(const id of candidates)attempts.push({origin:'automatique',sourcePack:pack,sourceId:id});
+    for(const [sourcePack,sourceId] of borrowed(pack,candidates))attempts.push({origin:'automatique',sourcePack,sourceId});
     for(const a of attempts)a.status=check(a.sourcePack,a.sourceId);
     const chosen=attempts.find(a=>a.status==='disponible');
     rows.push({pack,slot,state:chosen?'associée':'manquante dans la nouvelle bibliothèque',origin:chosen?.origin||null,sourcePack:chosen?.sourcePack||null,sourceId:chosen?.sourceId||null,shared:!!chosen&&chosen.sourcePack!==pack,pending:attempts.filter(a=>a.origin!=='automatique'&&a.status!=='disponible')});
@@ -600,9 +612,14 @@ async function render(root,back){
   for(const [id,title,filename] of PACKS){
    const p=map.get(id),items=Object.values(p?.items||{}),card=el('section');card.className='graphic-pack';card.append(el('h3',title),el('small',filename),el('p',p?'Pack enregistré sur cet appareil':'Non installé'));
    card.append(el('p',items.length+' ressources • '+items.filter(x=>!x.unmapped).length+' classées par nom ou manifeste • '+(items.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1)+' Mo'));
-   if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?(s.knownSlots-s.missingKnownSlots.length)+' / '+s.knownSlots+' usages possibles par nom • '+s.matchedResources.length+' fichiers correspondants • '+s.missingKnownSlots.length+' emplacements à vérifier (variantes facultatives comprises)':'Associations : inventaire à compléter'))}
-   if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',anims.length===0?'Aucune animation déclarée par planche. Les mouvements intégrés au jeu sont indépendants.':(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles'),el('p',((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' associations explicites en plus des associations automatiques'))}
-   if(p?.report?.catalogActivities)card.append(el('p',p.report.catalogActivities+' activités décrites dans le catalogue.'));
+   if(p&&G.GraphicBridge){const s=G.GraphicBridge.summary(id,p.items);card.append(el('p',s.knownSlots?(s.knownSlots-s.missingKnownSlots.length)+' / '+s.knownSlots+' usages reconnus dans ce pack • '+s.matchedResources.length+' fichiers correspondants • '+s.missingKnownSlots.length+' emplacements à vérifier (variantes facultatives comprises)':'Associations : inventaire à compléter'))}
+   if(p){const meta=p.metadata||{},anims=meta['animations.json']||[],missing=anims.filter(a=>{const i=Object.hasOwn(p.items,a.resourceId)?p.items[a.resourceId]:null;return !i?.type?.startsWith('image/')||!i.width||!i.height||i.width%a.columns||i.height%a.rows});card.append(el('p',anims.length===0?'Aucune animation déclarée par planche. Les mouvements intégrés au jeu sont indépendants.':(anims.length-missing.length)+' animations avec planche compatible • '+missing.length+' planches manquantes ou incompatibles'),el('p',((meta['correspondance_activites.json']||[]).length+(meta['correspondance_anciens_fichiers.json']||[]).length)+' associations explicites en plus des associations automatiques. Une même image peut servir dans plusieurs jeux.'))}
+   if(p?.report?.catalogActivities)card.append(el('p',p.report.catalogActivities+' activités décrites dans le catalogue. '+(p.report.codeAnimationNotes||0)+' indications de mouvement par code.'));
+   if(p&&id==='ecole'&&p.items.ecole_decor_classe){
+    const vector=items.filter(x=>x.type==='image/svg+xml').length;
+    const shared=Object.keys(p.items).filter(k=>/^(ferme|marin|musique|parc)_/.test(k)).length;
+    card.append(el('p',vector+' images vectorielles et '+shared+' images partagées intégrées au pack.'));
+   }
    if(id==='ecole'&&p&&!p.items.ecole_forme_rond&&p.items.ecole_decor_classe)card.append(el('p','Ancien import partiel. Ajoute à nouveau le ZIP de la Petite école pour récupérer les formes et images partagées. Les images déjà installées sont conservées.'));
    card.append(el('p',p?'Version : '+p.version+' • '+new Date(p.at).toLocaleString('fr-FR'):'Aucun import'),button(p?'Ajouter / mettre à jour un ZIP':'Importer un ZIP',()=>choose(id)));
    if(p){

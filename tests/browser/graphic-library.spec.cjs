@@ -1613,8 +1613,12 @@ test('Packs école : catalogue, mutualisation, SVG local recolorable et priorit�
  const ressources={ferme_ane:'mutualisees/ferme_ane.webp',ecole_forme_rond:'ecole_forme_rond.svg',ecole_decor_classe:'ecole_decor_classe.png'};
  ressources.ferme_ane='mutualisees/ferme_ane.png';
  await install(page,zip([['ferme_ane.png',png(13)]]),'ferme');
- const r=await install(page,zip([['manifest.json',json({univers:2,ressources})],['animations.json',json({ecole_forme_rond:'Déplacement par code'})],['correspondance_activites.json',json({Alphabet:['ferme_ane']})],['correspondance_anciens_fichiers.json',json({'ferme_ane.png':{ancien:'ane.png'}})],[ressources.ferme_ane,png(110)],[ressources.ecole_forme_rond,drawing],[ressources.ecole_decor_classe,png(120)]]),'ecole');
- expect(r.incompatible).toEqual([]);expect(r.installed).toHaveLength(3);expect(r.metadataRejected).toEqual([]);expect(r.catalogActivities).toBe(1);
+ await install(page,zip([['ecole_decor_classe.png',png(120)],['ecole_chaussure.png',png(101)]]),'ecole');
+ await page.evaluate(()=>schoolLetterBookNext(0));
+ await expect(page.locator('.schoolPackWord')).toBeVisible();
+ expect(await page.evaluate(async()=>(await GraphicLibrary.associationReport()).rows.find(x=>x.pack==='ecole'&&x.slot==='mot_a'))).toMatchObject({sourcePack:'ferme',shared:true});
+ const r=await install(page,zip([['manifest.json',json({univers:2,ressources})],['animations.json',json({ecole_forme_rond:'Déplacement par code'})],['correspondance_activites.json',json({Alphabet:['ferme_ane']})],['correspondance_anciens_fichiers.json',json({'ferme_ane.png':{ancien:['ane.png','ane2.png']}})],[ressources.ferme_ane,png(110)],[ressources.ecole_forme_rond,drawing],[ressources.ecole_decor_classe,png(120)]]),'ecole');
+ expect(r.incompatible).toEqual([]);expect(r.installed).toHaveLength(2);expect(r.duplicates).toContain("ecole_decor_classe.png");expect((await page.evaluate(()=>GraphicLibrary.verifyPack("ecole"))).verified).toHaveLength(4);expect(r.metadataRejected).toEqual([]);expect(r.catalogActivities).toBe(1);
  expect(await page.evaluate(async()=>{const l=GraphicLibrary;return (await l.resolve('ferme',['ferme_ane'])).metadata.hash!==(await l.resolve('ecole',['ferme_ane'])).metadata.hash})).toBe(true);
  await page.evaluate(()=>schoolLetterBookNext(0));await expect(page.locator('.schoolPackWord')).toBeVisible();await expect(page.locator('.schoolPackWord')).toContainText('Âne');
  await page.evaluate(()=>{m.innerHTML=['bleu','vert'].map(k=>schoolImage53('forme_rond_'+k,'?')).join('')});
