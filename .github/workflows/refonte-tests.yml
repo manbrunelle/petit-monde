@@ -1,7 +1,7 @@
 name: Tests refonte
 on:
   push:
-    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique, beta7-migration, beta7-audit, beta7-packs-reels, refonte-musique-beta7, refonte-histoires-parc-musique, refonte-parc-orchestre, refonte-manipulation-histoires, refonte-atelier-creatif, refonte-atelier-libre-export]
+    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique, beta7-migration, beta7-audit, beta7-packs-reels, refonte-musique-beta7, refonte-histoires-parc-musique, refonte-parc-orchestre, refonte-manipulation-histoires, refonte-atelier-creatif, refonte-atelier-libre-export, candidate-4.3.0-rc.1]
     paths:
       - 'graphic-library.js'
       - 'graphic-bridge.js'
@@ -63,6 +63,11 @@ jobs:
         with:
           ref: fe8dc183d4dca986e76623e53e8e210d0a0722ea
           path: baseline-beta6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 44a024e359bd63055fbabd648d201ceb870eab83
+          path: baseline-beta7
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
