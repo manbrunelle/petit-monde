@@ -2383,4 +2383,122 @@ function houseSeasonGameNext(from='garden',order=houseSeasonPlanNext(),index=0){
 </script><script>
 function houseAppliancesNext(){const r=houseScreenNext('Observer les appareils','<p>Observe les images. Un adulte utilise le four et surveille les appareils.</p><div class="houseCardsNext">'+['four_ouvert','four_ferme','frigo_ouvert','frigo_ferme'].map(k=>'<button data-house-appliance="'+k+'">'+houseArtNext(k)+'<span>'+({four_ouvert:'Four ouvert',four_ferme:'Four fermé',frigo_ouvert:'Réfrigérateur ouvert',frigo_ferme:'Réfrigérateur fermé'})[k]+'</span></button>').join('')+'</div><p id="houseApplianceNoteNext" aria-live="polite"></p>',houseKitchenMenuNext);if(r)r.querySelectorAll('[data-house-appliance]').forEach(b=>b.onclick=()=>{const t=b.dataset.houseAppliance.startsWith('four')?'Un adulte utilise le four. Ne touche jamais un four chaud.':'Le réfrigérateur conserve certains aliments au froid. On referme sa porte.';r.querySelector('#houseApplianceNoteNext').textContent=t;say(t)})}
 function houseMoneyBookNext(){const r=houseScreenNext('Les moyens de paiement','<p>Les images représentent des objets de jeu. Aucun achat ni paiement réel.</p><div class="houseCardsNext">'+['piece','billet_fictif','carte_bancaire'].map(k=>'<button data-house-money="'+k+'">'+houseArtNext(k)+'<span>'+houseItemByKeyNext[k][1]+'</span></button>').join('')+'</div><p id="houseMoneyNoteNext" aria-live="polite"></p>',houseShopMenuNext,'decor_caisse');if(r)r.querySelectorAll('[data-house-money]').forEach(b=>b.onclick=()=>{const t=houseItemByKeyNext[b.dataset.houseMoney][1]+'. Dans notre jeu de caisse, on compte seulement des jetons imaginaires.';r.querySelector('#houseMoneyNoteNext').textContent=t;say(t)})}
-</script><style>.houseRootNext{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}.houseRootNext button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}.houseRootNext .houseCardsNext,.houseRootNext .houseTargetNext,.houseRootNext .houseBigArtNext{min-width:0;max-width:100%;box-sizing:border-box}.houseRootNext .schoolToy img{max-width:100%;max-height:100%}.houseRootNext .houseInstructionNext{font-size:clamp(14px,2.4vw,18px)}.houseRootNext [aria-pressed=true]{outline:3px solid #38804d;outline-offset:1px}.houseRootNext .houseCardsNext button:focus-visible{outline:3px solid #185a78;outline-offset:2px}.houseRootNext .housePlaceGridNext button{min-height:70px}@media(max-width:480px){.houseRootNext{padding:8px}.houseRootNext .houseCardsNext{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.houseRootNext .houseCardsNext button{padding:7px;font-size:clamp(13px,3.8vw,18px)}.houseRootNext .houseCardsNext .schoolToy{width:min(72px,100%);height:65px}.houseRootNext .houseTargetNext>span{max-width:100%}.houseRootNext .houseBigArtNext{padding:8px}}@media(prefers-reduced-motion:reduce){.houseRootNext *{animation:none!important;transition:none!important}}</style></html>
+</script><style>.houseRootNext{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}.houseRootNext button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}.houseRootNext .houseCardsNext,.houseRootNext .houseTargetNext,.houseRootNext .houseBigArtNext{min-width:0;max-width:100%;box-sizing:border-box}.houseRootNext .schoolToy img{max-width:100%;max-height:100%}.houseRootNext .houseInstructionNext{font-size:clamp(14px,2.4vw,18px)}.houseRootNext [aria-pressed=true]{outline:3px solid #38804d;outline-offset:1px}.houseRootNext .houseCardsNext button:focus-visible{outline:3px solid #185a78;outline-offset:2px}.houseRootNext .housePlaceGridNext button{min-height:70px}@media(max-width:480px){.houseRootNext{padding:8px}.houseRootNext .houseCardsNext{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.houseRootNext .houseCardsNext button{padding:7px;font-size:clamp(13px,3.8vw,18px)}.houseRootNext .houseCardsNext .schoolToy{width:min(72px,100%);height:65px}.houseRootNext .houseTargetNext>span{max-width:100%}.houseRootNext .houseBigArtNext{padding:8px}}@media(prefers-reduced-motion:reduce){.houseRootNext *{animation:none!important;transition:none!important}}</style><style>
+#studioG{max-width:1024px;margin:auto;padding:10px;border-radius:26px;background:#fff2db center/cover;color:#30375b}
+#studioG button{min-width:48px;min-height:48px;font-size:17px;margin:4px;padding:8px 12px;border-radius:16px}
+#studioG button[aria-pressed=true]{outline:3px solid #34296a;box-shadow:inset 0 0 0 3px white}
+#studioG button:disabled{opacity:.55}
+#studioG .artGridG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+#studioG .artGridG button{min-height:120px;background:#fffcf8}
+#studioG .artGridG button:nth-child(3n+2){background:#e5f6ea}
+#studioG .artGridG button:nth-child(3n){background:#eeeaff}
+#studioG .artGridG span{display:block;font-size:46px}
+#studioG img{display:block;max-width:100%;max-height:160px;margin:auto;border-radius:12px}
+#studioG .artStripG{display:flex;overflow-x:auto;padding:4px;gap:3px;background:#ffffffba;border-radius:20px;scrollbar-width:thin}
+#studioG .artStripG button{flex:none;padding:4px;font-size:28px}
+#studioG .artStripG .schoolToy,#studioG .artStripG img{width:42px;height:42px;object-fit:contain}
+#studioG .artPaperG{position:relative;width:min(100%,81vh);margin:10px auto}
+#studioG canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;box-shadow:0 3px 8px #55382023}
+#studioG .artMirrorG:after{content:"";position:absolute;inset:0 auto 0 50%;border-left:2px dashed #7c6ba780;pointer-events:none}
+#studioG [role=status]{font-size:17px;background:#fffaf0;border-radius:15px;display:block;padding:6px}
+</style><script>
+(function(){
+const colors='rouge:e43649 orange:ff8526 jaune:ffdb24 vert:49b849 turquoise:21bcac bleu:2474e2 violet:8541cb rose:f45b9d marron:905231 noir:202337 gris:88919e blanc:ffffff corail:ff786b pêche:ffb484 citron:fff18b menthe:98e5bd ciel:87d6ff lilas:c9a6f6 framboise:b51f65 marine:182c72'.split(' ');
+const stickers='soleil:☀️ etoile:⭐ coeur:❤️ fleur:🌸 papillon:🦋 arc_en_ciel:🌈 poisson:🐟 requin:🦈 poulpe:🐙 dauphin:🐬 tortue:🐢 baleine:🐳 chien:🐶 chat:🐱 lapin:🐰 vache:🐮 cheval:🐴 poussin:🐥 pomme:🍎 fraise:🍓 voiture:🚗 velo:🚲 bateau:⛵ ballon:🎈'.split(' ');
+function screen(html,back){
+ if(locked)return;
+ show('<section id="studioG"><button id="artBackG">↩ Retour</button>'+html+'</section>');
+ const root=m.querySelector('#studioG');if(!root)return;
+ root.querySelector('#artBackG').onclick=back;
+ queueMicrotask(()=>{if(root.isConnected){const b=m.querySelector('.nav39');if(b)b.onclick=back}});
+ return root
+}
+function button(parent,label,fn){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b
+}
+atelier3=function(){
+ const root=screen('<h2>Mon atelier</h2><div class="artGridG"></div>',home);if(!root)return;
+ GraphicBridge.background(root,'atelier','decor_atelier');
+ for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',paintPick3],['✏️','Je trace',traceMenu],['🖼️','Mon carnet',album]]){
+ const b=button(root.querySelector('.artGridG'),label,fn),i=document.createElement('span');i.textContent=icon;i.setAttribute('aria-hidden','true');b.prepend(i)}
+};
+function book(mode,action){
+ return new Promise((resolve,reject)=>{
+ const req=indexedDB.open('giulia-atelier-v1',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('pictures',{autoIncrement:true});
+ req.onerror=()=>reject(req.error);
+ req.onsuccess=()=>{const db=req.result;
+ try{const tx=db.transaction('pictures',mode),result=action(tx.objectStore('pictures'));
+ tx.oncomplete=()=>resolve(result.result);tx.onabort=()=>reject(tx.error)}catch(e){reject(e)}finally{db.close()}}
+ })
+}
+async function album(){
+ const root=screen('<h2>Mon carnet</h2><div class="artGridG"></div><span role="status"></span>',atelier3);if(!root)return;
+ const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
+ function card(url,label){if(!/^data:image\/(png|jpeg|webp);base64,/.test(url))return;
+ const img=new Image();img.alt='';img.src=url;
+ button(grid,label,()=>studio('pen',url)).prepend(img)}
+ try{const old=localStorage.getItem('drawing');if(old)card(old,'Dernier dessin classique');
+ const pics=await book('readonly',s=>s.getAll());pics.reverse().forEach((url,i)=>card(url,'Dessin '+(pics.length-i)));
+ status.textContent=grid.children.length?'Touche un dessin pour en faire une copie.':'Ton carnet est vide. Fais ton premier dessin !'
+ }catch{status.textContent='Le carnet est indisponible sur cet appareil.'}
+ button(root,'Nouveau dessin',()=>studio())
+}
+function studio(mode='pen',source){
+ const root=screen('<div id="artToolsG"></div><div class="artStripG"></div><div class="artPaperG"><canvas width="900" height="600" aria-label="Feuille de dessin"></canvas></div><div id="artActionsG"></div><span role="status"></span>',atelier3);if(!root)return;
+ const c=root.querySelector('canvas'),ctx=c.getContext('2d',{willReadFrequently:true}),strip=root.querySelector('.artStripG'),tools=root.querySelector('#artToolsG'),actions=root.querySelector('#artActionsG'),status=root.querySelector('[role=status]');
+ let mirror=mode==='mirror',tool=mode==='stamp'?'stamp':'pen',size=18,color='#e43649',stamp,active=null,last,ready=!source;
+ const undo=[],redo=[];
+ function note(s){status.textContent=s}
+ function blank(){ctx.fillStyle='white';ctx.fillRect(0,0,900,600)}
+ blank();
+ if(source){const im=new Image();im.onload=()=>{const k=Math.min(900/im.width,600/im.height);ctx.drawImage(im,(900-im.width*k)/2,(600-im.height*k)/2,im.width*k,im.height*k);ready=true};im.onerror=()=>{ready=true;note('Ce dessin ne peut pas être ouvert.')};im.src=source}
+ function snapshot(){return ctx.getImageData(0,0,900,600)}
+ function record(){if(undo.length>=12)undo.shift();undo.push(snapshot());redo.length=0;update()}
+ function restore(from,to){if(!from.length||active!==null||!ready)return;to.push(snapshot());ctx.putImageData(from.pop(),0,0);update();note('À toi de jouer !')}
+ const sizes=[6,18,38].map((n,i)=>button(tools,['🖊 Fin','🖌 Moyen','🖍 Gros'][i],()=>{tool='pen';size=n;palette()}));
+ const erase=button(tools,'Gomme',()=>{tool='erase';palette()}),stick=button(tools,'⭐ Gommettes',()=>{tool='stamp';palette()}),reflect=button(tools,'🦋 Miroir',()=>{mirror=!mirror;update()});
+ const prev=button(actions,'↶ Annuler',()=>restore(undo,redo)),next=button(actions,'↷ Rétablir',()=>restore(redo,undo));
+ button(actions,'Effacer',()=>{if(ready&&active===null){record();blank();note('Tu peux annuler pour retrouver ton dessin.')}});
+ const keep=button(actions,'💾 Garder',async()=>{if(!ready||active!==null)return;keep.disabled=true;try{await book('readwrite',s=>s.add(c.toDataURL()));note('Ton dessin est dans le carnet !');if(root.isConnected)say(status.textContent)}catch{note('Impossible de garder le dessin. Vérifie la place disponible.')}finally{keep.disabled=false}});
+ button(actions,'Mon carnet',album);
+ const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+ function update(){
+ prev.disabled=!undo.length;next.disabled=!redo.length;
+ sizes.forEach((b,i)=>pressed(b,tool==='pen'&&size===[6,18,38][i]));
+ pressed(erase,tool==='erase');pressed(stick,tool==='stamp');pressed(reflect,mirror);
+ c.parentNode.classList.toggle('artMirrorG',mirror);
+ for(const b of strip.children)pressed(b,tool==='stamp'?b===stamp:tool==='pen'&&color===b.dataset.color)
+ }
+ function palette(){
+ strip.replaceChildren();strip.scrollLeft=0;
+ if(tool==='stamp'){
+ for(const pair of stickers){const [id,icon]=pair.split(':'),label=id.replaceAll('_',' ');
+ const b=button(strip,icon,()=>{stamp=b;update();say(label)});b.setAttribute('aria-label',label);b.dataset.icon=icon;
+ b.innerHTML=GraphicBridge.attach(icon,'atelier','gommette_'+id,'school');
+ }
+ stamp=strip.firstChild;note('Choisis une gommette et touche la feuille.')
+ }else{
+ for(const pair of colors){const [label,hex]=pair.split(':'),b=button(strip,'',()=>{tool='pen';color='#'+hex;update();say(label)});b.style.backgroundColor=b.dataset.color='#'+hex;b.setAttribute('aria-label',label)}
+ note(tool==='erase'?'Passe ton doigt pour gommer.':'Choisis une couleur et dessine avec ton doigt.')
+ }
+ update()
+ }
+ palette();button(actions,'🔊 Écouter',()=>say(tool==='stamp'?'Choisis une gommette et touche la feuille.':mirror?'Dessine d’un côté. Regarde de l’autre côté !':'Choisis une couleur et dessine avec ton doigt.'));
+ function point(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*600/r.height]}
+ function mark(a,b){
+ function single(x,y,u,v){
+ if(tool==='stamp'){
+ const im=stamp.querySelector('img');
+ if(im&&im.complete&&im.naturalWidth){const k=104/Math.max(im.naturalWidth,im.naturalHeight);ctx.drawImage(im,x-im.naturalWidth*k/2,y-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k)}
+ else{ctx.font='84px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#28365c';ctx.fillText(stamp.dataset.icon,x,y)}
+ }else{ctx.strokeStyle=tool==='erase'?'white':color;ctx.lineWidth=tool==='erase'?54:size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u+.01,v);ctx.stroke()}
+ }
+ single(...a,...b);if(mirror){ctx.save();ctx.translate(900,0);ctx.scale(-1,1);single(...a,...b);ctx.restore()}
+ }
+ c.onpointerdown=e=>{if(!ready||active!==null||e.button!==0)return;active=e.pointerId;c.setPointerCapture(active);record();last=point(e);mark(last,last);note('')};
+ c.onpointermove=e=>{if(active!==e.pointerId||tool==='stamp')return;const p=point(e);mark(last,p);last=p};
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId)active=null};
+}
+})();
+</script></html>

@@ -3384,7 +3384,108 @@
     {
       "id": "atelier",
       "status": "partiel",
-      "slots": {}
+      "slots": {
+        "decor_atelier": [
+          "atelier_decor_atelier",
+          "decor_atelier"
+        ],
+        "gommette_soleil": [
+          "atelier_gommette_soleil",
+          "gommette_soleil"
+        ],
+        "gommette_etoile": [
+          "atelier_gommette_etoile",
+          "gommette_etoile"
+        ],
+        "gommette_coeur": [
+          "atelier_gommette_coeur",
+          "gommette_coeur"
+        ],
+        "gommette_fleur": [
+          "atelier_gommette_fleur",
+          "gommette_fleur"
+        ],
+        "gommette_papillon": [
+          "atelier_gommette_papillon",
+          "gommette_papillon"
+        ],
+        "gommette_arc_en_ciel": [
+          "atelier_gommette_arc_en_ciel",
+          "gommette_arc_en_ciel"
+        ],
+        "gommette_poisson": [
+          "atelier_gommette_poisson",
+          "gommette_poisson"
+        ],
+        "gommette_requin": [
+          "atelier_gommette_requin",
+          "gommette_requin"
+        ],
+        "gommette_poulpe": [
+          "atelier_gommette_poulpe",
+          "gommette_poulpe"
+        ],
+        "gommette_dauphin": [
+          "atelier_gommette_dauphin",
+          "gommette_dauphin"
+        ],
+        "gommette_tortue": [
+          "atelier_gommette_tortue",
+          "gommette_tortue"
+        ],
+        "gommette_baleine": [
+          "atelier_gommette_baleine",
+          "gommette_baleine"
+        ],
+        "gommette_chien": [
+          "atelier_gommette_chien",
+          "gommette_chien"
+        ],
+        "gommette_chat": [
+          "atelier_gommette_chat",
+          "gommette_chat"
+        ],
+        "gommette_lapin": [
+          "atelier_gommette_lapin",
+          "gommette_lapin"
+        ],
+        "gommette_vache": [
+          "atelier_gommette_vache",
+          "gommette_vache"
+        ],
+        "gommette_cheval": [
+          "atelier_gommette_cheval",
+          "gommette_cheval"
+        ],
+        "gommette_poussin": [
+          "atelier_gommette_poussin",
+          "gommette_poussin"
+        ],
+        "gommette_pomme": [
+          "atelier_gommette_pomme",
+          "gommette_pomme"
+        ],
+        "gommette_fraise": [
+          "atelier_gommette_fraise",
+          "gommette_fraise"
+        ],
+        "gommette_voiture": [
+          "atelier_gommette_voiture",
+          "gommette_voiture"
+        ],
+        "gommette_velo": [
+          "atelier_gommette_velo",
+          "gommette_velo"
+        ],
+        "gommette_bateau": [
+          "atelier_gommette_bateau",
+          "gommette_bateau"
+        ],
+        "gommette_ballon": [
+          "atelier_gommette_ballon",
+          "gommette_ballon"
+        ]
+      }
     },
     {
       "id": "musique",

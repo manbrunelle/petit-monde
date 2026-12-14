@@ -1425,3 +1425,43 @@ test('migration bêta 4 vers bêta 5 : cinq packs, associations, préférences e
  await expect(page.locator('[data-house-item="fouet"] [data-graphic-resolved="maison_fouet"]')).toBeVisible();
  await page.evaluate(()=>gallery41(0));await expect(page.locator('[data-discover45="0"] img')).toHaveAttribute('data-graphic-resolved','commun_test');
 });
+
+test('Atelier : dessin miroir tactile, gomme et historique',async({browser})=>{
+ const context=await browser.newContext({hasTouch:true,viewport:{width:390,height:820}});
+ try{
+ const page=await context.newPage();await open(page);await page.evaluate(()=>home());
+ const tap=name=>page.getByRole('button',{name,exact:true}).tap();
+ await tap('Mon atelier');await tap('Dessin miroir');
+ const c=page.locator('#studioG canvas');await expect(page.locator('.artStripG button')).toHaveCount(20);
+ const pixels=()=>c.evaluate(el=>[225,675].map(x=>[...el.getContext('2d').getImageData(x,300,1,1).data]));
+ const white=[[255,255,255,255],[255,255,255,255]];
+ await c.scrollIntoViewIfNeeded();const r=await c.boundingBox();
+ const dot=()=>c.tap({position:{x:r.width/4,y:r.height/2}});
+ await dot();const result=await pixels();expect(result[0]).toEqual([228,54,73,255]);expect(result[1]).toEqual(result[0]);
+ await tap('Gomme');await dot();expect(await pixels()).toEqual(white);
+ await tap('↶ Annuler');expect(await pixels()).toEqual(result);
+ await tap('↷ Rétablir');expect(await pixels()).toEqual(white);
+ await tap('↶ Annuler');await tap('Effacer');await tap('↶ Annuler');expect(await pixels()).toEqual(result);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }finally{await context.close()}
+});
+test('Atelier : carnet hors ligne et conservation du dessin classique',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const old=await page.evaluate(()=>{const url=document.createElement('canvas').toDataURL();localStorage.setItem('drawing',url);atelier3();return url});
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ await click('Dessin libre');await page.locator('#studioG canvas').click();await click('💾 Garder');await expect(page.locator('#studioG [role=status]')).toContainText('dans le carnet');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);await page.evaluate(()=>atelier3());
+ await click('Mon carnet');await click('Dessin 1');
+ await expect.poll(()=>page.locator('#studioG canvas').evaluate(c=>c.getContext('2d').getImageData(450,300,1,1).data[1])).toBe(54);
+ await click('💾 Garder');await expect(page.locator('#studioG [role=status]')).toContainText('dans le carnet');await click('Mon carnet');
+ await expect(page.locator('#studioG img')).toHaveCount(3);expect(await page.evaluate(()=>localStorage.getItem('drawing'))).toBe(old)
+});
+test('Atelier : 24 gommettes avec et sans pack',async({page})=>{
+ await open(page);await install(page,zip([['atelier_gommette_requin.png',png()]]),'atelier');
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Gommettes',exact:true}).click();
+ await expect(page.locator('.artStripG button')).toHaveCount(24);
+ await expect(page.locator('[data-graphic-resolved="atelier_gommette_requin"] img')).toBeVisible();
+ await page.getByRole('button',{name:'chien',exact:true}).click();
+ const c=page.locator('#studioG canvas'),image=()=>c.evaluate(el=>el.toDataURL());const initial=await image();await c.click();expect(await image()).not.toBe(initial);
+ await page.locator('#artBackG').click();await expect(page.getByText('Coloriages magiques',{exact:false})).toBeVisible()
+});
