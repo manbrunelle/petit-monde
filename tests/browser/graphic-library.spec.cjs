@@ -2446,3 +2446,35 @@ test('Candidat final : accessibilité de la navigation et synthèse strictement 
  await expect(page.locator('header button').last()).toHaveAttribute('aria-label','Espace parents');
  const r=await page.evaluate(async()=>{const original=Object.getOwnPropertyDescriptor(speechSynthesis,'getVoices'),speak=Object.getOwnPropertyDescriptor(speechSynthesis,'speak');let calls=0,ended=0;try{Object.defineProperty(speechSynthesis,'getVoices',{configurable:true,value:()=>[{lang:'fr-FR',localService:false,name:'Voix distante',voiceURI:'remote'}]});Object.defineProperty(speechSynthesis,'speak',{configurable:true,value:()=>calls++});speak36('Une phrase sans voix locale',()=>ended++);await Promise.resolve();return {calls,ended}}finally{if(original)Object.defineProperty(speechSynthesis,'getVoices',original);else delete speechSynthesis.getVoices;if(speak)Object.defineProperty(speechSynthesis,'speak',speak);else delete speechSynthesis.speak}});expect(r).toEqual({calls:0,ended:1})
 });
+
+test('Candidat final : migration réelle de la bêta 7 publique, onze packs, 32 médias et créations inchangés',async({page,context})=>{
+ test.setTimeout(120000);
+ const baseline=path.join(root,'baseline-beta7');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
+ serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.7');
+ const packs={commun:'commun_menu_musique',ferme:'ferme_vache_adulte',ecole:'ecole_lettre_a_majuscule',marin:'marin_poulpe_adulte',maison:'maison_fouet',atelier:'atelier_gommette_requin',musique:'musique_piano',histoires:'histoires_menu_promenade',parc:'parc_menu_memory',parents:'parents_icone_bibliotheque',saison:'saison_printemps'};
+ let c=1;for(const [p,id] of Object.entries(packs))await install(page,zip([[id+'.png',png(c++)]]),p);
+ await install(page,zip([['ferme_vache_adulte.png',png(199)]]),'ferme');
+ const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect data-zone="corps" x="5" y="5" width="90" height="90" fill="#ffffff"/></svg>');
+ const imported=await install(page,zip([['atelier_coloriage_chat.svg',svg]]),'atelier');expect(imported.incompatible).toEqual([]);
+ await page.evaluate(async()=>{
+  localStorage.setItem('childName','Enfant test');localStorage.setItem('pin','1234');localStorage.setItem('role:chien','Chien test');localStorage.setItem('drawing',document.createElement('canvas').toDataURL());localStorage.setItem('test-preservation','ne pas supprimer');
+  GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_menu_musique');
+  for(let i=1;i<=32;i++)await musicOp('readwrite',o=>o.put({id:i,title:'Piste '+i,blob:new Blob(['media-test-'+i],{type:'audio/mpeg'}),kind:'audio'}));
+  await new Promise((ok,no)=>{const q=indexedDB.open('giulia-atelier-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('pictures',{autoIncrement:true});q.onsuccess=()=>{const d=q.result,t=d.transaction('pictures','readwrite');t.objectStore('pictures').add(localStorage.getItem('drawing'));t.oncomplete=()=>{d.close();ok()};t.onerror=()=>no(t.error)};q.onerror=()=>no(q.error)});
+ });
+ const snapshot=()=>page.evaluate(async()=>{
+  const read=(name,store)=>new Promise((ok,no)=>{const q=indexedDB.open(name,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).getAll();a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)});
+  const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))).map(n=>n.toString(16).padStart(2,'0')).join('');
+  const records=await read('giulia-graphic-library-v1','packs'),assets=await read('giulia-graphic-library-v1','assets'),tracks=await read('private-music','tracks');
+  return {records,files:await Promise.all(assets.map(async x=>({key:x.key,hash:await digest(x.blob)}))),music:await Promise.all(tracks.map(async x=>({id:x.id,title:x.title,hash:await digest(x.blob)}))),pictures:await read('giulia-atelier-v1','pictures'),settings:Object.fromEntries(['childName','pin','role:chien','drawing','giulia-reduce-motion-v1','giulia-graphic-mappings-v1','test-preservation'].map(k=>[k,localStorage.getItem(k)]))};
+ });
+ const before=await snapshot();expect(before.records).toHaveLength(11);expect(before.music).toHaveLength(32);expect(before.records.find(p=>p.id==='ferme').previous).toBeTruthy();expect(before.pictures).toHaveLength(1);
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-rc.1');await page.getByRole('button',{name:'Installer la mise à jour'}).click();
+ await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-rc.1'&&!!window.GiuliaBackup);
+ await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-rc.1')&&!keys.includes('petit-monde-v4.3.0-beta.7')});
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GiuliaVoice&&!!window.GiuliaFamily);
+ expect(await snapshot()).toEqual(before);
+ for(const p of Object.keys(packs)){const r=await page.evaluate(id=>GraphicLibrary.verifyPack(id),p);expect(r.missing).toEqual([]);expect(r.damaged).toEqual([])}
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();await page.getByRole('button',{name:'Pack · chat',exact:true}).click();await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);
+});
