@@ -1742,3 +1742,36 @@ test('Bêta 7 : catalogue atelier, SVG avec zones inertes et import complémenta
   try{GraphicLibrary.validateSVG(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect '+attr+' width="30" height="30"/></svg>'));return false}catch{return true}
  }))).toEqual([true,true,true,true]);
 });
+
+test('Bêta 7 : variantes de secours et mutualisation explicite sans confusion',async({page})=>{
+ await open(page);
+ await install(page,zip([['ferme_chat.png',png(13)]]),'ferme');
+ await install(page,zip([['atelier_decor_dessin.png',png(70)]]),'atelier');
+ const d=await page.evaluate(()=>GraphicLibrary.associationReport());
+ const row=(p,s)=>d.rows.find(x=>x.pack===p&&x.slot===s);
+ expect(row('ecole','lettre_a_majuscule')).toMatchObject({dynamic:true,sourceId:null});
+ expect(row('ecole','chiffre_0')).toMatchObject({dynamic:true});
+ expect(row('ecole','forme_rond_bleu')).toMatchObject({dynamic:true});
+ expect(row('ecole','imagier_chat')).toMatchObject({sourcePack:'ferme',sourceId:'ferme_chat',shared:true});
+ expect(row('atelier','gommette_chat')).toMatchObject({sourcePack:'ferme',sourceId:'ferme_chat',shared:true});
+ expect(row('atelier','decor_atelier')).toMatchObject({sourceId:'atelier_decor_dessin'});
+ expect(row('atelier','coloriage_chat')).toMatchObject({state:'manquante dans la nouvelle bibliothèque'});
+ expect(d.rows.filter(x=>x.pack==='atelier'&&x.slot.startsWith('coloriage_'))).toHaveLength(60);
+ expect(d.summary.find(x=>x.pack==='ecole').generated).toBeGreaterThan(100);
+});
+test('Bêta 7 : coloriage SVG du pack, toucher, annulation et carnet local',async({page})=>{
+ await open(page);
+ const drawing=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><g data-zone="corps"><rect x="5" y="5" width="40" height="40" fill="#ffffff"/></g><circle data-region="2" cx="70" cy="70" r="20" fill="#ffffff"/></svg>');
+ const r=await install(page,zip([['atelier_coloriage_chat.svg',drawing]]),'atelier');expect(r.incompatible).toEqual([]);
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
+ await page.getByRole('button',{name:'Pack · chat',exact:true}).click();
+ const zones=page.locator('.paintSheetG [data-paint-zone]');await expect(zones).toHaveCount(2);
+ await page.getByRole('button',{name:'rouge',exact:true}).click();await zones.nth(0).locator('rect').click();
+ await expect(zones.nth(0).locator('rect')).toHaveAttribute('fill','#e43649');
+ await expect(zones.nth(1)).toHaveAttribute('fill','#ffffff');
+ await page.getByRole('button',{name:'↶ Annuler',exact:true}).click();await expect(zones.nth(0).locator('rect')).toHaveAttribute('fill','#ffffff');
+ await page.getByRole('button',{name:'↷ Rétablir',exact:true}).click();await expect(zones.nth(0).locator('rect')).toHaveAttribute('fill','#e43649');
+ await page.getByRole('button',{name:'Garder',exact:true}).click();await expect(page.getByRole('status')).toContainText('Ton coloriage est dans le carnet');
+ await page.getByRole('button',{name:'Mon carnet',exact:true}).click();await page.getByRole('button',{name:'Pack · chat',exact:true}).click();
+ await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','#e43649');
+});

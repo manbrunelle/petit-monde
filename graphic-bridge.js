@@ -2193,9 +2193,25 @@ async function resolveArt(pack,slot,ids){
  }
  return {id:hit.id,url:URL.createObjectURL(blob),type:blob.type}
 }
+// Exact names from the tablet's failed import report; no fuzzy semantic matching.
+const coloringSlots=Object.freeze(["coloriage_arbre","coloriage_astronaute","coloriage_ballon","coloriage_banane","coloriage_bateau","coloriage_bonhomme_neige","coloriage_bougies","coloriage_boulier","coloriage_brocoli","coloriage_cadeau","coloriage_carotte","coloriage_cartable","coloriage_chapeau_fete","coloriage_chat","coloriage_chien","coloriage_citrouille","coloriage_clown","coloriage_coq","coloriage_crayon","coloriage_dauphin","coloriage_escargot","coloriage_fauteuil","coloriage_fee","coloriage_fraise","coloriage_gateau","coloriage_guirlande","coloriage_hamster","coloriage_lampe","coloriage_lapin","coloriage_lit","coloriage_livre","coloriage_lutin","coloriage_maison","coloriage_marguerite","coloriage_montagne","coloriage_mouton","coloriage_ourson","coloriage_papillon","coloriage_parasol","coloriage_perruche","coloriage_plage","coloriage_poire","coloriage_poisson","coloriage_pomme","coloriage_poulpe","coloriage_poupee","coloriage_renne","coloriage_rose","coloriage_sapin","coloriage_soleil","coloriage_tomate","coloriage_tortue","coloriage_toupie","coloriage_tournesol","coloriage_tracteur","coloriage_train","coloriage_tulipe","coloriage_vache","coloriage_valise","coloriage_voiture"]);
+const atelierShared={poisson:'marin_poisson_clown',requin:'marin_requin',poulpe:'marin_poulpe',dauphin:'marin_dauphin',tortue:'marin_tortue',baleine:'marin_baleine',chien:'ferme_chien',chat:'ferme_chat',lapin:'ferme_lapin',vache:'ferme_vache',cheval:'ferme_cheval',poussin:'ferme_poussin',pomme:'ferme_pomme',fraise:'ferme_fraise'};
+function sharedCandidates(pack,slot,ids){
+ if(pack==='ecole')return [...new Set(ids.filter(id=>/^(ferme|marin|musique|parc)_/.test(id)))];
+ if(pack==='atelier'&&slot.startsWith('gommette_')){
+  const name=slot.slice(9);
+  // Fish is deliberately not substituted by a specific species.
+  return name!=='poisson'&&Object.hasOwn(atelierShared,name)?[atelierShared[name]]:[];
+ }
+ return [];
+}
+function dynamicFallback(pack,slot){
+ return pack==='ecole'&&(/^lettre_[a-z]_(majuscule|minuscule)$/.test(slot)||/^chiffre_(?:[0-9]|1[0-9]|20)$/.test(slot)||slot==='ballon'||/^(?:forme_(?:rond|carre|triangle|rectangle|etoile|ovale|losange|coeur)|ballon)_(?:rouge|bleu|jaune|vert|orange|violet|rose|marron|noir|blanc)$/.test(slot));
+}
 function candidates(pack,id){
  if(!/^[a-z0-9_]+$/.test(id))return [];
  if(pack==='ecole')return [...new Set(['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[]),...schoolExtra(id)])];
+ if(pack==='atelier'&&id==='decor_atelier')return ['atelier_decor_atelier','atelier_decor_dessin','decor_atelier'];
  return aliases[pack]?.[id]||[pack+'_'+id,id];
 }
 function knownGroups(pack){
@@ -2204,6 +2220,7 @@ function knownGroups(pack){
   keys.push(...["decor_classe","decor_couleurs","decor_formes","decor_chiffres","decor_lecture","decor_graphisme","decor_emotions","decor_bibliotheque","menu_couleurs","menu_formes","menu_chiffres","menu_grandeurs","menu_associations","menu_intrus","menu_suites","menu_tri","mot_a","mot_b","mot_c","mot_d","mot_e","mot_f","mot_g","mot_h","mot_i","mot_j","mot_k","mot_l","mot_m","mot_n","mot_o","mot_p","mot_q","mot_r","mot_s","mot_t","mot_u","mot_v","mot_w","mot_x","mot_y","mot_z"]);
   return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
  }
+ if(pack==='atelier')return {...aliases.atelier,decor_atelier:candidates('atelier','decor_atelier'),...Object.fromEntries(coloringSlots.map(id=>[id,['atelier_'+id]]))};
  return aliases[pack]||{};
 }
 function summary(pack,items){
@@ -2251,5 +2268,5 @@ function start(root){
  G.addEventListener('graphiclibrarychange',()=>{for(const node of [...mounted.keys()]){release(node);if(!node.isConnected)continue;const original=originals.get(node);if(original){if(node.dataset.graphicKind==='background')node.style.backgroundImage=original.background;else if(original.html!==null)node.innerHTML=original.html;else{if(original.src===null)node.removeAttribute('src');else node.setAttribute('src',original.src);node.toggleAttribute('data-transparent50',original.transparent)}delete node.dataset.graphicResolved;const word=node.closest('.schoolPackWord');if(word)word.hidden=true}}scan(root)});
  scan(root);return observer;
 }
-G.GraphicBridge=Object.freeze({alphabetPack,aliases,candidates,knownGroups,summary,attach,background,start});
+G.GraphicBridge=Object.freeze({alphabetPack,aliases,candidates,knownGroups,summary,attach,background,start,sharedCandidates,dynamicFallback,coloringSlots});
 })(globalThis);

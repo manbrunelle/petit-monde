@@ -3902,6 +3902,7 @@
       "slots": {
         "decor_atelier": [
           "atelier_decor_atelier",
+          "atelier_decor_dessin",
           "decor_atelier"
         ],
         "gommette_soleil": [
@@ -3999,8 +4000,189 @@
         "gommette_ballon": [
           "atelier_gommette_ballon",
           "gommette_ballon"
+        ],
+        "coloriage_arbre": [
+          "atelier_coloriage_arbre"
+        ],
+        "coloriage_astronaute": [
+          "atelier_coloriage_astronaute"
+        ],
+        "coloriage_ballon": [
+          "atelier_coloriage_ballon"
+        ],
+        "coloriage_banane": [
+          "atelier_coloriage_banane"
+        ],
+        "coloriage_bateau": [
+          "atelier_coloriage_bateau"
+        ],
+        "coloriage_bonhomme_neige": [
+          "atelier_coloriage_bonhomme_neige"
+        ],
+        "coloriage_bougies": [
+          "atelier_coloriage_bougies"
+        ],
+        "coloriage_boulier": [
+          "atelier_coloriage_boulier"
+        ],
+        "coloriage_brocoli": [
+          "atelier_coloriage_brocoli"
+        ],
+        "coloriage_cadeau": [
+          "atelier_coloriage_cadeau"
+        ],
+        "coloriage_carotte": [
+          "atelier_coloriage_carotte"
+        ],
+        "coloriage_cartable": [
+          "atelier_coloriage_cartable"
+        ],
+        "coloriage_chapeau_fete": [
+          "atelier_coloriage_chapeau_fete"
+        ],
+        "coloriage_chat": [
+          "atelier_coloriage_chat"
+        ],
+        "coloriage_chien": [
+          "atelier_coloriage_chien"
+        ],
+        "coloriage_citrouille": [
+          "atelier_coloriage_citrouille"
+        ],
+        "coloriage_clown": [
+          "atelier_coloriage_clown"
+        ],
+        "coloriage_coq": [
+          "atelier_coloriage_coq"
+        ],
+        "coloriage_crayon": [
+          "atelier_coloriage_crayon"
+        ],
+        "coloriage_dauphin": [
+          "atelier_coloriage_dauphin"
+        ],
+        "coloriage_escargot": [
+          "atelier_coloriage_escargot"
+        ],
+        "coloriage_fauteuil": [
+          "atelier_coloriage_fauteuil"
+        ],
+        "coloriage_fee": [
+          "atelier_coloriage_fee"
+        ],
+        "coloriage_fraise": [
+          "atelier_coloriage_fraise"
+        ],
+        "coloriage_gateau": [
+          "atelier_coloriage_gateau"
+        ],
+        "coloriage_guirlande": [
+          "atelier_coloriage_guirlande"
+        ],
+        "coloriage_hamster": [
+          "atelier_coloriage_hamster"
+        ],
+        "coloriage_lampe": [
+          "atelier_coloriage_lampe"
+        ],
+        "coloriage_lapin": [
+          "atelier_coloriage_lapin"
+        ],
+        "coloriage_lit": [
+          "atelier_coloriage_lit"
+        ],
+        "coloriage_livre": [
+          "atelier_coloriage_livre"
+        ],
+        "coloriage_lutin": [
+          "atelier_coloriage_lutin"
+        ],
+        "coloriage_maison": [
+          "atelier_coloriage_maison"
+        ],
+        "coloriage_marguerite": [
+          "atelier_coloriage_marguerite"
+        ],
+        "coloriage_montagne": [
+          "atelier_coloriage_montagne"
+        ],
+        "coloriage_mouton": [
+          "atelier_coloriage_mouton"
+        ],
+        "coloriage_ourson": [
+          "atelier_coloriage_ourson"
+        ],
+        "coloriage_papillon": [
+          "atelier_coloriage_papillon"
+        ],
+        "coloriage_parasol": [
+          "atelier_coloriage_parasol"
+        ],
+        "coloriage_perruche": [
+          "atelier_coloriage_perruche"
+        ],
+        "coloriage_plage": [
+          "atelier_coloriage_plage"
+        ],
+        "coloriage_poire": [
+          "atelier_coloriage_poire"
+        ],
+        "coloriage_poisson": [
+          "atelier_coloriage_poisson"
+        ],
+        "coloriage_pomme": [
+          "atelier_coloriage_pomme"
+        ],
+        "coloriage_poulpe": [
+          "atelier_coloriage_poulpe"
+        ],
+        "coloriage_poupee": [
+          "atelier_coloriage_poupee"
+        ],
+        "coloriage_renne": [
+          "atelier_coloriage_renne"
+        ],
+        "coloriage_rose": [
+          "atelier_coloriage_rose"
+        ],
+        "coloriage_sapin": [
+          "atelier_coloriage_sapin"
+        ],
+        "coloriage_soleil": [
+          "atelier_coloriage_soleil"
+        ],
+        "coloriage_tomate": [
+          "atelier_coloriage_tomate"
+        ],
+        "coloriage_tortue": [
+          "atelier_coloriage_tortue"
+        ],
+        "coloriage_toupie": [
+          "atelier_coloriage_toupie"
+        ],
+        "coloriage_tournesol": [
+          "atelier_coloriage_tournesol"
+        ],
+        "coloriage_tracteur": [
+          "atelier_coloriage_tracteur"
+        ],
+        "coloriage_train": [
+          "atelier_coloriage_train"
+        ],
+        "coloriage_tulipe": [
+          "atelier_coloriage_tulipe"
+        ],
+        "coloriage_vache": [
+          "atelier_coloriage_vache"
+        ],
+        "coloriage_valise": [
+          "atelier_coloriage_valise"
+        ],
+        "coloriage_voiture": [
+          "atelier_coloriage_voiture"
         ]
-      }
+      },
+      "note": "60 slots de coloriage repris du rapport de la tablette; SVG avec zones vérifiées, non substituables par une image statique."
     },
     {
       "id": "musique",

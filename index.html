@@ -2485,6 +2485,9 @@ async function album(page=0){
  const b=button(grid,'Tracé · '+item[0],()=>tracePlayG(group,index,step,'',0,true));
  b.insertAdjacentHTML('afterbegin',traceIconG(item[1],step));return
  }
+ if(url?.type==='imported-coloring-v1'&&typeof url.id==='string'&&/^atelier_coloriage_[a-z0-9_]{1,100}$/.test(url.id)&&url.blob instanceof Blob&&url.blob.size<=512*1024&&Array.isArray(url.values)){
+ const b=button(grid,importedTitleG(url.id),()=>paintImportedG(url.id,url));b.className='artCardG';return
+ }
  if(url?.type==='coloring-v1'&&Object.hasOwn(motifsG,url.id)&&Array.isArray(url.values)){
  const model=motifsG[url.id],b=button(grid,model.title,()=>paintG(url.id,url.values));
  b.className='artCardG';b.insertAdjacentHTML('afterbegin',artSvgG(model,url.values));return
@@ -2576,12 +2579,60 @@ function artSvgG(model,values=[],live=false){
  }).join('');
  return '<svg viewBox="0 0 300 200" stroke="'+inkG+'" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" '+(live?'aria-label="'+model.title+'"':'aria-hidden="true"')+'>'+parts+'<g pointer-events="none">'+model.details+'</g></svg>'
 }
+function importedTitleG(id){return 'Pack · '+id.slice('atelier_coloriage_'.length).replace(/_/g,' ')}
 function pickerG(){
  const root=screen('<h2>Coloriages magiques</h2><div class="artGridG artBooksG"></div>',atelier3);if(!root)return;
  for(const [id,model] of Object.entries(motifsG)){
  const b=button(root.querySelector('.artGridG'),model.title,()=>paintG(id));
  b.dataset.motif=id;b.insertAdjacentHTML('afterbegin',artSvgG(model))
  }
+ const grid=root.querySelector('.artGridG');
+ GraphicLibrary.listColorings().then(items=>{
+  if(!root.isConnected)return;
+  for(const {id} of items){
+   const b=button(grid,importedTitleG(id),()=>paintImportedG(id));
+   b.dataset.importedColoring=id;
+   b.insertAdjacentHTML('afterbegin',GraphicBridge.attach('<img alt="">','atelier',id.slice(8)));
+  }
+ }).catch(()=>{});
+}
+async function paintImportedG(id,saved){
+ if(!/^atelier_coloriage_[a-z0-9_]{1,100}$/.test(id))return;
+ const root=screen('<h2></h2><div class="paintColorsG"></div><div class="paintSheetG"></div><div class="paintActionsG"></div><span role="status">Chargement du coloriage…</span>',saved?album:pickerG);if(!root)return;
+ const title=importedTitleG(id),status=root.querySelector('[role=status]');root.querySelector('h2').textContent=title;
+ try{
+  const blob=saved?.blob instanceof Blob?saved.blob:await GraphicLibrary.asset('atelier',id);
+  if(!blob||blob.type!=='image/svg+xml'||blob.size>512*1024)throw Error('Modèle indisponible');
+  const model=GraphicLibrary.coloringModel(new Uint8Array(await blob.arrayBuffer()));
+  if(!root.isConnected)return;
+  const svg=model.svg,regions=model.regions;
+  const palette=root.querySelector('.paintColorsG'),actions=root.querySelector('.paintActionsG');
+  root.querySelector('.paintSheetG').append(svg);
+  let values=regions.map((_,i)=>paintsG.some(p=>p[1]===saved?.values?.[i])?saved.values[i]:null),color=paintsG[0][1];
+  const undo=[],redo=[];
+  function render(){
+   regions.forEach((r,i)=>r.shapes.forEach(s=>{const fill=values[i]??s.original;if(fill===null)s.node.removeAttribute('fill');else s.node.setAttribute('fill',fill)}));
+   previous.disabled=!undo.length;next.disabled=!redo.length;
+   for(const b of palette.children)b.setAttribute('aria-pressed',String(color===b.dataset.paint));
+   status.textContent=values.every(x=>x!==null)?'Toutes les zones sont en couleur !':'Choisis une couleur et touche le dessin.';
+  }
+  function edit(nextValues){if(values.every((v,i)=>v===nextValues[i]))return;undo.push([...values]);if(undo.length>100)undo.shift();redo.length=0;values=nextValues;render()}
+  function move(from,to){if(!from.length)return;to.push([...values]);values=from.pop();render()}
+  for(const [name,value] of paintsG){const b=button(palette,'',()=>{color=value;render();say(name)});b.dataset.paint=value;b.style.backgroundColor=value;b.setAttribute('aria-label',name)}
+  const previous=button(actions,'↶ Annuler',()=>move(undo,redo)),next=button(actions,'↷ Rétablir',()=>move(redo,undo));
+  regions.forEach((r,i)=>{
+   r.node.setAttribute('data-paint-zone',String(i));r.node.setAttribute('role','button');r.node.setAttribute('tabindex','0');r.node.setAttribute('aria-label','Zone '+(i+1));
+   function fill(e){e?.stopPropagation();const v=[...values];v[i]=color;edit(v)}
+   r.node.addEventListener('click',fill);r.node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fill(e)}});
+  });
+  button(actions,'Effacer',()=>edit(values.map(()=>null)));
+  const save=button(actions,'Garder',async()=>{save.disabled=true;try{
+   await book('readwrite',s=>s.add({type:'imported-coloring-v1',id,blob,values:[...values]}));status.textContent='Ton coloriage est dans le carnet !';if(root.isConnected)say(status.textContent);
+  }catch{status.textContent='Impossible de garder ce coloriage. Vérifie la place disponible.'}finally{save.disabled=false}});
+  button(actions,'Autre dessin',pickerG);button(actions,'Mon carnet',album);
+  button(actions,'🔊 Écouter',()=>say('Choisis une couleur et touche une zone du dessin.'));
+  render();
+ }catch{if(root.isConnected){status.textContent='Ce coloriage ne peut pas être ouvert. Les autres dessins sont conservés.';button(root,'Autre dessin',pickerG)}}
 }
 function paintG(id,saved){
  const model=motifsG[id];

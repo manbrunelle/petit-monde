@@ -165,6 +165,43 @@ function validateSVG(bytes){
  const width=dim(root.getAttribute('width')),height=dim(root.getAttribute('height'));checkDimensions(width,height);
  return [width,height];
 }
+// A coloring is a strictly validated SVG, reconstructed in a detached DOM.
+const zoneSelector='[data-zone],[data-region],[data-paint-zone],[data-color-zone],[data-colorable]';
+function coloringModel(bytes){
+ validateSVG(bytes);
+ const svg=new DOMParser().parseFromString(new TextDecoder('utf-8',{fatal:true}).decode(bytes),'image/svg+xml').documentElement;
+ const marked=[...svg.querySelectorAll(zoneSelector)].filter(n=>!n.closest('defs')&&!/^(?:false|non|no|0)$/i.test(n.getAttribute('data-colorable')||''));
+ if(!marked.length||marked.length>200)fail('Coloriage : aucune zone compatible ou trop de zones.');
+ const zoneSet=new Set(marked);
+ const geometry='path,rect,circle,ellipse,polygon,polyline';
+ const regions=marked.map(node=>{
+  const shapes=(node.matches(geometry)?[node]:[...node.querySelectorAll(geometry)]).filter(n=>{
+   if(n.closest('defs'))return false;
+   let p=n;while(p&&!zoneSet.has(p))p=p.parentElement;
+   if(p!==node)return false;
+   return n.closest('[fill]')?.getAttribute('fill')!=='none';
+  });
+  return {node,shapes:shapes.map(n=>({node:n,original:n.getAttribute('fill')}))};
+ }).filter(x=>x.shapes.length);
+ if(!regions.length)fail('Coloriage : aucune surface coloriable.');
+ // Prevent collisions with existing page IDs and local paint/use references.
+ const prefix='giulia-color-'+crypto.randomUUID()+'-',map=new Map();
+ for(const n of svg.querySelectorAll('[id]')){const old=n.id;map.set(old,prefix+old);n.id=prefix+old}
+ if(svg.id){const old=svg.id;map.set(old,prefix+old);svg.id=prefix+old}
+ for(const n of [svg,...svg.querySelectorAll('*')]){
+  for(const a of ['fill','stroke','stop-color']){const v=n.getAttribute(a),m=/^url\(#([^\)]+)\)$/.exec(v||'');if(m&&map.has(m[1]))n.setAttribute(a,'url(#'+map.get(m[1])+')')}
+  if(n.localName==='use'){const ns='http://www.w3.org/1999/xlink',h=n.getAttributeNS(ns,'href');if(h&&map.has(h.slice(1)))n.setAttributeNS(ns,'xlink:href','#'+map.get(h.slice(1)))}
+ }
+ for(const r of regions)for(const shape of r.shapes)shape.original=shape.node.getAttribute('fill');
+ // No source markup is inserted with innerHTML. All nodes already passed the strict validator.
+ if(!svg.hasAttribute('viewBox'))svg.setAttribute('viewBox','0 0 '+parseFloat(svg.getAttribute('width'))+' '+parseFloat(svg.getAttribute('height')));
+ svg.removeAttribute('width');svg.removeAttribute('height');
+ return {svg,regions};
+}
+async function listColorings(){
+ const p=await get('packs','atelier');
+ return Object.entries(p?.items||{}).filter(([id,item])=>/^atelier_coloriage_[a-z0-9_]+$/.test(id)&&item.type==='image/svg+xml'&&item.zoneCount>0).map(([id,item])=>({id,zoneCount:item.zoneCount})).sort((a,b)=>a.id.localeCompare(b.id));
+}
 async function decodeSVG(blob){
  const url=URL.createObjectURL(blob);
  try{return await new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok([img.naturalWidth,img.naturalHeight]);img.onerror=()=>no(new Error('SVG impossible à décoder.'));img.src=url})}
@@ -274,6 +311,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     const raw=await e.read(),meta=manifestByPath.get(e.path);
     const fish=ext==='svg'&&a.pack==='marin'&&meta?embeddedFishPNG(raw,a.id):null;
     const bytes=fish||raw,mediaType=fish?'image/png':types[ext],check=await verify(bytes,mediaType);
+    const zoneCount=a.pack==='atelier'&&/^atelier_coloriage_[a-z0-9_]+$/.test(a.id)&&mediaType==='image/svg+xml'?coloringModel(bytes).regions.length:undefined;
     if(fish)report.warnings.push(e.path+' : image PNG intégrée conservée sans filtre SVG.');
     if(meta&&((meta.width!=null&&meta.width!==check.width)||(meta.height!=null&&meta.height!==check.height)))fail('Dimensions différentes du manifeste.');
     const hash=hex(await crypto.subtle.digest('SHA-256',bytes));
@@ -283,7 +321,7 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     if(former&&former.source!==e.path&&report.installed.some(x=>x.pack===a.pack&&x.id===a.id)){if(ext!=='webp'||former.type==='image/webp'){report.incompatible.push({path:e.path,reason:'Identifiant en double'});continue}}
     const key=stage+':'+a.pack+':'+a.id+':'+hash;
     await put('assets',{key,blob:check.blob});
-    p.items[a.id]={key,hash,source:e.path,type:mediaType,size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped};
+    p.items[a.id]={key,hash,source:e.path,type:mediaType,size:bytes.length,width:check.width,height:check.height,unmapped:!!a.unmapped,...(zoneCount?{zoneCount}:{})};
     changed.set(a.pack,p);report.installed.push({pack:a.pack,id:a.id,path:e.path});(a.unmapped?report.unmapped:report.recognized).push(e.path);
    }catch(e2){if(e2.name==='QuotaExceededError'||e2.name==='AbortError')throw e2;report.incompatible.push({path:e.path,reason:e2.message})}
   }
@@ -321,7 +359,7 @@ function mappings(){
 }
 async function setMapping(targetPack,slot,sourcePack,sourceId){
  return withWriteLock(async()=>{
-  if(!ids.has(targetPack)||!validId(slot)||!Object.hasOwn(G.GraphicBridge?.knownGroups(targetPack)||{},slot))fail('Emplacement graphique inconnu.');
+  if(!ids.has(targetPack)||!validId(slot)||!Object.hasOwn(G.GraphicBridge?.knownGroups(targetPack)||{},slot)||targetPack==='atelier'&&slot.startsWith('coloriage_'))fail('Emplacement graphique inconnu.');
   const rows=mappings().filter(x=>x.targetPack!==targetPack||x.slot!==slot);
   if(sourcePack!=null){
    if(!ids.has(sourcePack)||!validId(sourceId))fail('Source invalide.');
@@ -338,7 +376,7 @@ async function importMappings(data){
   if(!data||data.schemaVersion!==1||!Array.isArray(data.associations)||data.associations.length>2000)fail('Fichier de correspondances invalide.');
   const rows=new Map(mappings().map(x=>[x.targetPack+':'+x.slot,x])),seen=new Set(),pending=[];
   for(const x of data.associations){
-   if(!x||!ids.has(x.targetPack)||!ids.has(x.sourcePack)||!validId(x.slot)||!validId(x.sourceId)||!Object.hasOwn(G.GraphicBridge?.knownGroups(x.targetPack)||{},x.slot))fail('Correspondance invalide.');
+   if(!x||!ids.has(x.targetPack)||!ids.has(x.sourcePack)||!validId(x.slot)||!validId(x.sourceId)||!Object.hasOwn(G.GraphicBridge?.knownGroups(x.targetPack)||{},x.slot)||x.targetPack==='atelier'&&x.slot.startsWith('coloriage_'))fail('Correspondance invalide.');
    const key=x.targetPack+':'+x.slot;if(seen.has(key))fail('Correspondance en double.');seen.add(key);
    const p=await get('packs',x.sourcePack),item=p?.items&&Object.hasOwn(p.items,x.sourceId)?p.items[x.sourceId]:null;
    if(item&&!item.type.startsWith('image/'))fail('La ressource associée n’est pas une illustration.');
@@ -357,16 +395,15 @@ async function resolveSlot(pack,slot,candidates){
  for(const name of ['correspondance_activites.json','correspondance_anciens_fichiers.json']){const row=meta?.[name]?.find(x=>x.id===slot);if(row){const hit=await resolve(row.sourcePack,[row.resourceId]);if(hit?.blob.type.startsWith('image/'))return {...hit,pack:row.sourcePack,manual:false,declared:true}}}
  const hit=await resolve(pack,candidates,true);
  if(hit)return {...hit,pack,manual:false};
- for(const [sourcePack,id] of borrowed(pack,candidates)){
+ for(const [sourcePack,id] of borrowed(pack,slot,candidates)){
   const shared=await resolve(sourcePack,[id],true);
   if(shared)return {...shared,pack:sourcePack,manual:false,shared:true}
  }
  return null;
 }
-function borrowed(pack,candidates){
- if(pack!=='ecole'||!Array.isArray(candidates))return [];
- const allowed=G.GraphicBridge?.alphabetPack||[];
- return allowed.filter(([,id])=>!id.startsWith('ecole_')&&candidates.includes(id)).map(([,id])=>[id.split('_')[0],id]);
+function borrowed(pack,slot,candidates){
+ if(!Array.isArray(candidates))return [];
+ return (G.GraphicBridge?.sharedCandidates(pack,slot,candidates)||[]).filter(validId).map(id=>[id.split('_')[0],id]).filter(([source])=>ids.has(source)&&source!==pack);
 }
 // Diagnostic from a consistent snapshot; no decoding or loading all media into memory.
 async function associationReport(){
@@ -391,16 +428,24 @@ async function associationReport(){
      const x=metadata[name]?.find(x=>x.id===slot);if(x)attempts.push({origin,sourcePack:x.sourcePack,sourceId:x.resourceId})
     }
     for(const id of candidates)attempts.push({origin:'automatique',sourcePack:pack,sourceId:id});
-    for(const [sourcePack,sourceId] of borrowed(pack,candidates))attempts.push({origin:'automatique',sourcePack,sourceId});
+    for(const [sourcePack,sourceId] of borrowed(pack,slot,candidates))attempts.push({origin:'automatique',sourcePack,sourceId});
     for(const a of attempts)a.status=check(a.sourcePack,a.sourceId);
-    const chosen=attempts.find(a=>a.status==='disponible');
-    rows.push({pack,slot,state:chosen?'associée':'manquante dans la nouvelle bibliothèque',origin:chosen?.origin||null,sourcePack:chosen?.sourcePack||null,sourceId:chosen?.sourceId||null,shared:!!chosen&&chosen.sourcePack!==pack,pending:attempts.filter(a=>a.origin!=='automatique'&&a.status!=='disponible')});
+    const coloring=pack==='atelier'&&slot.startsWith('coloriage_');
+    const chosen=attempts.find(a=>{
+     if(a.status!=='disponible')return false;
+     const item=byPack.get(a.sourcePack)?.items?.[a.sourceId];
+     if(coloring)return a.sourcePack==='atelier'&&a.sourceId==='atelier_'+slot&&item?.type==='image/svg+xml'&&item.zoneCount>0;
+     if(pack==='ecole'&&a.origin==='automatique'&&/^((?:forme_[a-z]+)|ballon)_[a-z]+$/.test(slot)&&a.sourceId==='ecole_'+slot.slice(0,slot.lastIndexOf('_')))return item?.type==='image/svg+xml';
+     return true;
+    });
+    const dynamic=!chosen&&!!G.GraphicBridge?.dynamicFallback(pack,slot);
+    rows.push({pack,slot,state:chosen?'associée':dynamic?'générée par le jeu':'manquante dans la nouvelle bibliothèque',origin:chosen?.origin||(dynamic?'code local':null),sourcePack:chosen?.sourcePack||null,sourceId:chosen?.sourceId||null,shared:!!chosen&&chosen.sourcePack!==pack,dynamic,pending:attempts.filter(a=>a.origin!=='automatique'&&a.status!=='disponible')});
    }
   }
   const used=new Set(rows.filter(x=>x.sourceId).map(x=>x.sourcePack+':'+x.sourceId));
   const animations=new Set(packs.flatMap(p=>(p.metadata?.['animations.json']||[]).map(a=>p.id+':'+a.resourceId)));
   const unassigned=[];for(const p of packs)for(const [id,item] of Object.entries(p.items||{}))if(item.type.startsWith('image/')&&!used.has(p.id+':'+id)&&!animations.has(p.id+':'+id))unassigned.push({pack:p.id,id,source:item.source});
-  const summary=PACKS.map(([pack,title])=>{const r=rows.filter(x=>x.pack===pack);return {pack,title,known:r.length,associated:r.filter(x=>x.sourceId).length,missing:r.filter(x=>!x.sourceId).length,shared:r.filter(x=>x.shared).length,pending:r.filter(x=>x.pending.length).length}});
+  const summary=PACKS.map(([pack,title])=>{const r=rows.filter(x=>x.pack===pack);return {pack,title,known:r.length,associated:r.filter(x=>x.sourceId).length,generated:r.filter(x=>x.dynamic).length,missing:r.filter(x=>!x.sourceId&&!x.dynamic).length,shared:r.filter(x=>x.shared).length,pending:r.filter(x=>x.pending.length).length}});
   return {at:new Date().toISOString(),inventory:'partiel : registre initial seulement; anciennes images de secours non comptabilisées',summary,rows,unknownDeclarations,unassigned};
  });
 }
@@ -412,7 +457,7 @@ function showAssociationReport(root,status){
  return associationReport().then(report=>{
   root.querySelector('.graphic-diagnostic')?.remove();
   const panel=el('section');panel.className='graphic-diagnostic';panel.append(el('h3','Diagnostic des correspondances'),el('p',report.inventory));
-  for(const row of report.summary)panel.append(el('p',row.title+' : '+(row.known?row.associated+'/'+row.known+' associés, '+row.missing+' manquants, '+row.shared+' mutualisés, '+row.pending+' à vérifier':'inventaire non établi')));
+  for(const row of report.summary)panel.append(el('p',row.title+' : '+(row.known?row.associated+'/'+row.known+' associés, '+row.generated+' générés par le jeu, '+row.missing+' manquants, '+row.shared+' mutualisés, '+row.pending+' à vérifier':'inventaire non établi')));
   panel.append(el('p',report.unassigned.length+' illustrations sans usage identifié dans le registre partiel; '+report.unknownDeclarations.length+' déclarations de slots non répertoriés.'));
   panel.append(button('Exporter le diagnostic JSON',()=>download(report,'diagnostic-associations.json')),button('Exporter le diagnostic CSV',()=>downloadBlob(new Blob([associationCSV(report)],{type:'text/csv;charset=utf-8'}),'diagnostic-associations.csv')),button('Fermer le diagnostic',()=>panel.remove()));
   root.append(panel);status.textContent='Diagnostic actualisé.';panel.scrollIntoView({block:'nearest'});
@@ -492,7 +537,7 @@ function mappingPanel(card,pack,packs,status){
  const makeSelect=(title)=>{const label=el('label',title+' '),s=el('select');s.setAttribute('aria-label',title);s.style.cssText='max-width:100%;font-size:16px;margin:6px;min-height:44px';label.append(s);panel.append(label);return s};
  const opt=(s,value,label)=>{const o=el('option',label);o.value=value;s.append(o)};
  const slot=makeSelect('Emplacement dans le jeu');
- for(const [key,values] of Object.entries(groups))opt(slot,key,values[0].replace(new RegExp('^'+pack+'_'),'').replace(/_/g,' ')+' ('+key+')');
+ for(const [key,values] of Object.entries(groups))if(!(pack==='atelier'&&key.startsWith('coloriage_')))opt(slot,key,values[0].replace(new RegExp('^'+pack+'_'),'').replace(/_/g,' ')+' ('+key+')');
  const sourcePack=makeSelect('Univers source');for(const p of packs)if(Object.values(p.items||{}).some(i=>i.type.startsWith('image/')))opt(sourcePack,p.id,PACKS.find(x=>x[0]===p.id)?.[1]||p.id);
  const search=el('input');search.type='search';search.placeholder='Filtrer les fichiers';search.setAttribute('aria-label','Filtrer les fichiers');panel.append(search);
  const source=makeSelect('Illustration');const current=el('p');panel.append(current);
@@ -644,5 +689,5 @@ async function render(root,back){
  input.onchange=async()=>{const f=input.files[0];if(!f)return;try{const r=await install(f,selected,(i,n,path)=>status.textContent='Installation '+i+'/'+n+' : '+path);await refresh();status.textContent=r.installed.length+' ressources enregistrées ; '+r.incompatible.length+' incompatibles ; '+r.duplicates.length+' doublons. '+(r.metadataAccepted?.length||0)+' fichiers de métadonnées acceptés, '+(r.metadataRejected?.length||0)+' refusés.';root.querySelector('.graphic-last-import-export')?.remove();const exportButton=button('Exporter le dernier import — '+(PACKS.find(p=>p[0]===selected)?.[1]||'ZIP global'),()=>download(r,'rapport-import.json'));exportButton.className='graphic-last-import-export';root.append(exportButton)}catch(e){status.textContent='Import interrompu : '+e.message;if(e.report)root.append(button('Exporter le rapport d’erreur',()=>download(e.report,'rapport-erreur.json')))}};
  try{await refresh()}catch(e){status.textContent='Bibliothèque inaccessible : '+e.message}
 }
-G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG});
+G.GraphicLibrary=Object.freeze({PACKS,install,asset,resolve,resolveSlot,associationReport,associationCSV,packMetadata,readPackMetadata,spriteFrame,mountAnimation,stopAnimations,animationStats,setReducedMotion,mappings,setMapping,importMappings,verifyPack,restorePack,deletePack,cleanupAssets,exportPack,render,zipEntries,identify,crc32,pathOK,imageDimensions,checkDimensions,validateSVG,coloringModel,listColorings});
 })(globalThis);
