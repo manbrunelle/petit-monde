@@ -11,6 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
    const response=await fetch(url,{cache:'reload'});
    if(!response.ok)throw Error('Fichier indisponible : '+url);
    if(url===shell&&!(await response.clone().text()).includes("const version28='"+VERSION+"'"))throw Error('Shell de version incompatible.');
+   if(new URL(url).pathname.endsWith('.js')&&!(await response.clone().text()).startsWith('/* GIULIA_MODULE_VERSION:'+VERSION+' */'))throw Error('Module de version incompatible : '+url);
    await cache.put(url,response);
   }
   await self.skipWaiting();

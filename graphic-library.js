@@ -1,3 +1,4 @@
+/* GIULIA_MODULE_VERSION:4.3.0-beta.7 */
 /* Bibliothèque graphique : stockage local indépendant, format v1. */
 (function(G){
 'use strict';
@@ -170,13 +171,14 @@ const zoneSelector='[data-zone],[data-region],[data-paint-zone],[data-color-zone
 function coloringModel(bytes){
  validateSVG(bytes);
  const svg=new DOMParser().parseFromString(new TextDecoder('utf-8',{fatal:true}).decode(bytes),'image/svg+xml').documentElement;
- const marked=[...svg.querySelectorAll(zoneSelector)].filter(n=>!n.closest('defs')&&!/^(?:false|non|no|0)$/i.test(n.getAttribute('data-colorable')||''));
+ const excluded=n=>{for(let p=n;p&&p!==svg;p=p.parentElement)if(/^(?:false|non|no|0)$/i.test((p.getAttribute('data-colorable')||'').trim()))return true;return false};
+ const marked=[...svg.querySelectorAll(zoneSelector)].filter(n=>!n.closest('defs')&&!excluded(n));
  if(!marked.length||marked.length>200)fail('Coloriage : aucune zone compatible ou trop de zones.');
  const zoneSet=new Set(marked);
  const geometry='path,rect,circle,ellipse,polygon,polyline';
  const regions=marked.map(node=>{
   const shapes=(node.matches(geometry)?[node]:[...node.querySelectorAll(geometry)]).filter(n=>{
-   if(n.closest('defs'))return false;
+   if(n.closest('defs')||excluded(n))return false;
    let p=n;while(p&&!zoneSet.has(p))p=p.parentElement;
    if(p!==node)return false;
    return n.closest('[fill]')?.getAttribute('fill')!=='none';
@@ -186,11 +188,14 @@ function coloringModel(bytes){
  if(!regions.length)fail('Coloriage : aucune surface coloriable.');
  // Prevent collisions with existing page IDs and local paint/use references.
  const prefix='giulia-color-'+crypto.randomUUID()+'-',map=new Map();
- for(const n of svg.querySelectorAll('[id]')){const old=n.id;map.set(old,prefix+old);n.id=prefix+old}
- if(svg.id){const old=svg.id;map.set(old,prefix+old);svg.id=prefix+old}
+ for(const n of [svg,...svg.querySelectorAll('[id]')])if(n.hasAttribute('id')){
+  const old=n.getAttribute('id').trim();map.set(old,prefix+old);n.setAttribute('id',prefix+old);
+ }
  for(const n of [svg,...svg.querySelectorAll('*')]){
-  for(const a of ['fill','stroke','stop-color']){const v=n.getAttribute(a),m=/^url\(#([^\)]+)\)$/.exec(v||'');if(m&&map.has(m[1]))n.setAttribute(a,'url(#'+map.get(m[1])+')')}
+  for(const a of ['fill','stroke','stop-color']){const v=n.getAttribute(a),m=/^url\(#([^\)]+)\)$/.exec((v||'').trim());if(m&&map.has(m[1]))n.setAttribute(a,'url(#'+map.get(m[1])+')')}
   if(n.localName==='use'){const ns='http://www.w3.org/1999/xlink',h=n.getAttributeNS(ns,'href');if(h&&map.has(h.slice(1)))n.setAttributeNS(ns,'xlink:href','#'+map.get(h.slice(1)))}
+  // The app alone will mark the verified, paintable regions in the live DOM.
+  for(const a of ['data-zone','data-region','data-paint-zone','data-color-zone','data-colorable'])n.removeAttribute(a);
  }
  for(const r of regions)for(const shape of r.shapes)shape.original=shape.node.getAttribute('fill');
  // No source markup is inserted with innerHTML. All nodes already passed the strict validator.
@@ -454,7 +459,10 @@ function needsRecolor(pack,slot,id){
 }
 async function compatibleAutomatic(pack,slot,id,blob){
  if(!needsRecolor(pack,slot,id))return true;
- return blob?.type==='image/svg+xml'&&(await blob.text()).includes('currentColor');
+ if(blob?.type!=='image/svg+xml')return false;
+ const svg=new DOMParser().parseFromString(await blob.text(),'image/svg+xml');
+ if(svg.getElementsByTagName('parsererror').length)return false;
+ return [...svg.querySelectorAll('[fill],[stroke],[stop-color]')].some(n=>['fill','stroke','stop-color'].some(a=>(n.getAttribute(a)||'').trim().toLowerCase()==='currentcolor'));
 }
 function borrowed(pack,slot,candidates){
  if(!Array.isArray(candidates))return [];

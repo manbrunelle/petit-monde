@@ -3,7 +3,7 @@ const {deflateRawSync,deflateSync}=require('node:zlib');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 require('../../graphic-library.js');const L=globalThis.GraphicLibrary;
 const root=path.resolve(__dirname,'../..');
-let server,origin,serveRoot=root;
+let server,origin,serveRoot=root,badModule=false;
 function png(red=180){
  const chunk=(type,data)=>{const t=Buffer.from(type),len=Buffer.alloc(4),crc=Buffer.alloc(4);len.writeUInt32BE(data.length);crc.writeUInt32BE(L.crc32(Buffer.concat([t,data])));return Buffer.concat([len,t,data,crc])};
  const header=Buffer.alloc(13);header.writeUInt32BE(2,0);header.writeUInt32BE(2,4);header[8]=8;header[9]=6;
@@ -24,11 +24,12 @@ test.beforeAll(async()=>{
  server=http.createServer((req,res)=>{
   const u=new URL(req.url,'http://127.0.0.1'),relative=u.pathname==='/'?'index.html':u.pathname.slice(1),file=path.resolve(serveRoot,relative);
   if(!file.startsWith(serveRoot+path.sep)){res.writeHead(403);res.end();return}
+  if(badModule&&u.pathname==='/graphic-bridge.js'){res.writeHead(200,{'Content-Type':'text/javascript'});res.end('/* GIULIA_MODULE_VERSION:4.3.0-beta.6 */');return}
   fs.readFile(file,(err,b)=>{if(err){res.writeHead(404);res.end();return}const ext=path.extname(file);res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'})[ext]||'application/octet-stream');res.end(b)});
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
 });
-test.beforeEach(()=>{serveRoot=root});
+test.beforeEach(()=>{serveRoot=root;badModule=false});
 test.afterAll(async()=>{if(server)await new Promise(r=>server.close(r))});
 async function open(page){await page.goto(origin);await page.waitForFunction(()=>!!window.GraphicLibrary)}
 async function install(page,buffer,pack=null){
@@ -1873,4 +1874,53 @@ test('migration réelle bêta 6 vers bêta 7 : onze packs, historiques, données
  await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
  await page.getByRole('button',{name:'Pack · chat',exact:true}).click();await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);
  await page.getByRole('button',{name:'rouge',exact:true}).click();await page.locator('.paintSheetG rect').click();await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','#e43649');
+});
+
+test('audit bêta 7 : SVG zones exclues, IDs et références isolés du DOM',async({page})=>{
+ await open(page);
+ const info=await page.evaluate(()=>{
+  const src='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><linearGradient id=" g "><stop offset="0%" stop-color="#fff"/></linearGradient><rect data-paint-zone="faux" width="5" height="5"/></defs><g data-zone="corps"><rect width="40" height="40" fill=" url(#g) "/><g data-colorable="false"><circle cx="20" cy="20" r="5" fill="#222"/></g></g></svg>';
+  const bytes=new TextEncoder().encode(src),a=GraphicLibrary.coloringModel(bytes),b=GraphicLibrary.coloringModel(bytes);
+  const grad=a.svg.querySelector('linearGradient'),rect=a.regions[0].shapes[0].node;
+  return {zones:a.regions.length,shapes:a.regions[0].shapes.length,fill:rect.getAttribute('fill'),id:grad.id,distinct:grad.id!==b.svg.querySelector('linearGradient').id,remaining:a.svg.querySelectorAll('[data-paint-zone],[data-zone],[data-colorable]').length,excluded:a.svg.querySelector('circle').getAttribute('fill')};
+ });
+ expect(info.zones).toBe(1);expect(info.shapes).toBe(1);expect(info.fill).toBe('url(#'+info.id+')');expect(info.distinct).toBe(true);expect(info.remaining).toBe(0);expect(info.excluded).toBe('#222');
+});
+test('audit bêta 7 : un commentaire currentColor ne rend pas une forme recolorable',async({page})=>{
+ await open(page);
+ const drawing=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><!-- currentColor --><circle cx="16" cy="16" r="12" fill="#ff0000"/></svg>');
+ await install(page,zip([['ecole_forme_rond.svg',drawing]]),'ecole');
+ const row=await page.evaluate(async()=>(await GraphicLibrary.associationReport()).rows.find(x=>x.pack==='ecole'&&x.slot==='forme_rond_bleu'));
+ expect(row).toMatchObject({dynamic:true,sourceId:null});
+ expect(await page.evaluate(()=>GraphicLibrary.resolveSlot('ecole','forme_rond_bleu',GraphicBridge.candidates('ecole','forme_rond_bleu')))).toBeNull();
+});
+test('audit bêta 7 : mise à jour incohérente refusée, bêta 6 et données utilisables hors ligne',async({page,context})=>{
+ test.setTimeout(90000);
+ const baseline=path.join(root,'baseline-beta6');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
+ serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await install(page,zip([['ferme_chat_adulte.png',png(13)]]),'ferme');
+ await page.evaluate(()=>localStorage.setItem('childName','Test mise à jour interrompue'));
+ serveRoot=root;badModule=true;
+ const state=await page.evaluate(async()=>{
+  const reg=await navigator.serviceWorker.getRegistration();
+  const result=new Promise((ok,no)=>{
+   const timeout=setTimeout(()=>no(Error('Installation incohérente non terminée')),30000);
+   reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;
+    const watch=()=>{if(['redundant','activated'].includes(worker.state)){clearTimeout(timeout);ok(worker.state)}};
+    worker.addEventListener('statechange',watch);watch();
+   },{once:true});
+  });
+  await reg.update();return result;
+ });
+ expect(state).toBe('redundant');
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.7')});
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary);
+ expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.6');expect(await size(page,'ferme','ferme_chat_adulte')).toBe(png(13).length);
+ expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Test mise à jour interrompue');
+ badModule=false;await context.setOffline(false);
+ await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.7');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.7'&&!!window.GraphicLibrary);
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
+ expect(await size(page,'ferme','ferme_chat_adulte')).toBe(png(13).length);
+ expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Test mise à jour interrompue');
 });
