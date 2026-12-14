@@ -1935,7 +1935,9 @@ test('Bêta 7 : deux structures des coloriages du véritable ZIP atelier',async(
  expect(r.incompatible).toEqual([]);expect(r.installed).toHaveLength(2);
  await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
  await page.getByRole('button',{name:'Pack · arbre',exact:true}).click();await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(2);
- await page.getByRole('button',{name:'rouge',exact:true}).click();await page.locator('.paintSheetG [data-paint-zone]').first().click({position:{x:50,y:10}});await expect(page.locator('.paintSheetG [data-paint-zone]').first()).toHaveAttribute('fill','#e43649');
+ await page.getByRole('button',{name:'rouge',exact:true}).click();const target=page.locator('.paintSheetG [data-paint-zone]').first();
+ const point=await target.evaluate(n=>{const p=n.ownerSVGElement.createSVGPoint();p.x=65;p.y=25;const screen=p.matrixTransform(n.getScreenCTM());return {x:screen.x,y:screen.y}});
+ await page.mouse.click(point.x,point.y);await expect(page.locator('.paintSheetG [data-paint-zone]').first()).toHaveAttribute('fill','#e43649');
  await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','white');
  await page.getByRole('button',{name:'Autre dessin',exact:true}).click();await page.getByRole('button',{name:'Pack · bougies',exact:true}).click();
  await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);await expect(page.locator('.paintSheetG .region')).toHaveCount(0);
