@@ -3641,7 +3641,15 @@ const oldAtelier=atelier3;atelier3=function(){oldAtelier();if(locked)return;cons
 </script>
 <style>
 .freeCraftNext{max-width:980px;margin:auto;padding:12px;border-radius:20px;background:#fff9e9 center/cover;background-blend-mode:screen}
-.freeCraftNext canvas{display:block;width:min(100%,900px);height:auto;max-height:58vh;object-fit:contain;touch-action:none;user-select:none;border:2px solid #aeb8cb;border-radius:12px;background:white;margin:10px auto}
+.freeCraftNext .freeCraftWorkspaceNext{display:grid;grid-template-columns:minmax(135px,190px) minmax(0,1fr);align-items:start;gap:8px;margin:6px auto}
+.freeCraftNext .freeCraftWorkspaceNext canvas{display:block;width:min(100%,70vh);height:auto;max-height:none;box-sizing:border-box;touch-action:none;user-select:none;border:2px solid #aeb8cb;border-radius:12px;background:white;margin:0 auto}
+.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:0}
+.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext button{min-width:0;width:100%;max-width:none;min-height:44px;font-size:12px;line-height:1.15;padding:3px}
+.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext .craftPicNext{width:36px;height:36px;font-size:24px;line-height:36px}
+.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext button[hidden]{display:none!important}
+.freeCraftNext .freeCraftPagesNext{display:flex;gap:4px;justify-content:center;align-items:center;margin:5px 0}
+.freeCraftNext .freeCraftPagesNext button{min-height:44px;min-width:44px}
+@media(max-width:500px){.freeCraftNext .freeCraftWorkspaceNext{grid-template-columns:minmax(105px,125px) minmax(0,1fr)}.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext button{font-size:11px}.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext .craftPicNext{width:28px;height:28px;font-size:20px;line-height:28px}}
 .freeCraftNext .craftPaletteNext button{touch-action:none;user-select:none;min-width:72px;max-width:110px}
 .freeCraftNext .craftPaletteNext .craftPicNext{width:50px;height:50px;font-size:30px;line-height:50px}
 .freeCraftNext [aria-pressed=true]{outline:3px solid #6b459d;outline-offset:-3px}
@@ -3708,8 +3716,8 @@ function editor(mode,saved=null){
  const sand=mode==='sand';root.dataset.freeCraftMode=mode;const c=canvas(),ctx=c.getContext('2d'),cache=new Map();
  let values=saved&&valid(saved)&&saved.mode===mode?structuredClone(saved.values):[],selected=sand?'rouge':sets[mode][0][0],selectedSize=112,width=20,undo=[],redo=[],active=null,saving=false,chosen=-1;
  const instructions=text(root,sand?'Trace dans le sable avec ton doigt. Choisis une couleur ou un modèle.':'Choisis une image puis touche la feuille, ou fais-la glisser depuis la palette. Tu peux déplacer les images déjà posées.');
- const palette=grid(root,'craftPaletteNext'),sizePanel=grid(root,'craftToolsNext');
- c.setAttribute('aria-label',sand?'Surface de sable à tracer':'Feuille de création libre');c.tabIndex=0;root.append(c);const p=text(root,'À toi de jouer !');p.setAttribute('role','status');
+ const workspace=grid(root,'freeCraftWorkspaceNext'),palettePanel=grid(workspace,'freeCraftPalettePanelNext'),palette=grid(palettePanel,'craftPaletteNext');
+ c.setAttribute('aria-label',sand?'Surface de sable à tracer':'Feuille de création libre');c.tabIndex=0;workspace.append(c);const sizePanel=grid(root,'craftToolsNext');const p=text(root,'À toi de jouer !');p.setAttribute('role','status');
  const tools=grid(root,'craftToolsNext');let alive=true;
  function copy(v){return structuredClone(v)}
  function snapshot(){undo.push(copy(values));if(undo.length>24)undo.shift();redo=[]}
@@ -3724,7 +3732,7 @@ function editor(mode,saved=null){
  function place(id,x,y){if(values.length>=50){p.textContent='La feuille est pleine. Tu peux enlever une image.';return}snapshot();values.push({id,x,y,size:selectedSize});chosen=values.length-1;p.textContent='Image posée.';render()}
  function begin(ev){if(active||ev.button>0)return;ev.preventDefault();const [x,y]=coords(ev);try{c.setPointerCapture(ev.pointerId)}catch{}
  if(sand){if(values.length>=60){p.textContent='Le sable est plein. Tu peux l’effacer.';return}active={pointer:ev.pointerId,stroke:{color:selected,width,points:[[x,y]]}}}
- else{const index=hit(x,y);if(index>=0){chosen=index;active={pointer:ev.pointerId,index,before:copy(values),dx:values[index].x-x,dy:values[index].y-y,moved:false}}else{place(selected,x,y);active={pointer:ev.pointerId,index:chosen,before:null,dx:0,dy:0,moved:false}}}
+ else{const index=hit(x,y);if(index>=0){chosen=index;active={pointer:ev.pointerId,index,before:copy(values),dx:values[index].x-x,dy:values[index].y-y,moved:false}}else{if(values.length>=50){p.textContent='La feuille est pleine. Tu peux enlever une image.';return}place(selected,x,y);active={pointer:ev.pointerId,index:chosen,before:null,dx:0,dy:0,moved:false}}}
  render()}
  function drag(ev){if(!active||active.pointer!==ev.pointerId)return;ev.preventDefault();const [x,y]=coords(ev);
  if(sand){const points=active.stroke.points,last=points[points.length-1];if(points.length<400&&Math.hypot(last[0]-x,last[1]-y)>=2)points.push([x,y])}
@@ -3740,9 +3748,10 @@ function editor(mode,saved=null){
  if(!sand){for(const [id,label,emoji] of sets[mode]){const b=tile(palette,label,()=>{selected=id;render()},'atelier',id,emoji);b.dataset.freeValue=id;let origin=null;
  b.addEventListener('pointerdown',e=>{if(active||e.button>0)return;selected=id;origin={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{}render()});
  b.addEventListener('pointerup',e=>{if(!origin||origin.id!==e.pointerId)return;const start=origin;origin=null;const [x,y]=coords(e,false);if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>10&&x>=0&&x<=W&&y>=0&&y<=H){place(id,x,y);e.preventDefault()}});
- b.addEventListener('pointercancel',()=>origin=null);
+ b.addEventListener('pointercancel',()=>origin=null);b.addEventListener('lostpointercapture',()=>origin=null);
  loadAsset('atelier',id).then(img=>{if(alive){cache.set(id,img);render()}})
- }}
+ }const pages=grid(palettePanel,'freeCraftPagesNext'),items=[...palette.children],perPage=6,total=Math.ceil(items.length/perPage);let current=0;const backPage=button(pages,'‹',()=>{current--;showPage()}),indicator=document.createElement('span');indicator.setAttribute('aria-live','polite');pages.append(indicator);const nextPage=button(pages,'›',()=>{current++;showPage()});backPage.setAttribute('aria-label','Images précédentes');nextPage.setAttribute('aria-label','Images suivantes');function showPage(){current=Math.max(0,Math.min(total-1,current));items.forEach((b,i)=>b.hidden=Math.floor(i/perPage)!==current);indicator.textContent=(current+1)+'/'+total;backPage.disabled=current===0;nextPage.disabled=current===total-1}showPage();
+ }
  else{for(const [id,color] of Object.entries(colors)){const b=button(palette,id,()=>{selected=id;render()});b.dataset.freeValue=id;const sw=document.createElement('span');sw.className='craftSwatchNext';sw.style.background=color;b.prepend(sw)}
  const modelGrid=grid(root,'craftGridNext');for(const [id,label,emoji] of models)tile(modelGrid,label,()=>{p.textContent='Essaie de reproduire : '+label.toLowerCase()+'.';say(p.textContent)},'atelier',id,emoji);
  }
