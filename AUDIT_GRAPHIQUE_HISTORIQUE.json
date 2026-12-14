@@ -1,0 +1,7878 @@
+{
+  "source": "diagnostic-associations.json",
+  "sourceDate": "2026-12-14T13:22:10.303Z",
+  "method": "Inventaire déduit des identifiants sources des associations et des illustrations sans usage dans le diagnostic historique. Comparaison exacte des identifiants avec le registre actuel. Aucune vérification binaire, ni des nouveaux imports, ni des correspondances manuelles ultérieures ; des candidats peuvent être incompatibles ou remplacés. Ne constitue pas un diagnostic actuel de la tablette.",
+  "historicalInventory": 775,
+  "stats": [
+    {
+      "pack": "commun",
+      "slots": 26,
+      "candidates": 26,
+      "generated": 0,
+      "missing": 0,
+      "missingSlots": []
+    },
+    {
+      "pack": "ferme",
+      "slots": 216,
+      "candidates": 201,
+      "generated": 0,
+      "missing": 15,
+      "missingSlots": [
+        "produce3",
+        "produce6",
+        "produce8",
+        "produce18",
+        "culture_carotte_adulte",
+        "culture_radis_adulte",
+        "culture_potiron_adulte",
+        "culture_potiron_recolte",
+        "simulation_ingredients_pain",
+        "simulation_levee_pain",
+        "simulation_clapier",
+        "simulation_cachette_porte",
+        "simulation_cachette_haie",
+        "simulation_laine",
+        "decor_boulangerie"
+      ]
+    },
+    {
+      "pack": "ecole",
+      "slots": 421,
+      "candidates": 210,
+      "generated": 169,
+      "missing": 42,
+      "missingSlots": [
+        "solide_cube",
+        "objet_solide_cube",
+        "objet_solide_cone",
+        "logique_crayon",
+        "logique_voiture",
+        "logique_bus",
+        "logique_manteau",
+        "alphabet_abricot",
+        "alphabet_ballon",
+        "alphabet_escargot",
+        "alphabet_fleur",
+        "alphabet_gare",
+        "alphabet_hibou",
+        "alphabet_image",
+        "alphabet_jupe",
+        "alphabet_kiwi",
+        "alphabet_robot",
+        "alphabet_usine",
+        "langage_ballon",
+        "langage_moto",
+        "langage_souris",
+        "langage_rat",
+        "langage_bras",
+        "langage_roi",
+        "langage_trois",
+        "langage_panda",
+        "langage_elephant",
+        "langage_escargot",
+        "langage_ananas",
+        "langage_abricot",
+        "imagier_crayon",
+        "imagier_regle",
+        "imagier_manteau",
+        "imagier_jupe",
+        "imagier_bus",
+        "imagier_voiture",
+        "imagier_avion",
+        "phrase_chien_court_2",
+        "phrase_lapin_carotte_2",
+        "phrase_enfant_livre_2",
+        "phrase_oiseau_chante_1",
+        "temps_routine_depart"
+      ]
+    },
+    {
+      "pack": "marin",
+      "slots": 136,
+      "candidates": 132,
+      "generated": 0,
+      "missing": 4,
+      "missingSlots": [
+        "habitat_anemone",
+        "poisson_raye",
+        "poisson_rond",
+        "poisson_long"
+      ]
+    },
+    {
+      "pack": "maison",
+      "slots": 147,
+      "candidates": 147,
+      "generated": 0,
+      "missing": 0,
+      "missingSlots": []
+    },
+    {
+      "pack": "atelier",
+      "slots": 126,
+      "candidates": 64,
+      "generated": 0,
+      "missing": 62,
+      "missingSlots": [
+        "gommette_fleur",
+        "gommette_voiture",
+        "coloriage_arbre",
+        "coloriage_astronaute",
+        "coloriage_ballon",
+        "coloriage_banane",
+        "coloriage_bateau",
+        "coloriage_bonhomme_neige",
+        "coloriage_bougies",
+        "coloriage_boulier",
+        "coloriage_brocoli",
+        "coloriage_cadeau",
+        "coloriage_carotte",
+        "coloriage_cartable",
+        "coloriage_chapeau_fete",
+        "coloriage_chat",
+        "coloriage_chien",
+        "coloriage_citrouille",
+        "coloriage_clown",
+        "coloriage_coq",
+        "coloriage_crayon",
+        "coloriage_dauphin",
+        "coloriage_escargot",
+        "coloriage_fauteuil",
+        "coloriage_fee",
+        "coloriage_fraise",
+        "coloriage_gateau",
+        "coloriage_guirlande",
+        "coloriage_hamster",
+        "coloriage_lampe",
+        "coloriage_lapin",
+        "coloriage_lit",
+        "coloriage_livre",
+        "coloriage_lutin",
+        "coloriage_maison",
+        "coloriage_marguerite",
+        "coloriage_montagne",
+        "coloriage_mouton",
+        "coloriage_ourson",
+        "coloriage_papillon",
+        "coloriage_parasol",
+        "coloriage_perruche",
+        "coloriage_plage",
+        "coloriage_poire",
+        "coloriage_poisson",
+        "coloriage_pomme",
+        "coloriage_poulpe",
+        "coloriage_poupee",
+        "coloriage_renne",
+        "coloriage_rose",
+        "coloriage_sapin",
+        "coloriage_soleil",
+        "coloriage_tomate",
+        "coloriage_tortue",
+        "coloriage_toupie",
+        "coloriage_tournesol",
+        "coloriage_tracteur",
+        "coloriage_train",
+        "coloriage_tulipe",
+        "coloriage_vache",
+        "coloriage_valise",
+        "coloriage_voiture"
+      ]
+    },
+    {
+      "pack": "musique",
+      "slots": 44,
+      "candidates": 44,
+      "generated": 0,
+      "missing": 0,
+      "missingSlots": []
+    },
+    {
+      "pack": "histoires",
+      "slots": 68,
+      "candidates": 67,
+      "generated": 0,
+      "missing": 1,
+      "missingSlots": [
+        "menu_chateau_magique"
+      ]
+    },
+    {
+      "pack": "parc",
+      "slots": 50,
+      "candidates": 50,
+      "generated": 0,
+      "missing": 0,
+      "missingSlots": []
+    },
+    {
+      "pack": "parents",
+      "slots": 11,
+      "candidates": 6,
+      "generated": 0,
+      "missing": 5,
+      "missingSlots": [
+        "icone_application",
+        "icone_packs",
+        "icone_comptines",
+        "icone_controle_parental",
+        "icone_bibliotheque"
+      ]
+    },
+    {
+      "pack": "saison",
+      "slots": 29,
+      "candidates": 29,
+      "generated": 0,
+      "missing": 0,
+      "missingSlots": []
+    }
+  ],
+  "unmatched": [],
+  "rows": [
+    {
+      "pack": "commun",
+      "slot": "menu_atelier",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_atelier"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_marin",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_marin"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_ferme",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_ferme"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_ecole",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_ecole"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_musique",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_musique"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_maison",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_maison"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_histoires",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_histoires"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_parc",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_parc"
+    },
+    {
+      "pack": "commun",
+      "slot": "decor_menu_principal",
+      "state": "candidat historique",
+      "source": "commun:commun_decor_menu_principal"
+    },
+    {
+      "pack": "commun",
+      "slot": "ballon",
+      "state": "candidat historique",
+      "source": "commun:commun_ballon"
+    },
+    {
+      "pack": "commun",
+      "slot": "etoile_grise",
+      "state": "candidat historique",
+      "source": "commun:commun_etoile_grise"
+    },
+    {
+      "pack": "commun",
+      "slot": "etoile_brillante",
+      "state": "candidat historique",
+      "source": "commun:commun_etoile_brillante"
+    },
+    {
+      "pack": "commun",
+      "slot": "medaille",
+      "state": "candidat historique",
+      "source": "commun:commun_medaille"
+    },
+    {
+      "pack": "commun",
+      "slot": "trophee",
+      "state": "candidat historique",
+      "source": "commun:commun_trophee"
+    },
+    {
+      "pack": "commun",
+      "slot": "couronne",
+      "state": "candidat historique",
+      "source": "commun:commun_couronne"
+    },
+    {
+      "pack": "commun",
+      "slot": "ruban",
+      "state": "candidat historique",
+      "source": "commun:commun_ruban"
+    },
+    {
+      "pack": "commun",
+      "slot": "diplome",
+      "state": "candidat historique",
+      "source": "commun:commun_diplome"
+    },
+    {
+      "pack": "commun",
+      "slot": "cadeau_ouvert",
+      "state": "candidat historique",
+      "source": "commun:commun_cadeau_ouvert"
+    },
+    {
+      "pack": "commun",
+      "slot": "coffre_ferme",
+      "state": "candidat historique",
+      "source": "commun:commun_coffre_ferme"
+    },
+    {
+      "pack": "commun",
+      "slot": "coffre_ouvert",
+      "state": "candidat historique",
+      "source": "commun:commun_coffre_ouvert"
+    },
+    {
+      "pack": "commun",
+      "slot": "etincelles",
+      "state": "candidat historique",
+      "source": "commun:commun_etincelles"
+    },
+    {
+      "pack": "commun",
+      "slot": "confettis",
+      "state": "candidat historique",
+      "source": "commun:commun_confettis"
+    },
+    {
+      "pack": "commun",
+      "slot": "drapeau",
+      "state": "candidat historique",
+      "source": "commun:commun_drapeau"
+    },
+    {
+      "pack": "commun",
+      "slot": "panneau_bois",
+      "state": "candidat historique",
+      "source": "commun:commun_panneau_bois"
+    },
+    {
+      "pack": "commun",
+      "slot": "cadre_photo",
+      "state": "candidat historique",
+      "source": "commun:commun_cadre_photo"
+    },
+    {
+      "pack": "commun",
+      "slot": "menu_parents",
+      "state": "candidat historique",
+      "source": "commun:commun_menu_parents"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a0",
+      "state": "candidat historique",
+      "source": "ferme:ferme_vache"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_taureau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_veau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a3",
+      "state": "candidat historique",
+      "source": "ferme:ferme_verrat"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a4",
+      "state": "candidat historique",
+      "source": "ferme:ferme_sanglier"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a5",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brebis"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a6",
+      "state": "candidat historique",
+      "source": "ferme:ferme_agneau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a7",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chevre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a8",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chevreau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a9",
+      "state": "candidat historique",
+      "source": "ferme:ferme_ane"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a10",
+      "state": "candidat historique",
+      "source": "ferme:ferme_etalon"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a11",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poney"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a12",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poule"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a13",
+      "state": "candidat historique",
+      "source": "ferme:ferme_coq"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a14",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poussin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a15",
+      "state": "candidat historique",
+      "source": "ferme:ferme_canard"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a16",
+      "state": "candidat historique",
+      "source": "ferme:ferme_caneton"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a17",
+      "state": "candidat historique",
+      "source": "ferme:ferme_oie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a18",
+      "state": "candidat historique",
+      "source": "ferme:ferme_dinde"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a19",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a20",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a21",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a22",
+      "state": "candidat historique",
+      "source": "ferme:ferme_dindonneau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a23",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chaton"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a24",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chiot"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a25",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poulain"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a26",
+      "state": "candidat historique",
+      "source": "ferme:ferme_anon"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a27",
+      "state": "candidat historique",
+      "source": "ferme:ferme_marcassin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a28",
+      "state": "candidat historique",
+      "source": "ferme:ferme_porcelet"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a29",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapereau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "a30",
+      "state": "candidat historique",
+      "source": "ferme:ferme_oison"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food0",
+      "state": "candidat historique",
+      "source": "ferme:ferme_foin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_herbe"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graines"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food3",
+      "state": "candidat historique",
+      "source": "ferme:ferme_mais"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food4",
+      "state": "candidat historique",
+      "source": "ferme:ferme_ble"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food5",
+      "state": "candidat historique",
+      "source": "ferme:ferme_carotte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food6",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food7",
+      "state": "candidat historique",
+      "source": "ferme:ferme_bouteille_lait"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food8",
+      "state": "candidat historique",
+      "source": "marin:marin_petit_poisson"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food9",
+      "state": "candidat historique",
+      "source": "ferme:ferme_granules"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce0",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poire"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraise"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce3",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce4",
+      "state": "candidat historique",
+      "source": "ferme:ferme_cerise"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce5",
+      "state": "candidat historique",
+      "source": "ferme:ferme_raisin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce6",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce7",
+      "state": "candidat historique",
+      "source": "ferme:ferme_peche"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce8",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce9",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pasteque"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce10",
+      "state": "candidat historique",
+      "source": "ferme:ferme_carotte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce11",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce12",
+      "state": "candidat historique",
+      "source": "ferme:ferme_salade"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce13",
+      "state": "candidat historique",
+      "source": "ferme:ferme_concombre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce14",
+      "state": "candidat historique",
+      "source": "ferme:ferme_courgette"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce15",
+      "state": "candidat historique",
+      "source": "ferme:ferme_aubergine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce16",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poivron"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce17",
+      "state": "candidat historique",
+      "source": "ferme:ferme_mais"
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce18",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "produce19",
+      "state": "candidat historique",
+      "source": "ferme:ferme_radis"
+    },
+    {
+      "pack": "ferme",
+      "slot": "basket0",
+      "state": "candidat historique",
+      "source": "ferme:ferme_panier_fruits"
+    },
+    {
+      "pack": "ferme",
+      "slot": "basket1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_panier_legumes"
+    },
+    {
+      "pack": "ferme",
+      "slot": "food10",
+      "state": "candidat historique",
+      "source": "ferme:ferme_eau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "outil_graines",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graines"
+    },
+    {
+      "pack": "ferme",
+      "slot": "outil_arrosoir",
+      "state": "candidat historique",
+      "source": "ferme:ferme_arrosoir"
+    },
+    {
+      "pack": "ferme",
+      "slot": "outil_soleil",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soleil"
+    },
+    {
+      "pack": "ferme",
+      "slot": "outil_panier",
+      "state": "candidat historique",
+      "source": "ferme:ferme_panier_legumes"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_carotte_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_carotte_graine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_carotte_pousse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pousse"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_carotte_adulte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_carotte_recolte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_carotte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_radis_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_radis_graine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_radis_pousse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pousse"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_radis_adulte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_radis_recolte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_radis"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_tomate_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_tomate_graine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_tomate_pousse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate_croissance"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_tomate_adulte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate_fruits"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_tomate_recolte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate_recoltee"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_fraise_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_fraise_graine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_fraise_pousse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraisier_croissance"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_fraise_adulte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraisier_fruits"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_fraise_recolte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraisier_recolte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_potiron_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_potiron_graine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_potiron_pousse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pousse"
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_potiron_adulte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "culture_potiron_recolte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_cochons_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_verrat"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_cochons_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_truie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_sangliers_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_sanglier"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_sangliers_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_laie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_moutons_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_belier"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chevres_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_bouc"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_anes_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_ane"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_anes_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_anesse"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chevaux_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_etalon"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chevaux_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_jument"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_canards_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_canard"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_canards_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_cane"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_oies_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_jars"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_dindes_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_dindon"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_lapins_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_lapins_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chats_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chats_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chatte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chiens_male",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ferme",
+      "slot": "famille_chiens_female",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chienne"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_oeuf",
+      "state": "candidat historique",
+      "source": "ferme:ferme_oeuf"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_seau_lait",
+      "state": "candidat historique",
+      "source": "ferme:ferme_seau_lait"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_brosse",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brosse"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_pain",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pain"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_panier_oeufs",
+      "state": "candidat historique",
+      "source": "ferme:ferme_panier_oeufs"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_nid",
+      "state": "candidat historique",
+      "source": "ferme:ferme_nid"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_nid_vide",
+      "state": "candidat historique",
+      "source": "ferme:ferme_nid"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_mains_propres",
+      "state": "candidat historique",
+      "source": "maison:maison_mains_propres"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_seau_propre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_seau_vide"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_traite",
+      "state": "candidat historique",
+      "source": "ferme:ferme_vache_traite"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_approche_cheval",
+      "state": "candidat historique",
+      "source": "ferme:ferme_cheval_repos"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_foin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_foin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_eau",
+      "state": "candidat historique",
+      "source": "ferme:ferme_eau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_ingredients_pain",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_pate_pain",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pate_pain"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_levee_pain",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_four_pain",
+      "state": "candidat historique",
+      "source": "maison:maison_four_ferme"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_enclos",
+      "state": "candidat historique",
+      "source": "ferme:ferme_barriere_fermee"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_tracteur",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tracteur"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_poulailler",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_poulailler"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_etable",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_etable"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_ecurie",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_ecurie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_bergerie",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_bergerie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_porcherie",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_porcherie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_clapier",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cour",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_cour"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_champ",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_champ"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_verger",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_verger"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_grange",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_grange"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_foin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_foin"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_arbre",
+      "state": "candidat historique",
+      "source": "ecole:ecole_arbre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_porte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_haie",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_barriere",
+      "state": "candidat historique",
+      "source": "ferme:ferme_barriere_fermee"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_cachette_buisson",
+      "state": "candidat historique",
+      "source": "parc:parc_buisson"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_lait",
+      "state": "candidat historique",
+      "source": "ferme:ferme_bouteille_lait"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_laine",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_fromage",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fromage"
+    },
+    {
+      "pack": "ferme",
+      "slot": "simulation_farine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_sac_farine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_ferme_principale"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_potager",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_potager"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_poulailler",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_poulailler"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_etable",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_etable"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_ecurie",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_ecurie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_boulangerie",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_cour",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_cour"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_champ",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_champ"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_verger",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_verger"
+    },
+    {
+      "pack": "ferme",
+      "slot": "decor_grange",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_grange"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d0",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_prairie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_cour"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_grange"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d3",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_prairie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d4",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_champ"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d5",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_chevrerie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d6",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_poulailler"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d7",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_ecurie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d8",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_prairie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d9",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_mare"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d10",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_cour"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d11",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_prairie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d12",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_champ"
+    },
+    {
+      "pack": "ferme",
+      "slot": "d13",
+      "state": "candidat historique",
+      "source": "ferme:ferme_decor_mare"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_decouverte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_decouverte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_alimentation",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_alimentation"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_potager",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_potager"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_familles",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_familles"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_comptage",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_comptage"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_cris",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_cris"
+    },
+    {
+      "pack": "ferme",
+      "slot": "avoine",
+      "state": "candidat historique",
+      "source": "ferme:ferme_avoine"
+    },
+    {
+      "pack": "ferme",
+      "slot": "croquettes",
+      "state": "candidat historique",
+      "source": "ferme:ferme_croquettes"
+    },
+    {
+      "pack": "ferme",
+      "slot": "mangeoire",
+      "state": "candidat historique",
+      "source": "ferme:ferme_mangeoire"
+    },
+    {
+      "pack": "ferme",
+      "slot": "abreuvoir",
+      "state": "candidat historique",
+      "source": "ferme:ferme_abreuvoir"
+    },
+    {
+      "pack": "ferme",
+      "slot": "vache_tete_baissee",
+      "state": "candidat historique",
+      "source": "ferme:ferme_vache_tete_baissee"
+    },
+    {
+      "pack": "ferme",
+      "slot": "citron",
+      "state": "candidat historique",
+      "source": "ferme:ferme_citron"
+    },
+    {
+      "pack": "ferme",
+      "slot": "melon",
+      "state": "candidat historique",
+      "source": "ferme:ferme_melon"
+    },
+    {
+      "pack": "ferme",
+      "slot": "citrouille",
+      "state": "candidat historique",
+      "source": "ferme:ferme_citrouille"
+    },
+    {
+      "pack": "ferme",
+      "slot": "pomme_de_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme_de_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "brocoli",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brocoli"
+    },
+    {
+      "pack": "ferme",
+      "slot": "chou_fleur",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chou_fleur"
+    },
+    {
+      "pack": "ferme",
+      "slot": "petit_pois",
+      "state": "candidat historique",
+      "source": "ferme:ferme_petit_pois"
+    },
+    {
+      "pack": "ferme",
+      "slot": "tomate_fleurie",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate_fleurie"
+    },
+    {
+      "pack": "ferme",
+      "slot": "fraisier_fleuri",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraisier_fleuri"
+    },
+    {
+      "pack": "ferme",
+      "slot": "panier_vide",
+      "state": "candidat historique",
+      "source": "ferme:ferme_panier_vide"
+    },
+    {
+      "pack": "ferme",
+      "slot": "trou_terre",
+      "state": "candidat historique",
+      "source": "ferme:ferme_trou_terre"
+    },
+    {
+      "pack": "ferme",
+      "slot": "pelle",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pelle"
+    },
+    {
+      "pack": "ferme",
+      "slot": "rateau",
+      "state": "candidat historique",
+      "source": "ferme:ferme_rateau"
+    },
+    {
+      "pack": "ferme",
+      "slot": "brouette",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brouette"
+    },
+    {
+      "pack": "ferme",
+      "slot": "fourche",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fourche"
+    },
+    {
+      "pack": "ferme",
+      "slot": "balai",
+      "state": "candidat historique",
+      "source": "ferme:ferme_balai"
+    },
+    {
+      "pack": "ferme",
+      "slot": "paille",
+      "state": "candidat historique",
+      "source": "ferme:ferme_paille"
+    },
+    {
+      "pack": "ferme",
+      "slot": "barriere_ouverte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_barriere_ouverte"
+    },
+    {
+      "pack": "ferme",
+      "slot": "remorque",
+      "state": "candidat historique",
+      "source": "ferme:ferme_remorque"
+    },
+    {
+      "pack": "ferme",
+      "slot": "lapin_endormi",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin_endormi"
+    },
+    {
+      "pack": "ferme",
+      "slot": "chat_endormi",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat_endormi"
+    },
+    {
+      "pack": "ferme",
+      "slot": "poule_couve",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poule_couve"
+    },
+    {
+      "pack": "ferme",
+      "slot": "oeuf_fissure",
+      "state": "candidat historique",
+      "source": "ferme:ferme_oeuf_fissure"
+    },
+    {
+      "pack": "ferme",
+      "slot": "oeuf_ouvert",
+      "state": "candidat historique",
+      "source": "ferme:ferme_oeuf_ouvert"
+    },
+    {
+      "pack": "ferme",
+      "slot": "poussin_eclosion",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poussin_eclosion"
+    },
+    {
+      "pack": "ferme",
+      "slot": "cheval_boueux",
+      "state": "candidat historique",
+      "source": "ferme:ferme_cheval_boueux"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_oeufs",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_oeufs"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_soins",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_soins"
+    },
+    {
+      "pack": "ferme",
+      "slot": "menu_travaux",
+      "state": "candidat historique",
+      "source": "ferme:ferme_menu_travaux"
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rond_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_carre_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_triangle_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_rectangle_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_etoile_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_ovale_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_losange_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "forme_coeur_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_rouge",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_bleu",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_jaune",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_vert",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_orange",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_violet",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_rose",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_marron",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_noir",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon_blanc",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "ballon",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_cube",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "objet_solide_cube",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_sphere",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "objet_solide_sphere",
+      "state": "candidat historique",
+      "source": "maison:maison_balle"
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_cylindre",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "objet_solide_cylindre",
+      "state": "candidat historique",
+      "source": "marin:marin_conserve"
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_cone",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "objet_solide_cone",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_pave",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "objet_solide_pave",
+      "state": "candidat historique",
+      "source": "ecole:ecole_boite_fermee"
+    },
+    {
+      "pack": "ecole",
+      "slot": "solide_pyramide",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_0",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_1",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_2",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_3",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_4",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_5",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_6",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_7",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_8",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_9",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_10",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_11",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_12",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_13",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_14",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_15",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_16",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_17",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_18",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_19",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "chiffre_20",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "balance_masse",
+      "state": "candidat historique",
+      "source": "ecole:ecole_jeton"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_dentifrice",
+      "state": "candidat historique",
+      "source": "ecole:ecole_dentifrice"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_brosse",
+      "state": "candidat historique",
+      "source": "ecole:ecole_brosse_dents"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_crayon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_papier",
+      "state": "candidat historique",
+      "source": "atelier:atelier_papier_colore"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_chaussure",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chaussure"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_chaussette",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chaussette"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_cle",
+      "state": "candidat historique",
+      "source": "ecole:ecole_cle"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_serrure",
+      "state": "candidat historique",
+      "source": "ecole:ecole_serrure"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_arrosoir",
+      "state": "candidat historique",
+      "source": "ferme:ferme_arrosoir"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_plante",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pousse"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_cuillere",
+      "state": "candidat historique",
+      "source": "ecole:ecole_cuillere"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_bol",
+      "state": "candidat historique",
+      "source": "ecole:ecole_bol_vide"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_pomme",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_poire",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poire"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_banane",
+      "state": "candidat historique",
+      "source": "ferme:ferme_banane"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_voiture",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_bus",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_train",
+      "state": "candidat historique",
+      "source": "parc:parc_train"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_chat",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_chien",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_lapin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_chapeau",
+      "state": "candidat historique",
+      "source": "saison:saison_chapeau_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_manteau",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "logique_livre",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_a_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_a_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_b_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_b_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_c_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_c_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_d_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_d_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_e_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_e_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_f_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_f_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_g_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_g_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_h_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_h_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_i_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_i_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_j_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_j_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_k_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_k_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_l_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_l_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_m_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_m_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_n_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_n_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_o_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_o_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_p_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_p_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_q_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_q_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_r_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_r_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_s_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_s_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_t_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_t_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_u_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_u_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_v_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_v_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_w_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_w_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_x_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_x_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_y_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_y_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_z_majuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "lettre_z_minuscule",
+      "state": "génération locale prévue",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_abricot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_ballon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_chat",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_dauphin",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_escargot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_fleur",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_gare",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_hibou",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_image",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_jupe",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_kiwi",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_lapin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_mouton",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brebis"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_nuage",
+      "state": "candidat historique",
+      "source": "commun:commun_nuage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_orange",
+      "state": "candidat historique",
+      "source": "ferme:ferme_orange"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_pomme",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_quille",
+      "state": "candidat historique",
+      "source": "parc:parc_quilles"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_robot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_soleil",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_tortue",
+      "state": "candidat historique",
+      "source": "marin:marin_tortue_marine"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_usine",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_velo"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_wagon",
+      "state": "candidat historique",
+      "source": "ecole:ecole_wagon"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_xylophone",
+      "state": "candidat historique",
+      "source": "musique:musique_xylophone"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_yaourt",
+      "state": "candidat historique",
+      "source": "maison:maison_yaourt"
+    },
+    {
+      "pack": "ecole",
+      "slot": "alphabet_zebre",
+      "state": "candidat historique",
+      "source": "ecole:ecole_zebre"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_chat",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_chapeau",
+      "state": "candidat historique",
+      "source": "saison:saison_chapeau_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_chocolat",
+      "state": "candidat historique",
+      "source": "maison:maison_chocolat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_chien",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_bateau",
+      "state": "candidat historique",
+      "source": "marin:marin_bateau_peche"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_ballon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_banane",
+      "state": "candidat historique",
+      "source": "ferme:ferme_banane"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_moto",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_mouton",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brebis"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_maison",
+      "state": "candidat historique",
+      "source": "ecole:ecole_maison_miniature"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_lapin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_lune",
+      "state": "candidat historique",
+      "source": "histoires:histoires_lune"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_livre",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_tortue",
+      "state": "candidat historique",
+      "source": "marin:marin_tortue_marine"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_tapis",
+      "state": "candidat historique",
+      "source": "ecole:ecole_tapis"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_tomate",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_souris",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_soleil",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_salade",
+      "state": "candidat historique",
+      "source": "ferme:ferme_salade"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_rat",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_bras",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_pluie",
+      "state": "candidat historique",
+      "source": "ecole:ecole_pluie"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_nuit",
+      "state": "candidat historique",
+      "source": "ecole:ecole_nuit"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_roi",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_trois",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_velo"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_gateau",
+      "state": "candidat historique",
+      "source": "maison:maison_gateau_anniversaire"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_cadeau",
+      "state": "candidat historique",
+      "source": "commun:commun_cadeau_ferme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_panda",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_koala",
+      "state": "candidat historique",
+      "source": "ecole:ecole_koala"
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_elephant",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_escargot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_ananas",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "langage_abricot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chat",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chien",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_lapin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_tortue",
+      "state": "candidat historique",
+      "source": "marin:marin_tortue_marine"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_dauphin",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_mouton",
+      "state": "candidat historique",
+      "source": "ferme:ferme_brebis"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_pomme",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_poire",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poire"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_banane",
+      "state": "candidat historique",
+      "source": "ferme:ferme_banane"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_pain",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pain"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_carotte",
+      "state": "candidat historique",
+      "source": "ferme:ferme_carotte"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_fromage",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fromage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_lit",
+      "state": "candidat historique",
+      "source": "maison:maison_lit_fait"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chaise",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chaise"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_lampe",
+      "state": "candidat historique",
+      "source": "maison:maison_lampe_allumee"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_bol",
+      "state": "candidat historique",
+      "source": "ecole:ecole_bol_vide"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_cuillere",
+      "state": "candidat historique",
+      "source": "ecole:ecole_cuillere"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_serviette",
+      "state": "candidat historique",
+      "source": "maison:maison_serviette"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_crayon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_livre",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_ciseaux",
+      "state": "candidat historique",
+      "source": "atelier:atelier_ciseaux_enfant"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_cartable",
+      "state": "candidat historique",
+      "source": "ecole:ecole_cartable_vide"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_regle",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_pinceau",
+      "state": "candidat historique",
+      "source": "atelier:atelier_pinceau"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chaussure",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chaussure"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chaussette",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chaussette"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_manteau",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_chapeau",
+      "state": "candidat historique",
+      "source": "saison:saison_chapeau_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_jupe",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_pantalon",
+      "state": "candidat historique",
+      "source": "histoires:histoires_pantalon"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_bus",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_train",
+      "state": "candidat historique",
+      "source": "parc:parc_train"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_voiture",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_velo"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_bateau",
+      "state": "candidat historique",
+      "source": "marin:marin_bateau_peche"
+    },
+    {
+      "pack": "ecole",
+      "slot": "imagier_avion",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_joie",
+      "state": "candidat historique",
+      "source": "ecole:ecole_joie"
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_tristesse",
+      "state": "candidat historique",
+      "source": "ecole:ecole_tristesse"
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_colere",
+      "state": "candidat historique",
+      "source": "ecole:ecole_colere"
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_peur",
+      "state": "candidat historique",
+      "source": "ecole:ecole_peur"
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_surprise",
+      "state": "candidat historique",
+      "source": "ecole:ecole_surprise"
+    },
+    {
+      "pack": "ecole",
+      "slot": "emotion_calme",
+      "state": "candidat historique",
+      "source": "ecole:ecole_calme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_chat_dort_1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_chat_dort_2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat_endormi"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_chien_court_1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_chien_court_2",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_lapin_carotte_1",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_lapin_carotte_2",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_lapin_carotte_3",
+      "state": "candidat historique",
+      "source": "ferme:ferme_carotte"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_livre_1",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_livre_2",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_livre_3",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_oiseau_chante_1",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_oiseau_chante_2",
+      "state": "candidat historique",
+      "source": "musique:musique_notes"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_plante_1",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_plante_2",
+      "state": "candidat historique",
+      "source": "ferme:ferme_arrosoir"
+    },
+    {
+      "pack": "ecole",
+      "slot": "phrase_enfant_plante_3",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pousse"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_saison_printemps",
+      "state": "candidat historique",
+      "source": "ecole:ecole_printemps"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_saison_ete",
+      "state": "candidat historique",
+      "source": "ecole:ecole_ete"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_saison_automne",
+      "state": "candidat historique",
+      "source": "ecole:ecole_automne"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_saison_hiver",
+      "state": "candidat historique",
+      "source": "ecole:ecole_hiver"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_soleil",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soleil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_nuages",
+      "state": "candidat historique",
+      "source": "commun:commun_nuage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_pluie",
+      "state": "candidat historique",
+      "source": "ecole:ecole_pluie"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_vent",
+      "state": "candidat historique",
+      "source": "ecole:ecole_vent"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_neige",
+      "state": "candidat historique",
+      "source": "ecole:ecole_neige"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_meteo_orage",
+      "state": "candidat historique",
+      "source": "ecole:ecole_orage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_reveil",
+      "state": "candidat historique",
+      "source": "maison:maison_reveil"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_petit_dejeuner",
+      "state": "candidat historique",
+      "source": "maison:maison_boite_cereales"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_habillage",
+      "state": "candidat historique",
+      "source": "histoires:histoires_tenue_jour"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_depart",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_diner",
+      "state": "candidat historique",
+      "source": "maison:maison_assiette"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_dents",
+      "state": "candidat historique",
+      "source": "ecole:ecole_brosse_dents"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_histoire",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_routine_coucher",
+      "state": "candidat historique",
+      "source": "histoires:histoires_lune"
+    },
+    {
+      "pack": "ecole",
+      "slot": "temps_parcours_personnage",
+      "state": "candidat historique",
+      "source": "ecole:ecole_ourson"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_classe",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_classe"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_couleurs",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_couleurs"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_formes",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_formes"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_chiffres",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_chiffres"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_lecture",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_lecture"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_graphisme",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_graphisme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_emotions",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_emotions"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_bibliotheque",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_bibliotheque"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_couleurs",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_couleurs"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_formes",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_formes"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_chiffres",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_chiffres"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_grandeurs",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_grandeurs"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_associations",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_associations"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_intrus",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_intrus"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_suites",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_suites"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_tri",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_tri"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_a",
+      "state": "candidat historique",
+      "source": "ferme:ferme_ane"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_b",
+      "state": "candidat historique",
+      "source": "ferme:ferme_banane"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_c",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_d",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_e",
+      "state": "candidat historique",
+      "source": "marin:marin_etoile_mer"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_f",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraise"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_g",
+      "state": "candidat historique",
+      "source": "ferme:ferme_graine"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_h",
+      "state": "candidat historique",
+      "source": "marin:marin_hippocampe"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_i",
+      "state": "candidat historique",
+      "source": "ecole:ecole_igloo"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_j",
+      "state": "candidat historique",
+      "source": "ferme:ferme_jument"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_k",
+      "state": "candidat historique",
+      "source": "ecole:ecole_koala"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_l",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_m",
+      "state": "candidat historique",
+      "source": "ferme:ferme_mais"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_n",
+      "state": "candidat historique",
+      "source": "ferme:ferme_nid"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_o",
+      "state": "candidat historique",
+      "source": "ferme:ferme_orange"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_p",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_q",
+      "state": "candidat historique",
+      "source": "parc:parc_quilles"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_r",
+      "state": "candidat historique",
+      "source": "ferme:ferme_raisin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_s",
+      "state": "candidat historique",
+      "source": "ferme:ferme_salade"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_t",
+      "state": "candidat historique",
+      "source": "ferme:ferme_tomate"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_u",
+      "state": "candidat historique",
+      "source": "ecole:ecole_ukulele"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_v",
+      "state": "candidat historique",
+      "source": "ferme:ferme_vache"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_w",
+      "state": "candidat historique",
+      "source": "ecole:ecole_wagon"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_x",
+      "state": "candidat historique",
+      "source": "musique:musique_xylophone"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_y",
+      "state": "candidat historique",
+      "source": "ecole:ecole_yak"
+    },
+    {
+      "pack": "ecole",
+      "slot": "mot_z",
+      "state": "candidat historique",
+      "source": "ecole:ecole_zebre"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_alphabet",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_alphabet"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_temps",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_temps"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_espace",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_espace"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_langage",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_langage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_emotions",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_emotions"
+    },
+    {
+      "pack": "ecole",
+      "slot": "menu_graphisme",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_graphisme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "calendrier",
+      "state": "candidat historique",
+      "source": "ecole:ecole_calendrier"
+    },
+    {
+      "pack": "ecole",
+      "slot": "balance",
+      "state": "candidat historique",
+      "source": "ecole:ecole_balance"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_jeux",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_jeux"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_motricite",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_motricite"
+    },
+    {
+      "pack": "ecole",
+      "slot": "corps_face",
+      "state": "candidat historique",
+      "source": "ecole:ecole_corps_face"
+    },
+    {
+      "pack": "ecole",
+      "slot": "corps_dos",
+      "state": "candidat historique",
+      "source": "ecole:ecole_corps_dos"
+    },
+    {
+      "pack": "ecole",
+      "slot": "visage",
+      "state": "candidat historique",
+      "source": "ecole:ecole_visage"
+    },
+    {
+      "pack": "ecole",
+      "slot": "main",
+      "state": "candidat historique",
+      "source": "ecole:ecole_main"
+    },
+    {
+      "pack": "ecole",
+      "slot": "pied",
+      "state": "candidat historique",
+      "source": "ecole:ecole_pied"
+    },
+    {
+      "pack": "ecole",
+      "slot": "degout",
+      "state": "candidat historique",
+      "source": "ecole:ecole_degout"
+    },
+    {
+      "pack": "ecole",
+      "slot": "fatigue",
+      "state": "candidat historique",
+      "source": "ecole:ecole_fatigue"
+    },
+    {
+      "pack": "ecole",
+      "slot": "fierte",
+      "state": "candidat historique",
+      "source": "ecole:ecole_fierte"
+    },
+    {
+      "pack": "ecole",
+      "slot": "timidite",
+      "state": "candidat historique",
+      "source": "ecole:ecole_timidite"
+    },
+    {
+      "pack": "ecole",
+      "slot": "partage_jouet",
+      "state": "candidat historique",
+      "source": "ecole:ecole_partage_jouet"
+    },
+    {
+      "pack": "ecole",
+      "slot": "tour_de_role",
+      "state": "candidat historique",
+      "source": "ecole:ecole_tour_de_role"
+    },
+    {
+      "pack": "ecole",
+      "slot": "matin",
+      "state": "candidat historique",
+      "source": "ecole:ecole_matin"
+    },
+    {
+      "pack": "ecole",
+      "slot": "midi",
+      "state": "candidat historique",
+      "source": "ecole:ecole_midi"
+    },
+    {
+      "pack": "ecole",
+      "slot": "soir",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soir"
+    },
+    {
+      "pack": "ecole",
+      "slot": "horloge",
+      "state": "candidat historique",
+      "source": "ecole:ecole_horloge"
+    },
+    {
+      "pack": "ecole",
+      "slot": "parapluie",
+      "state": "candidat historique",
+      "source": "ecole:ecole_parapluie"
+    },
+    {
+      "pack": "ecole",
+      "slot": "boulier",
+      "state": "candidat historique",
+      "source": "ecole:ecole_boulier"
+    },
+    {
+      "pack": "ecole",
+      "slot": "boite_ouverte",
+      "state": "candidat historique",
+      "source": "ecole:ecole_boite_ouverte"
+    },
+    {
+      "pack": "ecole",
+      "slot": "tableau",
+      "state": "candidat historique",
+      "source": "ecole:ecole_tableau"
+    },
+    {
+      "pack": "ecole",
+      "slot": "poupee",
+      "state": "candidat historique",
+      "source": "ecole:ecole_poupee"
+    },
+    {
+      "pack": "ecole",
+      "slot": "table",
+      "state": "candidat historique",
+      "source": "ecole:ecole_table"
+    },
+    {
+      "pack": "ecole",
+      "slot": "bureau",
+      "state": "candidat historique",
+      "source": "ecole:ecole_bureau"
+    },
+    {
+      "pack": "ecole",
+      "slot": "etagere",
+      "state": "candidat historique",
+      "source": "ecole:ecole_etagere"
+    },
+    {
+      "pack": "ecole",
+      "slot": "casiers",
+      "state": "candidat historique",
+      "source": "ecole:ecole_casiers"
+    },
+    {
+      "pack": "ecole",
+      "slot": "coffre_jouets_ouvert",
+      "state": "candidat historique",
+      "source": "ecole:ecole_coffre_jouets_ouvert"
+    },
+    {
+      "pack": "ecole",
+      "slot": "coffre_jouets_ferme",
+      "state": "candidat historique",
+      "source": "ecole:ecole_coffre_jouets_ferme"
+    },
+    {
+      "pack": "ecole",
+      "slot": "chevalet",
+      "state": "candidat historique",
+      "source": "ecole:ecole_chevalet"
+    },
+    {
+      "pack": "ecole",
+      "slot": "ardoise",
+      "state": "candidat historique",
+      "source": "ecole:ecole_ardoise"
+    },
+    {
+      "pack": "ecole",
+      "slot": "boite_rangement",
+      "state": "candidat historique",
+      "source": "ecole:ecole_boite_rangement"
+    },
+    {
+      "pack": "ecole",
+      "slot": "pont",
+      "state": "candidat historique",
+      "source": "ecole:ecole_pont"
+    },
+    {
+      "pack": "ecole",
+      "slot": "tunnel",
+      "state": "candidat historique",
+      "source": "ecole:ecole_tunnel"
+    },
+    {
+      "pack": "ecole",
+      "slot": "escalier",
+      "state": "candidat historique",
+      "source": "ecole:ecole_escalier"
+    },
+    {
+      "pack": "ecole",
+      "slot": "decor_cour",
+      "state": "candidat historique",
+      "source": "ecole:ecole_decor_cour"
+    },
+    {
+      "pack": "marin",
+      "slot": "a0",
+      "state": "candidat historique",
+      "source": "marin:marin_poulpe"
+    },
+    {
+      "pack": "marin",
+      "slot": "a1",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "marin",
+      "slot": "a2",
+      "state": "candidat historique",
+      "source": "marin:marin_requin"
+    },
+    {
+      "pack": "marin",
+      "slot": "a3",
+      "state": "candidat historique",
+      "source": "marin:marin_tortue_marine"
+    },
+    {
+      "pack": "marin",
+      "slot": "a4",
+      "state": "candidat historique",
+      "source": "marin:marin_poisson_clown"
+    },
+    {
+      "pack": "marin",
+      "slot": "a5",
+      "state": "candidat historique",
+      "source": "marin:marin_hippocampe"
+    },
+    {
+      "pack": "marin",
+      "slot": "a6",
+      "state": "candidat historique",
+      "source": "marin:marin_etoile_mer"
+    },
+    {
+      "pack": "marin",
+      "slot": "a7",
+      "state": "candidat historique",
+      "source": "marin:marin_meduse"
+    },
+    {
+      "pack": "marin",
+      "slot": "a8",
+      "state": "candidat historique",
+      "source": "marin:marin_crabe"
+    },
+    {
+      "pack": "marin",
+      "slot": "a9",
+      "state": "candidat historique",
+      "source": "marin:marin_raie"
+    },
+    {
+      "pack": "marin",
+      "slot": "a10",
+      "state": "candidat historique",
+      "source": "marin:marin_homard"
+    },
+    {
+      "pack": "marin",
+      "slot": "a11",
+      "state": "candidat historique",
+      "source": "marin:marin_crevette"
+    },
+    {
+      "pack": "marin",
+      "slot": "a12",
+      "state": "candidat historique",
+      "source": "marin:marin_calmar"
+    },
+    {
+      "pack": "marin",
+      "slot": "a13",
+      "state": "candidat historique",
+      "source": "marin:marin_seiche"
+    },
+    {
+      "pack": "marin",
+      "slot": "a14",
+      "state": "candidat historique",
+      "source": "marin:marin_murene"
+    },
+    {
+      "pack": "marin",
+      "slot": "a15",
+      "state": "candidat historique",
+      "source": "marin:marin_baleine"
+    },
+    {
+      "pack": "marin",
+      "slot": "a16",
+      "state": "candidat historique",
+      "source": "marin:marin_phoque"
+    },
+    {
+      "pack": "marin",
+      "slot": "a17",
+      "state": "candidat historique",
+      "source": "marin:marin_manchot"
+    },
+    {
+      "pack": "marin",
+      "slot": "a18",
+      "state": "candidat historique",
+      "source": "marin:marin_morse"
+    },
+    {
+      "pack": "marin",
+      "slot": "a19",
+      "state": "candidat historique",
+      "source": "marin:marin_narval"
+    },
+    {
+      "pack": "marin",
+      "slot": "a20",
+      "state": "candidat historique",
+      "source": "marin:marin_poisson_globe"
+    },
+    {
+      "pack": "marin",
+      "slot": "a21",
+      "state": "candidat historique",
+      "source": "marin:marin_marlin"
+    },
+    {
+      "pack": "marin",
+      "slot": "a22",
+      "state": "candidat historique",
+      "source": "marin:marin_sardine"
+    },
+    {
+      "pack": "marin",
+      "slot": "a23",
+      "state": "candidat historique",
+      "source": "marin:marin_oursin"
+    },
+    {
+      "pack": "marin",
+      "slot": "a24",
+      "state": "candidat historique",
+      "source": "marin:marin_coquille_saint_jacques"
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_rochers",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_rochers"
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_sable",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_sable"
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_herbier",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_posidonie"
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_anemone",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_pleine_eau",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_haute_mer"
+    },
+    {
+      "pack": "marin",
+      "slot": "habitat_polaire",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_banquise"
+    },
+    {
+      "pack": "marin",
+      "slot": "aliment_poissons",
+      "state": "candidat historique",
+      "source": "marin:marin_petit_poisson"
+    },
+    {
+      "pack": "marin",
+      "slot": "aliment_crustaces",
+      "state": "candidat historique",
+      "source": "marin:marin_krill"
+    },
+    {
+      "pack": "marin",
+      "slot": "aliment_algues",
+      "state": "candidat historique",
+      "source": "marin:marin_algue"
+    },
+    {
+      "pack": "marin",
+      "slot": "aliment_plancton",
+      "state": "candidat historique",
+      "source": "marin:marin_plancton"
+    },
+    {
+      "pack": "marin",
+      "slot": "aliment_coquillages",
+      "state": "candidat historique",
+      "source": "marin:marin_coquillage"
+    },
+    {
+      "pack": "marin",
+      "slot": "dorade",
+      "state": "candidat historique",
+      "source": "marin:marin_dorade"
+    },
+    {
+      "pack": "marin",
+      "slot": "sar",
+      "state": "candidat historique",
+      "source": "marin:marin_sar"
+    },
+    {
+      "pack": "marin",
+      "slot": "rouget",
+      "state": "candidat historique",
+      "source": "marin:marin_rouget"
+    },
+    {
+      "pack": "marin",
+      "slot": "pageot",
+      "state": "candidat historique",
+      "source": "marin:marin_pageot"
+    },
+    {
+      "pack": "marin",
+      "slot": "pagre",
+      "state": "candidat historique",
+      "source": "marin:marin_pagre"
+    },
+    {
+      "pack": "marin",
+      "slot": "saupe",
+      "state": "candidat historique",
+      "source": "marin:marin_saupe"
+    },
+    {
+      "pack": "marin",
+      "slot": "langouste",
+      "state": "candidat historique",
+      "source": "marin:marin_langouste"
+    },
+    {
+      "pack": "marin",
+      "slot": "loup_mer",
+      "state": "candidat historique",
+      "source": "marin:marin_loup_mer"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_poulpe",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_poulpe"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_dauphin",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_dauphin"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_requin",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_requin"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_tortue",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_tortue"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_poisson_clown",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_poisson_clown"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_hippocampe",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_hippocampe"
+    },
+    {
+      "pack": "marin",
+      "slot": "jeune_meduse",
+      "state": "candidat historique",
+      "source": "marin:marin_jeune_meduse"
+    },
+    {
+      "pack": "marin",
+      "slot": "jeune_crabe",
+      "state": "candidat historique",
+      "source": "marin:marin_jeune_crabe"
+    },
+    {
+      "pack": "marin",
+      "slot": "jeune_raie",
+      "state": "candidat historique",
+      "source": "marin:marin_jeune_raie"
+    },
+    {
+      "pack": "marin",
+      "slot": "jeune_homard",
+      "state": "candidat historique",
+      "source": "marin:marin_jeune_homard"
+    },
+    {
+      "pack": "marin",
+      "slot": "jeune_calmar",
+      "state": "candidat historique",
+      "source": "marin:marin_jeune_calmar"
+    },
+    {
+      "pack": "marin",
+      "slot": "baleineau",
+      "state": "candidat historique",
+      "source": "marin:marin_baleineau"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_phoque",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_phoque"
+    },
+    {
+      "pack": "marin",
+      "slot": "poussin_manchot",
+      "state": "candidat historique",
+      "source": "marin:marin_poussin_manchot"
+    },
+    {
+      "pack": "marin",
+      "slot": "bebe_morse",
+      "state": "candidat historique",
+      "source": "marin:marin_bebe_morse"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_recif",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_recif"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_sable",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_sable"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_rochers",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_rochers"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_posidonie",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_posidonie"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_grotte",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_grotte"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_surface",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_surface"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_haute_mer",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_haute_mer"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_banquise",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_banquise"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_mediterranee",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_mediterranee"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_etang_thau",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_etang_thau"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_port_sete",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_port_sete"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_plage",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_plage"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_nurserie",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_nurserie"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_fond_propre",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_fond_propre"
+    },
+    {
+      "pack": "marin",
+      "slot": "decor_fond_pollue",
+      "state": "candidat historique",
+      "source": "marin:marin_decor_fond_pollue"
+    },
+    {
+      "pack": "marin",
+      "slot": "bouteille_plastique",
+      "state": "candidat historique",
+      "source": "marin:marin_bouteille_plastique"
+    },
+    {
+      "pack": "marin",
+      "slot": "sac_plastique",
+      "state": "candidat historique",
+      "source": "marin:marin_sac_plastique"
+    },
+    {
+      "pack": "marin",
+      "slot": "canette",
+      "state": "candidat historique",
+      "source": "marin:marin_canette"
+    },
+    {
+      "pack": "marin",
+      "slot": "bouteille_verre",
+      "state": "candidat historique",
+      "source": "marin:marin_bouteille_verre"
+    },
+    {
+      "pack": "marin",
+      "slot": "gobelet",
+      "state": "candidat historique",
+      "source": "marin:marin_gobelet"
+    },
+    {
+      "pack": "marin",
+      "slot": "paille",
+      "state": "candidat historique",
+      "source": "marin:marin_paille"
+    },
+    {
+      "pack": "marin",
+      "slot": "emballage",
+      "state": "candidat historique",
+      "source": "marin:marin_emballage"
+    },
+    {
+      "pack": "marin",
+      "slot": "conserve",
+      "state": "candidat historique",
+      "source": "marin:marin_conserve"
+    },
+    {
+      "pack": "marin",
+      "slot": "carton",
+      "state": "candidat historique",
+      "source": "marin:marin_carton"
+    },
+    {
+      "pack": "marin",
+      "slot": "papier",
+      "state": "candidat historique",
+      "source": "marin:marin_papier"
+    },
+    {
+      "pack": "marin",
+      "slot": "bouchon",
+      "state": "candidat historique",
+      "source": "marin:marin_bouchon"
+    },
+    {
+      "pack": "marin",
+      "slot": "pneu",
+      "state": "candidat historique",
+      "source": "marin:marin_pneu"
+    },
+    {
+      "pack": "marin",
+      "slot": "filet_abandonne",
+      "state": "candidat historique",
+      "source": "marin:marin_filet_abandonne"
+    },
+    {
+      "pack": "marin",
+      "slot": "corde",
+      "state": "candidat historique",
+      "source": "marin:marin_corde"
+    },
+    {
+      "pack": "marin",
+      "slot": "barquette",
+      "state": "candidat historique",
+      "source": "marin:marin_barquette"
+    },
+    {
+      "pack": "marin",
+      "slot": "bac_jaune",
+      "state": "candidat historique",
+      "source": "marin:marin_bac_jaune"
+    },
+    {
+      "pack": "marin",
+      "slot": "bac_vert",
+      "state": "candidat historique",
+      "source": "marin:marin_bac_vert"
+    },
+    {
+      "pack": "marin",
+      "slot": "bac_gris",
+      "state": "candidat historique",
+      "source": "marin:marin_bac_gris"
+    },
+    {
+      "pack": "marin",
+      "slot": "corail",
+      "state": "candidat historique",
+      "source": "marin:marin_corail"
+    },
+    {
+      "pack": "marin",
+      "slot": "galet",
+      "state": "candidat historique",
+      "source": "marin:marin_galet"
+    },
+    {
+      "pack": "marin",
+      "slot": "posidonie",
+      "state": "candidat historique",
+      "source": "marin:marin_posidonie"
+    },
+    {
+      "pack": "marin",
+      "slot": "bateau_peche",
+      "state": "candidat historique",
+      "source": "marin:marin_bateau_peche"
+    },
+    {
+      "pack": "marin",
+      "slot": "gilet_sauvetage",
+      "state": "candidat historique",
+      "source": "marin:marin_gilet_sauvetage"
+    },
+    {
+      "pack": "marin",
+      "slot": "bottes",
+      "state": "candidat historique",
+      "source": "marin:marin_bottes"
+    },
+    {
+      "pack": "marin",
+      "slot": "casquette",
+      "state": "candidat historique",
+      "source": "marin:marin_casquette"
+    },
+    {
+      "pack": "marin",
+      "slot": "filet_range",
+      "state": "candidat historique",
+      "source": "marin:marin_filet_range"
+    },
+    {
+      "pack": "marin",
+      "slot": "filet_deploye",
+      "state": "candidat historique",
+      "source": "marin:marin_filet_deploye"
+    },
+    {
+      "pack": "marin",
+      "slot": "caisse_vide",
+      "state": "candidat historique",
+      "source": "marin:marin_caisse_vide"
+    },
+    {
+      "pack": "marin",
+      "slot": "caisse_pleine",
+      "state": "candidat historique",
+      "source": "marin:marin_caisse_pleine"
+    },
+    {
+      "pack": "marin",
+      "slot": "glaciere",
+      "state": "candidat historique",
+      "source": "marin:marin_glaciere"
+    },
+    {
+      "pack": "marin",
+      "slot": "panier_poisson",
+      "state": "candidat historique",
+      "source": "marin:marin_panier_poisson"
+    },
+    {
+      "pack": "marin",
+      "slot": "table_preparation",
+      "state": "candidat historique",
+      "source": "marin:marin_table_preparation"
+    },
+    {
+      "pack": "marin",
+      "slot": "vehicule_livraison",
+      "state": "candidat historique",
+      "source": "marin:marin_vehicule_livraison"
+    },
+    {
+      "pack": "marin",
+      "slot": "quai",
+      "state": "candidat historique",
+      "source": "marin:marin_quai"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_peche_papa",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_peche_papa"
+    },
+    {
+      "pack": "marin",
+      "slot": "carnet_exploration",
+      "state": "candidat historique",
+      "source": "marin:marin_carnet_exploration"
+    },
+    {
+      "pack": "marin",
+      "slot": "appareil_photo_etanche",
+      "state": "candidat historique",
+      "source": "marin:marin_appareil_photo_etanche"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_decouverte",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_decouverte"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_habitats",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_habitats"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_alimentation",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_alimentation"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_bebes",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_bebes"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_protection",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_protection"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_exploration",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_exploration"
+    },
+    {
+      "pack": "marin",
+      "slot": "menu_comptage",
+      "state": "candidat historique",
+      "source": "marin:marin_menu_comptage"
+    },
+    {
+      "pack": "marin",
+      "slot": "petit_poisson",
+      "state": "candidat historique",
+      "source": "marin:marin_petit_poisson"
+    },
+    {
+      "pack": "marin",
+      "slot": "moule",
+      "state": "candidat historique",
+      "source": "marin:marin_moule"
+    },
+    {
+      "pack": "marin",
+      "slot": "palourde",
+      "state": "candidat historique",
+      "source": "marin:marin_palourde"
+    },
+    {
+      "pack": "marin",
+      "slot": "algue",
+      "state": "candidat historique",
+      "source": "marin:marin_algue"
+    },
+    {
+      "pack": "marin",
+      "slot": "krill",
+      "state": "candidat historique",
+      "source": "marin:marin_krill"
+    },
+    {
+      "pack": "marin",
+      "slot": "plancton",
+      "state": "candidat historique",
+      "source": "marin:marin_plancton"
+    },
+    {
+      "pack": "marin",
+      "slot": "coquillage",
+      "state": "candidat historique",
+      "source": "marin:marin_coquillage"
+    },
+    {
+      "pack": "marin",
+      "slot": "masque",
+      "state": "candidat historique",
+      "source": "marin:marin_masque"
+    },
+    {
+      "pack": "marin",
+      "slot": "palmes",
+      "state": "candidat historique",
+      "source": "marin:marin_palmes"
+    },
+    {
+      "pack": "marin",
+      "slot": "bouteille_plongee",
+      "state": "candidat historique",
+      "source": "marin:marin_bouteille_plongee"
+    },
+    {
+      "pack": "marin",
+      "slot": "epuisette",
+      "state": "candidat historique",
+      "source": "marin:marin_epuisette"
+    },
+    {
+      "pack": "marin",
+      "slot": "poisson_raye",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "marin",
+      "slot": "poisson_rond",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "marin",
+      "slot": "poisson_long",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "marin",
+      "slot": "perle",
+      "state": "candidat historique",
+      "source": "marin:marin_perle"
+    },
+    {
+      "pack": "marin",
+      "slot": "poulpe_propulsion",
+      "state": "candidat historique",
+      "source": "marin:marin_poulpe_propulsion"
+    },
+    {
+      "pack": "marin",
+      "slot": "coquillage_ouvert",
+      "state": "candidat historique",
+      "source": "marin:marin_coquillage_ouvert"
+    },
+    {
+      "pack": "marin",
+      "slot": "meduse_contractee",
+      "state": "candidat historique",
+      "source": "marin:marin_meduse_contractee"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_exterieur",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_exterieur"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_cuisine",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_cuisine"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_cuisine",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_cuisine"
+    },
+    {
+      "pack": "maison",
+      "slot": "saladier",
+      "state": "candidat historique",
+      "source": "maison:maison_saladier"
+    },
+    {
+      "pack": "maison",
+      "slot": "fouet",
+      "state": "candidat historique",
+      "source": "maison:maison_fouet"
+    },
+    {
+      "pack": "maison",
+      "slot": "spatule",
+      "state": "candidat historique",
+      "source": "maison:maison_spatule"
+    },
+    {
+      "pack": "maison",
+      "slot": "moule",
+      "state": "candidat historique",
+      "source": "maison:maison_moule"
+    },
+    {
+      "pack": "maison",
+      "slot": "poele",
+      "state": "candidat historique",
+      "source": "maison:maison_poele"
+    },
+    {
+      "pack": "maison",
+      "slot": "casserole",
+      "state": "candidat historique",
+      "source": "maison:maison_casserole"
+    },
+    {
+      "pack": "maison",
+      "slot": "assiette",
+      "state": "candidat historique",
+      "source": "maison:maison_assiette"
+    },
+    {
+      "pack": "maison",
+      "slot": "verre",
+      "state": "candidat historique",
+      "source": "maison:maison_verre"
+    },
+    {
+      "pack": "maison",
+      "slot": "planche",
+      "state": "candidat historique",
+      "source": "maison:maison_planche"
+    },
+    {
+      "pack": "maison",
+      "slot": "four_ferme",
+      "state": "candidat historique",
+      "source": "maison:maison_four_ferme"
+    },
+    {
+      "pack": "maison",
+      "slot": "frigo_ferme",
+      "state": "candidat historique",
+      "source": "maison:maison_frigo_ferme"
+    },
+    {
+      "pack": "maison",
+      "slot": "sucre",
+      "state": "candidat historique",
+      "source": "maison:maison_sucre"
+    },
+    {
+      "pack": "maison",
+      "slot": "beurre",
+      "state": "candidat historique",
+      "source": "maison:maison_beurre"
+    },
+    {
+      "pack": "maison",
+      "slot": "chocolat",
+      "state": "candidat historique",
+      "source": "maison:maison_chocolat"
+    },
+    {
+      "pack": "maison",
+      "slot": "levure",
+      "state": "candidat historique",
+      "source": "maison:maison_levure"
+    },
+    {
+      "pack": "maison",
+      "slot": "pate_gateau",
+      "state": "candidat historique",
+      "source": "maison:maison_pate_gateau"
+    },
+    {
+      "pack": "maison",
+      "slot": "gateau_cru",
+      "state": "candidat historique",
+      "source": "maison:maison_gateau_cru"
+    },
+    {
+      "pack": "maison",
+      "slot": "gateau_cuit",
+      "state": "candidat historique",
+      "source": "maison:maison_gateau_cuit"
+    },
+    {
+      "pack": "maison",
+      "slot": "gateau_decore",
+      "state": "candidat historique",
+      "source": "maison:maison_gateau_decore"
+    },
+    {
+      "pack": "maison",
+      "slot": "pate_crepes",
+      "state": "candidat historique",
+      "source": "maison:maison_pate_crepes"
+    },
+    {
+      "pack": "maison",
+      "slot": "crepe",
+      "state": "candidat historique",
+      "source": "maison:maison_crepe"
+    },
+    {
+      "pack": "maison",
+      "slot": "sandwich",
+      "state": "candidat historique",
+      "source": "maison:maison_sandwich"
+    },
+    {
+      "pack": "maison",
+      "slot": "salade_fruits",
+      "state": "candidat historique",
+      "source": "maison:maison_salade_fruits"
+    },
+    {
+      "pack": "maison",
+      "slot": "serviette",
+      "state": "candidat historique",
+      "source": "maison:maison_serviette"
+    },
+    {
+      "pack": "maison",
+      "slot": "eponge",
+      "state": "candidat historique",
+      "source": "maison:maison_eponge"
+    },
+    {
+      "pack": "maison",
+      "slot": "chiffon",
+      "state": "candidat historique",
+      "source": "maison:maison_chiffon"
+    },
+    {
+      "pack": "maison",
+      "slot": "gobelet",
+      "state": "candidat historique",
+      "source": "maison:maison_gobelet"
+    },
+    {
+      "pack": "maison",
+      "slot": "yaourt",
+      "state": "candidat historique",
+      "source": "maison:maison_yaourt"
+    },
+    {
+      "pack": "maison",
+      "slot": "paquet_pates",
+      "state": "candidat historique",
+      "source": "maison:maison_paquet_pates"
+    },
+    {
+      "pack": "maison",
+      "slot": "boite_oeufs",
+      "state": "candidat historique",
+      "source": "maison:maison_boite_oeufs"
+    },
+    {
+      "pack": "maison",
+      "slot": "panier_courses_vide",
+      "state": "candidat historique",
+      "source": "maison:maison_panier_courses_vide"
+    },
+    {
+      "pack": "maison",
+      "slot": "panier_courses_plein",
+      "state": "candidat historique",
+      "source": "maison:maison_panier_courses_plein"
+    },
+    {
+      "pack": "maison",
+      "slot": "chariot",
+      "state": "candidat historique",
+      "source": "maison:maison_chariot"
+    },
+    {
+      "pack": "maison",
+      "slot": "sac_courses",
+      "state": "candidat historique",
+      "source": "maison:maison_sac_courses"
+    },
+    {
+      "pack": "maison",
+      "slot": "caisse_enregistreuse",
+      "state": "candidat historique",
+      "source": "maison:maison_caisse_enregistreuse"
+    },
+    {
+      "pack": "maison",
+      "slot": "tapis_caisse",
+      "state": "candidat historique",
+      "source": "maison:maison_tapis_caisse"
+    },
+    {
+      "pack": "maison",
+      "slot": "piece",
+      "state": "candidat historique",
+      "source": "maison:maison_piece"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_courses",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_courses"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_supermarche",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_supermarche"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_rayon_primeur",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_rayon_primeur"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_caisse",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_caisse"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_eveille",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_eveille"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_souriant",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_souriant"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_pleure",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_pleure"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_endormi",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_endormi"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_couche",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_couche"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_habille",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_habille"
+    },
+    {
+      "pack": "maison",
+      "slot": "bebe_pyjama",
+      "state": "candidat historique",
+      "source": "maison:maison_bebe_pyjama"
+    },
+    {
+      "pack": "maison",
+      "slot": "couche_propre",
+      "state": "candidat historique",
+      "source": "maison:maison_couche_propre"
+    },
+    {
+      "pack": "maison",
+      "slot": "couche_sale",
+      "state": "candidat historique",
+      "source": "maison:maison_couche_sale"
+    },
+    {
+      "pack": "maison",
+      "slot": "biberon",
+      "state": "candidat historique",
+      "source": "maison:maison_biberon"
+    },
+    {
+      "pack": "maison",
+      "slot": "bavoir",
+      "state": "candidat historique",
+      "source": "maison:maison_bavoir"
+    },
+    {
+      "pack": "maison",
+      "slot": "tetine",
+      "state": "candidat historique",
+      "source": "maison:maison_tetine"
+    },
+    {
+      "pack": "maison",
+      "slot": "baignoire_bebe",
+      "state": "candidat historique",
+      "source": "maison:maison_baignoire_bebe"
+    },
+    {
+      "pack": "maison",
+      "slot": "lit_bebe",
+      "state": "candidat historique",
+      "source": "maison:maison_lit_bebe"
+    },
+    {
+      "pack": "maison",
+      "slot": "table_langer",
+      "state": "candidat historique",
+      "source": "maison:maison_table_langer"
+    },
+    {
+      "pack": "maison",
+      "slot": "sac_langer",
+      "state": "candidat historique",
+      "source": "maison:maison_sac_langer"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_debout",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_debout"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_assis",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_assis"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_couche",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_couche"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_endormi",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_endormi"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_joyeux",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_joyeux"
+    },
+    {
+      "pack": "maison",
+      "slot": "arlo_mouille",
+      "state": "candidat historique",
+      "source": "maison:maison_arlo_mouille"
+    },
+    {
+      "pack": "maison",
+      "slot": "gamelle_vide",
+      "state": "candidat historique",
+      "source": "maison:maison_gamelle_vide"
+    },
+    {
+      "pack": "maison",
+      "slot": "gamelle_pleine",
+      "state": "candidat historique",
+      "source": "maison:maison_gamelle_pleine"
+    },
+    {
+      "pack": "maison",
+      "slot": "bol_eau",
+      "state": "candidat historique",
+      "source": "maison:maison_bol_eau"
+    },
+    {
+      "pack": "maison",
+      "slot": "shampoing_chien",
+      "state": "candidat historique",
+      "source": "maison:maison_shampoing_chien"
+    },
+    {
+      "pack": "maison",
+      "slot": "balle",
+      "state": "candidat historique",
+      "source": "maison:maison_balle"
+    },
+    {
+      "pack": "maison",
+      "slot": "panier_chien",
+      "state": "candidat historique",
+      "source": "maison:maison_panier_chien"
+    },
+    {
+      "pack": "maison",
+      "slot": "laisse",
+      "state": "candidat historique",
+      "source": "maison:maison_laisse"
+    },
+    {
+      "pack": "maison",
+      "slot": "collier",
+      "state": "candidat historique",
+      "source": "maison:maison_collier"
+    },
+    {
+      "pack": "maison",
+      "slot": "lavabo",
+      "state": "candidat historique",
+      "source": "maison:maison_lavabo"
+    },
+    {
+      "pack": "maison",
+      "slot": "robinet",
+      "state": "candidat historique",
+      "source": "maison:maison_robinet"
+    },
+    {
+      "pack": "maison",
+      "slot": "savon",
+      "state": "candidat historique",
+      "source": "maison:maison_savon"
+    },
+    {
+      "pack": "maison",
+      "slot": "mains_seches",
+      "state": "candidat historique",
+      "source": "maison:maison_mains_seches"
+    },
+    {
+      "pack": "maison",
+      "slot": "mains_mouillees",
+      "state": "candidat historique",
+      "source": "maison:maison_mains_mouillees"
+    },
+    {
+      "pack": "maison",
+      "slot": "mains_savonneuses",
+      "state": "candidat historique",
+      "source": "maison:maison_mains_savonneuses"
+    },
+    {
+      "pack": "maison",
+      "slot": "mains_propres",
+      "state": "candidat historique",
+      "source": "maison:maison_mains_propres"
+    },
+    {
+      "pack": "maison",
+      "slot": "brosse_cheveux",
+      "state": "candidat historique",
+      "source": "maison:maison_brosse_cheveux"
+    },
+    {
+      "pack": "maison",
+      "slot": "peigne",
+      "state": "candidat historique",
+      "source": "maison:maison_peigne"
+    },
+    {
+      "pack": "maison",
+      "slot": "mouchoir",
+      "state": "candidat historique",
+      "source": "maison:maison_mouchoir"
+    },
+    {
+      "pack": "maison",
+      "slot": "baignoire",
+      "state": "candidat historique",
+      "source": "maison:maison_baignoire"
+    },
+    {
+      "pack": "maison",
+      "slot": "toilettes",
+      "state": "candidat historique",
+      "source": "maison:maison_toilettes"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_bebe",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_bebe"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_arlo",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_arlo"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_hygiene",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_hygiene"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_chambre_bebe",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_chambre_bebe"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_jardin",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_jardin"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_salle_bain",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_salle_bain"
+    },
+    {
+      "pack": "maison",
+      "slot": "panier_linge",
+      "state": "candidat historique",
+      "source": "maison:maison_panier_linge"
+    },
+    {
+      "pack": "maison",
+      "slot": "linge_sale",
+      "state": "candidat historique",
+      "source": "maison:maison_linge_sale"
+    },
+    {
+      "pack": "maison",
+      "slot": "linge_propre",
+      "state": "candidat historique",
+      "source": "maison:maison_linge_propre"
+    },
+    {
+      "pack": "maison",
+      "slot": "lave_linge_ouvert",
+      "state": "candidat historique",
+      "source": "maison:maison_lave_linge_ouvert"
+    },
+    {
+      "pack": "maison",
+      "slot": "lave_linge_ferme",
+      "state": "candidat historique",
+      "source": "maison:maison_lave_linge_ferme"
+    },
+    {
+      "pack": "maison",
+      "slot": "etendoir_vide",
+      "state": "candidat historique",
+      "source": "maison:maison_etendoir_vide"
+    },
+    {
+      "pack": "maison",
+      "slot": "etendoir_rempli",
+      "state": "candidat historique",
+      "source": "maison:maison_etendoir_rempli"
+    },
+    {
+      "pack": "maison",
+      "slot": "pince_linge",
+      "state": "candidat historique",
+      "source": "maison:maison_pince_linge"
+    },
+    {
+      "pack": "maison",
+      "slot": "vetement_plie",
+      "state": "candidat historique",
+      "source": "maison:maison_vetement_plie"
+    },
+    {
+      "pack": "maison",
+      "slot": "vetement_deplie",
+      "state": "candidat historique",
+      "source": "maison:maison_vetement_deplie"
+    },
+    {
+      "pack": "maison",
+      "slot": "aspirateur",
+      "state": "candidat historique",
+      "source": "maison:maison_aspirateur"
+    },
+    {
+      "pack": "maison",
+      "slot": "pelle_menage",
+      "state": "candidat historique",
+      "source": "maison:maison_pelle_menage"
+    },
+    {
+      "pack": "maison",
+      "slot": "table_sale",
+      "state": "candidat historique",
+      "source": "maison:maison_table_sale"
+    },
+    {
+      "pack": "maison",
+      "slot": "coffre_jouets_rempli",
+      "state": "candidat historique",
+      "source": "maison:maison_coffre_jouets_rempli"
+    },
+    {
+      "pack": "maison",
+      "slot": "bibliotheque",
+      "state": "candidat historique",
+      "source": "maison:maison_bibliotheque"
+    },
+    {
+      "pack": "maison",
+      "slot": "armoire",
+      "state": "candidat historique",
+      "source": "maison:maison_armoire"
+    },
+    {
+      "pack": "maison",
+      "slot": "tiroir",
+      "state": "candidat historique",
+      "source": "maison:maison_tiroir"
+    },
+    {
+      "pack": "maison",
+      "slot": "lit_defait",
+      "state": "candidat historique",
+      "source": "maison:maison_lit_defait"
+    },
+    {
+      "pack": "maison",
+      "slot": "lit_fait",
+      "state": "candidat historique",
+      "source": "maison:maison_lit_fait"
+    },
+    {
+      "pack": "maison",
+      "slot": "couverture",
+      "state": "candidat historique",
+      "source": "maison:maison_couverture"
+    },
+    {
+      "pack": "maison",
+      "slot": "oreiller",
+      "state": "candidat historique",
+      "source": "maison:maison_oreiller"
+    },
+    {
+      "pack": "maison",
+      "slot": "rideaux_ouverts",
+      "state": "candidat historique",
+      "source": "maison:maison_rideaux_ouverts"
+    },
+    {
+      "pack": "maison",
+      "slot": "rideaux_fermes",
+      "state": "candidat historique",
+      "source": "maison:maison_rideaux_fermes"
+    },
+    {
+      "pack": "maison",
+      "slot": "fenetre",
+      "state": "candidat historique",
+      "source": "maison:maison_fenetre"
+    },
+    {
+      "pack": "maison",
+      "slot": "reveil",
+      "state": "candidat historique",
+      "source": "maison:maison_reveil"
+    },
+    {
+      "pack": "maison",
+      "slot": "lampe_allumee",
+      "state": "candidat historique",
+      "source": "maison:maison_lampe_allumee"
+    },
+    {
+      "pack": "maison",
+      "slot": "lampe_eteinte",
+      "state": "candidat historique",
+      "source": "maison:maison_lampe_eteinte"
+    },
+    {
+      "pack": "maison",
+      "slot": "boite_cereales",
+      "state": "candidat historique",
+      "source": "maison:maison_boite_cereales"
+    },
+    {
+      "pack": "maison",
+      "slot": "bol_plein",
+      "state": "candidat historique",
+      "source": "maison:maison_bol_plein"
+    },
+    {
+      "pack": "maison",
+      "slot": "cartable_plein",
+      "state": "candidat historique",
+      "source": "maison:maison_cartable_plein"
+    },
+    {
+      "pack": "maison",
+      "slot": "cahier",
+      "state": "candidat historique",
+      "source": "maison:maison_cahier"
+    },
+    {
+      "pack": "maison",
+      "slot": "porte_manteau",
+      "state": "candidat historique",
+      "source": "maison:maison_porte_manteau"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_menage",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_menage"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_rangement",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_rangement"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_routines",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_routines"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_buanderie",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_buanderie"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_salon",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_salon"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_chambre_enfant",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_chambre_enfant"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_entree",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_entree"
+    },
+    {
+      "pack": "maison",
+      "slot": "decor_terrasse",
+      "state": "candidat historique",
+      "source": "maison:maison_decor_terrasse"
+    },
+    {
+      "pack": "maison",
+      "slot": "four_ouvert",
+      "state": "candidat historique",
+      "source": "maison:maison_four_ouvert"
+    },
+    {
+      "pack": "maison",
+      "slot": "frigo_ouvert",
+      "state": "candidat historique",
+      "source": "maison:maison_frigo_ouvert"
+    },
+    {
+      "pack": "maison",
+      "slot": "billet_fictif",
+      "state": "candidat historique",
+      "source": "maison:maison_billet_fictif"
+    },
+    {
+      "pack": "maison",
+      "slot": "carte_bancaire",
+      "state": "candidat historique",
+      "source": "maison:maison_carte_bancaire"
+    },
+    {
+      "pack": "maison",
+      "slot": "pot_fleurs",
+      "state": "candidat historique",
+      "source": "maison:maison_pot_fleurs"
+    },
+    {
+      "pack": "maison",
+      "slot": "terreau",
+      "state": "candidat historique",
+      "source": "maison:maison_terreau"
+    },
+    {
+      "pack": "maison",
+      "slot": "valise_ouverte",
+      "state": "candidat historique",
+      "source": "maison:maison_valise_ouverte"
+    },
+    {
+      "pack": "maison",
+      "slot": "valise_fermee",
+      "state": "candidat historique",
+      "source": "maison:maison_valise_fermee"
+    },
+    {
+      "pack": "maison",
+      "slot": "gateau_anniversaire",
+      "state": "candidat historique",
+      "source": "maison:maison_gateau_anniversaire"
+    },
+    {
+      "pack": "maison",
+      "slot": "bougie",
+      "state": "candidat historique",
+      "source": "maison:maison_bougie"
+    },
+    {
+      "pack": "maison",
+      "slot": "sapin",
+      "state": "candidat historique",
+      "source": "maison:maison_sapin"
+    },
+    {
+      "pack": "maison",
+      "slot": "boule_noel",
+      "state": "candidat historique",
+      "source": "maison:maison_boule_noel"
+    },
+    {
+      "pack": "maison",
+      "slot": "guirlande_noel",
+      "state": "candidat historique",
+      "source": "maison:maison_guirlande_noel"
+    },
+    {
+      "pack": "maison",
+      "slot": "menu_jardin",
+      "state": "candidat historique",
+      "source": "maison:maison_menu_jardin"
+    },
+    {
+      "pack": "maison",
+      "slot": "coffre_jouets_vide",
+      "state": "candidat historique",
+      "source": "maison:maison_coffre_jouets_vide"
+    },
+    {
+      "pack": "atelier",
+      "slot": "decor_atelier",
+      "state": "candidat historique",
+      "source": "atelier:atelier_decor_dessin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_soleil",
+      "state": "candidat historique",
+      "source": "ecole:ecole_soleil"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_etoile",
+      "state": "candidat historique",
+      "source": "commun:commun_etoile_doree"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_coeur",
+      "state": "candidat historique",
+      "source": "commun:commun_coeur"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_fleur",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_papillon",
+      "state": "candidat historique",
+      "source": "atelier:atelier_papillon"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_arc_en_ciel",
+      "state": "candidat historique",
+      "source": "commun:commun_arc_en_ciel"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_poisson",
+      "state": "candidat historique",
+      "source": "marin:marin_petit_poisson"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_requin",
+      "state": "candidat historique",
+      "source": "marin:marin_requin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_poulpe",
+      "state": "candidat historique",
+      "source": "marin:marin_poulpe"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_dauphin",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_tortue",
+      "state": "candidat historique",
+      "source": "marin:marin_tortue_marine"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_baleine",
+      "state": "candidat historique",
+      "source": "marin:marin_baleine"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_chien",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chien"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_chat",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chat"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_lapin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_lapin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_vache",
+      "state": "candidat historique",
+      "source": "ferme:ferme_vache"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_cheval",
+      "state": "candidat historique",
+      "source": "ferme:ferme_etalon"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_poussin",
+      "state": "candidat historique",
+      "source": "ferme:ferme_poussin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_pomme",
+      "state": "candidat historique",
+      "source": "ferme:ferme_pomme"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_fraise",
+      "state": "candidat historique",
+      "source": "ferme:ferme_fraise"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_voiture",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_velo"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_bateau",
+      "state": "candidat historique",
+      "source": "marin:marin_bateau_peche"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gommette_ballon",
+      "state": "candidat historique",
+      "source": "commun:commun_ballon"
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_arbre",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_astronaute",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_ballon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_banane",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_bateau",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_bonhomme_neige",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_bougies",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_boulier",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_brocoli",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_cadeau",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_carotte",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_cartable",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_chapeau_fete",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_chat",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_chien",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_citrouille",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_clown",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_coq",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_crayon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_dauphin",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_escargot",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_fauteuil",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_fee",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_fraise",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_gateau",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_guirlande",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_hamster",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_lampe",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_lapin",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_lit",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_livre",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_lutin",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_maison",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_marguerite",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_montagne",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_mouton",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_ourson",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_papillon",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_parasol",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_perruche",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_plage",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_poire",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_poisson",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_pomme",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_poulpe",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_poupee",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_renne",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_rose",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_sapin",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_soleil",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_tomate",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_tortue",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_toupie",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_tournesol",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_tracteur",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_train",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_tulipe",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_vache",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_valise",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "coloriage_voiture",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_dessin",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_dessin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_gommettes",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_gommettes"
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_coloriages",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_coloriages"
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_graphisme",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_graphisme"
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_galerie",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_galerie"
+    },
+    {
+      "pack": "atelier",
+      "slot": "decor_galerie",
+      "state": "candidat historique",
+      "source": "atelier:atelier_decor_galerie"
+    },
+    {
+      "pack": "atelier",
+      "slot": "decor_peinture",
+      "state": "candidat historique",
+      "source": "atelier:atelier_decor_peinture"
+    },
+    {
+      "pack": "atelier",
+      "slot": "menu_loisirs",
+      "state": "candidat historique",
+      "source": "atelier:atelier_menu_loisirs"
+    },
+    {
+      "pack": "atelier",
+      "slot": "decor_loisirs",
+      "state": "candidat historique",
+      "source": "atelier:atelier_decor_loisirs"
+    },
+    {
+      "pack": "atelier",
+      "slot": "mosaique",
+      "state": "candidat historique",
+      "source": "atelier:atelier_mosaique"
+    },
+    {
+      "pack": "atelier",
+      "slot": "papier_colore",
+      "state": "candidat historique",
+      "source": "atelier:atelier_papier_colore"
+    },
+    {
+      "pack": "atelier",
+      "slot": "feuille_verte",
+      "state": "candidat historique",
+      "source": "atelier:atelier_feuille_verte"
+    },
+    {
+      "pack": "atelier",
+      "slot": "plume",
+      "state": "candidat historique",
+      "source": "atelier:atelier_plume"
+    },
+    {
+      "pack": "atelier",
+      "slot": "papillon",
+      "state": "candidat historique",
+      "source": "atelier:atelier_papillon"
+    },
+    {
+      "pack": "atelier",
+      "slot": "coccinelle",
+      "state": "candidat historique",
+      "source": "atelier:atelier_coccinelle"
+    },
+    {
+      "pack": "atelier",
+      "slot": "bouton",
+      "state": "candidat historique",
+      "source": "atelier:atelier_bouton"
+    },
+    {
+      "pack": "atelier",
+      "slot": "paillettes",
+      "state": "candidat historique",
+      "source": "atelier:atelier_paillettes"
+    },
+    {
+      "pack": "atelier",
+      "slot": "colle",
+      "state": "candidat historique",
+      "source": "atelier:atelier_colle"
+    },
+    {
+      "pack": "atelier",
+      "slot": "ciseaux_enfant",
+      "state": "candidat historique",
+      "source": "atelier:atelier_ciseaux_enfant"
+    },
+    {
+      "pack": "atelier",
+      "slot": "feuille",
+      "state": "candidat historique",
+      "source": "atelier:atelier_feuille"
+    },
+    {
+      "pack": "atelier",
+      "slot": "maison_nue",
+      "state": "candidat historique",
+      "source": "atelier:atelier_maison_nue"
+    },
+    {
+      "pack": "atelier",
+      "slot": "perle_fil",
+      "state": "candidat historique",
+      "source": "atelier:atelier_perle_fil"
+    },
+    {
+      "pack": "atelier",
+      "slot": "fil",
+      "state": "candidat historique",
+      "source": "atelier:atelier_fil"
+    },
+    {
+      "pack": "atelier",
+      "slot": "bracelet",
+      "state": "candidat historique",
+      "source": "atelier:atelier_bracelet"
+    },
+    {
+      "pack": "atelier",
+      "slot": "collier",
+      "state": "candidat historique",
+      "source": "atelier:atelier_collier"
+    },
+    {
+      "pack": "atelier",
+      "slot": "carte_vierge",
+      "state": "candidat historique",
+      "source": "atelier:atelier_carte_vierge"
+    },
+    {
+      "pack": "atelier",
+      "slot": "tampon",
+      "state": "candidat historique",
+      "source": "atelier:atelier_tampon"
+    },
+    {
+      "pack": "atelier",
+      "slot": "personnage_base",
+      "state": "candidat historique",
+      "source": "atelier:atelier_personnage_base"
+    },
+    {
+      "pack": "atelier",
+      "slot": "carnet",
+      "state": "candidat historique",
+      "source": "atelier:atelier_carnet"
+    },
+    {
+      "pack": "atelier",
+      "slot": "gomme",
+      "state": "candidat historique",
+      "source": "atelier:atelier_gomme"
+    },
+    {
+      "pack": "atelier",
+      "slot": "palette",
+      "state": "candidat historique",
+      "source": "atelier:atelier_palette"
+    },
+    {
+      "pack": "atelier",
+      "slot": "pinceau",
+      "state": "candidat historique",
+      "source": "atelier:atelier_pinceau"
+    },
+    {
+      "pack": "atelier",
+      "slot": "craie",
+      "state": "candidat historique",
+      "source": "atelier:atelier_craie"
+    },
+    {
+      "pack": "atelier",
+      "slot": "feutre",
+      "state": "candidat historique",
+      "source": "atelier:atelier_feutre"
+    },
+    {
+      "pack": "atelier",
+      "slot": "tube_peinture",
+      "state": "candidat historique",
+      "source": "atelier:atelier_tube_peinture"
+    },
+    {
+      "pack": "atelier",
+      "slot": "ligne",
+      "state": "candidat historique",
+      "source": "atelier:atelier_ligne"
+    },
+    {
+      "pack": "atelier",
+      "slot": "vague",
+      "state": "candidat historique",
+      "source": "atelier:atelier_vague"
+    },
+    {
+      "pack": "atelier",
+      "slot": "spirale",
+      "state": "candidat historique",
+      "source": "atelier:atelier_spirale"
+    },
+    {
+      "pack": "atelier",
+      "slot": "boucle",
+      "state": "candidat historique",
+      "source": "atelier:atelier_boucle"
+    },
+    {
+      "pack": "atelier",
+      "slot": "chemin",
+      "state": "candidat historique",
+      "source": "atelier:atelier_chemin"
+    },
+    {
+      "pack": "atelier",
+      "slot": "points_relier",
+      "state": "candidat historique",
+      "source": "atelier:atelier_points_relier"
+    },
+    {
+      "pack": "musique",
+      "slot": "decor_salle_musique",
+      "state": "candidat historique",
+      "source": "musique:musique_decor_salle_musique"
+    },
+    {
+      "pack": "musique",
+      "slot": "decor_comptines",
+      "state": "candidat historique",
+      "source": "musique:musique_decor_comptines"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_comptines",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_comptines"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_instruments",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_instruments"
+    },
+    {
+      "pack": "musique",
+      "slot": "notes",
+      "state": "candidat historique",
+      "source": "musique:musique_notes"
+    },
+    {
+      "pack": "musique",
+      "slot": "clown_entier",
+      "state": "candidat historique",
+      "source": "musique:musique_clown_entier"
+    },
+    {
+      "pack": "musique",
+      "slot": "accordeon",
+      "state": "candidat historique",
+      "source": "musique:musique_accordeon"
+    },
+    {
+      "pack": "musique",
+      "slot": "batterie",
+      "state": "candidat historique",
+      "source": "musique:musique_batterie"
+    },
+    {
+      "pack": "musique",
+      "slot": "cloches",
+      "state": "candidat historique",
+      "source": "musique:musique_cloches"
+    },
+    {
+      "pack": "musique",
+      "slot": "cymbales",
+      "state": "candidat historique",
+      "source": "musique:musique_cymbales"
+    },
+    {
+      "pack": "musique",
+      "slot": "flute",
+      "state": "candidat historique",
+      "source": "musique:musique_flute"
+    },
+    {
+      "pack": "musique",
+      "slot": "guitare",
+      "state": "candidat historique",
+      "source": "musique:musique_guitare"
+    },
+    {
+      "pack": "musique",
+      "slot": "harpe",
+      "state": "candidat historique",
+      "source": "musique:musique_harpe"
+    },
+    {
+      "pack": "musique",
+      "slot": "maracas",
+      "state": "candidat historique",
+      "source": "musique:musique_maracas"
+    },
+    {
+      "pack": "musique",
+      "slot": "piano",
+      "state": "candidat historique",
+      "source": "musique:musique_piano"
+    },
+    {
+      "pack": "musique",
+      "slot": "saxophone",
+      "state": "candidat historique",
+      "source": "musique:musique_saxophone"
+    },
+    {
+      "pack": "musique",
+      "slot": "tambour",
+      "state": "candidat historique",
+      "source": "musique:musique_tambour"
+    },
+    {
+      "pack": "musique",
+      "slot": "tambourin",
+      "state": "candidat historique",
+      "source": "musique:musique_tambourin"
+    },
+    {
+      "pack": "musique",
+      "slot": "triangle",
+      "state": "candidat historique",
+      "source": "musique:musique_triangle"
+    },
+    {
+      "pack": "musique",
+      "slot": "trompette",
+      "state": "candidat historique",
+      "source": "musique:musique_trompette"
+    },
+    {
+      "pack": "musique",
+      "slot": "violon",
+      "state": "candidat historique",
+      "source": "musique:musique_violon"
+    },
+    {
+      "pack": "musique",
+      "slot": "xylophone",
+      "state": "candidat historique",
+      "source": "musique:musique_xylophone"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_rythmes",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_rythmes"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_danse",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_danse"
+    },
+    {
+      "pack": "musique",
+      "slot": "decor_scene",
+      "state": "candidat historique",
+      "source": "musique:musique_decor_scene"
+    },
+    {
+      "pack": "musique",
+      "slot": "metronome",
+      "state": "candidat historique",
+      "source": "musique:musique_metronome"
+    },
+    {
+      "pack": "musique",
+      "slot": "baguettes",
+      "state": "candidat historique",
+      "source": "musique:musique_baguettes"
+    },
+    {
+      "pack": "musique",
+      "slot": "decor_danse",
+      "state": "candidat historique",
+      "source": "musique:musique_decor_danse"
+    },
+    {
+      "pack": "musique",
+      "slot": "clown_bras_leves",
+      "state": "candidat historique",
+      "source": "musique:musique_clown_bras_leves"
+    },
+    {
+      "pack": "musique",
+      "slot": "clown_bras_ecartes",
+      "state": "candidat historique",
+      "source": "musique:musique_clown_bras_ecartes"
+    },
+    {
+      "pack": "musique",
+      "slot": "clown_danse",
+      "state": "candidat historique",
+      "source": "musique:musique_clown_danse"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_orchestre",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_orchestre"
+    },
+    {
+      "pack": "musique",
+      "slot": "pupitre",
+      "state": "candidat historique",
+      "source": "musique:musique_pupitre"
+    },
+    {
+      "pack": "musique",
+      "slot": "rideau",
+      "state": "candidat historique",
+      "source": "musique:musique_rideau"
+    },
+    {
+      "pack": "musique",
+      "slot": "projecteur",
+      "state": "candidat historique",
+      "source": "musique:musique_projecteur"
+    },
+    {
+      "pack": "musique",
+      "slot": "microphone",
+      "state": "candidat historique",
+      "source": "musique:musique_microphone"
+    },
+    {
+      "pack": "musique",
+      "slot": "enceinte",
+      "state": "candidat historique",
+      "source": "musique:musique_enceinte"
+    },
+    {
+      "pack": "musique",
+      "slot": "casque",
+      "state": "candidat historique",
+      "source": "musique:musique_casque"
+    },
+    {
+      "pack": "musique",
+      "slot": "menu_calme",
+      "state": "candidat historique",
+      "source": "musique:musique_menu_calme"
+    },
+    {
+      "pack": "musique",
+      "slot": "decor_jardin",
+      "state": "candidat historique",
+      "source": "musique:musique_decor_jardin"
+    },
+    {
+      "pack": "musique",
+      "slot": "chapeau_clown",
+      "state": "candidat historique",
+      "source": "musique:musique_chapeau_clown"
+    },
+    {
+      "pack": "musique",
+      "slot": "chaussures_clown",
+      "state": "candidat historique",
+      "source": "musique:musique_chaussures_clown"
+    },
+    {
+      "pack": "musique",
+      "slot": "nez_rouge",
+      "state": "candidat historique",
+      "source": "musique:musique_nez_rouge"
+    },
+    {
+      "pack": "musique",
+      "slot": "visage_souriant",
+      "state": "candidat historique",
+      "source": "musique:musique_visage_souriant"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_petit_requin",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_fonds_marins"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_promenade",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_foret"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_chien_aventurier",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_foret_arlo"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_peche_famille",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_peche_papa"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_chateau_magique",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_chiots_sauveteurs",
+      "state": "candidat historique",
+      "source": "ferme:ferme_chiot"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_interactives",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_interactives"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_animaux",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_animaux"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_aventures",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_aventures"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_famille",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_famille"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_soir",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_soir"
+    },
+    {
+      "pack": "histoires",
+      "slot": "menu_favoris",
+      "state": "candidat historique",
+      "source": "histoires:histoires_menu_favoris"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_bibliotheque_magique",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_bibliotheque_magique"
+    },
+    {
+      "pack": "histoires",
+      "slot": "coffre_histoires",
+      "state": "candidat historique",
+      "source": "histoires:histoires_coffre_histoires"
+    },
+    {
+      "pack": "histoires",
+      "slot": "marque_page",
+      "state": "candidat historique",
+      "source": "histoires:histoires_marque_page"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_aventure",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_aventure"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_foret",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_foret"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_marche",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_marche"
+    },
+    {
+      "pack": "histoires",
+      "slot": "arthur",
+      "state": "candidat historique",
+      "source": "histoires:histoires_arthur"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia"
+    },
+    {
+      "pack": "histoires",
+      "slot": "arthur_assis",
+      "state": "candidat historique",
+      "source": "histoires:histoires_arthur_assis"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_joyeuse",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_joyeuse"
+    },
+    {
+      "pack": "histoires",
+      "slot": "arthur_bras_leves",
+      "state": "candidat historique",
+      "source": "histoires:histoires_arthur_bras_leves"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_emotions",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_emotions"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_surprise",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_surprise"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_triste",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_triste"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_ferme",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_ferme"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_grands_parents",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_grands_parents"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_grands_parents",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_grands_parents"
+    },
+    {
+      "pack": "histoires",
+      "slot": "livre_ouvert",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ouvert"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_assise",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_assise"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_bras_leves",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_bras_leves"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_montagne",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_montagne"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_montagne",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_montagne"
+    },
+    {
+      "pack": "histoires",
+      "slot": "bonnet",
+      "state": "candidat historique",
+      "source": "histoires:histoires_bonnet"
+    },
+    {
+      "pack": "histoires",
+      "slot": "echarpe",
+      "state": "candidat historique",
+      "source": "histoires:histoires_echarpe"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_neige",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_neige"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_neige",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_neige"
+    },
+    {
+      "pack": "histoires",
+      "slot": "tenue_hiver",
+      "state": "candidat historique",
+      "source": "histoires:histoires_tenue_hiver"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_noel",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_noel"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_noel",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_noel"
+    },
+    {
+      "pack": "histoires",
+      "slot": "giulia_endormie",
+      "state": "candidat historique",
+      "source": "histoires:histoires_giulia_endormie"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_paniers_maman",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_paniers_maman"
+    },
+    {
+      "pack": "histoires",
+      "slot": "maman_manon",
+      "state": "candidat historique",
+      "source": "histoires:histoires_maman_manon"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_partage",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_partage"
+    },
+    {
+      "pack": "histoires",
+      "slot": "livre_ferme",
+      "state": "candidat historique",
+      "source": "histoires:histoires_livre_ferme"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_peur_noir",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_peur_noir"
+    },
+    {
+      "pack": "histoires",
+      "slot": "pyjama",
+      "state": "candidat historique",
+      "source": "histoires:histoires_pyjama"
+    },
+    {
+      "pack": "histoires",
+      "slot": "lune",
+      "state": "candidat historique",
+      "source": "histoires:histoires_lune"
+    },
+    {
+      "pack": "histoires",
+      "slot": "veilleuse",
+      "state": "candidat historique",
+      "source": "histoires:histoires_veilleuse"
+    },
+    {
+      "pack": "histoires",
+      "slot": "etoiles",
+      "state": "candidat historique",
+      "source": "histoires:histoires_etoiles"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_rentree",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_rentree"
+    },
+    {
+      "pack": "histoires",
+      "slot": "tenue_jour",
+      "state": "candidat historique",
+      "source": "histoires:histoires_tenue_jour"
+    },
+    {
+      "pack": "histoires",
+      "slot": "couverture_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_couverture_velo"
+    },
+    {
+      "pack": "histoires",
+      "slot": "velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_velo"
+    },
+    {
+      "pack": "histoires",
+      "slot": "casque_velo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_casque_velo"
+    },
+    {
+      "pack": "histoires",
+      "slot": "decor_bateau",
+      "state": "candidat historique",
+      "source": "histoires:histoires_decor_bateau"
+    },
+    {
+      "pack": "histoires",
+      "slot": "papa_enzo",
+      "state": "candidat historique",
+      "source": "histoires:histoires_papa_enzo"
+    },
+    {
+      "pack": "histoires",
+      "slot": "mamie_cilou",
+      "state": "candidat historique",
+      "source": "histoires:histoires_mamie_cilou"
+    },
+    {
+      "pack": "histoires",
+      "slot": "mamie_nathalie",
+      "state": "candidat historique",
+      "source": "histoires:histoires_mamie_nathalie"
+    },
+    {
+      "pack": "histoires",
+      "slot": "maminette",
+      "state": "candidat historique",
+      "source": "histoires:histoires_maminette"
+    },
+    {
+      "pack": "histoires",
+      "slot": "nanou",
+      "state": "candidat historique",
+      "source": "histoires:histoires_nanou"
+    },
+    {
+      "pack": "histoires",
+      "slot": "papinou",
+      "state": "candidat historique",
+      "source": "histoires:histoires_papinou"
+    },
+    {
+      "pack": "histoires",
+      "slot": "papou",
+      "state": "candidat historique",
+      "source": "histoires:histoires_papou"
+    },
+    {
+      "pack": "histoires",
+      "slot": "tenue_plage",
+      "state": "candidat historique",
+      "source": "histoires:histoires_tenue_plage"
+    },
+    {
+      "pack": "histoires",
+      "slot": "tenue_pluie",
+      "state": "candidat historique",
+      "source": "histoires:histoires_tenue_pluie"
+    },
+    {
+      "pack": "histoires",
+      "slot": "pantalon",
+      "state": "candidat historique",
+      "source": "histoires:histoires_pantalon"
+    },
+    {
+      "pack": "histoires",
+      "slot": "coussin",
+      "state": "candidat historique",
+      "source": "histoires:histoires_coussin"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_puzzles",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_puzzles"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_memory",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_memory"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_bulles",
+      "state": "candidat historique",
+      "source": "commun:commun_bulle"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_le_meme",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_observation"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_suites_logiques",
+      "state": "candidat historique",
+      "source": "ecole:ecole_menu_suites"
+    },
+    {
+      "pack": "parc",
+      "slot": "memory_poulpe",
+      "state": "candidat historique",
+      "source": "marin:marin_poulpe"
+    },
+    {
+      "pack": "parc",
+      "slot": "memory_dauphin",
+      "state": "candidat historique",
+      "source": "marin:marin_dauphin"
+    },
+    {
+      "pack": "parc",
+      "slot": "memory_requin",
+      "state": "candidat historique",
+      "source": "marin:marin_requin"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_observation",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_observation"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_motricite",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_motricite"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_construction",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_construction"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_jardin_magique",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_jardin_magique"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_motricite",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_motricite"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_construction",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_construction"
+    },
+    {
+      "pack": "parc",
+      "slot": "blocs",
+      "state": "candidat historique",
+      "source": "parc:parc_blocs"
+    },
+    {
+      "pack": "parc",
+      "slot": "tour",
+      "state": "candidat historique",
+      "source": "parc:parc_tour"
+    },
+    {
+      "pack": "parc",
+      "slot": "pyramide",
+      "state": "candidat historique",
+      "source": "parc:parc_pyramide"
+    },
+    {
+      "pack": "parc",
+      "slot": "bateau_jouet",
+      "state": "candidat historique",
+      "source": "parc:parc_bateau_jouet"
+    },
+    {
+      "pack": "parc",
+      "slot": "cerceau",
+      "state": "candidat historique",
+      "source": "parc:parc_cerceau"
+    },
+    {
+      "pack": "parc",
+      "slot": "jumelles",
+      "state": "candidat historique",
+      "source": "parc:parc_jumelles"
+    },
+    {
+      "pack": "parc",
+      "slot": "loupe",
+      "state": "candidat historique",
+      "source": "parc:parc_loupe"
+    },
+    {
+      "pack": "parc",
+      "slot": "moulin_vent",
+      "state": "candidat historique",
+      "source": "parc:parc_moulin_vent"
+    },
+    {
+      "pack": "parc",
+      "slot": "panier_basket",
+      "state": "candidat historique",
+      "source": "parc:parc_panier_basket"
+    },
+    {
+      "pack": "parc",
+      "slot": "quilles",
+      "state": "candidat historique",
+      "source": "parc:parc_quilles"
+    },
+    {
+      "pack": "parc",
+      "slot": "train",
+      "state": "candidat historique",
+      "source": "parc:parc_train"
+    },
+    {
+      "pack": "parc",
+      "slot": "bras_leves",
+      "state": "candidat historique",
+      "source": "parc:parc_bras_leves"
+    },
+    {
+      "pack": "parc",
+      "slot": "accroupi",
+      "state": "candidat historique",
+      "source": "parc:parc_accroupi"
+    },
+    {
+      "pack": "parc",
+      "slot": "etirement",
+      "state": "candidat historique",
+      "source": "parc:parc_etirement"
+    },
+    {
+      "pack": "parc",
+      "slot": "toucher_pieds",
+      "state": "candidat historique",
+      "source": "parc:parc_toucher_pieds"
+    },
+    {
+      "pack": "parc",
+      "slot": "un_pied",
+      "state": "candidat historique",
+      "source": "parc:parc_un_pied"
+    },
+    {
+      "pack": "parc",
+      "slot": "marche_animale",
+      "state": "candidat historique",
+      "source": "parc:parc_marche_animale"
+    },
+    {
+      "pack": "parc",
+      "slot": "sauter",
+      "state": "candidat historique",
+      "source": "parc:parc_sauter"
+    },
+    {
+      "pack": "parc",
+      "slot": "danser",
+      "state": "candidat historique",
+      "source": "parc:parc_danser"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_puzzles",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_puzzles"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_principal",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_principal"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_aire_jeux",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_aire_jeux"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_prairie",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_prairie"
+    },
+    {
+      "pack": "parc",
+      "slot": "decor_fete_foraine",
+      "state": "candidat historique",
+      "source": "parc:parc_decor_fete_foraine"
+    },
+    {
+      "pack": "parc",
+      "slot": "dos_carte",
+      "state": "candidat historique",
+      "source": "parc:parc_dos_carte"
+    },
+    {
+      "pack": "parc",
+      "slot": "boite_cartes",
+      "state": "candidat historique",
+      "source": "parc:parc_boite_cartes"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_labyrinthes",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_labyrinthes"
+    },
+    {
+      "pack": "parc",
+      "slot": "depart",
+      "state": "candidat historique",
+      "source": "parc:parc_depart"
+    },
+    {
+      "pack": "parc",
+      "slot": "arrivee",
+      "state": "candidat historique",
+      "source": "parc:parc_arrivee"
+    },
+    {
+      "pack": "parc",
+      "slot": "rocher",
+      "state": "candidat historique",
+      "source": "parc:parc_rocher"
+    },
+    {
+      "pack": "parc",
+      "slot": "buisson",
+      "state": "candidat historique",
+      "source": "parc:parc_buisson"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_manipulation",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_manipulation"
+    },
+    {
+      "pack": "parc",
+      "slot": "cadre_carte",
+      "state": "candidat historique",
+      "source": "parc:parc_cadre_carte"
+    },
+    {
+      "pack": "parc",
+      "slot": "panneau_direction",
+      "state": "candidat historique",
+      "source": "parc:parc_panneau_direction"
+    },
+    {
+      "pack": "parc",
+      "slot": "cachette",
+      "state": "candidat historique",
+      "source": "parc:parc_cachette"
+    },
+    {
+      "pack": "parc",
+      "slot": "menu_danse",
+      "state": "candidat historique",
+      "source": "parc:parc_menu_danse"
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_application",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_packs",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_comptines",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_controle_parental",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_personnalisation",
+      "state": "candidat historique",
+      "source": "parents:parents_avatar_fille"
+    },
+    {
+      "pack": "parents",
+      "slot": "icone_bibliotheque",
+      "state": "absence dans le rapport historique",
+      "source": null
+    },
+    {
+      "pack": "parents",
+      "slot": "avatar_fille",
+      "state": "candidat historique",
+      "source": "parents:parents_avatar_fille"
+    },
+    {
+      "pack": "parents",
+      "slot": "avatar_garcon",
+      "state": "candidat historique",
+      "source": "parents:parents_avatar_garcon"
+    },
+    {
+      "pack": "parents",
+      "slot": "avatar_adulte",
+      "state": "candidat historique",
+      "source": "parents:parents_avatar_adulte"
+    },
+    {
+      "pack": "parents",
+      "slot": "cadre_avatar",
+      "state": "candidat historique",
+      "source": "parents:parents_cadre_avatar"
+    },
+    {
+      "pack": "parents",
+      "slot": "profil_plus",
+      "state": "candidat historique",
+      "source": "parents:parents_profil_plus"
+    },
+    {
+      "pack": "saison",
+      "slot": "decor_printemps",
+      "state": "candidat historique",
+      "source": "saison:saison_decor_printemps"
+    },
+    {
+      "pack": "saison",
+      "slot": "arbre_fleuri",
+      "state": "candidat historique",
+      "source": "saison:saison_arbre_fleuri"
+    },
+    {
+      "pack": "saison",
+      "slot": "jonquille",
+      "state": "candidat historique",
+      "source": "saison:saison_jonquille"
+    },
+    {
+      "pack": "saison",
+      "slot": "tulipe",
+      "state": "candidat historique",
+      "source": "saison:saison_tulipe"
+    },
+    {
+      "pack": "saison",
+      "slot": "decor_ete",
+      "state": "candidat historique",
+      "source": "saison:saison_decor_ete"
+    },
+    {
+      "pack": "saison",
+      "slot": "glace",
+      "state": "candidat historique",
+      "source": "saison:saison_glace"
+    },
+    {
+      "pack": "saison",
+      "slot": "chapeau_soleil",
+      "state": "candidat historique",
+      "source": "saison:saison_chapeau_soleil"
+    },
+    {
+      "pack": "saison",
+      "slot": "lunettes_soleil",
+      "state": "candidat historique",
+      "source": "saison:saison_lunettes_soleil"
+    },
+    {
+      "pack": "saison",
+      "slot": "parasol",
+      "state": "candidat historique",
+      "source": "saison:saison_parasol"
+    },
+    {
+      "pack": "saison",
+      "slot": "pelle_plage",
+      "state": "candidat historique",
+      "source": "saison:saison_pelle_plage"
+    },
+    {
+      "pack": "saison",
+      "slot": "decor_automne",
+      "state": "candidat historique",
+      "source": "saison:saison_decor_automne"
+    },
+    {
+      "pack": "saison",
+      "slot": "arbre_automnal",
+      "state": "candidat historique",
+      "source": "saison:saison_arbre_automnal"
+    },
+    {
+      "pack": "saison",
+      "slot": "champignon",
+      "state": "candidat historique",
+      "source": "saison:saison_champignon"
+    },
+    {
+      "pack": "saison",
+      "slot": "feuille_jaune",
+      "state": "candidat historique",
+      "source": "saison:saison_feuille_jaune"
+    },
+    {
+      "pack": "saison",
+      "slot": "feuille_rouge",
+      "state": "candidat historique",
+      "source": "saison:saison_feuille_rouge"
+    },
+    {
+      "pack": "saison",
+      "slot": "marron",
+      "state": "candidat historique",
+      "source": "saison:saison_marron"
+    },
+    {
+      "pack": "saison",
+      "slot": "bonhomme_neige",
+      "state": "candidat historique",
+      "source": "saison:saison_bonhomme_neige"
+    },
+    {
+      "pack": "saison",
+      "slot": "gants",
+      "state": "candidat historique",
+      "source": "saison:saison_gants"
+    },
+    {
+      "pack": "saison",
+      "slot": "luge",
+      "state": "candidat historique",
+      "source": "saison:saison_luge"
+    },
+    {
+      "pack": "saison",
+      "slot": "skis",
+      "state": "candidat historique",
+      "source": "saison:saison_skis"
+    },
+    {
+      "pack": "saison",
+      "slot": "decor_anniversaire",
+      "state": "candidat historique",
+      "source": "saison:saison_decor_anniversaire"
+    },
+    {
+      "pack": "saison",
+      "slot": "chapeau_fete",
+      "state": "candidat historique",
+      "source": "saison:saison_chapeau_fete"
+    },
+    {
+      "pack": "saison",
+      "slot": "guirlande_fete",
+      "state": "candidat historique",
+      "source": "saison:saison_guirlande_fete"
+    },
+    {
+      "pack": "saison",
+      "slot": "chaussette_noel",
+      "state": "candidat historique",
+      "source": "saison:saison_chaussette_noel"
+    },
+    {
+      "pack": "saison",
+      "slot": "pere_noel",
+      "state": "candidat historique",
+      "source": "saison:saison_pere_noel"
+    },
+    {
+      "pack": "saison",
+      "slot": "renne",
+      "state": "candidat historique",
+      "source": "saison:saison_renne"
+    },
+    {
+      "pack": "saison",
+      "slot": "bateau_aviron",
+      "state": "candidat historique",
+      "source": "saison:saison_bateau_aviron"
+    },
+    {
+      "pack": "saison",
+      "slot": "rames",
+      "state": "candidat historique",
+      "source": "saison:saison_rames"
+    },
+    {
+      "pack": "saison",
+      "slot": "sac_voyage",
+      "state": "candidat historique",
+      "source": "saison:saison_sac_voyage"
+    }
+  ]
+}
