@@ -2269,3 +2269,32 @@ test('Diagnostic lot 7 : palette vers feuille et export des cinq ateliers préc�
  await root.getByRole('button',{name:'Images suivantes'}).click();await expect(root.locator('[data-free-value="gommette_poisson"]')).toBeVisible();await root.locator('[data-free-value="gommette_poisson"]').click();await root.getByRole('button',{name:'Poser au centre'}).click();await expect(root).toHaveAttribute('data-free-craft-count','1');
  await root.getByRole('button',{name:'Images précédentes'}).click();await expect(root.locator('[data-free-value="gommette_soleil"]')).toBeVisible();await expect(root.getByRole('button',{name:'Images précédentes'})).toBeDisabled();
  });
+
+test('Diagnostic lot 9 : coucher sans quiz, progression manuelle et fin tranquille',async({page})=>{
+ await open(page);await install(page,zip(['lune','etoiles','giulia_endormie','giulia_assise'].map((id,i)=>['histoires_'+id+'.png',png(90+i)])),'histoires');
+ await page.evaluate(()=>stories());await page.getByRole('button',{name:'Le temps du coucher',exact:true}).click();
+ await expect(page.locator('#bedtimeMenuNext')).toHaveClass(/bedtimeNext/);await page.getByRole('button',{name:'Le secret de la petite lune',exact:true}).click();
+ const root=page.locator('#bedtimeReaderNext');await expect(root).toHaveAttribute('data-bedtime-page','0');await expect(root.locator('[data-graphic-resolved="histoires_lune"]')).toBeVisible();
+ await root.getByRole('button',{name:'Écouter doucement'}).click();await root.getByRole('button',{name:'Arrêter la lecture'}).click();
+ await root.getByRole('button',{name:'Suivante'}).click();await expect(root).toHaveAttribute('data-bedtime-page','1');
+ await root.getByRole('button',{name:'Précédente'}).click();await expect(root).toHaveAttribute('data-bedtime-page','0');
+ await root.getByRole('button',{name:'Suivante'}).click();await root.getByRole('button',{name:'Suivante'}).click();
+ await expect(root.locator('[data-graphic-resolved="histoires_giulia_endormie"]')).toBeVisible();await root.getByRole('button',{name:'Bonne nuit',exact:true}).click();await expect(page.locator('#bedtimeEndNext')).toContainText('L’histoire est terminée');await expect(page.locator('#storyQuestionNext')).toHaveCount(0);
+});
+test('Diagnostic lot 9 : embranchements réversibles, autre chemin et redémarrage',async({page})=>{
+ await open(page);await page.evaluate(()=>stories());await page.getByRole('button',{name:'Mes aventures à choix',exact:true}).click();await page.getByRole('button',{name:'Une rencontre en forêt',exact:true}).click();
+ const root=page.locator('#adventureChoiceNext');await root.getByRole('button',{name:'Écouter les oiseaux',exact:true}).click();await expect(root).toHaveAttribute('data-adventure-node','1');
+ await root.getByRole('button',{name:'Revenir au choix précédent'}).click();await expect(root).toHaveAttribute('data-adventure-node','0');
+ await root.getByRole('button',{name:'Regarder les arbres',exact:true}).click();await expect(root).toHaveAttribute('data-adventure-node','2');
+ await root.getByRole('button',{name:'Raconter ta découverte'}).click();await expect(root).toHaveAttribute('data-adventure-node','3');await root.getByRole('button',{name:'Recommencer'}).click();await expect(root).toHaveAttribute('data-adventure-node','0');
+});
+test('Diagnostic lot 9 : listes musicales privées, ordre, persistance hors ligne et suppression sans perte',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await page.evaluate(async()=>{for(let i=1;i<=3;i++)await musicOp('readwrite',o=>o.put({id:i,title:'Piste '+i,blob:new Blob(['test-'+i],{type:'audio/mpeg'}),kind:'audio'}));await privateSongs()});
+ await page.getByRole('button',{name:'Gérer mes listes',exact:true}).click();await page.getByRole('button',{name:'Créer une liste',exact:true}).click();
+ const editor=page.locator('#musicListEditorNext');await editor.getByRole('textbox',{name:'Nom de la liste'}).fill('Mes chansons du soir');await editor.getByRole('button',{name:'＋ Piste 1',exact:true}).click();await editor.getByRole('button',{name:'＋ Piste 3',exact:true}).click();await editor.getByRole('button',{name:'Monter Piste 3',exact:true}).click();await editor.getByRole('button',{name:'Enregistrer la liste'}).click();
+ await expect(page.locator('#privateList .tile')).toHaveText(['🎵 Piste 3','🎵 Piste 1']);await page.getByRole('button',{name:'À la suite',exact:true}).click();await page.locator('#privateList .tile').first().click();await expect(page.locator('#trackTitle')).toHaveText('Piste 3');await page.getByRole('button',{name:'Suivante',exact:true}).click();await expect(page.locator('#trackTitle')).toHaveText('Piste 1');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary);await page.evaluate(()=>privateSongs());await page.getByRole('button',{name:'Mes chansons du soir',exact:true}).click();await expect(page.locator('#privateList .tile')).toHaveText(['🎵 Piste 3','🎵 Piste 1']);
+ await page.getByRole('button',{name:'Gérer mes listes',exact:true}).click();await editor.getByRole('button',{name:'Modifier Mes chansons du soir',exact:true}).click();await editor.getByRole('button',{name:'Supprimer la liste',exact:true}).click();await editor.getByRole('button',{name:'Confirmer la suppression',exact:true}).click();await expect(page.locator('#privateList .tile')).toHaveCount(3);
+ expect(await page.evaluate(async()=>Promise.all((await musicOp('readonly',o=>o.getAll())).map(t=>t.blob.text())))).toEqual(['test-1','test-2','test-3']);
+});
