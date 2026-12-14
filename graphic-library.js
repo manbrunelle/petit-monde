@@ -154,7 +154,7 @@ function validateSVG(bytes){
    if(paint.has(a.name)){
     const ref=/^url\(#([A-Za-z_][A-Za-z0-9_.-]{0,80})\)$/.exec(v);
     if(ref){refs.push(ref[1]);continue}
-    if(!/^(?:#[0-9a-f]{3,8}|[a-zA-Z]{1,32}|(?:rgb|rgba|hsl|hsla)\([0-9.,%+\- /]+\))$/.test(v))fail('SVG : couleur ou référence interdite.');
+    if(!/^(?:#[0-9a-fA-F]{3,8}|[a-zA-Z]{1,32}|(?:rgb|rgba|hsl|hsla)\([0-9.,%+\- /]+\))$/.test(v))fail('SVG : couleur ou référence interdite.');
    }else if(a.name==='d'){if(!/^[MmZzLlHhVvCcSsQqTtAa0-9eE+.,\s-]+$/.test(v))fail('SVG : tracé invalide.')}
    else if(['transform','gradientTransform'].includes(a.name)){if(!/^(?:(?:matrix|translate|scale|rotate|skewX|skewY)\([0-9eE+.,\s-]+\)\s*)+$/.test(v))fail('SVG : transformation invalide.')}
    else if(!/^[a-zA-Z0-9.,%+\-\s]+$/.test(v))fail('SVG : valeur interdite.');

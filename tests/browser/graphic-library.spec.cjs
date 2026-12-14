@@ -1942,3 +1942,12 @@ test('Bêta 7 : deux structures des coloriages du véritable ZIP atelier',async(
  await page.getByRole('button',{name:'Autre dessin',exact:true}).click();await page.getByRole('button',{name:'Pack · bougies',exact:true}).click();
  await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);await expect(page.locator('.paintSheetG .region')).toHaveCount(0);
 });
+
+test('Bêta 7 : couleurs hexadécimales majuscules des icônes parents sans ouverture des références',async({page})=>{
+ await open(page);
+ const wrap=(paint)=>Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect x="4" y="4" width="56" height="56" fill="'+paint+'" stroke="#473A64" stroke-width="2"/></svg>');
+ const r=await install(page,zip([['parents_archive_zip.svg',wrap('#FFD478')],['parents_bouclier.svg',wrap('#a1B2c3')],['parents_bad_external.svg',wrap('url(https://example.invalid/a)')],['parents_bad_hex.svg',wrap('#GGD478')]]),'parents');
+ expect(r.installed.map(x=>x.id).sort()).toEqual(['parents_archive_zip','parents_bouclier']);
+ expect(r.incompatible).toHaveLength(2);expect(r.incompatible.every(x=>x.reason.includes('couleur ou référence interdite'))).toBe(true);
+ expect((await page.evaluate(()=>GraphicLibrary.verifyPack('parents'))).verified.sort()).toEqual(['parents_archive_zip','parents_bouclier']);
+});

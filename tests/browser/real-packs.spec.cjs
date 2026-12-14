@@ -49,10 +49,14 @@ test('audit local optionnel : importer les onze ZIP optimisés originaux, conser
  // Read each private archive through the real application installer, no network transmission.
  for(let i=0;i<files.length;i++){
   const file=path.join(folder,files[i]);expect(fs.existsSync(file),files[i]).toBe(true);
-  const buffer=fs.readFileSync(file);
-  const report=await install(page,buffer,packs[i]);
+  // Native file input keeps large archives as File objects instead of sending giant byte arrays via CDP.
+  await page.evaluate(()=>{let input=document.querySelector('#realPackFixture');if(!input){input=document.createElement('input');input.type='file';input.id='realPackFixture';document.body.append(input)}});
+  await page.locator('#realPackFixture').setInputFiles(file);
+  const report=await page.evaluate(p=>GraphicLibrary.install(document.querySelector('#realPackFixture').files[0],p),packs[i]);
   expect(report.incompatible,files[i]).toEqual([]);
   expect(report.manifestMissing||[],files[i]).toEqual([]);
+  expect(report.metadataRejected||[],files[i]).toEqual([]);
+  expect(report.manifestUnrecognized||[],files[i]).toEqual([]);
   expect(report.installed.length,files[i]).toBe(expected[i]);
   const verification=await page.evaluate(p=>GraphicLibrary.verifyPack(p),packs[i]);
   expect(verification.verified.length,files[i]).toBe(expected[i]);
