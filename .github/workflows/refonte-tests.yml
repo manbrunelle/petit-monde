@@ -54,6 +54,11 @@ jobs:
           ref: 57071a5173d648a4ff94f370456dcc59e1ad9c86
           path: baseline-beta4
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f9e55f34a2b647da964e94679e6046154cf7b2e8
+          path: baseline-beta5
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

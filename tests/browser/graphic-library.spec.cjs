@@ -140,10 +140,10 @@ test('migration depuis main 4.2.0-beta.2 sur la même origine, sans perte des an
  },[...png()]);
  serveRoot=root;
  await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();
- await expect(page.locator('#status403')).toContainText('4.3.0-beta.5');
+ await expect(page.locator('#status403')).toContainText('4.3.0-beta.6');
  await page.getByRole('button',{name:'Installer la mise à jour'}).click();
  await page.waitForFunction(()=>!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-beta.5')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
+ await page.waitForFunction(async()=>{const keys=await caches.keys();return keys.includes('petit-monde-v4.3.0-beta.6')&&!keys.includes('petit-monde-v4.2.0-beta.2')});
  await page.waitForFunction(()=>!!farmArt41['sprite0.png']&&!!art33['a0.png']&&!!schoolAssets52.forme_rond_rouge);
  const oldData=await page.evaluate(async()=>{
   async function get(dbName,store,key){return new Promise((ok,no)=>{const q=indexedDB.open(dbName,1);q.onsuccess=()=>{const d=q.result,t=d.transaction(store),a=t.objectStore(store).get(key);a.onsuccess=()=>ok(a.result);a.onerror=()=>no(a.error);t.oncomplete=()=>d.close()};q.onerror=()=>no(q.error)})}
@@ -360,10 +360,10 @@ test('non-régression : huit univers, véhicules accessibles, école et comptage
 test('cache bêta : shell et modules versionnés disponibles hors connexion',async({page,context})=>{
  await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const data=await page.evaluate(async()=>{
-  const keys=await caches.keys(),cache=await caches.open('petit-monde-v4.3.0-beta.5');
+  const keys=await caches.keys(),cache=await caches.open('petit-monde-v4.3.0-beta.6');
   return {keys,files:(await cache.keys()).map(x=>new URL(x.url).pathname+new URL(x.url).search),version:await new Promise(ok=>{const c=new MessageChannel();c.port1.onmessage=e=>{c.port1.close();ok(e.data.version)};navigator.serviceWorker.controller.postMessage({type:'GET_VERSION'},[c.port2])})};
  });
- expect(data.version).toBe('4.3.0-beta.5');expect(data.files).toContain('/graphic-library.js?v=4.3.0-beta.5');expect(data.files).toContain('/graphic-bridge.js?v=4.3.0-beta.5');
+ expect(data.version).toBe('4.3.0-beta.6');expect(data.files).toContain('/graphic-library.js?v=4.3.0-beta.6');expect(data.files).toContain('/graphic-bridge.js?v=4.3.0-beta.6');
  await install(page,zip([['ferme_vache_adulte.png',png(10)]]),'ferme');
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicLibrary&&!!window.GraphicBridge);
  expect(await size(page,'ferme','ferme_vache_adulte')).toBe(png(10).length);
@@ -603,10 +603,10 @@ test('migration bêta 1 vers le candidat : 32 + 148 ressources WebP et associati
  const before=await page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.mapping).toHaveLength(1);
  serveRoot=root;
- await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.5');
+ await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
  await page.getByRole('button',{name:'Installer la mise à jour'}).click();
- await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.5'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.5')&&!k.includes('petit-monde-v4.3.0-beta.1')});
+ await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.1')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);
  const after=await page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  expect(after).toEqual(before);
@@ -986,7 +986,7 @@ test('audit école : écrans accessibles, illustrations de secours, contrôle de
  }
 });
 
-test('migration bêta 2 vers bêta 5 : packs locaux, préférences et école hors ligne',async({page,context})=>{
+test('migration bêta 2 vers bêta 6 : packs locaux, préférences et école hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta2');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.2');
@@ -998,9 +998,9 @@ test('migration bêta 2 vers bêta 5 : packs locaux, préférences et école hor
  await page.evaluate(async()=>{localStorage.setItem('childName','Profil test');GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test')});
  const snapshot=async()=>page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.5');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.5'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.5')&&!k.includes('petit-monde-v4.3.0-beta.2')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.2')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>learn());await page.locator('#schoolLanguageNext').click();await page.locator('#letterBookNext').click();await page.locator('[data-letter-book="0"]').click();await expect(page.locator('[data-graphic-resolved="ecole_lettre_a_majuscule"]')).toBeVisible();
  await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();await expect(page.locator('[data-number-token]')).toHaveCount(20);
@@ -1229,7 +1229,7 @@ test('audit marin : trois SVG statiques, variantes de mouvement et perle',async(
  await page.locator('[data-marine-new-choice="2"]').click();await expect(page.locator('#marineNewFeedbackNext')).toContainText('Bravo');
  for(let i=0;i<3;i++){await page.evaluate(i=>marineMotionDetailNext(i),i);await page.locator('#marineMotionToggleNext').click();const key=['poulpe_propulsion','meduse_contractee','coquillage_ouvert'][i];await expect(page.locator('#marineMotionArtNext [data-graphic-resolved="marin_'+key+'"]')).toBeVisible();if(i===2)await expect(page.locator('[data-graphic-resolved="marin_perle"]')).toBeVisible();await page.locator('#marineMotionToggleNext').click();await expect(page.locator('#marineMotionToggleNext')).toHaveText('Observer l’autre état')}
 });
-test('migration bêta 3 vers bêta 5 : quatre packs, associations, préférences et carnet hors ligne',async({page,context})=>{
+test('migration bêta 3 vers bêta 6 : quatre packs, associations, préférences et carnet hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta3');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.3');
@@ -1239,9 +1239,9 @@ test('migration bêta 3 vers bêta 5 : quatre packs, associations, préférences
  await page.evaluate(async()=>{localStorage.setItem('childName','Profil test');GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test')});
  const snapshot=async()=>page.evaluate(async()=>({common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.5');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.5'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.5')&&!k.includes('petit-monde-v4.3.0-beta.3')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.3')});
  await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
@@ -1400,7 +1400,7 @@ test('audit maison : catalogue, registre et inventaire vocal unique',async({page
  const rows=fs.readFileSync(path.join(root,'VOICE_RECORDINGS.csv'),'utf8').split(/\r?\n/).filter(l=>l.startsWith('"maison_'));expect(rows.filter(l=>l.endsWith('"a_enregistrer"'))).toHaveLength(453);expect(rows.filter(l=>l.endsWith('"dynamique_tts"'))).toHaveLength(10);expect(new Set(rows.map(l=>l.split(',')[0])).size).toBe(rows.length);
 });
 
-test('migration bêta 4 vers bêta 5 : cinq packs, associations, préférences et carnet hors ligne',async({page,context})=>{
+test('migration bêta 4 vers bêta 6 : cinq packs, associations, préférences et carnet hors ligne',async({page,context})=>{
  const baseline=path.join(root,'baseline-beta4');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
  serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.4');
@@ -1411,9 +1411,9 @@ test('migration bêta 4 vers bêta 5 : cinq packs, associations, préférences e
  await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
  const snapshot=async()=>page.evaluate(async()=>({house:(await GraphicLibrary.verifyPack('maison')).verified.sort(),common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
  const before=await snapshot();expect(before.house).toHaveLength(2);expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
- serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.5');
- await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.5'&&!!window.GraphicLibrary);
- await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.5')&&!k.includes('petit-monde-v4.3.0-beta.4')});
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.4')});
 
  await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
  await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
@@ -1641,4 +1641,89 @@ test('Packs : associations réelles sur les inventaires WebP, sans inventer les 
  const sets=[["ferme_taureau","ferme_vache","ferme_veau","ferme_belier","ferme_brebis","ferme_agneau","ferme_bouc","ferme_chevre","ferme_chevreau","ferme_etalon","ferme_jument","ferme_poulain","ferme_ane","ferme_anesse","ferme_anon","ferme_poney","ferme_verrat","ferme_truie","ferme_porcelet","ferme_sanglier","ferme_laie","ferme_marcassin","ferme_coq","ferme_poule","ferme_poussin","ferme_dindon","ferme_dinde","ferme_dindonneau","ferme_canard","ferme_cane","ferme_caneton","ferme_jars","ferme_oie","ferme_oison","ferme_chat","ferme_chatte","ferme_chaton","ferme_chien","ferme_chienne","ferme_chiot","ferme_lapin","ferme_lapine","ferme_lapereau","ferme_decor_ferme_principale","ferme_decor_prairie","ferme_decor_cour","ferme_decor_etable","ferme_decor_bergerie","ferme_decor_chevrerie","ferme_decor_ecurie","ferme_decor_poulailler","ferme_decor_mare","ferme_decor_porcherie","ferme_decor_grange","ferme_decor_potager","ferme_decor_verger","ferme_decor_champ","ferme_foin","ferme_herbe","ferme_graines","ferme_mais","ferme_ble","ferme_avoine","ferme_croquettes","ferme_eau","ferme_granules","ferme_mangeoire","ferme_abreuvoir","ferme_seau_vide","ferme_pomme","ferme_poire","ferme_fraise","ferme_cerise","ferme_peche","ferme_raisin","ferme_banane","ferme_orange","ferme_citron","ferme_melon","ferme_pasteque","ferme_tomate","ferme_courgette","ferme_aubergine","ferme_poivron","ferme_concombre","ferme_citrouille","ferme_carotte","ferme_pomme_de_terre","ferme_salade","ferme_brocoli","ferme_chou_fleur","ferme_radis","ferme_petit_pois","ferme_graine","ferme_terre","ferme_trou_terre","ferme_pousse","ferme_arrosoir","ferme_pelle","ferme_rateau","ferme_brouette","ferme_tomate_croissance","ferme_tomate_fleurie","ferme_tomate_fruits","ferme_tomate_recoltee","ferme_fraisier_croissance","ferme_fraisier_fleuri","ferme_fraisier_fruits","ferme_fraisier_recolte","ferme_panier_vide","ferme_panier_fruits","ferme_panier_legumes","ferme_oeuf","ferme_oeuf_fissure","ferme_oeuf_ouvert","ferme_nid","ferme_panier_oeufs","ferme_seau_lait","ferme_bouteille_lait","ferme_brosse","ferme_fourche","ferme_balai","ferme_paille","ferme_barriere_ouverte","ferme_barriere_fermee","ferme_tracteur","ferme_remorque","ferme_sac_farine","ferme_pate_pain","ferme_pain","ferme_fromage","ferme_vache_tete_baissee","ferme_cheval_repos","ferme_chat_endormi","ferme_lapin_endormi","ferme_poule_couve","ferme_poussin_eclosion","ferme_vache_traite","ferme_cheval_boueux","ferme_menu_decouverte","ferme_menu_alimentation","ferme_menu_potager","ferme_menu_familles","ferme_menu_comptage","ferme_menu_cris","ferme_menu_oeufs","ferme_menu_soins","ferme_menu_travaux"],["ecole_decor_classe","ecole_decor_couleurs","ecole_decor_formes","ecole_decor_chiffres","ecole_decor_lecture","ecole_decor_graphisme","ecole_decor_bibliotheque","ecole_decor_jeux","ecole_decor_emotions","ecole_decor_cour","ecole_decor_motricite","ecole_forme_rond","ecole_forme_carre","ecole_forme_triangle","ecole_forme_rectangle","ecole_forme_etoile","ecole_forme_coeur","ecole_forme_losange","ecole_forme_ovale","ecole_ballon","ecole_cube","ecole_crayon","ecole_pot_peinture","ecole_voiture","ecole_anneau","ecole_toupie","ecole_fleur","ecole_tee_shirt","ecole_chiffre_0","ecole_chiffre_1","ecole_chiffre_2","ecole_chiffre_3","ecole_chiffre_4","ecole_chiffre_5","ecole_chiffre_6","ecole_chiffre_7","ecole_chiffre_8","ecole_chiffre_9","ecole_boulier","ecole_jeton","ecole_boite_ouverte","ecole_boite_fermee","ecole_balance","ecole_tableau","ecole_ourson","ecole_poupee","ecole_chaussure","ecole_chaussette","ecole_cle","ecole_serrure","ecole_brosse_dents","ecole_dentifrice","ecole_bol_vide","ecole_cuillere","ecole_igloo","ecole_koala","ecole_ukulele","ecole_wagon","ecole_yak","ecole_zebre","ferme_ane","ferme_banane","ferme_chat","marin_dauphin","marin_etoile_mer","ferme_fraise","ferme_graine","marin_hippocampe","ferme_jument","ferme_lapin","ferme_mais","ferme_nid","ferme_orange","ferme_pomme","parc_quilles","ferme_raisin","ferme_salade","ferme_tomate","ferme_vache","musique_xylophone","ecole_soleil","ecole_pluie","ecole_neige","ecole_vent","ecole_orage","ecole_parapluie","ecole_matin","ecole_midi","ecole_soir","ecole_nuit","ecole_printemps","ecole_ete","ecole_automne","ecole_hiver","ecole_calendrier","ecole_horloge","ecole_cartable_vide","ecole_maison_miniature","ecole_arbre","ecole_pont","ecole_tunnel","ecole_escalier","ecole_joie","ecole_tristesse","ecole_colere","ecole_peur","ecole_surprise","ecole_degout","ecole_fatigue","ecole_calme","ecole_fierte","ecole_timidite","ecole_corps_face","ecole_corps_dos","ecole_visage","ecole_main","ecole_pied","ecole_partage_jouet","ecole_tour_de_role","ecole_chaise","ecole_table","ecole_bureau","ecole_etagere","ecole_casiers","ecole_tapis","ecole_coffre_jouets_ouvert","ecole_coffre_jouets_ferme","ecole_chevalet","ecole_ardoise","ecole_boite_rangement","ecole_menu_couleurs","ecole_menu_formes","ecole_menu_chiffres","ecole_menu_grandeurs","ecole_menu_associations","ecole_menu_intrus","ecole_menu_suites","ecole_menu_tri","ecole_menu_alphabet","ecole_menu_graphisme","ecole_menu_temps","ecole_menu_espace","ecole_menu_langage","ecole_menu_emotions"],["marin_poulpe","marin_dauphin","marin_requin","marin_tortue_marine","marin_poisson_clown","marin_hippocampe","marin_etoile_mer","marin_meduse","marin_crabe","marin_raie","marin_homard","marin_crevette","marin_calmar","marin_seiche","marin_murene","marin_baleine","marin_phoque","marin_manchot","marin_morse","marin_narval","marin_poisson_globe","marin_marlin","marin_sardine","marin_oursin","marin_coquille_saint_jacques","marin_dorade","marin_sar","marin_rouget","marin_pageot","marin_pagre","marin_saupe","marin_langouste","marin_loup_mer","marin_bebe_poulpe","marin_bebe_dauphin","marin_bebe_requin","marin_bebe_tortue","marin_bebe_poisson_clown","marin_bebe_hippocampe","marin_jeune_meduse","marin_jeune_crabe","marin_jeune_raie","marin_jeune_homard","marin_jeune_calmar","marin_baleineau","marin_bebe_phoque","marin_poussin_manchot","marin_bebe_morse","marin_decor_recif","marin_decor_sable","marin_decor_rochers","marin_decor_posidonie","marin_decor_grotte","marin_decor_surface","marin_decor_haute_mer","marin_decor_banquise","marin_decor_mediterranee","marin_decor_etang_thau","marin_decor_port_sete","marin_decor_plage","marin_decor_nurserie","marin_decor_fond_propre","marin_decor_fond_pollue","marin_petit_poisson","marin_moule","marin_palourde","marin_algue","marin_posidonie","marin_krill","marin_plancton","marin_coquillage","marin_galet","marin_corail","marin_bouteille_plastique","marin_sac_plastique","marin_canette","marin_bouteille_verre","marin_gobelet","marin_paille","marin_emballage","marin_conserve","marin_carton","marin_papier","marin_bouchon","marin_pneu","marin_filet_abandonne","marin_corde","marin_barquette","marin_bac_jaune","marin_bac_vert","marin_bac_gris","marin_epuisette","marin_poisson_raye","marin_poisson_rond","marin_poisson_long","marin_bateau_peche","marin_gilet_sauvetage","marin_bottes","marin_casquette","marin_filet_range","marin_filet_deploye","marin_caisse_vide","marin_caisse_pleine","marin_glaciere","marin_panier_poisson","marin_table_preparation","marin_vehicule_livraison","marin_quai","marin_perle","marin_carnet_exploration","marin_masque","marin_palmes","marin_bouteille_plongee","marin_appareil_photo_etanche","marin_poulpe_propulsion","marin_coquillage_ouvert","marin_meduse_contractee","marin_menu_decouverte","marin_menu_bebes","marin_menu_alimentation","marin_menu_habitats","marin_menu_comptage","marin_menu_protection","marin_menu_peche_papa","marin_menu_exploration"]];
  const summary=await page.evaluate(sets=>sets.map((list,i)=>GraphicBridge.summary(['ferme','ecole','marin'][i],Object.fromEntries(list.map(id=>[id,true])))),sets);
  expect(summary.map(s=>s.knownSlots-s.missingKnownSlots.length)).toEqual([158,210,135]);expect(summary[2].missingKnownSlots).toEqual(['habitat_anemone'])
+});
+
+test('migration bêta 5 vers bêta 6 : six packs et dessin classique, associations, préférences et carnet hors ligne',async({page,context})=>{
+ const baseline=path.join(root,'baseline-beta5');expect(fs.existsSync(path.join(baseline,'index.html'))).toBe(true);
+ serveRoot=baseline;await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ expect(await page.evaluate(()=>version28)).toBe('4.3.0-beta.5');
+ const webp=Buffer.from(await page.evaluate(async()=>{const c=document.createElement('canvas');c.width=16;c.height=16;const g=c.getContext('2d');g.fillStyle='rgba(100,160,50,.5)';g.fillRect(0,0,8,8);const b=await new Promise(ok=>c.toBlob(ok,'image/webp',.85));return Array.from(new Uint8Array(await b.arrayBuffer()))}));
+ const packs={atelier:[['atelier_gommette_requin.webp',webp],['atelier_decor_atelier.webp',webp]],maison:[["maison_decor_cuisine.webp",webp],["maison_fouet.webp",webp]],commun:[['commun_test.webp',webp],...Array.from({length:31},(_,i)=>['commun_fixture_'+i+'.webp',webp])],ferme:[['ferme_vache_adulte.webp',webp],...Array.from({length:147},(_,i)=>['ferme_fixture_'+i+'.webp',webp])],ecole:[['ecole_forme_rond_rouge.webp',webp],['ecole_lettre_a_majuscule.webp',webp],['ecole_chiffre_20.webp',webp],['ecole_temps_parcours_personnage.webp',webp]],marin:[['marin_poulpe_adulte.webp',webp],['marin_bebe_poulpe.webp',webp],['marin_decor_rochers.webp',webp],['marin_dorade.webp',webp]]};
+ for(const [pack,entries] of Object.entries(packs))expect((await install(page,zip(entries),pack)).installed).toHaveLength(entries.length);
+ await page.evaluate(async()=>{localStorage.setItem('drawing',document.createElement('canvas').toDataURL());localStorage.setItem('childName','Profil test');GraphicLibrary.setReducedMotion(true);await GraphicLibrary.setMapping('ferme','a0','commun','commun_test')});
+ await page.evaluate(()=>{marineDiscoverySaveNext('adult_0');marineDiscoverySaveNext('baby_0')});
+ const snapshot=async()=>page.evaluate(async()=>({drawing:localStorage.getItem('drawing'),atelier:(await GraphicLibrary.verifyPack('atelier')).verified.sort(),house:(await GraphicLibrary.verifyPack('maison')).verified.sort(),common:(await GraphicLibrary.verifyPack('commun')).verified.sort(),farm:(await GraphicLibrary.verifyPack('ferme')).verified.sort(),school:(await GraphicLibrary.verifyPack('ecole')).verified.sort(),marine:(await GraphicLibrary.verifyPack('marin')).verified.sort(),mapping:GraphicLibrary.mappings(),name:localStorage.getItem('childName'),motion:localStorage.getItem('giulia-reduce-motion-v1')}));
+ const before=await snapshot();expect(before.atelier).toHaveLength(2);expect(before.drawing).toMatch(/^data:image/);expect(before.house).toHaveLength(2);expect(before.common).toHaveLength(32);expect(before.farm).toHaveLength(148);expect(before.school).toHaveLength(4);expect(before.marine).toHaveLength(4);expect(before.mapping).toHaveLength(1);
+ serveRoot=root;await page.evaluate(()=>safeParents402());await page.getByRole('button',{name:'Rechercher une mise à jour'}).click();await expect(page.locator('#status403')).toContainText('Version disponible : 4.3.0-beta.6');
+ await page.getByRole('button',{name:'Installer la mise à jour'}).click();await page.waitForFunction(()=>typeof version28!=='undefined'&&version28==='4.3.0-beta.6'&&!!window.GraphicLibrary);
+ await page.waitForFunction(async()=>{const k=await caches.keys();return k.includes('petit-monde-v4.3.0-beta.6')&&!k.includes('petit-monde-v4.3.0-beta.5')});
+
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);expect(await snapshot()).toEqual(before);
+ await page.evaluate(()=>marineAlbumNext('adult',0));await expect(page.locator('[data-marine-album-key="adult_0"] [data-graphic-resolved="marin_poulpe_adulte"]')).toBeVisible();await page.locator('[data-marine-album-tab="baby"]').click();await expect(page.locator('[data-marine-album-key="baby_0"] [data-graphic-resolved="marin_bebe_poulpe"]')).toBeVisible();
+ await page.evaluate(()=>marineDecorDetailNext(2));await expect(page.locator('#marineDecorViewNext')).toHaveAttribute('data-graphic-resolved','marin_decor_rochers');
+ await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();
+ await page.evaluate(()=>houseKitchenMenuNext());
+ await expect(page.locator('#houseRootNext')).toHaveAttribute('data-graphic-resolved','maison_decor_cuisine');
+ await page.locator('#houseUtensilsNext').click();
+ await expect(page.locator('[data-house-item="fouet"] [data-graphic-resolved="maison_fouet"]')).toBeVisible();
+ await page.evaluate(()=>atelier3());
+ await expect(page.locator('#studioG')).toHaveAttribute('data-graphic-resolved','atelier_decor_atelier');
+ await page.getByRole('button',{name:'Mon carnet',exact:true}).click();
+ await expect(page.locator('#studioG .artGridG img')).toHaveAttribute('src',before.drawing);
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Gommettes',exact:true}).click();
+ await expect(page.locator('[data-graphic-resolved="atelier_gommette_requin"] img')).toBeVisible();
+ await page.evaluate(()=>gallery41(0));await expect(page.locator('[data-discover45="0"] img')).toHaveAttribute('data-graphic-resolved','commun_test');
+});
+
+test('Audit Atelier : les 177 textes prononcés figurent dans le registre vocal',async({page})=>{
+ await open(page);
+ const lines=fs.readFileSync(path.join(root,'VOICE_RECORDINGS.csv'),'utf8').split(/\r?\n/).filter(x=>x.startsWith('"atelier_'));
+ const expected=lines.map(l=>JSON.parse('['+l+']')[2]);
+ expect(new Set(expected).size).toBe(177);
+ const actual=await page.evaluate(()=>{
+ const spoken=new Set(),words=[];
+ say=t=>{words.push(t);spoken.add(t)};
+ function press(label){const b=[...document.querySelectorAll('#studioG button')].find(x=>x.textContent.endsWith(label));if(!b)throw Error(label);b.click()}
+ atelier3();press('Dessin libre');press('Écouter');
+ for(const b of document.querySelectorAll('.artStripG button'))b.click();
+ press('Gomme');press('Écouter');if(words.at(-1)!=='Passe ton doigt pour gommer.')throw Error('consigne gomme');
+ press('Gommettes');press('Écouter');for(const b of document.querySelectorAll('.artStripG button'))b.click();
+ atelier3();press('Dessin miroir');press('Écouter');
+ atelier3();press('Coloriages magiques');
+ for(let i=0;i<12;i++){document.querySelectorAll('[data-motif]')[i].click();press('Écouter');press('Autre dessin')}
+ for(let g=0;g<4;g++){
+ atelier3();press('Je trace');document.querySelector('[data-trace-group="'+g+'"]').click();
+ const n=document.querySelectorAll('[data-trace-item]').length;
+ for(let i=0;i<n;i++){
+ document.querySelector('[data-trace-item="'+i+'"]').click();press('Écouter');
+ const steps=Number(document.querySelector('#trailG').dataset.total)/10;
+ for(let j=0;j<steps;j++)press('Avancer d’un pas');
+ press('Écouter');press('Choisir un modèle')
+ }}
+ return [...spoken]
+ });
+ expect(actual.filter(x=>!expected.includes(x))).toEqual([]);expect(actual.length).toBe(170)
+});
+test('Audit Atelier : 12 créations par page, accès aux plus anciennes et retour',async({page})=>{
+ await open(page);await page.evaluate(()=>atelier3());
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ await click('Coloriages magiques');await click('Arlo');
+ for(let i=0;i<13;i++){await click('Garder');await expect(page.getByRole('button',{name:'Garder',exact:true})).toBeEnabled()}
+ await click('Mon carnet');await expect(page.locator('.artCardG')).toHaveCount(12);
+ await click('Plus anciens');await expect(page.locator('.artCardG')).toHaveCount(1);
+ await click('Plus récents');await expect(page.locator('.artCardG')).toHaveCount(12);
+ await click('Retour');await expect(page.locator('#studioG h2')).toHaveText('Mon atelier')
+});
+test('Audit Atelier : portrait et paysage, six entrées et boutons accessibles',async({page})=>{
+ await open(page);
+ for(const [width,height] of [[360,740],[768,1024],[1024,768]]){
+ await page.setViewportSize({width,height});
+ for(const name of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet']){
+ await page.evaluate(()=>atelier3());await expect(page.locator('#studioG .artGridG button')).toHaveCount(6);
+ await page.getByRole('button',{name,exact:true}).click();
+ if(name==='Mon carnet')await expect(page.locator('#studioG [role=status]')).not.toBeEmpty();
+ const bad=await page.evaluate(()=>[...document.querySelectorAll('#studioG button')].filter(b=>b.offsetWidth&&(b.offsetHeight<44||b.offsetWidth<44||!(b.textContent.trim()||b.getAttribute('aria-label')))).map(b=>b.outerHTML.slice(0,90)));
+ expect(bad).toEqual([]);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ }
 });

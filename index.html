@@ -39,7 +39,7 @@ const openParents26=parents;parents=function(){if(document.getElementById('pinOv
 async function renameClown26(){try{for(let t of await musicOp('readonly',o=>o.getAll())){if(/^clown[ _-]+sans[ _-]+annonce$/i.test(t.title)){t.title="J’ai un gros nez rouge";await musicOp('readwrite',o=>o.put(t))}}}catch(e){}}
 const list26=privateSongs;privateSongs=async function(){await renameClown26();return list26()};renameClown26();
 </script><style>.songCover{display:block;width:100%;height:22vh;object-fit:contain;border-radius:12px}.parentStatus{font-size:16px;white-space:pre-line}</style><script>
-const version28='4.3.0-beta.5', news28='La Maison arrive ! Cuisine, courses, soins du bébé et d’Arlo, rangement, jardinage et fêtes. Les packs et les réglages sont conservés.';
+const version28='4.3.0-beta.6', news28='Mon atelier : dessin miroir, gommettes, coloriages, tracés guidés et carnet hors ligne. Meilleure reconnaissance des packs. Pour un ancien import incomplet, ajoute à nouveau le ZIP sans supprimer le pack.';
 const key28=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const stem28=s=>s.split('/').pop().replace(/\.[^.]+$/,'');
 const title28=s=>/^clown[ _-]+sans[ _-]+annonce$/i.test(s)?"J’ai un gros nez rouge":s;
@@ -492,12 +492,12 @@ schoolScreen42=function(html){
 };
 </script><script>
 const schoolNavBack56=new MutationObserver(()=>{let root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;let back=root.querySelector('#schoolReturnNext,#schoolTraceBackNext,#schoolBack42');nav.onclick=()=>{if(back?.isConnected)back.click();else home()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
-</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-beta.5"></script><script>
+</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-beta.6"></script><script>
 const parentsGraphicBase=safeParents402;
 safeParents402=function(){parentsGraphicBase();m.classList.remove('graphic-library');const root=document.getElementById('safe402');if(!root)return;const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('button');s.textContent='Bibliothèque graphique';b.textContent='Ouvrir les onze packs';b.onclick=()=>{if(!window.GraphicLibrary){alert('Bibliothèque indisponible.');return}GraphicLibrary.render(m,()=>safeParents402())};d.append(s,b);root.prepend(d)};
 parentPanel28=safeParents402;
 new MutationObserver(()=>{if(!m.querySelector('.graphic-pack')&&!m.querySelector('input[accept=".zip,application/zip"]'))m.classList.remove('graphic-library')}).observe(m,{childList:true});
-</script><script src="graphic-bridge.js?v=4.3.0-beta.5"></script><script>
+</script><script src="graphic-bridge.js?v=4.3.0-beta.6"></script><script>
 if(window.GraphicLibrary&&window.GraphicBridge){
  const bridgeFarmPic=farmPic41;
  const animalFallbackNext=['🐄','🐂','🐄','🐖','🐗','🐑','🐑','🐐','🐐','🫏','🐎','🐎','🐔','🐓','🐤','🦆','🦆','🪿','🦃','🐇','🐈','🐕','🦃','🐈','🐕','🐎','🫏','🐗','🐖','🐇','🪿'];
@@ -2427,6 +2427,12 @@ function houseMoneyBookNext(){const r=houseScreenNext('Les moyens de paiement','
 #studioG .artGridG button:nth-child(3n+2){background:#e5f6ea}
 #studioG .artGridG button:nth-child(3n){background:#eeeaff}
 #studioG .artGridG span{display:block;font-size:46px}
+#studioG .artGridG button{overflow-wrap:anywhere}
+#studioG .artStripG{overscroll-behavior-x:contain}
+#studioG .artStripG button{touch-action:pan-x pan-y}
+#studioG button:focus-visible{outline:4px solid #185397;outline-offset:2px}
+#studioG .paintColorsG button{min-height:44px}
+#studioG .traceControlsG button{max-width:100%;white-space:normal}
 #studioG img{display:block;max-width:100%;max-height:160px;margin:auto;border-radius:12px}
 #studioG .artStripG{display:flex;overflow-x:auto;padding:4px;gap:3px;background:#ffffffba;border-radius:20px;scrollbar-width:thin}
 #studioG .artStripG button{flex:none;padding:4px;font-size:28px}
@@ -2466,7 +2472,8 @@ function book(mode,action){
  tx.oncomplete=()=>resolve(result.result);tx.onabort=()=>reject(tx.error)}catch(e){reject(e)}finally{db.close()}}
  })
 }
-async function album(){
+async function album(page=0){
+ if(!Number.isSafeInteger(page)||page<0)page=0;
  const root=screen('<h2>Mon carnet</h2><div class="artGridG"></div><span role="status"></span>',atelier3);if(!root)return;
  const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
  function card(url,label){
@@ -2484,13 +2491,26 @@ async function album(){
  }
  if(typeof url!=='string')return;
  if(!/^data:image\/(png|jpeg|webp);base64,/.test(url))return;
- const img=new Image();img.alt='';img.src=url;
+ const img=new Image();img.alt='';img.loading='lazy';img.src=url;
  button(grid,label,()=>studio('pen',url)).prepend(img)}
- try{const old=localStorage.getItem('drawing');if(old)card(old,'Dernier dessin classique');
- const pics=await book('readonly',s=>s.getAll());pics.reverse().forEach((url,i)=>card(url,'Dessin '+(pics.length-i)));
- status.textContent=grid.children.length?'Touche un dessin pour en faire une copie.':'Ton carnet est vide. Fais ton premier dessin !'
+ try{const old=localStorage.getItem('drawing');if(old&&!page)card(old,'Dernier dessin classique');
+ const limit=12;
+ const pics=await book('readonly',s=>{
+  const result=[],cursor=s.openCursor(null,'prev');let skipped=false;
+  cursor.onsuccess=()=>{
+   const c=cursor.result;if(!c)return;
+   if(page&&!skipped){skipped=true;c.advance(page*limit);return}
+   result.push([c.key,c.value]);if(result.length<=limit)c.continue()
+  };
+  return {result}
+ });
+ if(!root.isConnected)return;
+ pics.slice(0,limit).forEach(([id,url])=>card(url,'Dessin '+id));
+ if(page)button(root,'Plus récents',()=>album(page-1));
+ if(pics.length>limit)button(root,'Plus anciens',()=>album(page+1));
+ status.textContent=grid.children.length?'Touche une création pour la reprendre. Quand tu la gardes, tu crées une copie.':'Ton carnet est vide. Fais ton premier dessin !'
  }catch{status.textContent='Le carnet est indisponible sur cet appareil.'}
- button(root,'Nouveau dessin',()=>studio())
+ button(root,'Nouveau dessin',()=>studio());button(root,'Écouter',()=>say(status.textContent))
 }
 
 // Les dessins du carnet sont reconstruits à partir des modèles locaux et d'une liste de couleurs.
@@ -2760,7 +2780,7 @@ function studio(mode='pen',source){
  function palette(){
  strip.replaceChildren();strip.scrollLeft=0;
  if(tool==='stamp'){
- for(const pair of stickers){const [id,icon]=pair.split(':'),label=id.replaceAll('_',' ');
+ for(const pair of stickers){const [id,icon]=pair.split(':'),label=({etoile:'étoile',coeur:'cœur',arc_en_ciel:'arc-en-ciel',velo:'vélo'})[id]||id.replaceAll('_',' ');
  const b=button(strip,icon,()=>{stamp=b;update();say(label)});b.setAttribute('aria-label',label);b.dataset.icon=icon;
  b.innerHTML=GraphicBridge.attach(icon,'atelier','gommette_'+id,'school');
  }
@@ -2771,7 +2791,7 @@ function studio(mode='pen',source){
  }
  update()
  }
- palette();button(actions,'🔊 Écouter',()=>say(tool==='stamp'?'Choisis une gommette et touche la feuille.':mirror?'Dessine d’un côté. Regarde de l’autre côté !':'Choisis une couleur et dessine avec ton doigt.'));
+ palette();button(actions,'🔊 Écouter',()=>say(tool==='erase'?'Passe ton doigt pour gommer.':tool==='stamp'?'Choisis une gommette et touche la feuille.':mirror?'Dessine d’un côté. Regarde de l’autre côté !':'Choisis une couleur et dessine avec ton doigt.'));
  function point(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*600/r.height]}
  function mark(a,b){
  function single(x,y,u,v){
@@ -2783,7 +2803,7 @@ function studio(mode='pen',source){
  }
  single(...a,...b);if(mirror){ctx.save();ctx.translate(900,0);ctx.scale(-1,1);single(...a,...b);ctx.restore()}
  }
- c.onpointerdown=e=>{if(!ready||active!==null||e.button!==0)return;active=e.pointerId;c.setPointerCapture(active);record();last=point(e);mark(last,last);note('')};
+ c.onpointerdown=e=>{if(!ready||active!==null||e.button!==0||!e.isPrimary)return;active=e.pointerId;c.setPointerCapture(active);record();last=point(e);mark(last,last);note('')};
  c.onpointermove=e=>{if(active!==e.pointerId||tool==='stamp')return;const p=point(e);mark(last,p);last=p};
  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(active===e.pointerId)active=null};
 }
