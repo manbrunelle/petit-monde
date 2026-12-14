@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "inventaire_initial_partiel_ne_pas_utiliser_pour_declarer_complet",
+  "status": "Registre des usages recensés : validation finale sur les packs installés nécessaire.",
   "packs": [
     {
       "id": "commun",
@@ -45,9 +45,73 @@
         "ballon": [
           "commun_ballon",
           "ballon"
+        ],
+        "etoile_grise": [
+          "commun_etoile_grise",
+          "etoile_grise"
+        ],
+        "etoile_brillante": [
+          "commun_etoile_brillante",
+          "etoile_brillante"
+        ],
+        "medaille": [
+          "commun_medaille",
+          "medaille"
+        ],
+        "trophee": [
+          "commun_trophee",
+          "trophee"
+        ],
+        "couronne": [
+          "commun_couronne",
+          "couronne"
+        ],
+        "ruban": [
+          "commun_ruban",
+          "ruban"
+        ],
+        "diplome": [
+          "commun_diplome",
+          "diplome"
+        ],
+        "cadeau_ouvert": [
+          "commun_cadeau_ouvert",
+          "cadeau_ouvert"
+        ],
+        "coffre_ferme": [
+          "commun_coffre_ferme",
+          "coffre_ferme"
+        ],
+        "coffre_ouvert": [
+          "commun_coffre_ouvert",
+          "coffre_ouvert"
+        ],
+        "etincelles": [
+          "commun_etincelles",
+          "etincelles"
+        ],
+        "confettis": [
+          "commun_confettis",
+          "confettis"
+        ],
+        "drapeau": [
+          "commun_drapeau",
+          "drapeau"
+        ],
+        "panneau_bois": [
+          "commun_panneau_bois",
+          "panneau_bois"
+        ],
+        "cadre_photo": [
+          "commun_cadre_photo",
+          "cadre_photo"
+        ],
+        "menu_parents": [
+          "commun_menu_parents",
+          "menu_parents"
         ]
       },
-      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels. Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "ferme",
@@ -960,8 +1024,145 @@
         ],
         "menu_cris": [
           "ferme_menu_cris"
+        ],
+        "avoine": [
+          "ferme_avoine",
+          "avoine"
+        ],
+        "croquettes": [
+          "ferme_croquettes",
+          "croquettes"
+        ],
+        "mangeoire": [
+          "ferme_mangeoire",
+          "mangeoire"
+        ],
+        "abreuvoir": [
+          "ferme_abreuvoir",
+          "abreuvoir"
+        ],
+        "vache_tete_baissee": [
+          "ferme_vache_tete_baissee",
+          "vache_tete_baissee"
+        ],
+        "citron": [
+          "ferme_citron",
+          "citron"
+        ],
+        "melon": [
+          "ferme_melon",
+          "melon"
+        ],
+        "citrouille": [
+          "ferme_citrouille",
+          "citrouille"
+        ],
+        "pomme_de_terre": [
+          "ferme_pomme_de_terre",
+          "pomme_de_terre"
+        ],
+        "brocoli": [
+          "ferme_brocoli",
+          "brocoli"
+        ],
+        "chou_fleur": [
+          "ferme_chou_fleur",
+          "chou_fleur"
+        ],
+        "petit_pois": [
+          "ferme_petit_pois",
+          "petit_pois"
+        ],
+        "tomate_fleurie": [
+          "ferme_tomate_fleurie",
+          "tomate_fleurie"
+        ],
+        "fraisier_fleuri": [
+          "ferme_fraisier_fleuri",
+          "fraisier_fleuri"
+        ],
+        "panier_vide": [
+          "ferme_panier_vide",
+          "panier_vide"
+        ],
+        "trou_terre": [
+          "ferme_trou_terre",
+          "trou_terre"
+        ],
+        "pelle": [
+          "ferme_pelle",
+          "pelle"
+        ],
+        "rateau": [
+          "ferme_rateau",
+          "rateau"
+        ],
+        "brouette": [
+          "ferme_brouette",
+          "brouette"
+        ],
+        "fourche": [
+          "ferme_fourche",
+          "fourche"
+        ],
+        "balai": [
+          "ferme_balai",
+          "balai"
+        ],
+        "paille": [
+          "ferme_paille",
+          "paille"
+        ],
+        "barriere_ouverte": [
+          "ferme_barriere_ouverte",
+          "barriere_ouverte"
+        ],
+        "remorque": [
+          "ferme_remorque",
+          "remorque"
+        ],
+        "lapin_endormi": [
+          "ferme_lapin_endormi",
+          "lapin_endormi"
+        ],
+        "chat_endormi": [
+          "ferme_chat_endormi",
+          "chat_endormi"
+        ],
+        "poule_couve": [
+          "ferme_poule_couve",
+          "poule_couve"
+        ],
+        "oeuf_fissure": [
+          "ferme_oeuf_fissure",
+          "oeuf_fissure"
+        ],
+        "oeuf_ouvert": [
+          "ferme_oeuf_ouvert",
+          "oeuf_ouvert"
+        ],
+        "poussin_eclosion": [
+          "ferme_poussin_eclosion",
+          "poussin_eclosion"
+        ],
+        "cheval_boueux": [
+          "ferme_cheval_boueux",
+          "cheval_boueux"
+        ],
+        "menu_oeufs": [
+          "ferme_menu_oeufs",
+          "menu_oeufs"
+        ],
+        "menu_soins": [
+          "ferme_menu_soins",
+          "menu_soins"
+        ],
+        "menu_travaux": [
+          "ferme_menu_travaux",
+          "menu_travaux"
         ]
-      }
+      },
+      "note": " Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "ecole",
@@ -2805,8 +3006,141 @@
         "decor_motricite": [
           "ecole_decor_motricite",
           "decor_motricite"
+        ],
+        "corps_face": [
+          "ecole_corps_face",
+          "corps_face"
+        ],
+        "corps_dos": [
+          "ecole_corps_dos",
+          "corps_dos"
+        ],
+        "visage": [
+          "ecole_visage",
+          "visage"
+        ],
+        "main": [
+          "ecole_main",
+          "main"
+        ],
+        "pied": [
+          "ecole_pied",
+          "pied"
+        ],
+        "degout": [
+          "ecole_degout",
+          "degout"
+        ],
+        "fatigue": [
+          "ecole_fatigue",
+          "fatigue"
+        ],
+        "fierte": [
+          "ecole_fierte",
+          "fierte"
+        ],
+        "timidite": [
+          "ecole_timidite",
+          "timidite"
+        ],
+        "partage_jouet": [
+          "ecole_partage_jouet",
+          "partage_jouet"
+        ],
+        "tour_de_role": [
+          "ecole_tour_de_role",
+          "tour_de_role"
+        ],
+        "matin": [
+          "ecole_matin",
+          "matin"
+        ],
+        "midi": [
+          "ecole_midi",
+          "midi"
+        ],
+        "soir": [
+          "ecole_soir",
+          "soir"
+        ],
+        "horloge": [
+          "ecole_horloge",
+          "horloge"
+        ],
+        "parapluie": [
+          "ecole_parapluie",
+          "parapluie"
+        ],
+        "boulier": [
+          "ecole_boulier",
+          "boulier"
+        ],
+        "boite_ouverte": [
+          "ecole_boite_ouverte",
+          "boite_ouverte"
+        ],
+        "tableau": [
+          "ecole_tableau",
+          "tableau"
+        ],
+        "poupee": [
+          "ecole_poupee",
+          "poupee"
+        ],
+        "table": [
+          "ecole_table",
+          "table"
+        ],
+        "bureau": [
+          "ecole_bureau",
+          "bureau"
+        ],
+        "etagere": [
+          "ecole_etagere",
+          "etagere"
+        ],
+        "casiers": [
+          "ecole_casiers",
+          "casiers"
+        ],
+        "coffre_jouets_ouvert": [
+          "ecole_coffre_jouets_ouvert",
+          "coffre_jouets_ouvert"
+        ],
+        "coffre_jouets_ferme": [
+          "ecole_coffre_jouets_ferme",
+          "coffre_jouets_ferme"
+        ],
+        "chevalet": [
+          "ecole_chevalet",
+          "chevalet"
+        ],
+        "ardoise": [
+          "ecole_ardoise",
+          "ardoise"
+        ],
+        "boite_rangement": [
+          "ecole_boite_rangement",
+          "boite_rangement"
+        ],
+        "pont": [
+          "ecole_pont",
+          "pont"
+        ],
+        "tunnel": [
+          "ecole_tunnel",
+          "tunnel"
+        ],
+        "escalier": [
+          "ecole_escalier",
+          "escalier"
+        ],
+        "decor_cour": [
+          "ecole_decor_cour",
+          "decor_cour"
         ]
-      }
+      },
+      "note": " Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "marin",
@@ -3983,8 +4317,13 @@
         "menu_jardin": [
           "maison_menu_jardin",
           "menu_jardin"
+        ],
+        "coffre_jouets_vide": [
+          "maison_coffre_jouets_vide",
+          "coffre_jouets_vide"
         ]
-      }
+      },
+      "note": " Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "atelier",
@@ -4897,9 +5236,13 @@
         "pantalon": [
           "histoires_pantalon",
           "pantalon"
+        ],
+        "coussin": [
+          "histoires_coussin",
+          "coussin"
         ]
       },
-      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
+      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés. Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "parc",
@@ -5101,9 +5444,13 @@
         "cachette": [
           "parc_cachette",
           "cachette"
+        ],
+        "menu_danse": [
+          "parc_menu_danse",
+          "menu_danse"
         ]
       },
-      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
+      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels. Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "parents",
@@ -5138,9 +5485,29 @@
           "parents_icone_bibliotheque",
           "parents_bibliotheque_graphique",
           "icone_bibliotheque"
+        ],
+        "avatar_fille": [
+          "parents_avatar_fille",
+          "avatar_fille"
+        ],
+        "avatar_garcon": [
+          "parents_avatar_garcon",
+          "avatar_garcon"
+        ],
+        "avatar_adulte": [
+          "parents_avatar_adulte",
+          "avatar_adulte"
+        ],
+        "cadre_avatar": [
+          "parents_cadre_avatar",
+          "cadre_avatar"
+        ],
+        "profil_plus": [
+          "parents_profil_plus",
+          "profil_plus"
         ]
       },
-      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
+      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés. Lot 14 : nouveaux usages par imagiers pédagogiques, interface ou activité ; noms exacts vérifiés dans le diagnostic historique."
     },
     {
       "id": "saison",
