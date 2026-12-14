@@ -2461,7 +2461,7 @@ function studio(mode='pen',source){
  const prev=button(actions,'↶ Annuler',()=>restore(undo,redo)),next=button(actions,'↷ Rétablir',()=>restore(redo,undo));
  button(actions,'Effacer',()=>{if(ready&&active===null){record();blank();note('Tu peux annuler pour retrouver ton dessin.')}});
  const keep=button(actions,'💾 Garder',async()=>{if(!ready||active!==null)return;keep.disabled=true;try{await book('readwrite',s=>s.add(c.toDataURL()));note('Ton dessin est dans le carnet !');if(root.isConnected)say(status.textContent)}catch{note('Impossible de garder le dessin. Vérifie la place disponible.')}finally{keep.disabled=false}});
- button(actions,'Mon carnet',album);
+ keep.setAttribute('aria-label','Garder');button(actions,'Mon carnet',album);
  const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
  function update(){
  prev.disabled=!undo.length;next.disabled=!redo.length;
