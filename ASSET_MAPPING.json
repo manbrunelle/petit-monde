@@ -403,7 +403,8 @@
       ],
       "culture_carotte_recolte": [
         "ferme_culture_carotte_recolte",
-        "ferme_carotte_recolte"
+        "ferme_carotte_recolte",
+        "ferme_carotte"
       ],
       "culture_radis_terre": [
         "ferme_culture_radis_terre",
@@ -423,7 +424,8 @@
       ],
       "culture_radis_recolte": [
         "ferme_culture_radis_recolte",
-        "ferme_radis_recolte"
+        "ferme_radis_recolte",
+        "ferme_radis"
       ],
       "culture_tomate_terre": [
         "ferme_culture_tomate_terre",
@@ -1070,5 +1072,133 @@
       }
     },
     "notes": "Noms des slots proposés pour commun, parents, histoires et parc; musique issue du rapport, pas un inventaire exhaustif. Saison : partage explicite avec école."
+  },
+  "tabletDiagnostic20261214": {
+    "source": "Diagnostic bêta 7, 14 décembre 2026 à 14:47 UTC; identifiants uniquement",
+    "local": {
+      "ferme": {
+        "culture_carotte_recolte": "ferme_carotte",
+        "culture_radis_recolte": "ferme_radis"
+      },
+      "ecole": {
+        "balance_masse": "ecole_balance",
+        "langage_trois": "ecole_chiffre_3",
+        "temps_routine_dents": "ecole_brosse_dents"
+      },
+      "atelier": {
+        "gommette_papillon": "atelier_papillon"
+      },
+      "histoires": {
+        "menu_promenade": "histoires_decor_foret"
+      },
+      "parc": {
+        "menu_le_meme": "parc_menu_observation"
+      }
+    },
+    "shared": {
+      "ferme": {
+        "food8": "marin_petit_poisson",
+        "outil_soleil": "ecole_soleil",
+        "simulation_mains_propres": "maison_mains_propres",
+        "simulation_four_pain": "maison_four_ferme",
+        "simulation_cachette_arbre": "ecole_arbre",
+        "simulation_cachette_buisson": "parc_buisson"
+      },
+      "ecole": {
+        "objet_solide_sphere": "maison_balle",
+        "objet_solide_cylindre": "marin_conserve",
+        "logique_papier": "atelier_papier_colore",
+        "logique_train": "parc_train",
+        "logique_chien": "ferme_chien",
+        "logique_chapeau": "saison_chapeau_soleil",
+        "logique_livre": "histoires_livre_ouvert",
+        "alphabet_escargot": "atelier_coloriage_escargot",
+        "alphabet_mouton": "ferme_brebis",
+        "alphabet_nuage": "commun_nuage",
+        "alphabet_tortue": "marin_tortue_marine",
+        "alphabet_velo": "histoires_velo",
+        "alphabet_yaourt": "maison_yaourt",
+        "langage_chapeau": "saison_chapeau_soleil",
+        "langage_chocolat": "maison_chocolat",
+        "langage_chien": "ferme_chien",
+        "langage_bateau": "marin_bateau_peche",
+        "langage_mouton": "ferme_brebis",
+        "langage_lune": "histoires_lune",
+        "langage_livre": "histoires_livre_ouvert",
+        "langage_tortue": "marin_tortue_marine",
+        "langage_velo": "histoires_velo",
+        "langage_gateau": "maison_gateau_anniversaire",
+        "langage_cadeau": "commun_cadeau_ferme",
+        "langage_escargot": "atelier_coloriage_escargot",
+        "imagier_chien": "ferme_chien",
+        "imagier_tortue": "marin_tortue_marine",
+        "imagier_mouton": "ferme_brebis",
+        "imagier_lit": "maison_lit_fait",
+        "imagier_lampe": "maison_lampe_allumee",
+        "imagier_livre": "histoires_livre_ouvert",
+        "imagier_ciseaux": "atelier_ciseaux_enfant",
+        "imagier_pinceau": "atelier_pinceau",
+        "imagier_chapeau": "saison_chapeau_soleil",
+        "imagier_pantalon": "histoires_pantalon",
+        "imagier_train": "parc_train",
+        "imagier_velo": "histoires_velo",
+        "imagier_bateau": "marin_bateau_peche",
+        "phrase_chat_dort_1": "ferme_chat",
+        "phrase_chat_dort_2": "ferme_chat_endormi",
+        "phrase_chien_court_1": "ferme_chien",
+        "phrase_lapin_carotte_1": "ferme_lapin",
+        "phrase_lapin_carotte_3": "ferme_carotte",
+        "phrase_enfant_livre_3": "histoires_livre_ouvert",
+        "phrase_oiseau_chante_2": "musique_notes",
+        "phrase_enfant_plante_2": "ferme_arrosoir",
+        "temps_meteo_nuages": "commun_nuage",
+        "temps_routine_reveil": "maison_reveil",
+        "temps_routine_petit_dejeuner": "maison_boite_cereales",
+        "temps_routine_diner": "maison_assiette",
+        "temps_routine_histoire": "histoires_livre_ouvert",
+        "temps_routine_coucher": "histoires_lune"
+      },
+      "atelier": {
+        "gommette_soleil": "ecole_soleil",
+        "gommette_etoile": "commun_etoile_doree",
+        "gommette_coeur": "commun_coeur",
+        "gommette_fleur": "ecole_fleur",
+        "gommette_arc_en_ciel": "commun_arc_en_ciel",
+        "gommette_poisson": "marin_petit_poisson",
+        "gommette_tortue": "marin_tortue_marine",
+        "gommette_cheval": "ferme_etalon",
+        "gommette_voiture": "ecole_voiture",
+        "gommette_velo": "histoires_velo",
+        "gommette_bateau": "marin_bateau_peche",
+        "gommette_ballon": "commun_ballon"
+      },
+      "histoires": {
+        "menu_chiots_sauveteurs": "ferme_chiot"
+      },
+      "parc": {
+        "menu_bulles": "commun_bulle"
+      }
+    },
+    "generatedSolids": [
+      "solide_sphere",
+      "solide_cylindre",
+      "solide_cone",
+      "solide_pave",
+      "solide_pyramide"
+    ],
+    "additionalLiveSlots": {
+      "atelier": [
+        "menu_dessin",
+        "menu_gommettes",
+        "menu_coloriages",
+        "menu_graphisme",
+        "menu_galerie",
+        "decor_galerie",
+        "decor_peinture"
+      ],
+      "commun": [
+        "decor_menu_principal"
+      ]
+    }
   }
 }

@@ -2459,8 +2459,8 @@ function button(parent,label,fn){
 atelier3=function(){
  const root=screen('<h2>Mon atelier</h2><div class="artGridG"></div>',home);if(!root)return;
  GraphicBridge.background(root,'atelier','decor_atelier');
- for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',pickerG],['✏️','Je trace',traceHomeG],['🖼️','Mon carnet',album]]){
- const b=button(root.querySelector('.artGridG'),label,fn),i=document.createElement('span');i.textContent=icon;i.setAttribute('aria-hidden','true');b.prepend(i)}
+ for(const [icon,label,fn,slot] of [['🖌️','Dessin libre',()=>studio(),'menu_dessin'],['🦋','Dessin miroir',()=>studio('mirror'),'gommette_papillon'],['⭐','Gommettes',()=>studio('stamp'),'menu_gommettes'],['🌸','Coloriages magiques',pickerG,'menu_coloriages'],['✏️','Je trace',traceHomeG,'menu_graphisme'],['🖼️','Mon carnet',album,'menu_galerie']]){
+ const b=button(root.querySelector('.artGridG'),label,fn),i=document.createElement('span');i.className='artMenuArtNext';i.innerHTML=GraphicBridge.attach(icon,'atelier',slot,'school');i.setAttribute('aria-hidden','true');b.prepend(i)}
 };
 function book(mode,action){
  return new Promise((resolve,reject)=>{
@@ -2475,6 +2475,7 @@ function book(mode,action){
 async function album(page=0){
  if(!Number.isSafeInteger(page)||page<0)page=0;
  const root=screen('<h2>Mon carnet</h2><div class="artGridG"></div><span role="status"></span>',atelier3);if(!root)return;
+ GraphicBridge.background(root,'atelier','decor_galerie');
  const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
  function card(url,label){
  if(url?.type==='trace-v1'){
@@ -2582,6 +2583,7 @@ function artSvgG(model,values=[],live=false){
 function importedTitleG(id){return 'Pack · '+id.slice('atelier_coloriage_'.length).replace(/_/g,' ')}
 function pickerG(){
  const root=screen('<h2>Coloriages magiques</h2><div class="artGridG artBooksG"></div>',atelier3);if(!root)return;
+ GraphicBridge.background(root,'atelier','decor_peinture');
  for(const [id,model] of Object.entries(motifsG)){
  const b=button(root.querySelector('.artGridG'),model.title,()=>paintG(id));
  b.dataset.motif=id;b.insertAdjacentHTML('afterbegin',artSvgG(model))
@@ -2868,6 +2870,10 @@ function studio(mode='pen',source){
 .beta7InstrumentGrid .schoolToy{display:block;width:75px;height:75px;margin:auto}
 .beta7HomeArt{display:block;width:100%;height:23vh}
 .beta7HomeArt .schoolToy{display:block;width:100%;height:100%}
+.tabletHomeArtNext{background-size:cover;background-position:center;border-radius:20px}
+.artMenuArtNext{display:block;width:76px;height:76px;margin:0 auto 4px;line-height:76px}
+.artMenuArtNext .schoolToy{display:block;width:100%;height:100%}
+.artMenuArtNext img{width:100%!important;height:100%!important;object-fit:contain}
 .beta7ParentArt{display:inline-block;width:28px;height:28px;vertical-align:middle;margin-right:8px}
 .beta7ParentArt .schoolToy{display:block;width:100%;height:100%}
 .beta7MemoryArt .schoolToy{display:block;width:70px;height:70px;margin:auto}
@@ -2939,6 +2945,7 @@ memory=function(){
 };
 const homeBase=home;home=function(){
  homeBase();const grid=m.querySelector('#world3');if(!grid||locked)return;
+ grid.classList.add('tabletHomeArtNext');B.background(grid,'commun','decor_menu_principal');
  const slots={'Mon atelier':'menu_atelier','Le monde marin':'menu_marin','La ferme':'menu_ferme','La petite école':'menu_ecole','La musique':'menu_musique','La maison':'menu_maison','Les histoires':'menu_histoires','Le parc des jeux':'menu_parc'};
  for(const b of grid.querySelectorAll('button')){const slot=slots[b.textContent.trim()],icon=b.querySelector('img,.houseHomeIconNext');if(!slot||!icon)continue;
   const wrap=document.createElement('span');wrap.className='beta7HomeArt';wrap.setAttribute('aria-hidden','true');wrap.innerHTML=B.attach(icon.outerHTML,'commun',slot,'school');icon.replaceWith(wrap);

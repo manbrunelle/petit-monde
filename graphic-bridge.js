@@ -2205,8 +2205,16 @@ const explicitSharedAliases={
  ferme_arrosoir:['ferme','outil_arrosoir'],ferme_pain:['ferme','simulation_pain'],ferme_fromage:['ferme','simulation_fromage'],
  marin_poulpe:['marin','a0'],marin_dauphin:['marin','a1'],marin_requin:['marin','a2']
 };
+// Exact references reviewed against the tablet's beta.7 diagnostic. No approximate name matching.
+const tabletLocal={"ferme":{"culture_carotte_recolte":"ferme_carotte","culture_radis_recolte":"ferme_radis"},"ecole":{"balance_masse":"ecole_balance","langage_trois":"ecole_chiffre_3","temps_routine_dents":"ecole_brosse_dents"},"atelier":{"gommette_papillon":"atelier_papillon"},"histoires":{"menu_promenade":"histoires_decor_foret"},"parc":{"menu_le_meme":"parc_menu_observation"}};
+const tabletShared={"ferme":{"food8":"marin_petit_poisson","outil_soleil":"ecole_soleil","simulation_mains_propres":"maison_mains_propres","simulation_four_pain":"maison_four_ferme","simulation_cachette_arbre":"ecole_arbre","simulation_cachette_buisson":"parc_buisson"},"ecole":{"objet_solide_sphere":"maison_balle","objet_solide_cylindre":"marin_conserve","logique_papier":"atelier_papier_colore","logique_train":"parc_train","logique_chien":"ferme_chien","logique_chapeau":"saison_chapeau_soleil","logique_livre":"histoires_livre_ouvert","alphabet_escargot":"atelier_coloriage_escargot","alphabet_mouton":"ferme_brebis","alphabet_nuage":"commun_nuage","alphabet_tortue":"marin_tortue_marine","alphabet_velo":"histoires_velo","alphabet_yaourt":"maison_yaourt","langage_chapeau":"saison_chapeau_soleil","langage_chocolat":"maison_chocolat","langage_chien":"ferme_chien","langage_bateau":"marin_bateau_peche","langage_mouton":"ferme_brebis","langage_lune":"histoires_lune","langage_livre":"histoires_livre_ouvert","langage_tortue":"marin_tortue_marine","langage_velo":"histoires_velo","langage_gateau":"maison_gateau_anniversaire","langage_cadeau":"commun_cadeau_ferme","langage_escargot":"atelier_coloriage_escargot","imagier_chien":"ferme_chien","imagier_tortue":"marin_tortue_marine","imagier_mouton":"ferme_brebis","imagier_lit":"maison_lit_fait","imagier_lampe":"maison_lampe_allumee","imagier_livre":"histoires_livre_ouvert","imagier_ciseaux":"atelier_ciseaux_enfant","imagier_pinceau":"atelier_pinceau","imagier_chapeau":"saison_chapeau_soleil","imagier_pantalon":"histoires_pantalon","imagier_train":"parc_train","imagier_velo":"histoires_velo","imagier_bateau":"marin_bateau_peche","phrase_chat_dort_1":"ferme_chat","phrase_chat_dort_2":"ferme_chat_endormi","phrase_chien_court_1":"ferme_chien","phrase_lapin_carotte_1":"ferme_lapin","phrase_lapin_carotte_3":"ferme_carotte","phrase_enfant_livre_3":"histoires_livre_ouvert","phrase_oiseau_chante_2":"musique_notes","phrase_enfant_plante_2":"ferme_arrosoir","temps_meteo_nuages":"commun_nuage","temps_routine_reveil":"maison_reveil","temps_routine_petit_dejeuner":"maison_boite_cereales","temps_routine_diner":"maison_assiette","temps_routine_histoire":"histoires_livre_ouvert","temps_routine_coucher":"histoires_lune"},"atelier":{"gommette_soleil":"ecole_soleil","gommette_etoile":"commun_etoile_doree","gommette_coeur":"commun_coeur","gommette_fleur":"ecole_fleur","gommette_arc_en_ciel":"commun_arc_en_ciel","gommette_poisson":"marin_petit_poisson","gommette_tortue":"marin_tortue_marine","gommette_cheval":"ferme_etalon","gommette_voiture":"ecole_voiture","gommette_velo":"histoires_velo","gommette_bateau":"marin_bateau_peche","gommette_ballon":"commun_ballon"},"histoires":{"menu_chiots_sauveteurs":"ferme_chiot"},"parc":{"menu_bulles":"commun_bulle"}};
+const tabletNewSlots={"atelier":["menu_dessin","menu_gommettes","menu_coloriages","menu_graphisme","menu_galerie","decor_galerie","decor_peinture"],"commun":["decor_menu_principal"]};
+const tabletGenerated=new Set(["solide_sphere","solide_cylindre","solide_cone","solide_pave","solide_pyramide"]);
+function tabletCandidate(table,pack,slot){return Object.hasOwn(table,pack)&&Object.hasOwn(table[pack],slot)?[table[pack][slot]]:[]}
+// Keep the historical alias registry and its documentation aligned.
+for(const [slot,id] of Object.entries(tabletLocal.ferme))aliases.ferme[slot]=[...new Set([...aliases.ferme[slot],id])];
 function sharedCandidates(pack,slot,ids){
- const result=sharedCandidatesBase(pack,slot,ids),out=[];
+ const result=[...sharedCandidatesBase(pack,slot,ids),...tabletCandidate(tabletShared,pack,slot)],out=[];
  for(const id of result){
   out.push(id);
   const x=explicitSharedAliases[id];
@@ -2229,15 +2237,15 @@ function sharedCandidatesBase(pack,slot,ids){
  return [];
 }
 function dynamicFallback(pack,slot){
- return pack==='ecole'&&(/^lettre_[a-z]_(majuscule|minuscule)$/.test(slot)||/^chiffre_(?:[0-9]|1[0-9]|20)$/.test(slot)||slot==='ballon'||/^(?:forme_(?:rond|carre|triangle|rectangle|etoile|ovale|losange|coeur)|ballon)_(?:rouge|bleu|jaune|vert|orange|violet|rose|marron|noir|blanc)$/.test(slot));
+ return pack==='ecole'&&(tabletGenerated.has(slot)||/^lettre_[a-z]_(majuscule|minuscule)$/.test(slot)||/^chiffre_(?:[0-9]|1[0-9]|20)$/.test(slot)||slot==='ballon'||/^(?:forme_(?:rond|carre|triangle|rectangle|etoile|ovale|losange|coeur)|ballon)_(?:rouge|bleu|jaune|vert|orange|violet|rose|marron|noir|blanc)$/.test(slot));
 }
 const originalPackAliases={"histoires":{"menu_petit_requin":["histoires_couverture_fonds_marins"],"menu_chien_aventurier":["histoires_couverture_foret_arlo"],"menu_peche_famille":["histoires_couverture_peche_papa"]},"parents":{"icone_application":["parents_mise_a_jour"],"icone_packs":["parents_archive_zip"],"icone_comptines":["parents_enregistrement"],"icone_controle_parental":["parents_bouclier"],"icone_personnalisation":["parents_avatar_fille"],"icone_bibliotheque":["parents_bibliotheque_graphique"]}};
 function candidates(pack,id){
  const exact=Object.hasOwn(originalPackAliases,pack)&&Object.hasOwn(originalPackAliases[pack],id)?originalPackAliases[pack][id]:[];
  if(!/^[a-z0-9_]+$/.test(id))return [];
- if(pack==='ecole')return [...new Set(['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[]),...schoolExtra(id)])];
+ if(pack==='ecole')return [...new Set(['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[]),...schoolExtra(id),...tabletCandidate(tabletLocal,pack,id)])];
  if(pack==='atelier'&&id==='decor_atelier')return ['atelier_decor_atelier','atelier_decor_dessin','decor_atelier'];
- return aliases[pack]?.[id]||[pack+'_'+id,...exact,id];
+ return [...new Set([...(aliases[pack]?.[id]||[pack+'_'+id,...exact,id]),...tabletCandidate(tabletLocal,pack,id)])];
 }
 function knownGroups(pack){
  if(pack==='ecole'){
@@ -2245,8 +2253,8 @@ function knownGroups(pack){
   keys.push(...["decor_classe","decor_couleurs","decor_formes","decor_chiffres","decor_lecture","decor_graphisme","decor_emotions","decor_bibliotheque","menu_couleurs","menu_formes","menu_chiffres","menu_grandeurs","menu_associations","menu_intrus","menu_suites","menu_tri","mot_a","mot_b","mot_c","mot_d","mot_e","mot_f","mot_g","mot_h","mot_i","mot_j","mot_k","mot_l","mot_m","mot_n","mot_o","mot_p","mot_q","mot_r","mot_s","mot_t","mot_u","mot_v","mot_w","mot_x","mot_y","mot_z"]);
   return Object.fromEntries(keys.map(k=>[k,candidates(pack,k)]));
  }
- if(pack==='atelier')return {...aliases.atelier,decor_atelier:candidates('atelier','decor_atelier'),...Object.fromEntries(coloringSlots.map(id=>[id,['atelier_'+id]]))};
- if(Object.hasOwn(additionalSlots,pack))return Object.fromEntries(additionalSlots[pack].map(slot=>[slot,candidates(pack,slot)]));
+ if(pack==='atelier')return {...Object.fromEntries(Object.keys(aliases.atelier).map(id=>[id,candidates(pack,id)])),decor_atelier:candidates('atelier','decor_atelier'),...Object.fromEntries(coloringSlots.map(id=>[id,['atelier_'+id]])),...Object.fromEntries(tabletNewSlots.atelier.map(id=>[id,candidates(pack,id)]))};
+ if(Object.hasOwn(additionalSlots,pack))return Object.fromEntries([...additionalSlots[pack],...(tabletNewSlots[pack]||[])].map(slot=>[slot,candidates(pack,slot)]));
  return aliases[pack]||{};
 }
 function summary(pack,items){

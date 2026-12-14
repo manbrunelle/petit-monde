@@ -37,6 +37,10 @@
         "menu_parc": [
           "commun_menu_parc",
           "menu_parc"
+        ],
+        "decor_menu_principal": [
+          "commun_decor_menu_principal",
+          "decor_menu_principal"
         ]
       },
       "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
@@ -453,7 +457,8 @@
         ],
         "culture_carotte_recolte": [
           "ferme_culture_carotte_recolte",
-          "ferme_carotte_recolte"
+          "ferme_carotte_recolte",
+          "ferme_carotte"
         ],
         "culture_radis_terre": [
           "ferme_culture_radis_terre",
@@ -476,7 +481,8 @@
         ],
         "culture_radis_recolte": [
           "ferme_culture_radis_recolte",
-          "ferme_radis_recolte"
+          "ferme_radis_recolte",
+          "ferme_radis"
         ],
         "culture_tomate_terre": [
           "ferme_culture_tomate_terre",
@@ -1546,7 +1552,8 @@
         ],
         "balance_masse": [
           "ecole_balance_masse",
-          "balance_masse"
+          "balance_masse",
+          "ecole_balance"
         ],
         "logique_dentifrice": [
           "ecole_logique_dentifrice",
@@ -2147,7 +2154,8 @@
         "langage_trois": [
           "ecole_langage_trois",
           "langage_trois",
-          "ecole_trois"
+          "ecole_trois",
+          "ecole_chiffre_3"
         ],
         "langage_velo": [
           "ecole_langage_velo",
@@ -2542,7 +2550,8 @@
         ],
         "temps_routine_dents": [
           "ecole_temps_routine_dents",
-          "temps_routine_dents"
+          "temps_routine_dents",
+          "ecole_brosse_dents"
         ],
         "temps_routine_histoire": [
           "ecole_temps_routine_histoire",
@@ -3957,7 +3966,8 @@
         ],
         "gommette_papillon": [
           "atelier_gommette_papillon",
-          "gommette_papillon"
+          "gommette_papillon",
+          "atelier_papillon"
         ],
         "gommette_arc_en_ciel": [
           "atelier_gommette_arc_en_ciel",
@@ -4214,6 +4224,34 @@
         ],
         "coloriage_voiture": [
           "atelier_coloriage_voiture"
+        ],
+        "menu_dessin": [
+          "atelier_menu_dessin",
+          "menu_dessin"
+        ],
+        "menu_gommettes": [
+          "atelier_menu_gommettes",
+          "menu_gommettes"
+        ],
+        "menu_coloriages": [
+          "atelier_menu_coloriages",
+          "menu_coloriages"
+        ],
+        "menu_graphisme": [
+          "atelier_menu_graphisme",
+          "menu_graphisme"
+        ],
+        "menu_galerie": [
+          "atelier_menu_galerie",
+          "menu_galerie"
+        ],
+        "decor_galerie": [
+          "atelier_decor_galerie",
+          "decor_galerie"
+        ],
+        "decor_peinture": [
+          "atelier_decor_peinture",
+          "decor_peinture"
         ]
       },
       "note": "60 slots de coloriage repris du rapport de la tablette; SVG avec zones vérifiées, non substituables par une image statique."
@@ -4324,7 +4362,8 @@
         ],
         "menu_promenade": [
           "histoires_menu_promenade",
-          "menu_promenade"
+          "menu_promenade",
+          "histoires_decor_foret"
         ],
         "menu_chien_aventurier": [
           "histoires_menu_chien_aventurier",
@@ -4365,7 +4404,8 @@
         ],
         "menu_le_meme": [
           "parc_menu_le_meme",
-          "menu_le_meme"
+          "menu_le_meme",
+          "parc_menu_observation"
         ],
         "menu_suites_logiques": [
           "parc_menu_suites_logiques",
