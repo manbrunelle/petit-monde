@@ -4391,6 +4391,50 @@
         "gomme": [
           "atelier_gomme",
           "gomme"
+        ],
+        "palette": [
+          "atelier_palette",
+          "palette"
+        ],
+        "pinceau": [
+          "atelier_pinceau",
+          "pinceau"
+        ],
+        "craie": [
+          "atelier_craie",
+          "craie"
+        ],
+        "feutre": [
+          "atelier_feutre",
+          "feutre"
+        ],
+        "tube_peinture": [
+          "atelier_tube_peinture",
+          "tube_peinture"
+        ],
+        "ligne": [
+          "atelier_ligne",
+          "ligne"
+        ],
+        "vague": [
+          "atelier_vague",
+          "vague"
+        ],
+        "spirale": [
+          "atelier_spirale",
+          "spirale"
+        ],
+        "boucle": [
+          "atelier_boucle",
+          "boucle"
+        ],
+        "chemin": [
+          "atelier_chemin",
+          "chemin"
+        ],
+        "points_relier": [
+          "atelier_points_relier",
+          "points_relier"
         ]
       },
       "note": "60 slots de coloriage repris du rapport de la tablette; SVG avec zones vérifiées, non substituables par une image statique."

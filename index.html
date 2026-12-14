@@ -3632,9 +3632,133 @@ function editor(mode,saved=null){
  button(tools,'Effacer',()=>{if(values.some(x=>x!==null)){record();values=Array(c.size).fill(null);render();p.textContent='Tu peux annuler.'}});
  if(mode==='beads')button(tools,'Vérifier le modèle',()=>{p.textContent=values.every((x,i)=>x===pattern[i])?'Bravo ! Tu as suivi le modèle.':'Tu peux suivre le modèle ou inventer ton bijou.';say(p.textContent)});
  const keep=button(tools,'Garder la création',async()=>{if(saving)return;const record={type:'craft-v1',mode,values:values.slice()};if(!valid(record))return;saving=true;render();try{await window.GiuliaCraftBook.save(record);if(root.isConnected){p.textContent='Ta création est dans le carnet !';say(p.textContent)}}catch{if(root.isConnected)p.textContent='Impossible de garder la création. Vérifie la place disponible.'}finally{saving=false;if(root.isConnected)render()}});
+ const exp=button(tools,'Exporter en PNG',async()=>{if(!window.GiuliaCraftExport)return;exp.disabled=true;const snapshot={type:'craft-v1',mode,values:values.slice()};try{await window.GiuliaCraftExport.grid(snapshot);if(root.isConnected)p.textContent='Image PNG préparée.'}catch{if(root.isConnected)p.textContent='Impossible de préparer cette image.'}finally{exp.disabled=false}});
  tile(tools,'Mon carnet',()=>window.GiuliaCraftBook.open(),'atelier','carnet','📒');render()
 }
 window.GiuliaCraft={valid,title:mode=>Object.hasOwn(config,mode)?config[mode].title:'Création',open:r=>valid(r)?editor(r.mode,r):menuCraft()};
 const oldAtelier=atelier3;atelier3=function(){oldAtelier();if(locked)return;const g=m.querySelector('#studioG .artGridG');if(!g)return;const b=tile(g,'Mes loisirs créatifs',menuCraft,'atelier','menu_loisirs','🎨');b.id='craftEntryNext'};
+})();
+</script>
+<style>
+.freeCraftNext{max-width:980px;margin:auto;padding:12px;border-radius:20px;background:#fff9e9 center/cover;background-blend-mode:screen}
+.freeCraftNext canvas{display:block;width:min(100%,900px);height:auto;max-height:58vh;object-fit:contain;touch-action:none;user-select:none;border:2px solid #aeb8cb;border-radius:12px;background:white;margin:10px auto}
+.freeCraftNext .craftPaletteNext button{touch-action:none;user-select:none;min-width:72px;max-width:110px}
+.freeCraftNext .craftPaletteNext .craftPicNext{width:50px;height:50px;font-size:30px;line-height:50px}
+.freeCraftNext [aria-pressed=true]{outline:3px solid #6b459d;outline-offset:-3px}
+.freeCraftNext [role=status]{min-height:1.5em;background:#fffffff4;border-radius:12px;padding:8px}
+.freeCraftNext .craftToolsNext button{min-height:48px}
+.freeCraftNext .craftToolsNext .craftPicNext{width:42px;height:42px;font-size:24px;line-height:42px}
+</style><script>
+(function(){
+if(!window.GraphicBridge||!window.GraphicLibrary||!window.GiuliaCraftBook||!window.GiuliaCraft)return;
+const B=GraphicBridge,L=GraphicLibrary,prior=window.GiuliaCraft,W=900,H=600;
+const stickers=[["gommette_soleil","Soleil","☀️"],["gommette_etoile","Étoile","⭐"],["gommette_coeur","Cœur","❤️"],["gommette_fleur","Fleur","🌸"],["gommette_papillon","Papillon","🦋"],["gommette_arc_en_ciel","Arc-en-ciel","🌈"],["gommette_poisson","Poisson","🐟"],["gommette_requin","Requin","🦈"],["gommette_poulpe","Poulpe","🐙"],["gommette_dauphin","Dauphin","🐬"],["gommette_tortue","Tortue","🐢"],["gommette_chien","Chien","🐶"],["gommette_chat","Chat","🐱"],["gommette_lapin","Lapin","🐰"],["gommette_cheval","Cheval","🐴"],["gommette_pomme","Pomme","🍎"],["gommette_fraise","Fraise","🍓"],["gommette_voiture","Voiture","🚗"],["gommette_velo","Vélo","🚲"],["gommette_bateau","Bateau","⛵"],["gommette_ballon","Ballon","🎈"]],materials=[["papier_colore","Papier coloré","🟨"],["feuille_verte","Feuille verte","🍃"],["plume","Plume","🪶"],["papillon","Papillon","🦋"],["coccinelle","Coccinelle","🐞"],["bouton","Bouton","🔘"],["paillettes","Paillettes","✨"],["tampon","Tampon","⭐"]];
+const sets={stickers,collage:materials},titles={stickers:'Mes gommettes libres',collage:'Mon collage libre',sand:'Le sable magique'};
+const colors={rouge:'#e94d59',jaune:'#f6d54b',bleu:'#418bdb',vert:'#55ad79',rose:'#e98ab4',violet:'#9b78cc',orange:'#f3a24e',blanc:'#ffffff'};
+const outfitData={tenue_jour:['histoires','👕'],tenue_hiver:['histoires','🧥'],tenue_pluie:['histoires','🌧️'],tenue_plage:['histoires','☀️'],pantalon:['histoires','👖'],bonnet:['histoires','🧢'],echarpe:['histoires','🧣'],chapeau_soleil:['saison','👒'],lunettes_soleil:['saison','🕶️']};
+const models=[['ligne','La ligne','➖'],['vague','La vague','〰️'],['spirale','La spirale','🌀'],['boucle','Les boucles','➰'],['chemin','Le chemin','↪️'],['points_relier','Les points','⋯']];
+const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const point=p=>Array.isArray(p)&&p.length===2&&finite(p[0],0,W)&&finite(p[1],0,H);
+function valid(r){
+ if(!r||r.type!=='craft-free-v1'||!Object.hasOwn(titles,r.mode)||!Array.isArray(r.values))return false;
+ if(r.mode==='sand')return r.values.length<=60&&r.values.every(s=>s&&Object.hasOwn(colors,s.color)&&finite(s.width,8,36)&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=400&&s.points.every(point));
+ return r.values.length<=50&&r.values.every(o=>o&&sets[r.mode].some(s=>s[0]===o.id)&&finite(o.x,0,W)&&finite(o.y,0,H)&&finite(o.size,56,180));
+}
+function art(pack,slot,emoji){const s=document.createElement('span');s.className='craftPicNext';s.setAttribute('aria-hidden','true');s.innerHTML=B.attach(emoji,pack,slot,'school');return s}
+function button(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function tile(parent,label,fn,pack,slot,emoji){const b=button(parent,label,fn);b.prepend(art(pack,slot,emoji));return b}
+function grid(root,cls='craftGridNext'){const g=document.createElement('div');g.className=cls;root.append(g);return g}
+function text(root,t){const p=document.createElement('p');p.textContent=t;root.append(p);return p}
+function screen(id,title,back){if(locked)return;show('<section class="freeCraftNext"></section>');const root=m.querySelector('.freeCraftNext');if(!root)return;root.id=id;button(root,'Retour',back);const h=document.createElement('h2');h.textContent=title;root.append(h);B.background(root,'atelier','decor_loisirs');queueMicrotask(()=>{if(root.isConnected){const nav=m.querySelector('.nav39');if(nav)nav.onclick=back}});return root}
+function canvas(){const c=document.createElement('canvas');c.width=W;c.height=H;return c}
+function emojiDraw(ctx,emoji,x,y,size){ctx.font=Math.round(size*.7)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,x,y,size)}
+async function loadAsset(pack,id){
+ try{const hit=await L.resolveSlot(pack,id,B.candidates(pack,id));if(!hit?.blob||!hit.blob.type.startsWith('image/'))return null;
+ const url=URL.createObjectURL(hit.blob);try{const im=new Image();im.src=url;await im.decode();return im}catch{return null}finally{URL.revokeObjectURL(url)}}catch{return null}
+}
+function drawAsset(ctx,im,emoji,x,y,size){if(im&&im.naturalWidth&&im.naturalHeight){const ratio=Math.min(size/im.naturalWidth,size/im.naturalHeight),w=im.naturalWidth*ratio,h=im.naturalHeight*ratio;ctx.drawImage(im,x-w/2,y-h/2,w,h)}else emojiDraw(ctx,emoji,x,y,size)}
+function paintSand(ctx,values){
+ ctx.fillStyle='#edcf9f';ctx.fillRect(0,0,W,H);
+ // Deterministic light grain, no per-frame randomness.
+ ctx.fillStyle='#d5b080';for(let i=0;i<1150;i++)ctx.fillRect((i*7919)%W,(i*3571)%H,2,2);
+ for(const s of values){ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=s.width+4;ctx.strokeStyle='#b19068';ctx.beginPath();ctx.moveTo(s.points[0][0],s.points[0][1]);if(s.points.length===1)ctx.lineTo(s.points[0][0]+.1,s.points[0][1]);for(const p of s.points.slice(1))ctx.lineTo(...p);ctx.stroke();ctx.lineWidth=s.width;ctx.strokeStyle=colors[s.color];ctx.stroke()}
+}
+function savePNG(c,filename){return new Promise((ok,no)=>{c.toBlob(blob=>{if(!blob)return no(Error('PNG unavailable'));const url=URL.createObjectURL(blob);try{const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();ok()}catch(e){no(e)}finally{setTimeout(()=>URL.revokeObjectURL(url),2000)}},'image/png')})}
+async function exportGrid(record){
+ if(!prior.valid(record))throw Error('Invalid craft');
+ const c=canvas(),ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ const columns={mosaic:6,collage:3,beads:4,card:3,dress:3}[record.mode],rows=Math.ceil(record.values.length/columns);
+ const left=35,top=record.mode==='dress'?240:35,cellW=(W-70)/columns,cellH=(H-top-35)/rows;
+ if(record.mode==='dress'){const img=await loadAsset('atelier','personnage_base');drawAsset(ctx,img,'🧒',W/2,125,190)}
+ if(record.mode==='beads'){ctx.strokeStyle='#a39280';ctx.lineWidth=6;for(let j=0;j<rows;j++){ctx.beginPath();ctx.moveTo(left,top+(j+.5)*cellH);ctx.lineTo(W-left,top+(j+.5)*cellH);ctx.stroke()}}
+ const unique=[...new Set(record.values.filter(x=>x!==null))],loaded=new Map();
+ if(!['mosaic','beads'].includes(record.mode))await Promise.all(unique.map(async id=>{const spec=record.mode==='dress'?outfitData[id]:['atelier',materials.find(x=>x[0]===id)?.[2]||'⭐'];loaded.set(id,{im:await loadAsset(spec[0],id),emoji:spec[1]})}));
+ for(const [i,id] of record.values.entries()){const x=left+(i%columns)*cellW,y=top+Math.floor(i/columns)*cellH;ctx.strokeStyle='#c2c8d3';ctx.lineWidth=2;ctx.strokeRect(x+3,y+3,cellW-6,cellH-6);if(id===null)continue;
+ if(record.mode==='mosaic'){ctx.fillStyle=colors[id];ctx.fillRect(x+4,y+4,cellW-8,cellH-8)}
+ else if(record.mode==='beads'){ctx.fillStyle=colors[id];ctx.beginPath();ctx.arc(x+cellW/2,y+cellH/2,Math.min(cellW,cellH)*.33,0,Math.PI*2);ctx.fill();ctx.stroke()}
+ else {const v=loaded.get(id);drawAsset(ctx,v.im,v.emoji,x+cellW/2,y+cellH/2,Math.min(cellW,cellH)*.83)}}
+ return savePNG(c,'giulia-'+record.mode+'.png')
+}
+function menuFree(){
+ const root=screen('freeCraftMenuNext','Mon atelier libre',atelier3);if(!root)return;const g=grid(root);
+ for(const [mode,slot,emoji] of [['stickers','menu_gommettes','⭐'],['collage','papier_colore','🎨'],['sand','menu_graphisme','🏖️']]){const b=tile(g,titles[mode],()=>editor(mode),'atelier',slot,emoji);b.dataset.freeCraftMode=mode}
+}
+function editor(mode,saved=null){
+ if(!Object.hasOwn(titles,mode))return menuFree();const root=screen('freeCraftEditorNext',titles[mode],menuFree);if(!root)return;
+ const sand=mode==='sand';root.dataset.freeCraftMode=mode;const c=canvas(),ctx=c.getContext('2d'),cache=new Map();
+ let values=saved&&valid(saved)&&saved.mode===mode?structuredClone(saved.values):[],selected=sand?'rouge':sets[mode][0][0],selectedSize=112,width=20,undo=[],redo=[],active=null,saving=false,chosen=-1;
+ const instructions=text(root,sand?'Trace dans le sable avec ton doigt. Choisis une couleur ou un modèle.':'Choisis une image puis touche la feuille, ou fais-la glisser depuis la palette. Tu peux déplacer les images déjà posées.');
+ const palette=grid(root,'craftPaletteNext'),sizePanel=grid(root,'craftToolsNext');
+ c.setAttribute('aria-label',sand?'Surface de sable à tracer':'Feuille de création libre');c.tabIndex=0;root.append(c);const p=text(root,'À toi de jouer !');p.setAttribute('role','status');
+ const tools=grid(root,'craftToolsNext');let alive=true;
+ function copy(v){return structuredClone(v)}
+ function snapshot(){undo.push(copy(values));if(undo.length>24)undo.shift();redo=[]}
+ function move(from,to){if(!from.length||active)return;to.push(copy(values));values=from.pop();chosen=-1;render()}
+ function update(){root.dataset.freeCraftCount=String(values.length);for(const b of palette.children)b.setAttribute('aria-pressed',String(b.dataset.freeValue===selected));prev.disabled=!undo.length||!!active;next.disabled=!redo.length||!!active;keep.disabled=saving||!values.length||!!active;exportBtn.disabled=!values.length||!!active;remove.disabled=!values.length||!!active}
+ function render(){if(!alive)return;ctx.clearRect(0,0,W,H);
+ if(sand){paintSand(ctx,values);if(active?.stroke)paintSand(ctx,[...values,active.stroke])}
+ else{ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);for(const [i,o] of values.entries()){const spec=sets[mode].find(x=>x[0]===o.id);drawAsset(ctx,cache.get(o.id),spec[2],o.x,o.y,o.size);if(i===chosen){ctx.strokeStyle='#6b459d';ctx.lineWidth=3;ctx.setLineDash([6,5]);ctx.strokeRect(o.x-o.size/2,o.y-o.size/2,o.size,o.size);ctx.setLineDash([])}}}
+ update()}
+ function coords(ev,clamp=true){const r=c.getBoundingClientRect();const x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;return clamp?[Math.max(0,Math.min(W,x)),Math.max(0,Math.min(H,y))]:[x,y]}
+ function hit(x,y){for(let i=values.length-1;i>=0;i--){const o=values[i];if(Math.abs(o.x-x)<=o.size/2&&Math.abs(o.y-y)<=o.size/2)return i}return -1}
+ function place(id,x,y){if(values.length>=50){p.textContent='La feuille est pleine. Tu peux enlever une image.';return}snapshot();values.push({id,x,y,size:selectedSize});chosen=values.length-1;p.textContent='Image posée.';render()}
+ function begin(ev){if(active||ev.button>0)return;ev.preventDefault();const [x,y]=coords(ev);try{c.setPointerCapture(ev.pointerId)}catch{}
+ if(sand){if(values.length>=60){p.textContent='Le sable est plein. Tu peux l’effacer.';return}active={pointer:ev.pointerId,stroke:{color:selected,width,points:[[x,y]]}}}
+ else{const index=hit(x,y);if(index>=0){chosen=index;active={pointer:ev.pointerId,index,before:copy(values),dx:values[index].x-x,dy:values[index].y-y,moved:false}}else{place(selected,x,y);active={pointer:ev.pointerId,index:chosen,before:null,dx:0,dy:0,moved:false}}}
+ render()}
+ function drag(ev){if(!active||active.pointer!==ev.pointerId)return;ev.preventDefault();const [x,y]=coords(ev);
+ if(sand){const points=active.stroke.points,last=points[points.length-1];if(points.length<400&&Math.hypot(last[0]-x,last[1]-y)>=2)points.push([x,y])}
+ else if(values[active.index]){const o=values[active.index],nx=Math.max(0,Math.min(W,x+active.dx)),ny=Math.max(0,Math.min(H,y+active.dy));if(Math.hypot(o.x-nx,o.y-ny)>1)active.moved=true;o.x=nx;o.y=ny}
+ render()}
+ function finish(ev,cancel=false){if(!active||active.pointer!==ev.pointerId)return;
+ const a=active;active=null;
+ if(sand){if(!cancel){snapshot();values.push(a.stroke);p.textContent='Trace ajoutée.'}}
+ else if(a.before){if(cancel)values=a.before;else if(a.moved){undo.push(a.before);if(undo.length>24)undo.shift();redo=[];p.textContent='Image déplacée.'}}
+ render()}
+ c.addEventListener('pointerdown',begin);c.addEventListener('pointermove',drag);c.addEventListener('pointerup',e=>finish(e));c.addEventListener('pointercancel',e=>finish(e,true));c.addEventListener('lostpointercapture',e=>finish(e,true));
+ // Pointer capture on palette: both touch drag and ordinary tap/keyboard selection.
+ if(!sand){for(const [id,label,emoji] of sets[mode]){const b=tile(palette,label,()=>{selected=id;render()},'atelier',id,emoji);b.dataset.freeValue=id;let origin=null;
+ b.addEventListener('pointerdown',e=>{if(active||e.button>0)return;selected=id;origin={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{}render()});
+ b.addEventListener('pointerup',e=>{if(!origin||origin.id!==e.pointerId)return;const start=origin;origin=null;const [x,y]=coords(e,false);if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>10&&x>=0&&x<=W&&y>=0&&y<=H){place(id,x,y);e.preventDefault()}});
+ b.addEventListener('pointercancel',()=>origin=null);
+ loadAsset('atelier',id).then(img=>{if(alive){cache.set(id,img);render()}})
+ }}
+ else{for(const [id,color] of Object.entries(colors)){const b=button(palette,id,()=>{selected=id;render()});b.dataset.freeValue=id;const sw=document.createElement('span');sw.className='craftSwatchNext';sw.style.background=color;b.prepend(sw)}
+ const modelGrid=grid(root,'craftGridNext');for(const [id,label,emoji] of models)tile(modelGrid,label,()=>{p.textContent='Essaie de reproduire : '+label.toLowerCase()+'.';say(p.textContent)},'atelier',id,emoji);
+ }
+ const iconSpec=sand?[['craie','Trait fin',8,'🖍️'],['pinceau','Trait moyen',20,'🖌️'],['feutre','Trait large',36,'✏️']]:[['palette','Petit',72,'🎨'],['pinceau','Moyen',112,'🖌️'],['tube_peinture','Grand',170,'🎨']];
+ for(const [id,label,size,emoji] of iconSpec)tile(sizePanel,label,()=>{if(sand)width=size;else selectedSize=size;p.textContent=label+' sélectionné.'},'atelier',id,emoji);
+ const prev=button(tools,'Annuler',()=>move(undo,redo)),next=button(tools,'Rétablir',()=>move(redo,undo));
+ const remove=tile(tools,sand?'Enlever la dernière trace':'Enlever une image',()=>{if(active||!values.length)return;snapshot();values.splice(!sand&&chosen>=0?chosen:values.length-1,1);chosen=-1;render()},'atelier','gomme','🧽');
+ button(tools,'Effacer',()=>{if(active||!values.length)return;snapshot();values=[];chosen=-1;render();p.textContent='Tu peux annuler.'});
+ if(!sand)button(tools,'Poser au centre',()=>{if(!active)place(selected,W/2,H/2)});
+ const keep=button(tools,'Garder la création',async()=>{if(saving||active)return;const r={type:'craft-free-v1',mode,values:copy(values)};if(!valid(r))return;saving=true;update();try{await window.GiuliaCraftBook.save(r);if(alive){p.textContent='Ta création est dans le carnet !';say(p.textContent)}}catch{if(alive)p.textContent='Impossible de garder la création.'}finally{saving=false;if(alive)update()}});
+ const exportBtn=button(tools,'Exporter en PNG',async()=>{if(active)return;const snapshotCanvas=canvas(),snapshotCtx=snapshotCanvas.getContext('2d'),selectedBefore=chosen;chosen=-1;render();snapshotCtx.drawImage(c,0,0);chosen=selectedBefore;render();exportBtn.disabled=true;try{await savePNG(snapshotCanvas,'giulia-'+mode+'.png');if(alive)p.textContent='Image PNG préparée.'}catch{if(alive)p.textContent='Impossible de préparer cette image.'}finally{if(alive)update()}});
+ tile(tools,'Mon carnet',()=>window.GiuliaCraftBook.open(),'atelier','carnet','📒');
+ const observer=new MutationObserver(()=>{if(!root.isConnected){alive=false;cache.clear();observer.disconnect()}});observer.observe(m,{childList:true,subtree:true});render()
+}
+window.GiuliaCraft={valid:r=>prior.valid(r)||valid(r),title:mode=>Object.hasOwn(titles,mode)?titles[mode]:prior.title(mode),open:r=>valid(r)?editor(r.mode,r):prior.open(r)};
+window.GiuliaCraftExport={grid:exportGrid};
+const oldAtelier=atelier3;atelier3=function(){oldAtelier();if(locked)return;const g=m.querySelector('#studioG .artGridG');if(!g)return;const b=tile(g,'Mon atelier libre',menuFree,'atelier','menu_dessin','🎨');b.id='freeCraftEntryNext'};
 })();
 </script></html>

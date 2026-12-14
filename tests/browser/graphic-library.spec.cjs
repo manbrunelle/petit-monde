@@ -1722,7 +1722,7 @@ test('Audit Atelier : portrait et paysage, six entrées et boutons accessibles',
  for(const [width,height] of [[360,740],[768,1024],[1024,768]]){
  await page.setViewportSize({width,height});
  for(const name of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet']){
- await page.evaluate(()=>atelier3());for(const title of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet','Mes loisirs créatifs'])await expect(page.locator('#studioG .artGridG').getByRole('button',{name:title,exact:true})).toBeVisible();
+ await page.evaluate(()=>atelier3());for(const title of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet','Mes loisirs créatifs','Mon atelier libre'])await expect(page.locator('#studioG .artGridG').getByRole('button',{name:title,exact:true})).toBeVisible();
  await page.getByRole('button',{name,exact:true}).click();
  if(name==='Mon carnet')await expect(page.locator('#studioG [role=status]')).not.toBeEmpty();
  const bad=await page.evaluate(()=>[...document.querySelectorAll('#studioG button')].filter(b=>b.offsetWidth&&(b.offsetHeight<44||b.offsetWidth<44||!(b.textContent.trim()||b.getAttribute('aria-label')))).map(b=>b.outerHTML.slice(0,90)));
@@ -2227,4 +2227,35 @@ test('Diagnostic lot 6 : perles et habillage, modèle et vêtements locaux',asyn
  await root.getByRole('button',{name:'Vérifier le modèle'}).click();await expect(root.getByRole('status')).toContainText('Bravo');
  await page.locator('.nav39').click();await page.locator('[data-craft-mode="dress"]').click();await expect(root.locator('.craftDressBaseNext [data-graphic-resolved="atelier_personnage_base"]')).toBeVisible();await root.locator('[data-craft-value="tenue_pluie"]').click();await root.locator('[data-craft-cell="0"]').click();await expect(root.locator('[data-craft-cell="0"] [data-graphic-resolved="histoires_tenue_pluie"]')).toBeVisible();
  expect(await page.evaluate(()=>GiuliaCraft.valid({type:'craft-v1',mode:'dress',values:['<script>',null,null]}))).toBe(false);
+});
+
+test('Diagnostic lot 7 : gommettes libres, vrai déplacement tactile, annulation et PNG',async({page})=>{
+ await open(page);await install(page,zip([['atelier_papillon.png',png(74)],['atelier_papier_colore.png',png(75)]]),'atelier');
+ await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="stickers"]').click();
+ const root=page.locator('#freeCraftEditorNext'),c=root.locator('canvas');await root.locator('[data-free-value="gommette_papillon"]').click();
+ const b=await c.boundingBox(),x=b.x+b.width*.28,y=b.y+b.height*.33;
+ const session=await page.context().newCDPSession(page);
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await expect(root).toHaveAttribute('data-free-craft-count','1');
+ await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+b.width*.3,y:y+b.height*.2}]});
+ await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await expect(root.getByRole('status')).toContainText('déplacée');
+ await root.getByRole('button',{name:'Annuler',exact:true}).click();await expect(root).toHaveAttribute('data-free-craft-count','1');
+ await root.getByRole('button',{name:'Garder la création'}).click();await expect(root.getByRole('status')).toContainText('dans le carnet');
+ const d=page.waitForEvent('download');await root.getByRole('button',{name:'Exporter en PNG'}).click();const download=await d;expect(download.suggestedFilename()).toBe('giulia-stickers.png');expect(fs.readFileSync(await download.path()).subarray(0,8)).toEqual(Buffer.from([137,80,78,71,13,10,26,10]));
+ await root.getByRole('button',{name:'Mon carnet',exact:true}).click();await page.getByRole('button',{name:/Mes gommettes libres · Dessin/}).click();await expect(root).toHaveAttribute('data-free-craft-count','1');await session.detach()
+});
+test('Diagnostic lot 7 : sable tactile, limites du modèle et export',async({page})=>{
+ await open(page);await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="sand"]').click();
+ const root=page.locator('#freeCraftEditorNext'),c=root.locator('canvas');await c.scrollIntoViewIfNeeded();const b=await c.boundingBox();await page.mouse.move(b.x+b.width*.2,b.y+b.height*.4);await page.mouse.down();await page.mouse.move(b.x+b.width*.7,b.y+b.height*.6,{steps:10});await page.mouse.up();
+ await expect(root).toHaveAttribute('data-free-craft-count','1');await root.getByRole('button',{name:'Annuler',exact:true}).click();await expect(root).toHaveAttribute('data-free-craft-count','0');await root.getByRole('button',{name:'Rétablir',exact:true}).click();await expect(root).toHaveAttribute('data-free-craft-count','1');
+ expect(await page.evaluate(()=>GiuliaCraft.valid({type:'craft-free-v1',mode:'sand',values:[{color:'rouge',width:20,points:[[1,2],[-1,3]]}]}))).toBe(false);
+ const d=page.waitForEvent('download');await root.getByRole('button',{name:'Exporter en PNG'}).click();expect((await d).suggestedFilename()).toBe('giulia-sand.png')
+});
+test('Diagnostic lot 7 : palette vers feuille et export des cinq ateliers précédents',async({page})=>{
+ await open(page);await page.evaluate(()=>atelier3());await page.locator('#freeCraftEntryNext').click();await page.locator('[data-free-craft-mode="collage"]').click();const root=page.locator('#freeCraftEditorNext'),button=root.locator('[data-free-value="plume"]'),c=root.locator('canvas');await c.scrollIntoViewIfNeeded();const a=await button.boundingBox(),b=await c.boundingBox();
+ await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5,{steps:8});await page.mouse.up();await expect(root).toHaveAttribute('data-free-craft-count','1');
+ await page.evaluate(()=>atelier3());await page.locator('#craftEntryNext').click();await page.locator('[data-craft-mode="mosaic"]').click();await page.locator('[data-craft-cell="0"]').click();const d=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter en PNG'}).click();const download=await d;expect(download.suggestedFilename()).toBe('giulia-mosaic.png');expect(fs.readFileSync(await download.path()).subarray(0,8)).toEqual(Buffer.from([137,80,78,71,13,10,26,10]));
 });

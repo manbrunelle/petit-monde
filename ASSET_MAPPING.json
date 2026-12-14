@@ -1227,7 +1227,18 @@
         "tampon",
         "personnage_base",
         "carnet",
-        "gomme"
+        "gomme",
+        "palette",
+        "pinceau",
+        "craie",
+        "feutre",
+        "tube_peinture",
+        "ligne",
+        "vague",
+        "spirale",
+        "boucle",
+        "chemin",
+        "points_relier"
       ],
       "commun": [
         "decor_menu_principal",
