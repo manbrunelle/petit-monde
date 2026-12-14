@@ -1518,3 +1518,67 @@ test('Coloriages : reprendre les zones hors ligne sans écraser l’original',as
  await cards.first().click();await expect(door).toHaveAttribute('fill','#49b849');await click('Mon carnet');
  await cards.last().click();await expect(door).toHaveAttribute('fill','#f45b9d')
 });
+
+async function studioTraceOpen(page){
+ await page.evaluate(()=>atelier3());
+ await page.getByRole('button',{name:'Je trace',exact:true}).click()
+}
+test('Atelier tracés : les 54 modèles et chaque trait se terminent dans l’ordre',async({page})=>{
+ await open(page);
+ for(const [group,expected] of [10,8,10,26].entries()){
+ await studioTraceOpen(page);
+ const count=await page.evaluate(({group,expected})=>{
+ const tap=name=>{const b=[...document.querySelectorAll('#studioG button')].find(x=>x.textContent===name);if(!b||b.disabled)throw Error(name);b.click()};
+ document.querySelector('[data-trace-group="'+group+'"]').click();
+ const n=document.querySelectorAll('[data-trace-item]').length;
+ if(n!==expected)return n;
+ for(let i=0;i<n;i++){
+ document.querySelector('[data-trace-item="'+i+'"]').click();
+ const board=document.querySelector('#trailG'),paths=[...board.querySelectorAll('[data-ink-g]')];
+ if(paths.some(p=>!(p.getTotalLength()>0)))throw Error('trait vide');
+ if(group===2&&i===4&&paths.length!==2)throw Error('chiffre 4');
+ if(group===3&&paths.length!==schoolCapitalPathsNext[String.fromCharCode(65+i)].length)throw Error('lettre');
+ for(let k=0;k<paths.length*10;k++){tap('Avancer d’un pas');if(+board.dataset.step!==(k+1)*10)throw Error('progression')}
+ if(!document.querySelector('#studioG [role=status]').textContent.includes('terminé'))throw Error('fin');
+ tap('Choisir un modèle')
+ }
+ return n
+ },{group,expected});expect(count).toBe(expected)
+ }
+});
+test('Atelier tracés : départ, reprise et geste continu sur téléphone',async({browser})=>{
+ const context=await browser.newContext({hasTouch:true,viewport:{width:390,height:840}});
+ try{
+ const page=await context.newPage();await open(page);await studioTraceOpen(page);
+ await page.locator('[data-trace-group="0"]').tap();await page.locator('[data-trace-item="0"]').tap();
+ const board=page.locator('#trailG');await board.scrollIntoViewIfNeeded();
+ const r=await board.boundingBox(),x=u=>r.x+u*r.width/300,y=r.y+r.height/2;
+ await page.touchscreen.tap(x(265),y);await expect(board).toHaveAttribute('data-step','0');
+ const drag=async(a,b)=>{await page.mouse.move(x(a),y);await page.mouse.down();await page.mouse.move(x(b),y,{steps:10});await page.mouse.up()};
+ await drag(35,150);const partial=Number(await board.getAttribute('data-step'));expect(partial).toBeGreaterThan(40);expect(partial).toBeLessThan(60);
+ await drag(150,265);await expect(board).toHaveAttribute('data-step','100');
+ await page.getByRole('button',{name:'Recommencer',exact:true}).tap();await expect(board).toHaveAttribute('data-step','0');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+ }finally{await context.close()}
+});
+test('Atelier tracés : prénom du profil avec lettre répétée et accent',async({page})=>{
+ await open(page);await page.evaluate(()=>localStorage.setItem('childName','Éléa'));await studioTraceOpen(page);
+ await page.getByRole('button',{name:/Mon prénom/}).click();
+ await expect(page.locator('.traceNameG')).toHaveText('ELEA');
+ for(let i=0;i<4;i++){
+ await expect(page.locator('.traceNameG mark')).toHaveText('ELEA'[i]);
+ await page.evaluate(()=>{const b=[...document.querySelectorAll('.traceControlsG button')].find(x=>x.textContent==='Avancer d’un pas');for(let j=0;j<40&&!b.disabled;j++)b.click()});
+ await page.getByRole('button',{name:i===3?'Finir mon prénom':'Lettre suivante',exact:true}).click()
+ }
+ await expect(page.locator('[data-trace-group]')).toHaveCount(4)
+});
+test('Atelier tracés : carnet hors ligne au milieu du deuxième trait du 4',async({page,context})=>{
+ await open(page);await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await studioTraceOpen(page);await page.locator('[data-trace-group="2"]').click();await page.locator('[data-trace-item="4"]').click();
+ const click=name=>page.getByRole('button',{name,exact:true}).click();
+ for(let i=0;i<13;i++)await click('Avancer d’un pas');
+ await click('Garder');await expect(page.locator('#studioG [role=status]')).toContainText('dans le carnet');
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GraphicBridge);await page.evaluate(()=>atelier3());await click('Mon carnet');await click('Tracé · 4');
+ await expect(page.locator('#trailG')).toHaveAttribute('data-step','130');await expect(page.locator('.traceCountG')).toHaveText('Trait 2 sur 2');
+ await click('Avancer d’un pas');await expect(page.locator('#trailG')).toHaveAttribute('data-step','140')
+});

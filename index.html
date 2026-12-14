@@ -2391,6 +2391,14 @@ function houseMoneyBookNext(){const r=houseScreenNext('Les moyens de paiement','
 #studioG .paintColorsG{display:grid;grid-template-columns:repeat(10,1fr);margin:auto;max-width:660px}
 #studioG .paintColorsG button{min-width:0;padding:0;min-height:44px;border:1px solid #2224}
 @media(max-width:600px){#studioG .paintColorsG{grid-template-columns:repeat(5,1fr)}}
+#studioG .artTraceIconG{display:block;width:90px;height:90px;margin:auto}
+#studioG .traceGridG{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))}
+#studioG .tracePanelG{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+#studioG #trailG{display:block;width:min(100%,58vh,490px);aspect-ratio:1;background:white;border-radius:24px;touch-action:none;user-select:none;box-shadow:0 4px 10px #30375b1c}
+#studioG .traceControlsG{max-width:400px;flex:1 1 270px;min-width:0}
+#studioG .traceNameG{font-size:28px;overflow-wrap:anywhere;letter-spacing:5px;margin-bottom:8px}
+#studioG .traceNameG mark{padding:0 4px;background:#ffe291;color:#30375b;border-radius:8px}
+#studioG .traceControlsG button:last-child:enabled{background:#c6f3d4}
 #studioG{max-width:1024px;margin:auto;padding:10px;border-radius:26px;background:#fff2db center/cover;color:#30375b}
 #studioG button{min-width:48px;min-height:48px;font-size:17px;margin:4px;padding:8px 12px;border-radius:16px}
 #studioG button[aria-pressed=true]{outline:3px solid #34296a;box-shadow:inset 0 0 0 3px white}
@@ -2426,7 +2434,7 @@ function button(parent,label,fn){
 atelier3=function(){
  const root=screen('<h2>Mon atelier</h2><div class="artGridG"></div>',home);if(!root)return;
  GraphicBridge.background(root,'atelier','decor_atelier');
- for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',pickerG],['✏️','Je trace',traceMenu],['🖼️','Mon carnet',album]]){
+ for(const [icon,label,fn] of [['🖌️','Dessin libre',()=>studio()],['🦋','Dessin miroir',()=>studio('mirror')],['⭐','Gommettes',()=>studio('stamp')],['🌸','Coloriages magiques',pickerG],['✏️','Je trace',traceHomeG],['🖼️','Mon carnet',album]]){
  const b=button(root.querySelector('.artGridG'),label,fn),i=document.createElement('span');i.textContent=icon;i.setAttribute('aria-hidden','true');b.prepend(i)}
 };
 function book(mode,action){
@@ -2443,6 +2451,14 @@ async function album(){
  const root=screen('<h2>Mon carnet</h2><div class="artGridG"></div><span role="status"></span>',atelier3);if(!root)return;
  const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
  function card(url,label){
+ if(url?.type==='trace-v1'){
+ const {group,index,step}=url;
+ if(![group,index,step].every(Number.isInteger))return;
+ const item=traceSetsG()[group]?.[1][index];
+ if(!item||step<0||step>item[1].length*100)return;
+ const b=button(grid,'Tracé · '+item[0],()=>tracePlayG(group,index,step,'',0,true));
+ b.insertAdjacentHTML('afterbegin',traceIconG(item[1],step));return
+ }
  if(url?.type==='coloring-v1'&&Object.hasOwn(motifsG,url.id)&&Array.isArray(url.values)){
  const model=motifsG[url.id],b=button(grid,model.title,()=>paintG(url.id,url.values));
  b.className='artCardG';b.insertAdjacentHTML('afterbegin',artSvgG(model,url.values));return
@@ -2565,6 +2581,136 @@ function paintG(id,saved){
  button(actions,'Autre dessin',pickerG);button(actions,'Mon carnet',album);
  button(actions,'🔊 Écouter',()=>say(model.title+'. Choisis une couleur et touche le dessin. Pour la changer, touche une autre couleur puis le dessin.'));
  update()
+}
+
+// Atelier : même ordre des traits qu'à la Petite école, progression indépendante.
+const gesturesG=[
+ ['Le trait couché','M35 150 H265'],['Le trait debout','M150 35 V265'],
+ ['La montée','M35 240 L265 60'],['La descente','M35 60 L265 240'],
+ ['Le pont','M40 232 Q40 52 150 52 Q260 52 260 232'],
+ ['La cuvette','M40 68 Q40 248 150 248 Q260 248 260 68'],
+ ['Les vagues','M25 150 Q87 15 150 150 T275 150'],
+ ['Les montagnes','M30 225 L90 75 L150 225 L210 75 L270 225'],
+ ['Les ponts','M25 220 Q25 75 87 75 Q150 75 150 220 Q150 75 213 75 Q275 75 275 220'],
+ ['La spirale','M150 150 C100 95 70 195 150 205 C275 215 270 42 150 40 C-15 38 -10 270 155 270']
+];
+function traceSetsG(){
+ const sets=[
+ ['Les gestes',gesturesG.map(([label,d])=>[label,[d]])],
+ ['Les formes',schoolShapes42.map(([label,k])=>[label,[schoolTracePathsNext[k]]])],
+ ['Les chiffres',schoolDigitPathsNext.map((d,i)=>[String(i),i===4?[d,'M195 40 V260']:[d]])],
+ ['Les lettres',Object.entries(schoolCapitalPathsNext)]
+ ];
+ return sets
+}
+function traceHomeG(){
+ const root=screen('<h2>Je trace</h2><div class="artGridG"></div>',atelier3);if(!root)return;
+ const grid=root.querySelector('.artGridG');
+ traceSetsG().forEach(([title,list],group)=>{
+ const b=button(grid,title,()=>tracePickG(group));b.dataset.traceGroup=group;
+ b.insertAdjacentHTML('afterbegin',traceIconG(list[[6,0,2,0][group]][1]))
+ });
+ let first='';
+ try{first=(localStorage.getItem('childName')||'').trim().toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[- ’']/g,'')}catch{}
+ if(/^[A-Z]{1,20}$/.test(first)){
+ const b=button(grid,'Mon prénom',()=>tracePlayG(3,first.charCodeAt(0)-65,0,first,0));
+ const s=document.createElement('span');s.style.cssText='font-size:26px;overflow-wrap:anywhere';s.textContent=first;b.prepend(s)
+ }
+}
+function traceIconG(paths,steps=Infinity){
+ return '<svg aria-hidden="true" viewBox="0 0 300 300" class="artTraceIconG" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths.map((d,i)=>'<path d="'+d+'" stroke="#b9c9dd" stroke-width="16"/><path d="'+d+'" pathLength="100" stroke="#6749a9" stroke-width="16" stroke-dasharray="'+Math.max(0,Math.min(100,steps-100*i))+' 101"/>').join('')+'</svg>'
+}
+function tracePickG(group){
+ const [title,list]=traceSetsG()[group];
+ const root=screen('<h2>'+title+'</h2><div class="artGridG traceGridG"></div>',traceHomeG);if(!root)return;
+ list.forEach(([label,paths],i)=>{
+ const b=button(root.querySelector('.traceGridG'),label,()=>tracePlayG(group,i));b.dataset.traceItem=i;
+ b.insertAdjacentHTML('afterbegin',traceIconG(paths))
+ })
+}
+function tracePlayG(group,index,start=0,word='',pos=0,fromBook=false){
+ const [,list]=traceSetsG()[group],[label,paths]=list[index];
+ const heading=group===3?'La lettre '+label:group===2?'Le chiffre '+label:label;
+ const root=screen('<h2>'+heading+'</h2><div class="traceNameG"></div><div class="tracePanelG"><svg id="trailG" viewBox="0 0 300 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="Tracé guidé"></svg><div class="traceControlsG"><div class="traceCountG"></div><span role="status"></span></div></div>',fromBook?album:word?traceHomeG:()=>tracePickG(group));if(!root)return;
+ for(const [i,l] of [...word].entries()){
+ const tag=document.createElement(i===pos?'mark':'span');tag.textContent=l;root.querySelector('.traceNameG').append(tag)
+ }
+ const svg=root.querySelector('#trailG'),controls=root.querySelector('.traceControlsG'),status=root.querySelector('[role=status]'),count=root.querySelector('.traceCountG');
+ svg.innerHTML=paths.map(d=>'<path d="'+d+'" stroke="#e1eaf4" stroke-width="23"/><path d="'+d+'" stroke="#8195ad" stroke-width="5" stroke-dasharray="3 11"/>').join('')+
+ paths.map(d=>'<path data-ink-g="" d="'+d+'" stroke="#7344ba" stroke-width="13"/>').join('')+
+ '<circle id="goalG" r="8" fill="#ffb02e" stroke="#875519" stroke-width="2"/><circle id="leadG" r="15" fill="#118553" stroke="white" stroke-width="3"/>';
+ const strokes=[...svg.querySelectorAll('[data-ink-g]')],lens=strokes.map(p=>p.getTotalLength()),lead=svg.querySelector('#leadG'),goal=svg.querySelector('#goalG');
+ let step=start,pointer=null,last=null;
+ const total=paths.length*100;
+ const hint='Pose ton doigt sur le gros point vert. Suis le chemin vers le petit point jaune.';
+ button(controls,'Écouter',()=>say(heading+'. '+(step===total?'Bravo, tu as terminé !':hint)));
+ const help=button(controls,'Avancer d’un pas',()=>{if(pointer===null&&step<total)advance(Math.min(100-step%100,10))});
+ button(controls,'Recommencer',()=>{pointer=null;last=null;step=0;render()});
+ const save=button(controls,'Garder',async()=>{
+ save.disabled=true;
+ try{await book('readwrite',s=>s.add({type:'trace-v1',group,index,step}));if(root.isConnected){status.textContent='Ton tracé est dans le carnet !';say(status.textContent)}}
+ catch{status.textContent='Impossible de garder ce tracé.'}
+ finally{save.disabled=step===0}
+ });
+ button(controls,'Mon carnet',album);
+ button(controls,'Choisir un modèle',()=>tracePickG(group));
+ const next=button(controls,word?(pos+1===word.length?'Finir mon prénom':'Lettre suivante'):'Modèle suivant',()=>{
+ if(word){if(pos+1===word.length){traceHomeG();say('Bravo, tu as tracé ton prénom !')}else tracePlayG(3,word.charCodeAt(pos+1)-65,0,word,pos+1)}
+ else tracePlayG(group,(index+1)%list.length)
+ });
+ function move(node,at){node.setAttribute('cx',at.x);node.setAttribute('cy',at.y)}
+ function render(){
+ svg.dataset.step=step;svg.dataset.total=total;
+ const part=Math.floor(step/100),done=step===total;
+ strokes.forEach((s,i)=>{const amount=Math.max(0,Math.min(100,step-100*i));s.style.visibility=amount?'visible':'hidden';s.setAttribute('stroke-dasharray',lens[i]+' '+lens[i]);s.setAttribute('stroke-dashoffset',lens[i]*(1-amount/100))});
+ lead.style.display=goal.style.display=done?'none':'';
+ if(!done){
+ const at=lens[part]*(step%100)/100;
+ move(lead,strokes[part].getPointAtLength(at));
+ move(goal,strokes[part].getPointAtLength(Math.min(lens[part],at+45)))
+ }
+ count.textContent=done?'Bravo !':paths.length>1?'Trait '+(part+1)+' sur '+paths.length:'À toi !';
+ status.textContent=done?'Ton tracé est terminé !':hint;
+ help.disabled=done;next.disabled=!done;save.disabled=!step
+ }
+ function advance(n){
+ const before=Math.floor(step/100);step=Math.min(total,step+n);
+ if(Math.floor(step/100)!==before){
+ pointer=null;last=null;
+ say(step===total?'Bravo !':'Lève ton doigt puis retrouve le point vert.')
+ }
+ render()
+ }
+ function local(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+ function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+ svg.onpointerdown=e=>{
+ if(step===total||pointer!==null||e.button!==0)return;
+ const p=local(e),i=Math.floor(step/100);
+ if(distance(p,strokes[i].getPointAtLength(lens[i]*(step%100)/100))>29){status.textContent='Retrouve le point vert.';return}
+ pointer=e.pointerId;last=p;svg.setPointerCapture(pointer)
+ };
+ svg.onpointermove=e=>{
+ if(pointer!==e.pointerId)return;
+ const p=local(e),i=Math.floor(step/100),s=strokes[i],length=lens[i],delta=distance(p,last);
+ if(delta<0.5)return;
+ if(delta>90){pointer=null;status.textContent='Repars du point vert.';return}
+ let at=step%100;
+ const samples=Math.ceil(delta/4);
+ for(let j=1;j<=samples&&at<100;j++){
+ const q={x:last.x+(p.x-last.x)*j/samples,y:last.y+(p.y-last.y)*j/samples};
+ let best=at,err=distance(q,s.getPointAtLength(length*at/100));
+ if(err>29){pointer=null;status.textContent='Repars du point vert.';break}
+ const limit=Math.min(100,at+Math.ceil(1100/length));
+ for(let k=at+1;k<=limit;k++){
+ const gap=distance(q,s.getPointAtLength(length*k/100));
+ if(gap<err){best=k;err=gap}
+ }
+ at=best;if(at>=95&&distance(q,s.getPointAtLength(length))<13)at=100
+ }
+ last=p;if(at>step%100)advance(at-step%100)
+ };
+ svg.onpointercancel=svg.onlostpointercapture=svg.onpointerup=e=>{if(pointer===e.pointerId){pointer=null;last=null}};
+ render()
 }
 function studio(mode='pen',source){
  const root=screen('<div id="artToolsG"></div><div class="artStripG"></div><div class="artPaperG"><canvas width="900" height="600" aria-label="Feuille de dessin"></canvas></div><div id="artActionsG"></div><span role="status"></span>',atelier3);if(!root)return;
