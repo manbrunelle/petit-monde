@@ -4426,6 +4426,42 @@
         "clown_danse": [
           "musique_clown_danse",
           "clown_danse"
+        ],
+        "menu_orchestre": [
+          "musique_menu_orchestre",
+          "menu_orchestre"
+        ],
+        "pupitre": [
+          "musique_pupitre",
+          "pupitre"
+        ],
+        "rideau": [
+          "musique_rideau",
+          "rideau"
+        ],
+        "projecteur": [
+          "musique_projecteur",
+          "projecteur"
+        ],
+        "microphone": [
+          "musique_microphone",
+          "microphone"
+        ],
+        "enceinte": [
+          "musique_enceinte",
+          "enceinte"
+        ],
+        "casque": [
+          "musique_casque",
+          "casque"
+        ],
+        "menu_calme": [
+          "musique_menu_calme",
+          "menu_calme"
+        ],
+        "decor_jardin": [
+          "musique_decor_jardin",
+          "decor_jardin"
         ]
       },
       "note": "Slots actifs : menus, comptines, clown et imagier. Noms confirmés dans le rapport d'import; les 22 autres images ne sont pas déclarées comme utilisées."
@@ -4801,6 +4837,54 @@
         "danser": [
           "parc_danser",
           "danser"
+        ],
+        "decor_puzzles": [
+          "parc_decor_puzzles",
+          "decor_puzzles"
+        ],
+        "decor_principal": [
+          "parc_decor_principal",
+          "decor_principal"
+        ],
+        "decor_aire_jeux": [
+          "parc_decor_aire_jeux",
+          "decor_aire_jeux"
+        ],
+        "decor_prairie": [
+          "parc_decor_prairie",
+          "decor_prairie"
+        ],
+        "decor_fete_foraine": [
+          "parc_decor_fete_foraine",
+          "decor_fete_foraine"
+        ],
+        "dos_carte": [
+          "parc_dos_carte",
+          "dos_carte"
+        ],
+        "boite_cartes": [
+          "parc_boite_cartes",
+          "boite_cartes"
+        ],
+        "menu_labyrinthes": [
+          "parc_menu_labyrinthes",
+          "menu_labyrinthes"
+        ],
+        "depart": [
+          "parc_depart",
+          "depart"
+        ],
+        "arrivee": [
+          "parc_arrivee",
+          "arrivee"
+        ],
+        "rocher": [
+          "parc_rocher",
+          "rocher"
+        ],
+        "buisson": [
+          "parc_buisson",
+          "buisson"
         ]
       },
       "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."

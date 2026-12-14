@@ -1329,7 +1329,19 @@
         "un_pied",
         "marche_animale",
         "sauter",
-        "danser"
+        "danser",
+        "decor_puzzles",
+        "decor_principal",
+        "decor_aire_jeux",
+        "decor_prairie",
+        "decor_fete_foraine",
+        "dos_carte",
+        "boite_cartes",
+        "menu_labyrinthes",
+        "depart",
+        "arrivee",
+        "rocher",
+        "buisson"
       ],
       "musique": [
         "menu_rythmes",
@@ -1340,7 +1352,16 @@
         "decor_danse",
         "clown_bras_leves",
         "clown_bras_ecartes",
-        "clown_danse"
+        "clown_danse",
+        "menu_orchestre",
+        "pupitre",
+        "rideau",
+        "projecteur",
+        "microphone",
+        "enceinte",
+        "casque",
+        "menu_calme",
+        "decor_jardin"
       ]
     }
   }

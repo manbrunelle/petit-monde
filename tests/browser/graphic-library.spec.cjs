@@ -2142,3 +2142,35 @@ test('Diagnostic lot 3 : rythme en images et danse sans caméra',async({page})=>
  await page.evaluate(()=>musique3());await page.getByRole('button',{name:'Danse avec le clown',exact:true}).click();
  for(const id of ['clown_bras_leves','clown_bras_ecartes','clown_danse']){await expect(page.locator('#musicDanceNext [data-graphic-resolved="musique_'+id+'"]')).toBeVisible();await page.getByRole('button',{name:'Mouvement suivant'}).click()}
 });
+
+test('Diagnostic lot 4 : puzzles 2 à 20 pièces avec illustration locale',async({page})=>{
+ await open(page);await install(page,zip([['parc_decor_prairie.png',png(74)],['parc_decor_puzzles.png',png(75)]]),'parc');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Puzzles progressifs'}).click();await page.locator('[data-puzzle-level="20"]').click();await page.locator('[data-puzzle-picture="decor_prairie"]').click();
+ const root=page.locator('#puzzleProgressNext');await expect(root).toHaveAttribute('data-puzzle-total','20');await expect(page.locator('#puzzlePiecesNext [data-piece]')).toHaveCount(20);
+ await expect(page.locator('#puzzlePiecesNext [data-piece]').first()).toHaveCSS('background-image',/blob:/);
+ for(let i=0;i<20;i++){await page.locator('[data-piece="'+i+'"]').click();await page.locator('[data-target="'+i+'"]').click()}
+ await expect(root).toHaveAttribute('data-puzzle-placed','20');await expect(root.getByRole('status')).toContainText('terminé');
+ await root.getByRole('button',{name:'Un autre puzzle'}).click();await page.locator('[data-puzzle-level="2"]').click();await page.locator('[data-puzzle-picture="decor_prairie"]').click();await expect(page.locator('#puzzleProgressNext')).toHaveAttribute('data-puzzle-total','2');
+});
+test('Diagnostic lot 4 : memory évolutif et cartes masquées',async({page})=>{
+ await open(page);await install(page,zip([['parc_dos_carte.png',png(90)],['parc_train.png',png(91)]]),'parc');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Memory évolutif'}).click();await page.locator('[data-memory-level="8"]').click();
+ const root=page.locator('#memoryProgressNext'),cards=root.locator('.progressiveMemoryNext button');await expect(cards).toHaveCount(16);await expect(cards.first().locator('[data-graphic-resolved="parc_dos_carte"]')).toBeVisible();await expect(root.locator('[data-revealed="true"]')).toHaveCount(0);
+ await cards.first().click();await expect(root.locator('[data-revealed="true"]')).toHaveCount(1);await expect(cards.first()).not.toHaveAttribute('aria-label','Carte cachée');
+ await root.getByRole('button',{name:'Retour',exact:true}).click();await page.locator('[data-memory-level="2"]').click();await expect(root.locator('.progressiveMemoryNext button')).toHaveCount(4);
+});
+test('Diagnostic lot 4 : labyrinthe, murs et arrivée accessibles',async({page})=>{
+ await open(page);await install(page,zip([['parc_depart.png',png(70)],['parc_arrivee.png',png(71)],['parc_rocher.png',png(72)],['parc_buisson.png',png(73)]]),'parc');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Les labyrinthes',exact:true}).click();await page.getByRole('button',{name:'Découverte',exact:true}).click();
+ const root=page.locator('#mazeGameNext');await expect(root).toHaveAttribute('data-maze-position','0,0');await expect(root.locator('[data-maze-here] [data-graphic-resolved="parc_depart"]')).toBeVisible();
+ await root.locator('[data-maze-move="1,0"]').click();await root.locator('[data-maze-move="0,1"]').click();await expect(root).toHaveAttribute('data-maze-position','1,0');await expect(root.getByRole('status')).toContainText('fermé');
+ await root.locator('[data-maze-move="1,0"]').click();await root.locator('[data-maze-move="0,1"]').click();await root.locator('[data-maze-move="0,1"]').click();await expect(root.getByRole('status')).toContainText('arrivée');
+});
+test('Diagnostic lot 4 : orchestre, choix bornés et arrêt du son',async({page})=>{
+ await open(page);await install(page,zip(['menu_orchestre','pupitre','microphone','rideau','projecteur','enceinte','piano','triangle','cloches','tambour'].map((id,i)=>['musique_'+id+'.png',png(20+i)])),'musique');
+ await page.evaluate(()=>musique3());await page.getByRole('button',{name:'Mon petit orchestre',exact:true}).click();const root=page.locator('#orchestraNext');
+ await expect(root.locator('[data-graphic-resolved="musique_pupitre"]')).toBeVisible();
+ for(const id of ['piano','triangle','cloches','tambour'])await root.locator('[data-orchestra-instrument="'+id+'"]').click();
+ await expect(root).toHaveAttribute('data-orchestra-selected','3');await root.getByRole('button',{name:'Rapide',exact:true}).click();await root.getByRole('button',{name:'Un peu plus fort'}).click();
+ await root.getByRole('button',{name:'Jouer ensemble'}).click();await expect(root).toHaveAttribute('data-orchestra-playing','true');await root.getByRole('button',{name:'Arrêter',exact:true}).click();await expect(root).toHaveAttribute('data-orchestra-playing','false');
+});
