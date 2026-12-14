@@ -3184,4 +3184,77 @@ function play(instrument,initial=[],level=0,fromAlbum=false){
   }catch(e){if(root.isConnected)status.textContent='Bibliothèque indisponible.'}
  };
 })();
+</script>
+<style>
+.seasonLocalNext{border-radius:20px;padding:12px;background-position:center;background-size:cover;background-color:#fff7e6;background-blend-mode:screen}
+.seasonLocalNext .schoolGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.seasonLocalNext button{min-height:54px;padding:8px;white-space:normal;touch-action:manipulation}
+.seasonLocalNext button[data-season-local]{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:136px;gap:8px;background:#fff}
+.seasonLocalNext .schoolToy,.seasonLocalIconNext{display:block;width:94px;height:94px;font-size:54px;line-height:94px;margin:auto}
+.seasonLocalNext [role=status]{background:#fffffff4;padding:10px;border-radius:12px;font-size:18px}
+.schoolMenuLocalIconNext{display:block;width:76px;height:76px;margin:auto}
+.schoolMenuLocalIconNext .schoolToy{display:block;width:100%;height:100%}
+</style><script>
+(function(){
+if(!window.GraphicBridge)return;
+const B=GraphicBridge,themes=[["printemps","Le printemps","🌷","decor_printemps",[["arbre_fleuri","Un arbre fleuri","🌳","Les fleurs apparaissent sur certains arbres."],["jonquille","Une jonquille","🌼","Une fleur qui fleurit souvent au printemps."],["tulipe","Une tulipe","🌷","Une fleur que l’on peut observer au printemps."]]],["ete","L’été","☀️","decor_ete",[["glace","Une glace","🍦","Une gourmandise que l’on peut manger quand il fait chaud."],["chapeau_soleil","Un chapeau de soleil","👒","Il protège la tête du soleil."],["lunettes_soleil","Des lunettes de soleil","🕶️","Elles protègent les yeux si elles sont adaptées."],["parasol","Un parasol","⛱️","Il procure de l’ombre."],["pelle_plage","Une pelle de plage","🏖️","Elle permet de jouer avec le sable."]]],["automne","L’automne","🍂","decor_automne",[["arbre_automnal","Un arbre en automne","🍁","Certains arbres perdent leurs feuilles en automne."],["champignon","Un champignon","🍄","Observe les champignons avec un adulte, sans les manger."],["feuille_jaune","Une feuille jaune","🍂","Certaines feuilles changent de couleur."],["feuille_rouge","Une feuille rouge","🍁","Certaines feuilles deviennent rouges."],["marron","Un marron","🌰","Il peut tomber d’un arbre. On ne le mange pas."]]],["hiver","L’hiver","❄️",null,[["bonhomme_neige","Un bonhomme de neige","⛄","On peut en fabriquer quand il y a assez de neige."],["gants","Des gants","🧤","Ils protègent les mains du froid."],["luge","Une luge","🛷","On glisse sur la neige dans un lieu adapté, avec un adulte."],["skis","Des skis","🎿","Ils permettent de glisser sur la neige avec un adulte."]]],["fetes","Les fêtes","🎉","decor_anniversaire",[["chapeau_fete","Un chapeau de fête","🥳","On peut le porter pendant une fête."],["guirlande_fete","Une guirlande","🎊","Elle peut décorer une fête."],["chaussette_noel","Une chaussette de Noël","🧦","Certaines familles décorent leur maison à Noël."],["pere_noel","Le père Noël","🎅","Un personnage des histoires et des traditions de Noël."],["renne","Un renne","🦌","Un animal que l’on retrouve aussi dans les histoires de Noël."]]],["sorties","Les sorties et le sport","🚣",null,[["bateau_aviron","Un bateau d’aviron","🚣","On avance sur l’eau grâce aux rames, avec un encadrement adapté."],["rames","Des rames","🚣","Elles servent à faire avancer un bateau."],["sac_voyage","Un sac de voyage","🧳","Il permet d’emporter ses affaires."]]]];
+function icon(button,slot,emoji){
+ if(!button||button.querySelector('.schoolMenuLocalIconNext'))return;
+ const label=button.querySelector('small'),old=label?button.firstElementChild:null;
+ const span=document.createElement('span');span.className='schoolMenuLocalIconNext';span.setAttribute('aria-hidden','true');
+ span.innerHTML=B.attach(old&&old!==label?old.outerHTML:emoji,'ecole',slot,'school');
+ if(old&&old!==label)old.replaceWith(span);else button.prepend(span);
+}
+const beforeLearn=learn;learn=function(){
+ beforeLearn();const root=m.querySelector('#schoolRoot42');if(!root)return;
+ icon(root.querySelector('#schoolLanguageNext'),'menu_langage','🔤');
+ icon(root.querySelector('#schoolTimeNext'),'menu_temps','📅');
+};
+const beforeLang=schoolLanguageMenuNext;schoolLanguageMenuNext=function(){
+ beforeLang();const root=m.querySelector('#schoolRoot42');if(!root)return;
+ icon(root.querySelector('#letterBookNext'),'menu_alphabet','🔤');
+ const buttons=[...root.querySelectorAll('button')];icon(buttons.find(b=>/émotions/i.test(b.textContent)),'menu_emotions','😊');
+ icon(root.querySelector('#letterTraceNext'),'menu_graphisme','✏️');
+};
+const beforeTime=schoolTimeMenuNext;schoolTimeMenuNext=function(){
+ beforeTime();const root=m.querySelector('#schoolRoot42');if(!root)return;
+ icon(root.querySelector('#timeCalendarNext'),'calendrier','📅');
+ icon(root.querySelector('#timeRouteNext'),'menu_espace','↗️');
+};
+const beforeBalance=schoolBalanceNext;schoolBalanceNext=function(forced=null){
+ beforeBalance(forced);const root=m.querySelector('#schoolRoot42');if(!root)return;
+ const beam=root.querySelector('.schoolBalanceNext');if(beam){const pic=document.createElement('div');pic.className='schoolMenuLocalIconNext';pic.innerHTML=B.attach('⚖️','ecole','balance','school');beam.before(pic)}
+};
+const beforeRoute=schoolRouteGameNext;schoolRouteGameNext=function(level=0,forced=null){
+ beforeRoute(level,forced);const root=m.querySelector('#schoolRoot42');if(root?.querySelector('#routeBoardNext'))B.background(root,'ecole','decor_motricite');
+};
+const beforeLogic=schoolLogicMenuNext;schoolLogicMenuNext=function(){
+ beforeLogic();const root=m.querySelector('#schoolRoot42');if(root)B.background(root,'ecole','decor_jeux');
+};
+function seasonalHome(){
+ const root=schoolScreen42('<h2>Les saisons en images</h2><p>Découvre les saisons, les fêtes et les sorties. La météo et les traditions peuvent varier.</p><div id="seasonLocalGridNext" class="schoolGrid"></div><button id="schoolReturnNext">Les quatre saisons</button>');if(!root)return;
+ root.classList.add('seasonLocalNext');
+ const grid=root.querySelector('#seasonLocalGridNext');
+ for(const [key,title,symbol] of themes){const b=document.createElement('button');b.dataset.seasonGroup=key;b.textContent=symbol+' '+title;b.onclick=()=>seasonalBook(key);grid.append(b)}
+ root.querySelector('#schoolReturnNext').onclick=schoolSeasonBookNext;
+}
+function seasonalBook(key){
+ const theme=themes.find(x=>x[0]===key);if(!theme)return seasonalHome();const [,title,,decor,items]=theme;
+ const root=schoolScreen42('<h2>'+title+'</h2><p>Touche une image pour entendre son nom et découvrir à quoi elle sert.</p><div class="schoolGrid"></div><p role="status" aria-live="polite"></p><button id="schoolReturnNext">Choisir un thème</button>');if(!root)return;
+ root.classList.add('seasonLocalNext');if(decor)B.background(root,'saison',decor);
+ const grid=root.querySelector('.schoolGrid'),status=root.querySelector('[role=status]');
+ for(const [id,label,emoji,note] of items){
+  const b=document.createElement('button');b.dataset.seasonLocal=id;
+  const span=document.createElement('span');span.className='seasonLocalIconNext';span.setAttribute('aria-hidden','true');span.innerHTML=B.attach(emoji,'saison',id,'school');
+  const name=document.createElement('small');name.textContent=label;b.append(span,name);
+  b.onclick=()=>{status.textContent=label+'. '+note;say(status.textContent)};grid.append(b)
+ }
+ root.querySelector('#schoolReturnNext').onclick=seasonalHome;
+}
+const beforeSeason=schoolSeasonBookNext;schoolSeasonBookNext=function(){
+ beforeSeason();const root=m.querySelector('#schoolRoot42');if(!root)return;
+ const b=document.createElement('button');b.id='seasonLocalBookNext';b.textContent='Les saisons en images';b.onclick=seasonalHome;
+ root.querySelector('#schoolReturnNext')?.before(b);
+};
+})();
 </script></html>

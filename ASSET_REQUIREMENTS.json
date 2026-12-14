@@ -720,7 +720,8 @@
         ],
         "simulation_enclos": [
           "ferme_simulation_enclos",
-          "ferme_enclos"
+          "ferme_enclos",
+          "ferme_barriere_fermee"
         ],
         "simulation_tracteur": [
           "ferme_simulation_tracteur",
@@ -1459,7 +1460,8 @@
         ],
         "objet_solide_pave": [
           "ecole_objet_solide_pave",
-          "objet_solide_pave"
+          "objet_solide_pave",
+          "ecole_boite_fermee"
         ],
         "solide_pyramide": [
           "ecole_solide_pyramide",
@@ -1553,7 +1555,7 @@
         "balance_masse": [
           "ecole_balance_masse",
           "balance_masse",
-          "ecole_balance"
+          "ecole_jeton"
         ],
         "logique_dentifrice": [
           "ecole_logique_dentifrice",
@@ -2563,7 +2565,8 @@
         ],
         "temps_parcours_personnage": [
           "ecole_temps_parcours_personnage",
-          "temps_parcours_personnage"
+          "temps_parcours_personnage",
+          "ecole_ourson"
         ],
         "decor_classe": [
           "ecole_decor_classe",
@@ -2758,6 +2761,46 @@
           "ecole_mot_z",
           "mot_z",
           "ecole_zebre"
+        ],
+        "menu_alphabet": [
+          "ecole_menu_alphabet",
+          "menu_alphabet"
+        ],
+        "menu_temps": [
+          "ecole_menu_temps",
+          "menu_temps"
+        ],
+        "menu_espace": [
+          "ecole_menu_espace",
+          "menu_espace"
+        ],
+        "menu_langage": [
+          "ecole_menu_langage",
+          "menu_langage"
+        ],
+        "menu_emotions": [
+          "ecole_menu_emotions",
+          "menu_emotions"
+        ],
+        "menu_graphisme": [
+          "ecole_menu_graphisme",
+          "menu_graphisme"
+        ],
+        "calendrier": [
+          "ecole_calendrier",
+          "calendrier"
+        ],
+        "balance": [
+          "ecole_balance",
+          "balance"
+        ],
+        "decor_jeux": [
+          "ecole_decor_jeux",
+          "decor_jeux"
+        ],
+        "decor_motricite": [
+          "ecole_decor_motricite",
+          "decor_motricite"
         ]
       }
     },
@@ -4466,7 +4509,124 @@
     {
       "id": "saison",
       "status": "partiel",
-      "slots": {},
+      "slots": {
+        "decor_printemps": [
+          "saison_decor_printemps",
+          "decor_printemps"
+        ],
+        "arbre_fleuri": [
+          "saison_arbre_fleuri",
+          "arbre_fleuri"
+        ],
+        "jonquille": [
+          "saison_jonquille",
+          "jonquille"
+        ],
+        "tulipe": [
+          "saison_tulipe",
+          "tulipe"
+        ],
+        "decor_ete": [
+          "saison_decor_ete",
+          "decor_ete"
+        ],
+        "glace": [
+          "saison_glace",
+          "glace"
+        ],
+        "chapeau_soleil": [
+          "saison_chapeau_soleil",
+          "chapeau_soleil"
+        ],
+        "lunettes_soleil": [
+          "saison_lunettes_soleil",
+          "lunettes_soleil"
+        ],
+        "parasol": [
+          "saison_parasol",
+          "parasol"
+        ],
+        "pelle_plage": [
+          "saison_pelle_plage",
+          "pelle_plage"
+        ],
+        "decor_automne": [
+          "saison_decor_automne",
+          "decor_automne"
+        ],
+        "arbre_automnal": [
+          "saison_arbre_automnal",
+          "arbre_automnal"
+        ],
+        "champignon": [
+          "saison_champignon",
+          "champignon"
+        ],
+        "feuille_jaune": [
+          "saison_feuille_jaune",
+          "feuille_jaune"
+        ],
+        "feuille_rouge": [
+          "saison_feuille_rouge",
+          "feuille_rouge"
+        ],
+        "marron": [
+          "saison_marron",
+          "marron"
+        ],
+        "bonhomme_neige": [
+          "saison_bonhomme_neige",
+          "bonhomme_neige"
+        ],
+        "gants": [
+          "saison_gants",
+          "gants"
+        ],
+        "luge": [
+          "saison_luge",
+          "luge"
+        ],
+        "skis": [
+          "saison_skis",
+          "skis"
+        ],
+        "decor_anniversaire": [
+          "saison_decor_anniversaire",
+          "decor_anniversaire"
+        ],
+        "chapeau_fete": [
+          "saison_chapeau_fete",
+          "chapeau_fete"
+        ],
+        "guirlande_fete": [
+          "saison_guirlande_fete",
+          "guirlande_fete"
+        ],
+        "chaussette_noel": [
+          "saison_chaussette_noel",
+          "chaussette_noel"
+        ],
+        "pere_noel": [
+          "saison_pere_noel",
+          "pere_noel"
+        ],
+        "renne": [
+          "saison_renne",
+          "renne"
+        ],
+        "bateau_aviron": [
+          "saison_bateau_aviron",
+          "bateau_aviron"
+        ],
+        "rames": [
+          "saison_rames",
+          "rames"
+        ],
+        "sac_voyage": [
+          "saison_sac_voyage",
+          "sac_voyage"
+        ]
+      },
       "note": "Sources saison réutilisables depuis les quatre slots temps_saison de l'école; aucun jeu autonome déclaré."
     }
   ]

@@ -641,7 +641,8 @@
       ],
       "simulation_enclos": [
         "ferme_simulation_enclos",
-        "ferme_enclos"
+        "ferme_enclos",
+        "ferme_barriere_fermee"
       ],
       "simulation_tracteur": [
         "ferme_simulation_tracteur",
@@ -1078,12 +1079,15 @@
     "local": {
       "ferme": {
         "culture_carotte_recolte": "ferme_carotte",
-        "culture_radis_recolte": "ferme_radis"
+        "culture_radis_recolte": "ferme_radis",
+        "simulation_enclos": "ferme_barriere_fermee"
       },
       "ecole": {
-        "balance_masse": "ecole_balance",
+        "balance_masse": "ecole_jeton",
         "langage_trois": "ecole_chiffre_3",
-        "temps_routine_dents": "ecole_brosse_dents"
+        "temps_routine_dents": "ecole_brosse_dents",
+        "objet_solide_pave": "ecole_boite_fermee",
+        "temps_parcours_personnage": "ecole_ourson"
       },
       "atelier": {
         "gommette_papillon": "atelier_papillon"
@@ -1156,7 +1160,12 @@
         "temps_routine_petit_dejeuner": "maison_boite_cereales",
         "temps_routine_diner": "maison_assiette",
         "temps_routine_histoire": "histoires_livre_ouvert",
-        "temps_routine_coucher": "histoires_lune"
+        "temps_routine_coucher": "histoires_lune",
+        "temps_routine_habillage": "histoires_tenue_jour",
+        "phrase_enfant_livre_1": "histoires_giulia",
+        "phrase_enfant_plante_1": "histoires_giulia",
+        "phrase_enfant_plante_3": "ferme_pousse",
+        "logique_plante": "ferme_pousse"
       },
       "atelier": {
         "gommette_soleil": "ecole_soleil",
@@ -1176,7 +1185,8 @@
         "menu_chiots_sauveteurs": "ferme_chiot"
       },
       "parc": {
-        "menu_bulles": "commun_bulle"
+        "menu_bulles": "commun_bulle",
+        "menu_suites_logiques": "ecole_menu_suites"
       }
     },
     "generatedSolids": [
@@ -1198,6 +1208,49 @@
       ],
       "commun": [
         "decor_menu_principal"
+      ],
+      "saison": [
+        "decor_printemps",
+        "arbre_fleuri",
+        "jonquille",
+        "tulipe",
+        "decor_ete",
+        "glace",
+        "chapeau_soleil",
+        "lunettes_soleil",
+        "parasol",
+        "pelle_plage",
+        "decor_automne",
+        "arbre_automnal",
+        "champignon",
+        "feuille_jaune",
+        "feuille_rouge",
+        "marron",
+        "bonhomme_neige",
+        "gants",
+        "luge",
+        "skis",
+        "decor_anniversaire",
+        "chapeau_fete",
+        "guirlande_fete",
+        "chaussette_noel",
+        "pere_noel",
+        "renne",
+        "bateau_aviron",
+        "rames",
+        "sac_voyage"
+      ],
+      "ecole": [
+        "menu_alphabet",
+        "menu_temps",
+        "menu_espace",
+        "menu_langage",
+        "menu_emotions",
+        "menu_graphisme",
+        "calendrier",
+        "balance",
+        "decor_jeux",
+        "decor_motricite"
       ]
     }
   }
