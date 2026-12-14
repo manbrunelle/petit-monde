@@ -2423,3 +2423,18 @@ test('Diagnostic lot 14 : registre complet synchronisé et audit visible dans le
  await open(page);const req=JSON.parse(fs.readFileSync(path.join(root,'ASSET_REQUIREMENTS.json'),'utf8')).packs;const registry=await page.evaluate(()=>Object.fromEntries(GraphicLibrary.PACKS.map(([id])=>[id,GraphicBridge.knownGroups(id)])));for(const p of req)expect(registry[p.id]).toEqual(p.slots);expect(Object.values(registry).reduce((n,r)=>n+Object.keys(r).length,0)).toBe(1274);
  await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();await page.getByRole('button',{name:'Audit complet des onze packs',exact:true}).click();await expect(page.getByRole('status')).toContainText('Audit terminé');await expect(page.locator('.graphic-full-audit details')).toHaveCount(11);await expect(page.getByRole('button',{name:'Exporter les ressources CSV'})).toBeVisible()
 });
+
+test('Audit vocal : toutes les phrases fixes du registre sont disponibles hors ligne',async({page,context})=>{
+ await open(page);await page.waitForFunction(()=>!!window.GiuliaVoice);
+ const lines=fs.readFileSync(path.join(root,'VOICE_RECORDINGS.csv'),'utf8').split(/\r?\n/).slice(1).filter(Boolean);
+ const rows=lines.map(l=>[...l.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(x=>x[1].replaceAll('""','"')));
+ expect(rows.every(r=>r.length===4)).toBe(true);
+ const fixed=[...new Set(rows.filter(r=>r[3]==='a_enregistrer').map(r=>r[2].normalize('NFC').trim()))];
+ expect(fixed.length).toBe(1043);
+ await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await context.setOffline(true);await page.reload();await page.waitForFunction(()=>!!window.GiuliaVoice);await page.evaluate(()=>GiuliaVoice.init());
+ const inventory=await page.evaluate(()=>GiuliaVoice.inventory().map(r=>r.text));const available=new Set(inventory);
+ expect(fixed.filter(t=>!available.has(t))).toEqual([]);
+ expect(rows.filter(r=>r[3]!=='a_enregistrer').filter(r=>available.has(r[2])).map(r=>r[2])).toEqual([]);
+ expect(new Set(inventory).size).toBe(inventory.length)
+});
