@@ -2298,3 +2298,34 @@ test('Diagnostic lot 9 : listes musicales privées, ordre, persistance hors lign
  await page.getByRole('button',{name:'Gérer mes listes',exact:true}).click();await editor.getByRole('button',{name:'Modifier Mes chansons du soir',exact:true}).click();await editor.getByRole('button',{name:'Supprimer la liste',exact:true}).click();await editor.getByRole('button',{name:'Confirmer la suppression',exact:true}).click();await expect(page.locator('#privateList .tile')).toHaveCount(3);
  expect(await page.evaluate(async()=>Promise.all((await musicOp('readonly',o=>o.getAll())).map(t=>t.blob.text())))).toEqual(['test-1','test-2','test-3']);
 });
+
+async function unlockParentNext(page,pin='1234'){
+ await page.evaluate(()=>parents());const overlay=page.locator('#pinOverlay');await expect(overlay).toBeVisible();for(const n of pin)await overlay.locator('[data-pin-digit="'+n+'"]').click();await expect(page.locator('#safe402')).toBeVisible()
+}
+test('Diagnostic lot 10 : profils séparés, prénoms, favoris et carnets sans perte',async({page})=>{
+ await open(page);await page.evaluate(()=>{localStorage.setItem('pin','1234');localStorage.setItem('childName','Profil initial');localStorage.setItem('role:papa','Papa initial');localStorage.setItem('giulia-story-favorites-v1','["aventure"]')});
+ await unlockParentNext(page);await page.getByRole('button',{name:'Gérer les profils',exact:true}).click();
+ await page.getByLabel('Prénom du nouveau profil').fill('Deuxième');await page.getByRole('button',{name:'Créer un profil',exact:true}).click();
+ await expect(page.locator('#parentHubNext')).toContainText('Deuxième · actif');
+ expect(await page.evaluate(()=>[profileStorageNext.getItem('role:papa'),profileStorageNext.getItem('giulia-story-favorites-v1'),profileStorageNext.db('giulia-atelier-v1')])).toEqual([null,null,expect.stringMatching(/^giulia-atelier-v1-p-/)]);
+ await page.getByRole('button',{name:'Retour aux réglages parents',exact:true}).click();await page.getByRole('button',{name:'Personnalisation familiale',exact:true}).click();await page.getByLabel('Papa',{exact:true}).fill('Papa deux');await page.getByRole('button',{name:'Enregistrer les prénoms'}).click();await expect(page.locator('#parentHubNext [role=status]')).toContainText('enregistrés');
+ await page.evaluate(async()=>{await GiuliaCraftBook.save({type:'craft-v1',mode:'mosaic',values:['rouge',...Array(35).fill(null)]});profileStorageNext.setItem('giulia-story-favorites-v1','["peur_noir"]')});
+ await page.getByRole('button',{name:'Retour aux réglages parents',exact:true}).click();await page.getByRole('button',{name:'Gérer les profils',exact:true}).click();await page.getByRole('button',{name:'Activer Profil initial',exact:true}).click();
+ expect(await page.evaluate(()=>[profileStorageNext.getItem('childName'),profileStorageNext.getItem('role:papa'),profileStorageNext.getItem('giulia-story-favorites-v1'),profileStorageNext.db('giulia-atelier-v1')])).toEqual(['Profil initial','Papa initial','["aventure"]','giulia-atelier-v1']);
+ await page.getByRole('button',{name:'Activer Deuxième',exact:true}).click();expect(await page.evaluate(()=>[profileStorageNext.getItem('role:papa'),profileStorageNext.getItem('giulia-story-favorites-v1')])).toEqual(['Papa deux','["peur_noir"]']);
+ await page.reload();await page.waitForFunction(()=>!!window.GiuliaCraftBook);expect(await page.evaluate(()=>profileStorageNext.getItem('childName'))).toBe('Deuxième');
+ await page.evaluate(()=>GiuliaCraftBook.open());await expect(page.getByRole('button',{name:/Mes mosaïques · Dessin/})).toBeVisible()
+});
+test('Diagnostic lot 10 : limite quotidienne persistante, blocage et bonus adulte',async({page})=>{
+ await open(page);await page.evaluate(()=>{localStorage.setItem('pin','1234');const d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');localStorage.setItem('giulia-usage-v1',JSON.stringify({[date]:{art:120}}))});
+ await unlockParentNext(page);await page.getByRole('button',{name:'Suivi du temps de jeu',exact:true}).click();await expect(page.locator('#parentHubNext')).toContainText('Aujourd’hui : 2 min');
+ await page.getByRole('button',{name:'Retour aux réglages parents',exact:true}).click();await page.getByRole('button',{name:'Limites quotidiennes',exact:true}).click();await page.getByLabel('Minutes par jour (0 = illimité)').fill('1');await page.getByRole('button',{name:'Enregistrer la limite'}).click();await page.getByRole('button',{name:'Reprendre le jeu',exact:true}).click();await expect(page.locator('#parentTimeStopNext')).toBeVisible();
+ await page.reload();await expect(page.locator('#parentTimeStopNext')).toBeVisible();await page.evaluate(()=>home());await expect(page.locator('#parentTimeStopNext')).toBeVisible();
+ await unlockParentNext(page);await page.getByRole('button',{name:'Limites quotidiennes',exact:true}).click();await page.getByRole('button',{name:'Accorder 5 minutes aujourd’hui'}).click();await page.getByRole('button',{name:'Reprendre le jeu',exact:true}).click();await expect(page.locator('#parentTimeStopNext')).toHaveCount(0);expect(await page.evaluate(()=>locked)).toBe(false)
+});
+test('Diagnostic lot 10 : code confirmé, ancien code requis et temporisation des erreurs',async({page})=>{
+ await open(page);await page.evaluate(()=>parents());const overlay=page.locator('#pinOverlay');const digits=async code=>{for(const n of code)await overlay.locator('[data-pin-digit="'+n+'"]').click()};
+ await digits('1234');await expect(overlay).toContainText('Confirme le nouveau code');await digits('1234');await expect(page.locator('#safe402')).toBeVisible();
+ await page.getByRole('button',{name:'Sécurité locale',exact:true}).click();await page.getByRole('button',{name:'Modifier le code parents'}).click();await digits('1234');await digits('5678');await digits('5678');await expect(page.locator('#parentHubNext [role=status]')).toContainText('Code modifié');
+ await page.getByRole('button',{name:'Verrouiller et reprendre le jeu'}).click();await page.evaluate(()=>parents());for(let i=0;i<5;i++)await digits('1234');await expect(overlay.locator('[data-pin-digit="5"]')).toBeDisabled();await expect(overlay).toContainText('Réessaie dans');await page.reload();await page.evaluate(()=>parents());await expect(overlay.locator('[data-pin-digit="5"]')).toBeDisabled()
+});
