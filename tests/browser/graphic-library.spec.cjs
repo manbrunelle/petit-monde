@@ -2096,3 +2096,49 @@ test('Diagnostic tablette lot 2 : jetons identiques et balance distincte, ourson
  await expect(page.locator('.schoolMenuLocalIconNext [data-graphic-resolved="ecole_balance"]')).toBeVisible();
  await page.locator('#logicMassAddNext').click();await page.locator('#logicMassAddNext').click();await page.locator('#logicBalanceCheckNext').click();await expect(page.locator('#logicBeamNext')).toHaveAttribute('data-state','equal');
 });
+
+test('Diagnostic lot 3 : bibliothèque illustrée, lecture complète, question et favoris locaux',async({page})=>{
+ await open(page);
+ const slots=["menu_interactives","menu_animaux","menu_aventures","menu_famille","menu_soir","menu_favoris","decor_bibliotheque_magique","coffre_histoires","marque_page","couverture_aventure","decor_foret","giulia_marche","arthur","giulia","arthur_assis","giulia_joyeuse","arthur_bras_leves","couverture_emotions","giulia_surprise","giulia_triste","couverture_ferme","couverture_grands_parents","decor_grands_parents","livre_ouvert","giulia_assise","giulia_bras_leves","couverture_montagne","decor_montagne","bonnet","echarpe","couverture_neige","decor_neige","tenue_hiver","couverture_noel","decor_noel","giulia_endormie","couverture_paniers_maman","maman_manon","couverture_partage","livre_ferme","couverture_peur_noir","pyjama","lune","veilleuse","etoiles","couverture_rentree","tenue_jour","couverture_velo","velo","casque_velo"];
+ await install(page,zip(slots.map((id,i)=>['histoires_'+id+'.png',png(i+10)])),'histoires');
+ await page.evaluate(()=>stories());await page.locator('#storyIllustratedEntryNext').click();
+ await expect(page.locator('[data-story-id]')).toHaveCount(12);
+ for(const id of ["aventure","emotions","ferme","grands_parents","montagne","neige","noel","paniers_maman","partage","peur_noir","rentree","velo"])await expect(page.locator('[data-story-id="'+id+'"] [data-graphic-resolved="histoires_couverture_'+id+'"]')).toBeVisible();
+ await page.locator('[data-story-id="peur_noir"]').click();
+ await expect(page.locator('#storyReaderNext [data-graphic-resolved="histoires_pyjama"]')).toBeVisible();
+ await page.getByRole('button',{name:'Ajouter aux favoris',exact:true}).click();
+ await page.getByRole('button',{name:'Suivante',exact:true}).click();
+ await expect(page.locator('#storyReaderNext [data-graphic-resolved="histoires_veilleuse"]')).toBeVisible();
+ await page.getByRole('button',{name:'Suivante',exact:true}).click();
+ await expect(page.locator('#storyReaderNext [data-graphic-resolved="histoires_giulia_endormie"]')).toBeVisible();
+ await page.getByRole('button',{name:'Petite question',exact:true}).click();
+ await page.locator('[data-story-answer="1"]').click();await expect(page.locator('#storyQuestionNext [role=status]')).toContainText('essayer encore');
+ await page.locator('[data-story-answer="0"]').click();await expect(page.locator('#storyQuestionNext [role=status]')).toContainText('Bravo');
+ await page.getByRole('button',{name:'Choisir une autre histoire'}).click();await page.locator('[data-story-group="favoris"]').click();
+ await expect(page.locator('[data-story-id]')).toHaveCount(1);await expect(page.locator('[data-story-id="peur_noir"]')).toBeVisible();
+});
+test('Diagnostic lot 3 : parc, huit objets, mouvements et construction en images',async({page})=>{
+ await open(page);const slots=["menu_observation","menu_motricite","menu_construction","decor_jardin_magique","decor_motricite","decor_construction","blocs","tour","pyramide","bateau_jouet","cerceau","jumelles","loupe","moulin_vent","panier_basket","quilles","train","bras_leves","accroupi","etirement","toucher_pieds","un_pied","marche_animale","sauter","danser"];
+ await install(page,zip(slots.map((id,i)=>['parc_'+id+'.png',png(i+20)])),'parc');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Cherche et trouve',exact:true}).click();
+ for(let i=0;i<8;i++){const target=await page.locator('#parkObservationNext').getAttribute('data-observation-target');const b=page.locator('[data-observation-choice="'+target+'"]');await expect(b.locator('[data-graphic-resolved="parc_'+target+'"]')).toBeVisible();await b.click()}
+ await expect(page.locator('#parkObservationNext')).toContainText('retrouvé les huit objets');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Je bouge doucement',exact:true}).click();
+ for(const id of ["bras_leves","accroupi","etirement","toucher_pieds","un_pied","marche_animale","sauter","danser"]){await expect(page.locator('#parkMovementNext [data-graphic-resolved="parc_'+id+'"]')).toBeVisible();await page.getByRole('button',{name:'Passer au mouvement suivant'}).click()}
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Construire une tour',exact:true}).click();
+ for(let i=0;i<3;i++)await page.getByRole('button',{name:'Ajouter un bloc',exact:true}).click();
+ await expect(page.locator('#parkConstructionNext .illustratedSceneNext [data-graphic-resolved="parc_blocs"]')).toHaveCount(3);
+ await page.getByRole('button',{name:'Vérifier',exact:true}).click();await expect(page.locator('#parkConstructionNext [role=status]')).toContainText('Bravo');
+ await expect(page.locator('#parkConstructionNext .illustratedSceneNext [data-graphic-resolved="parc_tour"]')).toBeVisible();
+});
+test('Diagnostic lot 3 : rythme en images et danse sans caméra',async({page})=>{
+ await open(page);const slots=["menu_rythmes","menu_danse","decor_scene","metronome","baguettes","decor_danse","clown_bras_leves","clown_bras_ecartes","clown_danse"];
+ await install(page,zip(slots.map((id,i)=>['musique_'+id+'.png',png(i+30)])),'musique');
+ await page.evaluate(()=>musique3());await page.getByRole('button',{name:'Je reproduis le rythme',exact:true}).click();
+ await expect(page.locator('#musicRhythmNext [data-graphic-resolved="musique_metronome"]')).toBeVisible();
+ await page.getByRole('button',{name:'Écouter le modèle'}).click();await expect(page.getByRole('button',{name:'Frapper un battement'})).toBeEnabled();
+ await page.getByRole('button',{name:'Frapper un battement'}).click();await page.getByRole('button',{name:'Frapper un battement'}).click();
+ await page.getByRole('button',{name:'Vérifier',exact:true}).click();await expect(page.locator('#musicRhythmNext [role=status]')).toContainText('Bravo');
+ await page.evaluate(()=>musique3());await page.getByRole('button',{name:'Danse avec le clown',exact:true}).click();
+ for(const id of ['clown_bras_leves','clown_bras_ecartes','clown_danse']){await expect(page.locator('#musicDanceNext [data-graphic-resolved="musique_'+id+'"]')).toBeVisible();await page.getByRole('button',{name:'Mouvement suivant'}).click()}
+});

@@ -4390,6 +4390,42 @@
         "xylophone": [
           "musique_xylophone",
           "xylophone"
+        ],
+        "menu_rythmes": [
+          "musique_menu_rythmes",
+          "menu_rythmes"
+        ],
+        "menu_danse": [
+          "musique_menu_danse",
+          "menu_danse"
+        ],
+        "decor_scene": [
+          "musique_decor_scene",
+          "decor_scene"
+        ],
+        "metronome": [
+          "musique_metronome",
+          "metronome"
+        ],
+        "baguettes": [
+          "musique_baguettes",
+          "baguettes"
+        ],
+        "decor_danse": [
+          "musique_decor_danse",
+          "decor_danse"
+        ],
+        "clown_bras_leves": [
+          "musique_clown_bras_leves",
+          "clown_bras_leves"
+        ],
+        "clown_bras_ecartes": [
+          "musique_clown_bras_ecartes",
+          "clown_bras_ecartes"
+        ],
+        "clown_danse": [
+          "musique_clown_danse",
+          "clown_danse"
         ]
       },
       "note": "Slots actifs : menus, comptines, clown et imagier. Noms confirmés dans le rapport d'import; les 22 autres images ne sont pas déclarées comme utilisées."
@@ -4425,6 +4461,206 @@
         "menu_chiots_sauveteurs": [
           "histoires_menu_chiots_sauveteurs",
           "menu_chiots_sauveteurs"
+        ],
+        "menu_interactives": [
+          "histoires_menu_interactives",
+          "menu_interactives"
+        ],
+        "menu_animaux": [
+          "histoires_menu_animaux",
+          "menu_animaux"
+        ],
+        "menu_aventures": [
+          "histoires_menu_aventures",
+          "menu_aventures"
+        ],
+        "menu_famille": [
+          "histoires_menu_famille",
+          "menu_famille"
+        ],
+        "menu_soir": [
+          "histoires_menu_soir",
+          "menu_soir"
+        ],
+        "menu_favoris": [
+          "histoires_menu_favoris",
+          "menu_favoris"
+        ],
+        "decor_bibliotheque_magique": [
+          "histoires_decor_bibliotheque_magique",
+          "decor_bibliotheque_magique"
+        ],
+        "coffre_histoires": [
+          "histoires_coffre_histoires",
+          "coffre_histoires"
+        ],
+        "marque_page": [
+          "histoires_marque_page",
+          "marque_page"
+        ],
+        "couverture_aventure": [
+          "histoires_couverture_aventure",
+          "couverture_aventure"
+        ],
+        "decor_foret": [
+          "histoires_decor_foret",
+          "decor_foret"
+        ],
+        "giulia_marche": [
+          "histoires_giulia_marche",
+          "giulia_marche"
+        ],
+        "arthur": [
+          "histoires_arthur",
+          "arthur"
+        ],
+        "giulia": [
+          "histoires_giulia",
+          "giulia"
+        ],
+        "arthur_assis": [
+          "histoires_arthur_assis",
+          "arthur_assis"
+        ],
+        "giulia_joyeuse": [
+          "histoires_giulia_joyeuse",
+          "giulia_joyeuse"
+        ],
+        "arthur_bras_leves": [
+          "histoires_arthur_bras_leves",
+          "arthur_bras_leves"
+        ],
+        "couverture_emotions": [
+          "histoires_couverture_emotions",
+          "couverture_emotions"
+        ],
+        "giulia_surprise": [
+          "histoires_giulia_surprise",
+          "giulia_surprise"
+        ],
+        "giulia_triste": [
+          "histoires_giulia_triste",
+          "giulia_triste"
+        ],
+        "couverture_ferme": [
+          "histoires_couverture_ferme",
+          "couverture_ferme"
+        ],
+        "couverture_grands_parents": [
+          "histoires_couverture_grands_parents",
+          "couverture_grands_parents"
+        ],
+        "decor_grands_parents": [
+          "histoires_decor_grands_parents",
+          "decor_grands_parents"
+        ],
+        "livre_ouvert": [
+          "histoires_livre_ouvert",
+          "livre_ouvert"
+        ],
+        "giulia_assise": [
+          "histoires_giulia_assise",
+          "giulia_assise"
+        ],
+        "giulia_bras_leves": [
+          "histoires_giulia_bras_leves",
+          "giulia_bras_leves"
+        ],
+        "couverture_montagne": [
+          "histoires_couverture_montagne",
+          "couverture_montagne"
+        ],
+        "decor_montagne": [
+          "histoires_decor_montagne",
+          "decor_montagne"
+        ],
+        "bonnet": [
+          "histoires_bonnet",
+          "bonnet"
+        ],
+        "echarpe": [
+          "histoires_echarpe",
+          "echarpe"
+        ],
+        "couverture_neige": [
+          "histoires_couverture_neige",
+          "couverture_neige"
+        ],
+        "decor_neige": [
+          "histoires_decor_neige",
+          "decor_neige"
+        ],
+        "tenue_hiver": [
+          "histoires_tenue_hiver",
+          "tenue_hiver"
+        ],
+        "couverture_noel": [
+          "histoires_couverture_noel",
+          "couverture_noel"
+        ],
+        "decor_noel": [
+          "histoires_decor_noel",
+          "decor_noel"
+        ],
+        "giulia_endormie": [
+          "histoires_giulia_endormie",
+          "giulia_endormie"
+        ],
+        "couverture_paniers_maman": [
+          "histoires_couverture_paniers_maman",
+          "couverture_paniers_maman"
+        ],
+        "maman_manon": [
+          "histoires_maman_manon",
+          "maman_manon"
+        ],
+        "couverture_partage": [
+          "histoires_couverture_partage",
+          "couverture_partage"
+        ],
+        "livre_ferme": [
+          "histoires_livre_ferme",
+          "livre_ferme"
+        ],
+        "couverture_peur_noir": [
+          "histoires_couverture_peur_noir",
+          "couverture_peur_noir"
+        ],
+        "pyjama": [
+          "histoires_pyjama",
+          "pyjama"
+        ],
+        "lune": [
+          "histoires_lune",
+          "lune"
+        ],
+        "veilleuse": [
+          "histoires_veilleuse",
+          "veilleuse"
+        ],
+        "etoiles": [
+          "histoires_etoiles",
+          "etoiles"
+        ],
+        "couverture_rentree": [
+          "histoires_couverture_rentree",
+          "couverture_rentree"
+        ],
+        "tenue_jour": [
+          "histoires_tenue_jour",
+          "tenue_jour"
+        ],
+        "couverture_velo": [
+          "histoires_couverture_velo",
+          "couverture_velo"
+        ],
+        "velo": [
+          "histoires_velo",
+          "velo"
+        ],
+        "casque_velo": [
+          "histoires_casque_velo",
+          "casque_velo"
         ]
       },
       "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
@@ -4465,6 +4701,106 @@
         "memory_requin": [
           "parc_memory_requin",
           "memory_requin"
+        ],
+        "menu_observation": [
+          "parc_menu_observation",
+          "menu_observation"
+        ],
+        "menu_motricite": [
+          "parc_menu_motricite",
+          "menu_motricite"
+        ],
+        "menu_construction": [
+          "parc_menu_construction",
+          "menu_construction"
+        ],
+        "decor_jardin_magique": [
+          "parc_decor_jardin_magique",
+          "decor_jardin_magique"
+        ],
+        "decor_motricite": [
+          "parc_decor_motricite",
+          "decor_motricite"
+        ],
+        "decor_construction": [
+          "parc_decor_construction",
+          "decor_construction"
+        ],
+        "blocs": [
+          "parc_blocs",
+          "blocs"
+        ],
+        "tour": [
+          "parc_tour",
+          "tour"
+        ],
+        "pyramide": [
+          "parc_pyramide",
+          "pyramide"
+        ],
+        "bateau_jouet": [
+          "parc_bateau_jouet",
+          "bateau_jouet"
+        ],
+        "cerceau": [
+          "parc_cerceau",
+          "cerceau"
+        ],
+        "jumelles": [
+          "parc_jumelles",
+          "jumelles"
+        ],
+        "loupe": [
+          "parc_loupe",
+          "loupe"
+        ],
+        "moulin_vent": [
+          "parc_moulin_vent",
+          "moulin_vent"
+        ],
+        "panier_basket": [
+          "parc_panier_basket",
+          "panier_basket"
+        ],
+        "quilles": [
+          "parc_quilles",
+          "quilles"
+        ],
+        "train": [
+          "parc_train",
+          "train"
+        ],
+        "bras_leves": [
+          "parc_bras_leves",
+          "bras_leves"
+        ],
+        "accroupi": [
+          "parc_accroupi",
+          "accroupi"
+        ],
+        "etirement": [
+          "parc_etirement",
+          "etirement"
+        ],
+        "toucher_pieds": [
+          "parc_toucher_pieds",
+          "toucher_pieds"
+        ],
+        "un_pied": [
+          "parc_un_pied",
+          "un_pied"
+        ],
+        "marche_animale": [
+          "parc_marche_animale",
+          "marche_animale"
+        ],
+        "sauter": [
+          "parc_sauter",
+          "sauter"
+        ],
+        "danser": [
+          "parc_danser",
+          "danser"
         ]
       },
       "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."

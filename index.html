@@ -3257,4 +3257,131 @@ const beforeSeason=schoolSeasonBookNext;schoolSeasonBookNext=function(){
  root.querySelector('#schoolReturnNext')?.before(b);
 };
 })();
+</script>
+<style>
+.giuliaIllustratedNext{max-width:980px;margin:auto;padding:14px;border-radius:22px;background:#fff8e6 center/cover;background-blend-mode:screen}
+.giuliaIllustratedNext .illustratedGridNext{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:12px auto}
+.giuliaIllustratedNext button{min-height:48px;white-space:normal;touch-action:manipulation}
+.giuliaIllustratedNext button:focus-visible{outline:4px solid #6b459d}
+.giuliaIllustratedNext .illustratedCardNext{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:136px;padding:8px;background:#fff}
+.illustratedIconNext{display:block;width:90px;height:90px;margin:2px auto;font-size:52px;line-height:90px;text-align:center}
+.illustratedIconNext .schoolToy{display:block;width:100%;height:100%}
+.illustratedIconNext img{width:100%!important;height:100%!important;object-fit:contain}
+.illustratedSceneNext{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;min-height:150px}
+.illustratedSceneNext .illustratedIconNext{width:clamp(100px,24vw,180px);height:clamp(100px,24vw,180px);margin:0}
+.giuliaIllustratedNext [role=status]{background:#fffffff4;border-radius:12px;padding:10px;min-height:1.5em}
+.rhythmDotsNext{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px auto}
+.rhythmDotsNext span{display:inline-block;width:36px;height:36px;background:#e4d8fa;border:2px solid #6b459d;border-radius:50%}
+.rhythmDotsNext span.on{background:#ffbb69}
+</style><script>
+(function(){
+if(!window.GraphicBridge)return;
+const B=GraphicBridge;
+const storyData=[["aventure","Une promenade dans la forêt","aventures","decor_foret",[["Deux enfants partent se promener avec un adulte. Ils regardent les arbres.",["giulia_marche","arthur"]],["Ils s’arrêtent pour écouter les oiseaux. La forêt est pleine de sons.",["giulia","arthur_assis"]],["Ils retrouvent le chemin avec l’adulte et rentrent heureux.",["giulia_joyeuse","arthur_bras_leves"]]],"Avec qui les enfants se promènent-ils ?",["Un adulte","Tout seuls"]],["emotions","Les émotions de la journée","famille",null,[["Une petite fille découvre une surprise. Elle est étonnée.",["giulia_surprise"]],["Un jouet se casse. Elle est triste et demande de l’aide.",["giulia_triste"]],["On l’écoute et on la console. Elle sourit à nouveau.",["giulia_joyeuse"]]],"Que peut-on faire quand on est triste ?",["Demander de l’aide","Cacher tous ses soucis"]],["ferme","Une visite à la ferme","animaux",null,[["Une petite fille visite la ferme avec un adulte.",["giulia"]],["Elle observe les animaux de loin et écoute leurs cris.",["giulia_marche"]],["Elle raconte sa visite en rentrant à la maison.",["giulia_joyeuse"]]],"Comment observer les animaux ?",["Avec un adulte","En courant derrière eux"]],["grands_parents","Un jour chez les grands-parents","famille","decor_grands_parents",[["Les enfants arrivent pour une visite en famille.",["giulia","arthur"]],["Ils choisissent un livre et écoutent une histoire ensemble.",["livre_ouvert","giulia_assise"]],["Avant de partir, ils disent au revoir et gardent un joli souvenir.",["giulia_bras_leves","arthur_bras_leves"]]],"Qu’ont-ils choisi ?",["Un livre","Une voiture"]],["montagne","Une journée à la montagne","aventures","decor_montagne",[["Il fait frais à la montagne. Avant de sortir, on prend des vêtements chauds.",["bonnet","echarpe"]],["Avec un adulte, les enfants regardent les sommets et suivent le sentier.",["giulia_marche","arthur"]],["Ils s’arrêtent pour admirer le paysage.",["giulia_surprise"]]],"Que prend-on quand il fait frais ?",["Un bonnet","Un maillot de bain"]],["neige","Le matin de neige","aventures","decor_neige",[["Ce matin, tout est blanc dehors !",["giulia_surprise"]],["La petite fille enfile une tenue chaude avant de jouer avec un adulte.",["tenue_hiver"]],["Après la promenade, elle rentre se réchauffer.",["giulia_joyeuse"]]],"Que porte-t-on pour sortir dans le froid ?",["Des vêtements chauds","Des vêtements de plage"]],["noel","Une soirée de Noël","soir","decor_noel",[["La famille prépare une jolie soirée de Noël.",["giulia","arthur"]],["Les enfants écoutent une histoire et regardent les décorations.",["livre_ouvert","giulia_assise"]],["Il est temps de se reposer. Bonne nuit !",["giulia_endormie"]]],"Que font les enfants avant de dormir ?",["Ils écoutent une histoire","Ils conduisent un bateau"]],["paniers_maman","Les paniers de maman","famille",null,[["Maman prépare des paniers avec soin.",["maman_manon"]],["La petite fille regarde et demande ce qu’elle peut faire pour aider.",["giulia","maman_manon"]],["Maman remercie sa petite aide. Elles sont contentes.",["giulia_joyeuse"]]],"Que demande la petite fille ?",["Comment aider","Comment jeter les paniers"]],["partage","Deux enfants et un livre","famille",null,[["Deux enfants veulent regarder le même livre.",["giulia_assise","arthur_assis","livre_ferme"]],["Ils décident de tourner les pages chacun leur tour.",["livre_ouvert"]],["Ils profitent ensemble de l’histoire.",["giulia_joyeuse","arthur_bras_leves"]]],"Comment partager le livre ?",["Chacun son tour","L’arracher des mains"]],["peur_noir","Une petite lumière","soir",null,[["Le soir, la petite fille met son pyjama.",["pyjama","lune"]],["Elle a un peu peur du noir. Elle appelle un adulte qui allume la veilleuse.",["giulia_triste","veilleuse"]],["Rassurée, elle s’endort tranquillement.",["giulia_endormie","etoiles"]]],"Que peut-elle faire si elle a peur ?",["Appeler un adulte","Rester seule avec sa peur"]],["rentree","Le premier jour d’école","famille",null,[["C’est le matin de la rentrée. La petite fille s’habille.",["tenue_jour"]],["Elle arrive à l’école avec un adulte. Tout est nouveau.",["giulia_surprise"]],["Elle découvre des livres et de nouveaux jeux.",["livre_ouvert","giulia_joyeuse"]]],"Avec qui arrive-t-elle à l’école ?",["Un adulte","Toute seule"]],["velo","Une sortie à vélo","aventures",null,[["Les enfants préparent une sortie à vélo.",["velo","arthur"]],["Avant de partir, un adulte vérifie le vélo et les casques.",["casque_velo"]],["Ils restent avec l’adulte dans un endroit adapté et rentrent heureux.",["giulia_joyeuse","arthur_bras_leves"]]],"Que faut-il mettre avant de partir à vélo ?",["Un casque","Un bonnet seul"]]],storyGroups=[["all","Toutes les histoires","menu_interactives","📚"],["animaux","Les animaux","menu_animaux","🐾"],["aventures","Les aventures","menu_aventures","🌳"],["famille","La famille","menu_famille","👪"],["soir","Le soir","menu_soir","🌙"],["favoris","Mes favoris","menu_favoris","⭐"]],parkObjects=[["bateau_jouet","un bateau jouet","⛵"],["cerceau","un cerceau","⭕"],["jumelles","des jumelles","🔭"],["loupe","une loupe","🔍"],["moulin_vent","un moulin à vent","🌬️"],["panier_basket","un panier de basket","🏀"],["quilles","des quilles","🎳"],["train","un train","🚂"]],parkMoves=[["bras_leves","Lève doucement les bras.","🙌"],["accroupi","Plie légèrement les genoux si tu es à l’aise.","🧎"],["etirement","Étire doucement les bras, sans forcer.","🙆"],["toucher_pieds","Assis, approche les mains de tes pieds, sans forcer.","🪑"],["un_pied","Avec un adulte près de toi, essaie de lever un pied ou reste assis.","🦶"],["marche_animale","Mime la marche d’un animal, doucement.","🐾"],["sauter","Si tu as la place et un adulte, fais un petit saut ou lève les mains.","⭐"],["danser","Bouge les bras ou danse doucement.","💃"]];
+function art(pack,slot,fallback){const span=document.createElement('span');span.className='illustratedIconNext';span.setAttribute('aria-hidden','true');span.innerHTML=B.attach(fallback,pack,slot,'school');return span}
+function button(parent,label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function tile(parent,label,fn,pack,slot,fallback){const b=button(parent,label,fn);b.classList.add('illustratedCardNext');b.prepend(art(pack,slot,fallback));return b}
+function screen(id,title,back,pack,decor){
+ if(locked)return null;
+ show('<section class="giuliaIllustratedNext"></section>');
+ const root=m.querySelector('.giuliaIllustratedNext');if(!root)return null;root.id=id;
+ button(root,'Retour',back);const h=document.createElement('h2');h.textContent=title;root.append(h);
+ queueMicrotask(()=>{if(root.isConnected){const b=m.querySelector('.nav39');if(b)b.onclick=back}});
+ if(decor)B.background(root,pack,decor);return root
+}
+function grid(root){const g=document.createElement('div');g.className='illustratedGridNext';root.append(g);return g}
+function status(root){const p=document.createElement('p');p.setAttribute('role','status');p.setAttribute('aria-live','polite');root.append(p);return p}
+const favoriteKey='giulia-story-favorites-v1';
+function favs(){try{const a=JSON.parse(localStorage.getItem(favoriteKey)||'[]');return new Set(Array.isArray(a)?a.filter(x=>storyData.some(s=>s[0]===x)):[])}catch{return new Set()}}
+function favorite(id){const f=favs();if(f.has(id))f.delete(id);else f.add(id);localStorage.setItem(favoriteKey,JSON.stringify([...f]));return f.has(id)}
+function storyLibrary(group='all'){
+ const root=screen('storyLibrarySceneNext','Ma bibliothèque illustrée',stories,'histoires','decor_bibliotheque_magique');if(!root)return;
+ const filters=grid(root);
+ for(const [id,title,slot,symbol] of storyGroups){const b=tile(filters,title,()=>storyLibrary(id),'histoires',slot,symbol);b.dataset.storyGroup=id;b.setAttribute('aria-pressed',String(group===id))}
+ const cards=grid(root),set=favs(),visible=storyData.filter(s=>group==='all'||group==='favoris'&&set.has(s[0])||s[2]===group);
+ if(!visible.length){const p=status(root);p.textContent='Choisis une histoire et ajoute-la à tes favoris.'}
+ for(const s of visible){const b=tile(cards,s[1],()=>storyPage(s[0],0,group),'histoires','couverture_'+s[0],'📖');b.dataset.storyId=s[0]}
+}
+function storyPage(id,page=0,group='all'){
+ const story=storyData.find(s=>s[0]===id);if(!story)return storyLibrary(group);
+ if(!Number.isInteger(page)||page<0||page>=story[4].length)return storyLibrary(group);
+ const root=screen('storyReaderNext',story[1],()=>storyLibrary(group),'histoires',story[3]);if(!root)return;
+ const scene=document.createElement('div');scene.className='illustratedSceneNext';root.append(scene);
+ for(const slot of story[4][page][1])scene.append(art('histoires',slot,'📖'));
+ const phrase=document.createElement('p');phrase.textContent=story[4][page][0];root.append(phrase);
+ const count=document.createElement('p');count.textContent='Page '+(page+1)+' sur '+story[4].length;root.append(count);
+ const actions=grid(root);
+ const prev=button(actions,'Précédente',()=>storyPage(id,page-1,group));prev.disabled=page===0;
+ button(actions,'Écouter',()=>say(phrase.textContent));
+ button(actions,page+1===story[4].length?'Petite question':'Suivante',()=>page+1===story[4].length?storyQuestion(id,group):storyPage(id,page+1,group));
+ const mark=button(actions,favs().has(id)?'Retirer des favoris':'Ajouter aux favoris',()=>{try{const on=favorite(id);mark.textContent=on?'Retirer des favoris':'Ajouter aux favoris';mark.setAttribute('aria-pressed',String(on))}catch{say('Le favori ne peut pas être enregistré.')}});
+ mark.setAttribute('aria-pressed',String(favs().has(id)));mark.prepend(art('histoires','marque_page','⭐'));
+ say(phrase.textContent)
+}
+function storyQuestion(id,group){
+ const story=storyData.find(s=>s[0]===id);if(!story)return storyLibrary(group);
+ const root=screen('storyQuestionNext',story[1],()=>storyLibrary(group),'histoires','decor_bibliotheque_magique');if(!root)return;
+ const prompt=document.createElement('p');prompt.textContent=story[5];root.append(prompt);
+ button(root,'Écouter la question',()=>say(prompt.textContent));const choices=grid(root),feedback=status(root);
+ let done=false;for(const choice of shuffle([0,1])){const b=button(choices,story[6][choice],()=>{if(done)return;feedback.textContent=choice===0?'Bravo, tu as bien écouté !':'Tu peux réécouter la question et essayer encore.';say(feedback.textContent);if(choice===0){done=true;for(const x of choices.querySelectorAll('button'))x.disabled=true;button(root,'Choisir une autre histoire',()=>storyLibrary(group))}});b.dataset.storyAnswer=String(choice)}
+ say(prompt.textContent)
+}
+const oldStories=stories;stories=function(){oldStories();if(locked)return;const g=m.querySelector('.grid')||m;const b=tile(g,'Ma bibliothèque illustrée',()=>storyLibrary(),'histoires','coffre_histoires','📚');b.id='storyIllustratedEntryNext'};
+function observation(){
+ const order=shuffle(parkObjects.slice());let step=0;
+ const root=screen('parkObservationNext','Cherche et trouve',parc3,'parc','decor_jardin_magique');if(!root)return;
+ const instruction=document.createElement('p');root.append(instruction);const choices=grid(root),feedback=status(root);
+ button(root,'Écouter',()=>say(instruction.textContent));
+ function draw(){
+  choices.replaceChildren();if(step>=order.length){instruction.textContent='Bravo ! Tu as retrouvé les huit objets.';button(choices,'Rejouer',observation);say(instruction.textContent);return}
+  const target=order[step];root.dataset.observationTarget=target[0];instruction.textContent='Trouve '+target[1]+'.';
+  for(const item of shuffle([target,...shuffle(parkObjects.filter(x=>x!==target)).slice(0,2)])){
+   const b=tile(choices,item[1],()=>{if(item!==target){feedback.textContent='Regarde encore. '+instruction.textContent;say(feedback.textContent);return}feedback.textContent='Bien joué !';step++;draw()},'parc',item[0],item[2]);b.dataset.observationChoice=item[0]
+  }say(instruction.textContent)
+ }draw()
+}
+function movement(index=0){
+ const root=screen('parkMovementNext','Je bouge doucement',parc3,'parc','decor_motricite');if(!root)return;
+ const warning=document.createElement('p');warning.textContent='Avec un adulte, choisis un endroit dégagé. Tu peux aussi rester assis et seulement regarder ou mimer.';root.append(warning);
+ const current=parkMoves[index],pic=art('parc',current[0],current[2]);root.append(pic);
+ const text=document.createElement('p');text.textContent=current[1];root.append(text);root.dataset.moveIndex=String(index);
+ const g=grid(root);button(g,'Écouter',()=>say(text.textContent));button(g,'Passer au mouvement suivant',()=>movement((index+1)%parkMoves.length));say(text.textContent)
+}
+function construction(target=3){
+ const root=screen('parkConstructionNext','Construire une tour',parc3,'parc','decor_construction');if(!root)return;
+ let count=0,done=false;
+ const intro=document.createElement('p');intro.textContent='Construis une tour de '+target+' blocs.';root.append(intro);
+ const tower=document.createElement('div');tower.className='illustratedSceneNext';root.append(tower);const g=grid(root),feedback=status(root);
+ const add=tile(g,'Ajouter un bloc',()=>{if(!done&&count<target+1){count++;draw()}},'parc','blocs','🧱'),remove=button(g,'Enlever un bloc',()=>{if(!done&&count){count--;draw()}});
+ const check=button(g,'Vérifier',()=>{if(done)return;if(count!==target){feedback.textContent=count<target?'Ajoute encore un bloc.':'Enlève un bloc.';say(feedback.textContent);return}done=true;draw();feedback.textContent='Bravo ! La tour a '+target+' blocs.';say(feedback.textContent);button(g,'Construire une autre tour',()=>construction(target===5?2:target+1))});
+ function draw(){tower.replaceChildren();for(let i=0;i<count;i++)tower.append(art('parc','blocs','🧱'));if(done)tower.append(art('parc','tour','🏗️'));root.dataset.blockCount=String(count);add.disabled=done||count>=target+1;remove.disabled=done||!count;check.disabled=done}
+ const levels=grid(root);for(const n of [2,3,4,5])button(levels,n+' blocs',()=>construction(n));const idea=tile(levels,'Observer une pyramide',()=>{feedback.textContent='Une pyramide a une pointe.';say(feedback.textContent)},'parc','pyramide','🔺');draw()
+}
+const oldPark=parc3;parc3=function(){oldPark();if(locked)return;const g=m.querySelector('.grid')||m;for(const [title,fn,slot,symbol] of [['Cherche et trouve',observation,'menu_observation','🔍'],['Je bouge doucement',()=>movement(),'menu_motricite','🙆'],['Construire une tour',()=>construction(),'menu_construction','🧱']])tile(g,title,fn,'parc',slot,symbol)};
+function rhythm(n=2){
+ const root=screen('musicRhythmNext','Je reproduis le rythme',musique3,'musique','decor_scene');if(!root)return;
+ let count=0,playing=false,done=false;const timers=new Set(),voices=new Set();
+ root.append(art('musique','metronome','🎵'));const intro=document.createElement('p');intro.textContent='Écoute '+n+' battements. Puis touche les baguettes autant de fois.';root.append(intro);
+ const dots=document.createElement('div');dots.className='rhythmDotsNext';root.append(dots);
+ for(let i=0;i<n;i++)dots.append(document.createElement('span'));
+ const g=grid(root),feedback=status(root);
+ function tone(){try{const ac=window.ac||(window.ac=new (window.AudioContext||window.webkitAudioContext)());if(ac.state!=='running')ac.resume().catch(()=>{});const osc=ac.createOscillator(),gain=ac.createGain(),now=ac.currentTime;osc.frequency.value=300;gain.gain.setValueAtTime(.035,now);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);osc.connect(gain);gain.connect(ac.destination);voices.add(osc);osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect()};osc.start(now);osc.stop(now+.15)}catch{}}
+ function stop(){for(const id of timers)clearTimeout(id);timers.clear();for(const osc of voices)try{osc.stop()}catch{}voices.clear();playing=false;dots.querySelectorAll('span').forEach(x=>x.classList.remove('on'))}
+ const observer=new MutationObserver(()=>{if(!root.isConnected){stop();observer.disconnect()}});observer.observe(m,{childList:true,subtree:true});
+ function update(){root.dataset.rhythmCount=String(count);tap.disabled=playing||done||count>=n+1;check.disabled=playing||done;listen.disabled=playing;reset.disabled=playing}
+ const listen=button(g,'Écouter le modèle',()=>{stop();count=0;done=false;playing=true;update();for(let i=0;i<n;i++){const t=setTimeout(()=>{timers.delete(t);if(!root.isConnected)return;tone();dots.children[i].classList.add('on')},i*460);timers.add(t)}const t=setTimeout(()=>{timers.delete(t);if(!root.isConnected)return;playing=false;dots.querySelectorAll('span').forEach(x=>x.classList.remove('on'));update();feedback.textContent='À toi !'},n*460);timers.add(t)});
+ const tap=tile(g,'Frapper un battement',()=>{if(!playing&&!done&&count<n+1){tone();count++;update();feedback.textContent=count+' battement'+(count===1?'':'s')}},'musique','baguettes','🥁');
+ const reset=button(g,'Recommencer',()=>{count=0;done=false;feedback.textContent='À toi !';update()});
+ const check=button(g,'Vérifier',()=>{if(count===n){done=true;feedback.textContent='Bravo ! Tu as reproduit '+n+' battements.';say(feedback.textContent)}else{feedback.textContent='Réécoute le modèle et essaie encore.';say(feedback.textContent)}update()});
+ const levels=grid(root);for(const k of [2,3,4])button(levels,k+' battements',()=>rhythm(k));update()
+}
+const dances=[['clown_bras_leves','Lève les bras doucement.','🙌'],['clown_bras_ecartes','Écarte doucement les bras.','🙆'],['clown_danse','Bouge doucement en rythme.','💃']];
+function dance(i=0){
+ const root=screen('musicDanceNext','Danse avec le clown',musique3,'musique','decor_danse');if(!root)return;
+ const p=document.createElement('p');p.textContent='Avec un adulte et de la place, mime le clown. Tu peux rester assis.';root.append(p);
+ const [slot,label,emoji]=dances[i];root.append(art('musique',slot,emoji));const t=document.createElement('p');t.textContent=label;root.append(t);
+ const g=grid(root);button(g,'Écouter',()=>say(label));button(g,'Mouvement suivant',()=>dance((i+1)%dances.length));say(label)
+}
+const oldMusic=musique3;musique3=function(){oldMusic();if(locked)return;const g=m.querySelector('#musicRoomG .musicGridG');if(!g)return;tile(g,'Je reproduis le rythme',()=>rhythm(),'musique','menu_rythmes','🥁');tile(g,'Danse avec le clown',()=>dance(),'musique','menu_danse','💃')};
+})();
 </script></html>
