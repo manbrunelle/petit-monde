@@ -319,7 +319,9 @@ test('diagnostic actualisé : priorité, sources mutualisées et manquantes',asy
  expect(slot.pending).toContainEqual({origin:'manuelle',sourcePack:'commun',sourceId:'commun_autre',status:'absente'});
  await page.evaluate(()=>safeParents402());await page.getByText('Bibliothèque graphique',{exact:true}).click();
  await page.getByRole('button',{name:'Ouvrir les onze packs'}).click();await page.getByRole('button',{name:'Diagnostic des correspondances',exact:true}).click();
- await expect(page.locator('.graphic-diagnostic')).toContainText('registre initial seulement');
+ await expect(page.locator('.graphic-diagnostic')).toContainText('usages recensés, variantes générées séparées');
+ await expect(page.locator('.graphic-diagnostic')).toContainText('La ferme : 1/182 associés');
+ await expect(page.locator('.graphic-diagnostic')).toContainText('1 à vérifier');
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Exporter le diagnostic CSV'}).click();expect((await download).suggestedFilename()).toBe('diagnostic-associations.csv');
 });
 test('nettoyage des versions orphelines : packs présents et restaurables conservés',async({page})=>{
