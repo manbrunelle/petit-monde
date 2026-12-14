@@ -2485,7 +2485,7 @@ async function album(page=0){
  GraphicBridge.background(root,'atelier','decor_galerie');
  const grid=root.querySelector('.artGridG'),status=root.querySelector('[role=status]');
  function card(url,label){
- if(url?.type==='craft-v1'&&window.GiuliaCraft?.valid(url)){const b=button(grid,window.GiuliaCraft.title(url.mode)+' · '+label,()=>window.GiuliaCraft.open(url));b.className='artCardG';return}
+ if((url?.type==='craft-v1'||url?.type==='craft-free-v1')&&window.GiuliaCraft?.valid(url)){const b=button(grid,window.GiuliaCraft.title(url.mode)+' · '+label,()=>window.GiuliaCraft.open(url));b.className='artCardG';return}
  if(url?.type==='trace-v1'){
  const {group,index,step}=url;
  if(![group,index,step].every(Number.isInteger))return;
@@ -3691,7 +3691,7 @@ const oldAtelier=atelier3;atelier3=function(){oldAtelier();if(locked)return;cons
 .freeCraftNext .freeCraftPagesNext{display:flex;gap:4px;justify-content:center;align-items:center;margin:5px 0}
 .freeCraftNext .freeCraftPagesNext button{min-height:44px;min-width:44px}
 @media(max-width:500px){.freeCraftNext .freeCraftWorkspaceNext{grid-template-columns:minmax(105px,125px) minmax(0,1fr)}.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext button{font-size:11px}.freeCraftNext .freeCraftWorkspaceNext .craftPaletteNext .craftPicNext{width:28px;height:28px;font-size:20px;line-height:28px}}
-.freeCraftNext .craftPaletteNext button{touch-action:none;user-select:none;min-width:72px;max-width:110px}
+.freeCraftNext .craftPaletteNext button{touch-action:none;user-select:none;min-width:72px;max-width:110px}.freeCraftNext .craftPaletteNext button *{pointer-events:none;-webkit-user-drag:none}
 .freeCraftNext .craftPaletteNext .craftPicNext{width:50px;height:50px;font-size:30px;line-height:50px}
 .freeCraftNext [aria-pressed=true]{outline:3px solid #6b459d;outline-offset:-3px}
 .freeCraftNext [role=status]{min-height:1.5em;background:#fffffff4;border-radius:12px;padding:8px}
@@ -3786,10 +3786,12 @@ function editor(mode,saved=null){
  render()}
  c.addEventListener('pointerdown',begin);c.addEventListener('pointermove',drag);c.addEventListener('pointerup',e=>finish(e));c.addEventListener('pointercancel',e=>finish(e,true));c.addEventListener('lostpointercapture',e=>finish(e,true));
  // Pointer capture on palette: both touch drag and ordinary tap/keyboard selection.
- if(!sand){for(const [id,label,emoji] of sets[mode]){const b=tile(palette,label,()=>{selected=id;render()},'atelier',id,emoji);b.dataset.freeValue=id;let origin=null;
- b.addEventListener('pointerdown',e=>{if(active||e.button>0)return;selected=id;origin={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{}render()});
- b.addEventListener('pointerup',e=>{if(!origin||origin.id!==e.pointerId)return;const start=origin;origin=null;const [x,y]=coords(e,false);if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>10&&x>=0&&x<=W&&y>=0&&y<=H){place(id,x,y);e.preventDefault()}});
- b.addEventListener('pointercancel',()=>origin=null);b.addEventListener('lostpointercapture',()=>origin=null);
+ if(!sand){for(const [id,label,emoji] of sets[mode]){const b=tile(palette,label,()=>{selected=id;render()},'atelier',id,emoji);b.dataset.freeValue=id;
+ b.addEventListener('pointerdown',e=>{if(active||e.button>0)return;e.preventDefault();selected=id;const start={id:e.pointerId,x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch{}render();
+ const cleanup=()=>{window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',cancel,true);window.removeEventListener('blur',cleanup)};
+ const cancel=e=>{if(e.pointerId===start.id)cleanup()};
+ const end=e=>{if(e.pointerId!==start.id)return;cleanup();if(!root.isConnected)return;const [x,y]=coords(e,false);if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>10&&x>=0&&x<=W&&y>=0&&y<=H){place(id,x,y);e.preventDefault()}};
+ window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',cancel,true);window.addEventListener('blur',cleanup,{once:true})});
  loadAsset('atelier',id).then(img=>{if(alive){cache.set(id,img);render()}})
  }const pages=grid(palettePanel,'freeCraftPagesNext'),items=[...palette.children],perPage=6,total=Math.ceil(items.length/perPage);let current=0;const backPage=button(pages,'‹',()=>{current--;showPage()}),indicator=document.createElement('span');indicator.setAttribute('aria-live','polite');pages.append(indicator);const nextPage=button(pages,'›',()=>{current++;showPage()});backPage.setAttribute('aria-label','Images précédentes');nextPage.setAttribute('aria-label','Images suivantes');function showPage(){current=Math.max(0,Math.min(total-1,current));items.forEach((b,i)=>b.hidden=Math.floor(i/perPage)!==current);indicator.textContent=(current+1)+'/'+total;backPage.disabled=current===0;nextPage.disabled=current===total-1}showPage();
  }
