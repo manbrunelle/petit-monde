@@ -1722,7 +1722,7 @@ test('Audit Atelier : portrait et paysage, six entrées et boutons accessibles',
  for(const [width,height] of [[360,740],[768,1024],[1024,768]]){
  await page.setViewportSize({width,height});
  for(const name of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet']){
- await page.evaluate(()=>atelier3());await expect(page.locator('#studioG .artGridG button')).toHaveCount(6);
+ await page.evaluate(()=>atelier3());for(const title of ['Dessin libre','Dessin miroir','Gommettes','Coloriages magiques','Je trace','Mon carnet','Mes loisirs créatifs'])await expect(page.locator('#studioG .artGridG').getByRole('button',{name:title,exact:true})).toBeVisible();
  await page.getByRole('button',{name,exact:true}).click();
  if(name==='Mon carnet')await expect(page.locator('#studioG [role=status]')).not.toBeEmpty();
  const bad=await page.evaluate(()=>[...document.querySelectorAll('#studioG button')].filter(b=>b.offsetWidth&&(b.offsetHeight<44||b.offsetWidth<44||!(b.textContent.trim()||b.getAttribute('aria-label')))).map(b=>b.outerHTML.slice(0,90)));
@@ -1867,7 +1867,7 @@ test('migration réelle bêta 6 vers bêta 7 : onze packs, historiques, données
  for(const pack of Object.keys(packs)){const r=await page.evaluate(p=>GraphicLibrary.verifyPack(p),pack);expect(r.missing).toEqual([]);expect(r.damaged).toEqual([])}
  await page.evaluate(()=>musique3());await expect(page.locator('[data-graphic-resolved="musique_piano"]')).toBeVisible();
  await page.evaluate(()=>stories());await expect(page.locator('[data-graphic-resolved="histoires_menu_promenade"]')).toBeVisible();
- await page.evaluate(()=>parc3());await expect(page.locator('[data-graphic-resolved="parc_menu_memory"]')).toBeVisible();
+ await page.evaluate(()=>parc3());for(const title of ['Memory','Memory évolutif'])await expect(page.getByRole('button',{name:title,exact:true}).locator('[data-graphic-resolved="parc_menu_memory"]')).toBeVisible();
  await page.evaluate(()=>schoolNumberBookNext(20));await expect(page.locator('[data-graphic-resolved="ecole_chiffre_20"]')).toBeVisible();
  await page.evaluate(()=>atelier3());await expect(page.locator('#studioG')).toHaveAttribute('data-graphic-resolved','atelier_decor_atelier');
  const added=await install(page,zip([['atelier_coloriage_chat.svg',rejected],['atelier_craie.png',png(66)]]),'atelier');
@@ -2157,7 +2157,7 @@ test('Diagnostic lot 4 : memory évolutif et cartes masquées',async({page})=>{
  await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Memory évolutif'}).click();await page.locator('[data-memory-level="8"]').click();
  const root=page.locator('#memoryProgressNext'),cards=root.locator('.progressiveMemoryNext button');await expect(cards).toHaveCount(16);await expect(cards.first().locator('[data-graphic-resolved="parc_dos_carte"]')).toBeVisible();await expect(root.locator('[data-revealed="true"]')).toHaveCount(0);
  await cards.first().click();await expect(root.locator('[data-revealed="true"]')).toHaveCount(1);await expect(cards.first()).not.toHaveAttribute('aria-label','Carte cachée');
- await root.getByRole('button',{name:'Retour',exact:true}).click();await page.locator('[data-memory-level="2"]').click();await expect(root.locator('.progressiveMemoryNext button')).toHaveCount(4);
+ await page.locator('.nav39').click();await page.locator('[data-memory-level="2"]').click();await expect(root.locator('.progressiveMemoryNext button')).toHaveCount(4);
 });
 test('Diagnostic lot 4 : labyrinthe, murs et arrivée accessibles',async({page})=>{
  await open(page);await install(page,zip([['parc_depart.png',png(70)],['parc_arrivee.png',png(71)],['parc_rocher.png',png(72)],['parc_buisson.png',png(73)]]),'parc');
@@ -2181,7 +2181,7 @@ test('Diagnostic lot 5 : manipulation des anneaux et panier, ordre exact',async(
  await page.getByRole('button',{name:'Les anneaux',exact:true}).click();
  await page.locator('[data-ring="2"]').click();await page.getByRole('button',{name:'Poser l’anneau'}).click();await expect(page.locator('#ringsNext')).toHaveAttribute('data-rings-placed','0');
  for(let i=0;i<3;i++){await page.locator('[data-ring="'+i+'"]').click();await page.getByRole('button',{name:'Poser l’anneau'}).click()}
- await expect(page.locator('#ringsNext')).toHaveAttribute('data-rings-placed','3');await page.locator('#ringsNext').getByRole('button',{name:'Retour',exact:true}).click();
+ await expect(page.locator('#ringsNext')).toHaveAttribute('data-rings-placed','3');await page.locator('.nav39').click();
  await page.getByRole('button',{name:'La balle dans le panier'}).click();for(let i=0;i<3;i++){await page.getByRole('button',{name:'Prendre le ballon'}).click();await page.getByRole('button',{name:'Mettre dans le panier'}).click()}await expect(page.locator('#basketGameNext')).toHaveAttribute('data-basket-count','3');
 });
 test('Diagnostic lot 5 : nuances sonores, comparaison de fréquences et accessoires du clown',async({page})=>{
@@ -2192,7 +2192,7 @@ test('Diagnostic lot 5 : nuances sonores, comparaison de fréquences et accessoi
  for(let i=0;i<2;i++){await root.locator('[data-listen="'+i+'"]').click();await expect(root.locator('[data-listen="'+i+'"]')).toBeEnabled()}
  const pitches=await page.evaluate(()=>window.testPitches);expect(pitches.slice(-2).sort((a,b)=>a-b)).toEqual([220,660]);
  await root.locator('[data-sound-answer="'+(pitches.at(-2)===660?0:1)+'"]').click();await expect(root.getByRole('status')).toContainText('Bravo');
- await root.getByRole('button',{name:'Retour',exact:true}).click();await page.getByRole('button',{name:'Habille le clown'}).click();
+ await page.locator('.nav39').click();await page.getByRole('button',{name:'Habille le clown'}).click();
  for(const id of ['chapeau_clown','nez_rouge','chaussures_clown']){const b=page.locator('[data-clown-item="'+id+'"]');await expect(b.locator('[data-graphic-resolved="musique_'+id+'"]')).toBeVisible();await b.click()}await expect(page.locator('#clownDressNext')).toHaveAttribute('data-clown-items','3');
 });
 test('Diagnostic lot 5 : histoires à choix et noms de famille locaux',async({page})=>{
@@ -2202,4 +2202,29 @@ test('Diagnostic lot 5 : histoires à choix et noms de famille locaux',async({pa
  const b=page.locator('[data-family-role="mamie 1"]');await expect(b).toContainText('Mamie test');await expect(b.locator('[data-graphic-resolved="histoires_mamie_cilou"]')).toBeVisible();await b.click();
  await page.getByRole('button',{name:'Faire un dessin',exact:true}).click();await expect(page.locator('#familyChoiceNext')).toHaveAttribute('data-story-stage','draw');await expect(page.locator('#familyChoiceNext')).toContainText('Mamie test');
  await page.getByRole('button',{name:'Une autre aventure'}).click();await page.getByRole('button',{name:'La promenade au bord de l’eau'}).click();await page.getByRole('button',{name:'De la pluie'}).click();await expect(page.locator('#waterChoiceNext')).toHaveAttribute('data-story-stage','rain');await expect(page.locator('#waterChoiceNext [data-graphic-resolved="histoires_tenue_pluie"]')).toBeVisible();
+});
+
+test('Diagnostic lot 6 : mosaïque, annulation et création modifiable dans le carnet',async({page})=>{
+ await open(page);await install(page,zip([['atelier_menu_loisirs.png',png(10)],['atelier_mosaique.png',png(11)],['atelier_decor_loisirs.png',png(12)]]),'atelier');
+ await page.evaluate(()=>atelier3());await page.locator('#craftEntryNext').click();await page.locator('[data-craft-mode="mosaic"]').click();
+ const root=page.locator('#craftEditorNext');await expect(root.locator('[data-craft-cell]')).toHaveCount(36);
+ await root.locator('[data-craft-value="rouge"]').click();await root.locator('[data-craft-cell="0"]').click();await root.locator('[data-craft-value="bleu"]').click();await root.locator('[data-craft-cell="1"]').click();
+ await expect(root).toHaveAttribute('data-craft-filled','2');await root.getByRole('button',{name:'Annuler',exact:true}).click();await expect(root).toHaveAttribute('data-craft-filled','1');await root.getByRole('button',{name:'Rétablir',exact:true}).click();await expect(root).toHaveAttribute('data-craft-filled','2');
+ await root.getByRole('button',{name:'Garder la création'}).click();await expect(root.getByRole('status')).toContainText('dans le carnet');
+ await root.getByRole('button',{name:'Mon carnet',exact:true}).click();await page.getByRole('button',{name:/Mes mosaïques · Dessin/}).click();await expect(root).toHaveAttribute('data-craft-filled','2');await expect(root.locator('[data-craft-cell="1"]')).toHaveAttribute('aria-label','Case 2 : bleu');
+});
+test('Diagnostic lot 6 : collage et carte, ressources réelles raccordées',async({page})=>{
+ await open(page);await install(page,zip(['papier_colore','plume','papillon','carte_vierge','tampon','coccinelle','colle','gomme'].map((id,i)=>['atelier_'+id+'.png',png(20+i)])),'atelier');
+ await page.evaluate(()=>atelier3());await page.locator('#craftEntryNext').click();await page.locator('[data-craft-mode="collage"]').click();const root=page.locator('#craftEditorNext');
+ await root.locator('[data-craft-value="plume"]').click();await root.locator('[data-craft-cell="0"]').click();await expect(root.locator('[data-craft-cell="0"] [data-graphic-resolved="atelier_plume"]')).toBeVisible();
+ await root.locator('[data-craft-value="erase"]').click();await root.locator('[data-craft-cell="0"]').click();await expect(root).toHaveAttribute('data-craft-filled','0');
+ await page.locator('.nav39').click();await page.locator('[data-craft-mode="card"]').click();await root.locator('[data-craft-value="tampon"]').click();await root.locator('[data-craft-cell="2"]').click();await expect(root.locator('[data-craft-cell="2"] [data-graphic-resolved="atelier_tampon"]')).toBeVisible();
+});
+test('Diagnostic lot 6 : perles et habillage, modèle et vêtements locaux',async({page})=>{
+ await open(page);await install(page,zip([['atelier_personnage_base.png',png(41)],['atelier_perle_fil.png',png(42)]]),'atelier');await install(page,zip([['histoires_tenue_pluie.png',png(43)]]),'histoires');
+ await page.evaluate(()=>atelier3());await page.locator('#craftEntryNext').click();await page.locator('[data-craft-mode="beads"]').click();const root=page.locator('#craftEditorNext');
+ for(let i=0;i<8;i++){await root.locator('[data-craft-value="'+(i%2?'jaune':'rouge')+'"]').click();await root.locator('[data-craft-cell="'+i+'"]').click()}
+ await root.getByRole('button',{name:'Vérifier le modèle'}).click();await expect(root.getByRole('status')).toContainText('Bravo');
+ await page.locator('.nav39').click();await page.locator('[data-craft-mode="dress"]').click();await expect(root.locator('.craftDressBaseNext [data-graphic-resolved="atelier_personnage_base"]')).toBeVisible();await root.locator('[data-craft-value="tenue_pluie"]').click();await root.locator('[data-craft-cell="0"]').click();await expect(root.locator('[data-craft-cell="0"] [data-graphic-resolved="histoires_tenue_pluie"]')).toBeVisible();
+ expect(await page.evaluate(()=>GiuliaCraft.valid({type:'craft-v1',mode:'dress',values:['<script>',null,null]}))).toBe(false);
 });

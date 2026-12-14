@@ -4299,6 +4299,98 @@
         "decor_peinture": [
           "atelier_decor_peinture",
           "decor_peinture"
+        ],
+        "menu_loisirs": [
+          "atelier_menu_loisirs",
+          "menu_loisirs"
+        ],
+        "decor_loisirs": [
+          "atelier_decor_loisirs",
+          "decor_loisirs"
+        ],
+        "mosaique": [
+          "atelier_mosaique",
+          "mosaique"
+        ],
+        "papier_colore": [
+          "atelier_papier_colore",
+          "papier_colore"
+        ],
+        "feuille_verte": [
+          "atelier_feuille_verte",
+          "feuille_verte"
+        ],
+        "plume": [
+          "atelier_plume",
+          "plume"
+        ],
+        "papillon": [
+          "atelier_papillon",
+          "papillon"
+        ],
+        "coccinelle": [
+          "atelier_coccinelle",
+          "coccinelle"
+        ],
+        "bouton": [
+          "atelier_bouton",
+          "bouton"
+        ],
+        "paillettes": [
+          "atelier_paillettes",
+          "paillettes"
+        ],
+        "colle": [
+          "atelier_colle",
+          "colle"
+        ],
+        "ciseaux_enfant": [
+          "atelier_ciseaux_enfant",
+          "ciseaux_enfant"
+        ],
+        "feuille": [
+          "atelier_feuille",
+          "feuille"
+        ],
+        "maison_nue": [
+          "atelier_maison_nue",
+          "maison_nue"
+        ],
+        "perle_fil": [
+          "atelier_perle_fil",
+          "perle_fil"
+        ],
+        "fil": [
+          "atelier_fil",
+          "fil"
+        ],
+        "bracelet": [
+          "atelier_bracelet",
+          "bracelet"
+        ],
+        "collier": [
+          "atelier_collier",
+          "collier"
+        ],
+        "carte_vierge": [
+          "atelier_carte_vierge",
+          "carte_vierge"
+        ],
+        "tampon": [
+          "atelier_tampon",
+          "tampon"
+        ],
+        "personnage_base": [
+          "atelier_personnage_base",
+          "personnage_base"
+        ],
+        "carnet": [
+          "atelier_carnet",
+          "carnet"
+        ],
+        "gomme": [
+          "atelier_gomme",
+          "gomme"
         ]
       },
       "note": "60 slots de coloriage repris du rapport de la tablette; SVG avec zones vérifiées, non substituables par une image statique."
@@ -4757,6 +4849,10 @@
         "tenue_pluie": [
           "histoires_tenue_pluie",
           "tenue_pluie"
+        ],
+        "pantalon": [
+          "histoires_pantalon",
+          "pantalon"
         ]
       },
       "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."

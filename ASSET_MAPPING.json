@@ -1204,7 +1204,30 @@
         "menu_graphisme",
         "menu_galerie",
         "decor_galerie",
-        "decor_peinture"
+        "decor_peinture",
+        "menu_loisirs",
+        "decor_loisirs",
+        "mosaique",
+        "papier_colore",
+        "feuille_verte",
+        "plume",
+        "papillon",
+        "coccinelle",
+        "bouton",
+        "paillettes",
+        "colle",
+        "ciseaux_enfant",
+        "feuille",
+        "maison_nue",
+        "perle_fil",
+        "fil",
+        "bracelet",
+        "collier",
+        "carte_vierge",
+        "tampon",
+        "personnage_base",
+        "carnet",
+        "gomme"
       ],
       "commun": [
         "decor_menu_principal",
@@ -1313,7 +1336,8 @@
         "papinou",
         "papou",
         "tenue_plage",
-        "tenue_pluie"
+        "tenue_pluie",
+        "pantalon"
       ],
       "parc": [
         "menu_observation",
