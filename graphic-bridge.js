@@ -2219,7 +2219,7 @@ function sharedCandidatesBase(pack,slot,ids){
  if(pack==='ecole'){
   const season=/^temps_saison_(printemps|ete|automne|hiver)$/.exec(slot);
   const exact={imagier_poire:'ferme_poire',logique_poire:'ferme_poire',imagier_carotte:'ferme_carotte',imagier_pain:'ferme_pain',imagier_fromage:'ferme_fromage',logique_arrosoir:'ferme_arrosoir',imagier_serviette:'maison_serviette'};
-  return [...new Set([...ids.filter(id=>/^(ferme|marin|musique|parc)_/.test(id)),...(Object.hasOwn(exact,slot)?[exact[slot]]:[]),...(season?['saison_'+season[1]]:[])])];
+  return [...new Set([...ids.filter(id=>/^(ferme|marin|musique|parc)_/.test(id)),...(Object.hasOwn(exact,slot)?[exact[slot]]:[]),...(season?['saison_'+season[1],'saison_decor_'+season[1]]:[])])];
  }
  if(pack==='atelier'&&slot.startsWith('gommette_')){
   const name=slot.slice(9);
@@ -2231,11 +2231,13 @@ function sharedCandidatesBase(pack,slot,ids){
 function dynamicFallback(pack,slot){
  return pack==='ecole'&&(/^lettre_[a-z]_(majuscule|minuscule)$/.test(slot)||/^chiffre_(?:[0-9]|1[0-9]|20)$/.test(slot)||slot==='ballon'||/^(?:forme_(?:rond|carre|triangle|rectangle|etoile|ovale|losange|coeur)|ballon)_(?:rouge|bleu|jaune|vert|orange|violet|rose|marron|noir|blanc)$/.test(slot));
 }
+const originalPackAliases={"histoires":{"menu_petit_requin":["histoires_couverture_fonds_marins"],"menu_chien_aventurier":["histoires_couverture_foret_arlo"],"menu_peche_famille":["histoires_couverture_peche_papa"]},"parents":{"icone_application":["parents_mise_a_jour"],"icone_packs":["parents_archive_zip"],"icone_comptines":["parents_enregistrement"],"icone_controle_parental":["parents_bouclier"],"icone_personnalisation":["parents_avatar_fille"],"icone_bibliotheque":["parents_bibliotheque_graphique"]}};
 function candidates(pack,id){
+ const exact=Object.hasOwn(originalPackAliases,pack)&&Object.hasOwn(originalPackAliases[pack],id)?originalPackAliases[pack][id]:[];
  if(!/^[a-z0-9_]+$/.test(id))return [];
  if(pack==='ecole')return [...new Set(['ecole_'+id,id,...({"logique_brosse":["ecole_brosse_dents"],"logique_dentifrice":["ecole_dentifrice"],"imagier_chaussure":["ecole_chaussure"],"imagier_chaussette":["ecole_chaussette"],"logique_cuillere":["ecole_cuillere"],"imagier_cuillere":["ecole_cuillere"],"logique_bol":["ecole_bol_vide"],"imagier_bol":["ecole_bol_vide"]}[id]||[]),...schoolExtra(id)])];
  if(pack==='atelier'&&id==='decor_atelier')return ['atelier_decor_atelier','atelier_decor_dessin','decor_atelier'];
- return aliases[pack]?.[id]||[pack+'_'+id,id];
+ return aliases[pack]?.[id]||[pack+'_'+id,...exact,id];
 }
 function knownGroups(pack){
  if(pack==='ecole'){

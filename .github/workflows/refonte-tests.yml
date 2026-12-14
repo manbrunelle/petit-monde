@@ -1,7 +1,7 @@
 name: Tests refonte
 on:
   push:
-    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique, beta7-migration, beta7-audit]
+    branches: [refonte-globale, refonte-ecole-lot1, refonte-marin-lot1, refonte-maison-lot1, refonte-atelier-lot1, beta7-integration-graphique, beta7-migration, beta7-audit, beta7-packs-reels]
     paths:
       - 'graphic-library.js'
       - 'graphic-bridge.js'

@@ -145,6 +145,9 @@ function validateSVG(bytes){
     if(!['g','path','rect','circle','ellipse','polygon','polyline'].includes(node.localName)||!/^[-\p{L}\p{N}_ ]{1,80}$/u.test(a.value))fail('SVG : zone de coloriage invalide.');
     continue;
    }
+   // Inert markers found in the original atelier ZIP.
+   if(!a.namespaceURI&&a.name==='pointer-events'&&a.value==='none'&&['g','path','rect','circle','ellipse','line','polygon','polyline'].includes(node.localName))continue;
+   if(!a.namespaceURI&&a.name==='class'&&a.value==='region'&&/^region_[0-9]+$/.test(node.getAttribute('data-region')||'')&&['g','path','rect','circle','ellipse','polygon','polyline'].includes(node.localName))continue;
    if(a.namespaceURI||!attrs.has(a.name)||a.value.length>64000)fail('SVG : attribut interdit : '+a.name.slice(0,80)+'.');
    const v=a.value.trim();
    if(a.name==='id'){if(!/^[A-Za-z_][A-Za-z0-9_.-]{0,80}$/.test(v)||knownIds.has(v))fail('SVG : identifiant invalide.');knownIds.set(v,node.localName);continue}
@@ -167,12 +170,12 @@ function validateSVG(bytes){
  return [width,height];
 }
 // A coloring is a strictly validated SVG, reconstructed in a detached DOM.
-const zoneSelector='[data-zone],[data-region],[data-paint-zone],[data-color-zone],[data-colorable]';
+const zoneSelector='[data-zone],[data-region],[data-paint-zone],[data-color-zone],[data-colorable],[id^="zone_"]';
 function coloringModel(bytes){
  validateSVG(bytes);
  const svg=new DOMParser().parseFromString(new TextDecoder('utf-8',{fatal:true}).decode(bytes),'image/svg+xml').documentElement;
- const excluded=n=>{for(let p=n;p&&p!==svg;p=p.parentElement)if(/^(?:false|non|no|0)$/i.test((p.getAttribute('data-colorable')||'').trim()))return true;return false};
- const marked=[...svg.querySelectorAll(zoneSelector)].filter(n=>!n.closest('defs')&&!excluded(n));
+ const excluded=n=>{for(let p=n;p&&p!==svg;p=p.parentElement)if(/^(?:false|non|no|0)$/i.test((p.getAttribute('data-colorable')||'').trim())||p.getAttribute('pointer-events')==='none')return true;return false};
+ const marked=[...svg.querySelectorAll(zoneSelector)].filter(n=>!n.closest('defs')&&!excluded(n)&&(['data-zone','data-region','data-paint-zone','data-color-zone','data-colorable'].some(a=>n.hasAttribute(a))||/^zone_[0-9]+$/.test(n.getAttribute('id')||'')));
  if(!marked.length||marked.length>200)fail('Coloriage : aucune zone compatible ou trop de zones.');
  const zoneSet=new Set(marked);
  const geometry='path,rect,circle,ellipse,polygon,polyline';
@@ -195,7 +198,7 @@ function coloringModel(bytes){
   for(const a of ['fill','stroke','stop-color']){const v=n.getAttribute(a),m=/^url\(#([^\)]+)\)$/.exec((v||'').trim());if(m&&map.has(m[1]))n.setAttribute(a,'url(#'+map.get(m[1])+')')}
   if(n.localName==='use'){const ns='http://www.w3.org/1999/xlink',h=n.getAttributeNS(ns,'href');if(h&&map.has(h.slice(1)))n.setAttributeNS(ns,'xlink:href','#'+map.get(h.slice(1)))}
   // The app alone will mark the verified, paintable regions in the live DOM.
-  for(const a of ['data-zone','data-region','data-paint-zone','data-color-zone','data-colorable'])n.removeAttribute(a);
+  for(const a of ['data-zone','data-region','data-paint-zone','data-color-zone','data-colorable','class'])n.removeAttribute(a);
  }
  for(const r of regions)for(const shape of r.shapes)shape.original=shape.node.getAttribute('fill');
  // No source markup is inserted with innerHTML. All nodes already passed the strict validator.
@@ -259,13 +262,19 @@ function embeddedFishPNG(bytes,id){
 }
 function catalogPack(value){
  if(ids.has(value))return value;
- if(typeof value==='string'&&/^(?:0[0-9]|[0-9]|10)$/.test(value))value=Number(value);
+ if(typeof value==='string'){
+  const m=/^(0[0-9]|10)_(musique|histoires|parc_des_jeux|espace_parents|saisons_personnalisation|ressources_communes|ferme|petite_ecole|monde_marin|ma_petite_maison|atelier_creatif)$/.exec(value);
+  if(m){const named={ressources_communes:'commun',ferme:'ferme',petite_ecole:'ecole',monde_marin:'marin',ma_petite_maison:'maison',atelier_creatif:'atelier',musique:'musique',histoires:'histoires',parc_des_jeux:'parc',espace_parents:'parents',saisons_personnalisation:'saison'};return PACKS[Number(m[1])]?.[0]===named[m[2]]?named[m[2]]:null}
+  if(/^(?:0[0-9]|[0-9]|10)$/.test(value))value=Number(value);
+ }
  return Number.isInteger(value)&&value>=0&&value<PACKS.length?PACKS[value][0]:null;
 }
 function readCatalogManifest(j,selected){
  if(!j||typeof j!=='object'||Array.isArray(j)||j.schemaVersion!==undefined)return null;
- const resources=j.ressources??j.fichiers;
- if(!resources||typeof resources!=='object'||!Object.hasOwn(j,'univers')&&!Object.hasOwn(j,'pack'))return null;
+ const objectList=v=>v&&typeof v==='object';
+ let resources=objectList(j.ressources)?j.ressources:objectList(j.fichiers)?j.fichiers:objectList(j.images)?j.images:null;
+ if(!resources&&objectList(j.correspondances)&&!Array.isArray(j.correspondances))resources=Object.values(j.correspondances);
+ if(!resources||!Object.hasOwn(j,'univers')&&!Object.hasOwn(j,'pack'))return null;
  const pack=catalogPack(j.univers??j.pack);
  if(!pack||Object.hasOwn(j,'univers')&&Object.hasOwn(j,'pack')&&catalogPack(j.pack)!==pack)fail('Univers invalide dans le catalogue.');
  if(selected&&pack!==selected)fail('Le ZIP correspond à un autre univers.');
@@ -275,13 +284,15 @@ function readCatalogManifest(j,selected){
  for(const [key,value] of entries){
   const record=typeof value==='string'?{path:value}:value;
   if(!record||typeof record!=='object'||Array.isArray(record))fail('Ressource invalide dans le catalogue.');
-  const path=record.path??record.fichier??record.chemin;
+  const path=record.webp??record.path??record.fichier??record.chemin;
   if(!pathOK(path)||!Object.hasOwn(types,base(path).split('.').pop().toLowerCase()))fail('Chemin ou format invalide dans le catalogue.');
   const id=key??record.id??stem(path);
   if(!validId(id)||stem(path)!==id||record.id!==undefined&&record.id!==id||seen.has(id)||paths.has(path))fail('Ressource invalide ou dupliquée dans le catalogue.');
   const source=id.split('_')[0],shared=source!==pack&&ids.has(source)&&path.startsWith('mutualisees/');
   if(!shared&&!id.startsWith(pack+'_'))fail('Univers incompatible dans le catalogue.');
-  const width=record.width??record.largeur,height=record.height??record.hauteur;
+  let dims=record.dimensions;
+  if(typeof dims==='string'){const m=/^(\d+)\s*[×x]\s*(\d+)$/.exec(dims);dims=m?[Number(m[1]),Number(m[2])]:null}
+  const width=record.width??record.largeur??(Array.isArray(dims)?dims[0]:undefined),height=record.height??record.hauteur??(Array.isArray(dims)?dims[1]:undefined);
   if(width!=null&&(!Number.isInteger(width)||width<1||width>8192)||height!=null&&(!Number.isInteger(height)||height<1||height>8192))fail('Dimensions invalides dans le catalogue.');
   seen.add(id);paths.add(path);assets.push({id,path,width,height});
  }
@@ -291,11 +302,13 @@ function catalogAssociations(j,pack,localIds,known){
  if(!j||typeof j!=='object'||Array.isArray(j)||j.schemaVersion!==undefined||!ids.has(pack))return null;
  const entries=Object.entries(j);
  if(entries.length>2000)fail('Catalogue trop long.');
- if(!entries.every(([key,list])=>key.length<=160&&Array.isArray(list)&&list.length<=256&&list.every(validId)))return null;
+ const mediaRef=s=>typeof s==='string'&&(validId(s)||(pathOK(s)&&Object.hasOwn(types,base(s).split('.').pop().toLowerCase())&&validId(stem(s))));
+ if(!entries.every(([key,value])=>{const list=Array.isArray(value)?value:value?.fichiers;return key.length<=160&&Array.isArray(list)&&list.length<=256&&list.every(mediaRef)}))return null;
  const records=[];
- for(const [slot,list] of entries){
+ for(const [slot,value] of entries){
+  const list=Array.isArray(value)?value:value.fichiers;
   if(!validId(slot)||!Object.hasOwn(known,slot)||list.length!==1||pack==='atelier'&&slot.startsWith('coloriage_'))continue;
-  const resourceId=list[0],source=resourceId.split('_')[0];
+  const resourceId=validId(list[0])?list[0]:stem(list[0]),source=resourceId.split('_')[0];
   const sourcePack=localIds.has(resourceId)?pack:ids.has(source)?source:null;
   if(sourcePack)records.push({id:slot,resourceId,sourcePack});
  }
@@ -334,7 +347,8 @@ async function installUnlocked(file,selected,onProgress=()=>{}){
     if(name==='correspondance_activites.json'||name==='references_mutualisees.json'){
      const local=new Set(Object.keys(old.get(catalog)?.items||{}));
      for(const a of manifestByPath.values())if(a.pack===catalog)local.add(a.id);
-     const normalized=catalogAssociations(j,catalog,local,G.GraphicBridge?.knownGroups(catalog)||{});
+     const data=name==='references_mutualisees.json'&&j.lots&&typeof j.lots==='object'&&!Array.isArray(j.lots)?j.lots:j;
+     const normalized=catalogAssociations(data,catalog,local,G.GraphicBridge?.knownGroups(catalog)||{});
      if(normalized){
       if(name==='correspondance_activites.json')report.catalogActivities=(report.catalogActivities||0)+normalized.count;
       else report.catalogSharedNotes=(report.catalogSharedNotes||0)+normalized.count;

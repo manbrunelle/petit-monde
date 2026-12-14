@@ -4319,6 +4319,7 @@
       "slots": {
         "menu_petit_requin": [
           "histoires_menu_petit_requin",
+          "histoires_couverture_fonds_marins",
           "menu_petit_requin"
         ],
         "menu_promenade": [
@@ -4327,10 +4328,12 @@
         ],
         "menu_chien_aventurier": [
           "histoires_menu_chien_aventurier",
+          "histoires_couverture_foret_arlo",
           "menu_chien_aventurier"
         ],
         "menu_peche_famille": [
           "histoires_menu_peche_famille",
+          "histoires_couverture_peche_papa",
           "menu_peche_famille"
         ],
         "menu_chateau_magique": [
@@ -4342,7 +4345,7 @@
           "menu_chiots_sauveteurs"
         ]
       },
-      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
+      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
     },
     {
       "id": "parc",
@@ -4389,30 +4392,36 @@
       "slots": {
         "icone_application": [
           "parents_icone_application",
+          "parents_mise_a_jour",
           "icone_application"
         ],
         "icone_packs": [
           "parents_icone_packs",
+          "parents_archive_zip",
           "icone_packs"
         ],
         "icone_comptines": [
           "parents_icone_comptines",
+          "parents_enregistrement",
           "icone_comptines"
         ],
         "icone_controle_parental": [
           "parents_icone_controle_parental",
+          "parents_bouclier",
           "icone_controle_parental"
         ],
         "icone_personnalisation": [
           "parents_icone_personnalisation",
+          "parents_avatar_fille",
           "icone_personnalisation"
         ],
         "icone_bibliotheque": [
           "parents_icone_bibliotheque",
+          "parents_bibliotheque_graphique",
           "icone_bibliotheque"
         ]
       },
-      "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
+      "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
     },
     {
       "id": "saison",

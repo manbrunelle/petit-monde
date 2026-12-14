@@ -72,3 +72,16 @@ test('catalogues : onze univers et formats explicites, sans traversée ni confus
  const c=L.catalogAssociations({menu_test:['ferme_chien'],Activity:['ferme_chat','ferme_chien']},'histoires',new Set(),{menu_test:[]});
  assert.deepEqual(c.records,[{id:'menu_test',resourceId:'ferme_chien',sourcePack:'ferme'}]);assert.equal(c.count,2);
 });
+
+test('formats originaux optimisés : musique, histoires, parc, parents, saisons',()=>{
+ const L=globalThis.GraphicLibrary;
+ for(const [p,j] of [
+ ['musique',{univers:'06_musique',fichiers:[{id:'musique_piano',original:'musique_piano.png',webp:'musique_piano.webp',dimensions:'512 × 512'}]}],
+ ['histoires',{univers:'07_histoires',fichiers:[{id:'histoires_couverture_ferme',webp:'histoires_couverture_ferme.webp'}]}],
+ ['parc',{univers:8,images:[{fichier:'parc_menu_memory.webp',original:'parc_menu_memory.png'}]}],
+ ['parents',{univers:9,ressources:24,correspondances:{'parents_bouclier.svg':'parents_bouclier.svg'}}],
+ ['saison',{univers:10,images:29,fichiers:[{original:'saison_decor_printemps.jpg',webp:'saison_decor_printemps.webp',dimensions:[1920,1080]}]}]
+ ]){const m=L.readCatalogManifest(j,p);assert.equal(m.pack,p);assert.equal(m.assets.length,1);}
+ assert.throws(()=>L.readCatalogManifest({univers:'06_histoires',fichiers:['musique_piano.webp']},'musique'),/Univers invalide/);
+ const n=L.catalogAssociations({'U06-L01':{activite:'Jouer',fichiers:['musique_piano.webp']}},'musique',new Set(),{piano:[]});assert.equal(n.count,1);assert.deepEqual(n.records,[]);
+});

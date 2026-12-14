@@ -1926,3 +1926,17 @@ test('audit bêta 7 : mise à jour incohérente refusée, bêta 6 et données ut
  expect(await size(page,'ferme','ferme_chat_adulte')).toBe(png(13).length);
  expect(await page.evaluate(()=>localStorage.getItem('childName'))).toBe('Test mise à jour interrompue');
 });
+
+test('Bêta 7 : deux structures des coloriages du véritable ZIP atelier',async({page})=>{
+ await open(page);
+ const legacy=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100"><rect width="100" height="100" fill="white" pointer-events="none"/><g stroke="black" stroke-width="1.85"><path d="M10 10 L80 10 L80 80 Z" fill="white" id="zone_1"/><ellipse cx="50" cy="50" rx="5" ry="5" fill="white" id="zone_2"/></g></svg>');
+ const region=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect id="region_01" data-region="region_01" class="region" width="500" height="500" fill="#ffffff"/><path d="M 0 0 L 50 50" fill="none" stroke="#181818" pointer-events="none"/></svg>');
+ const r=await install(page,zip([['atelier_coloriage_arbre.svg',legacy],['atelier_coloriage_bougies.svg',region]]),'atelier');
+ expect(r.incompatible).toEqual([]);expect(r.installed).toHaveLength(2);
+ await page.evaluate(()=>atelier3());await page.getByRole('button',{name:'Coloriages magiques',exact:true}).click();
+ await page.getByRole('button',{name:'Pack · arbre',exact:true}).click();await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(2);
+ await page.getByRole('button',{name:'rouge',exact:true}).click();await page.locator('.paintSheetG [data-paint-zone]').first().click({position:{x:50,y:10}});await expect(page.locator('.paintSheetG [data-paint-zone]').first()).toHaveAttribute('fill','#e43649');
+ await expect(page.locator('.paintSheetG rect')).toHaveAttribute('fill','white');
+ await page.getByRole('button',{name:'Autre dessin',exact:true}).click();await page.getByRole('button',{name:'Pack · bougies',exact:true}).click();
+ await expect(page.locator('.paintSheetG [data-paint-zone]')).toHaveCount(1);await expect(page.locator('.paintSheetG .region')).toHaveCount(0);
+});

@@ -21,3 +21,7 @@ Contrôle de la cohérence des deux modules JS avec la version du shell dans le 
 
 
 Résultat lot 4 : CI 49300137637, Node réussi, Chromium 155/156 (migration onze packs réussie). Le seul échec est le texte attendu « registre initial seulement », devenu « usages recensés, variantes générées séparées ». Assertion actualisée avec contrôle du résultat et des sources à vérifier; aucune vérification fonctionnelle supprimée. Nouvelle CI intégrale requise pour le candidat final.
+
+
+## Lot 6 — confrontation aux onze ZIP optimisés
+CI précédente 49300881387 : succès, 159 Chromium et 14 Node. Les onze ZIP ont ensuite été retrouvés dans la bibliothèque; contrôle CRC des archives réussi. 904 fichiers média recensés (32,148,144,125,147,102,44,65,44,24,29). Les manifestes 06/07 utilisent un univers préfixé et un champ webp; 08 utilise images, 09 correspondances, 10 fichiers/webp/dimensions. Les 60 coloriages utilisent soit des IDs zone_N (56), soit classe region/data-region (4); pointer-events=none pour les contours ou fonds. Adaptation ciblée, sans autoriser CSS, événements ni références externes; classes retirées avant insertion interactive. Tests représentatifs ajoutés; les ZIP complets n'ont pas encore été importés dans le navigateur de CI. Quelques alias menus confirmés par les archives. Pas de publication tant que la nouvelle CI n'est pas validée.
