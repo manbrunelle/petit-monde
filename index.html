@@ -2954,4 +2954,227 @@ const seasonBase=schoolSeasonBookNext;schoolSeasonBookNext=function(){
  // The actual season cards already use the school registry. Shared pack references are resolved there, not by guessing DOM text.
 };
 })();
-</script><style>.schoolPackWord[hidden]{display:none!important}.schoolPackWord{display:inline-flex;align-items:center;gap:12px}.farmMenuDecorNext .schoolToy img{width:72px!important;height:72px!important}#schoolRoot42[data-graphic-kind=background]{background-size:cover;background-position:center;background-color:#fffd;background-blend-mode:screen}</style></html>
+</script><style>.schoolPackWord[hidden]{display:none!important}.schoolPackWord{display:inline-flex;align-items:center;gap:12px}.farmMenuDecorNext .schoolToy img{width:72px!important;height:72px!important}#schoolRoot42[data-graphic-kind=background]{background-size:cover;background-position:center;background-color:#fffd;background-blend-mode:screen}</style><style>
+#musicRoomG{color:#28304f;background:#fff6e3 center/cover;border-radius:26px;margin:auto;padding:12px;max-width:980px}
+#musicRoomG button{min-width:46px;min-height:48px;line-height:1.2;padding:10px;font-size:clamp(16px,2.1vw,22px);margin:4px;white-space:normal}
+#musicRoomG button:focus-visible{outline:4px solid #34276d}
+#musicRoomG button:disabled{opacity:.55}
+#musicRoomG .musicGridG{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:8px}
+#musicRoomG .musicGridG button{min-height:118px;background:#fff;box-shadow:0 4px 0 #35255822}
+#musicRoomG .musicGridG button:nth-child(3n+1){background:#d8f6ea}
+#musicRoomG .musicGridG button:nth-child(3n+2){background:#ffe0dc}
+#musicRoomG .musicIconG{display:block;font-size:46px;margin:4px}
+#musicRoomG .musicIconG img{height:64px!important;width:84px!important}
+#musicRoomG .musicKeysG{display:grid;grid-template-columns:repeat(8,1fr);align-items:center;padding:8px;background:#30385d;border-radius:22px;gap:6px;margin:12px auto}
+#musicRoomG .musicKeysG button{padding:0;min-width:0;margin:0;height:clamp(100px,29vh,235px);color:#18203a;font-weight:800;box-shadow:inset 0 -7px #0002;touch-action:manipulation}
+#musicRoomG .musicKeysG button.isOnG{outline:4px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 10px #38275955;transform:translateY(3px)}
+#musicRoomG .musicKeysG button span{display:block;font-size:30px}
+#musicRoomG .musicLineG{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:36px;margin:8px auto;align-items:center}
+#musicRoomG .musicLineG span{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;font-size:15px}
+#musicRoomG .musicLineG .playingG{outline:3px solid #372761}
+#musicRoomG [role=status]{background:#fffffff0;padding:8px;border-radius:14px;font-size:18px}
+@media(max-width:540px){#musicRoomG .musicKeysG{grid-template-columns:repeat(4,1fr)}#musicRoomG .musicKeysG button{height:94px}}
+@media(prefers-reduced-motion:reduce){#musicRoomG .musicKeysG button.isOnG{transform:none}}
+</style><script>
+(function(){
+const notes=['Do','Ré','Mi','Fa','Sol','La','Si','Do aigu'];
+const hz=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
+const shades=['#ff9b9f','#ffbe82','#ffe373','#9fe39d','#80e4db','#9fc6ff','#c6abff','#ffaedf'];
+const labels=['Mon piano','Mon xylophone','Mes cloches'];
+const icons=['🎹','🎶','🔔','🎼','👂','🎵','🎺'];
+const albumKey='giulia-melodies-v1';
+let cancel=()=>{};
+function screen(title,back){
+ if(locked)return;
+ cancel();
+ show('<section id="musicRoomG"><button id="musicBackG">Retour</button><h2>'+title+'</h2></section>');
+ const root=m.querySelector('#musicRoomG');if(!root)return;
+ root.querySelector('#musicBackG').onclick=back;
+ queueMicrotask(()=>{if(root.isConnected){const b=m.querySelector('.nav39');if(b)b.onclick=back}});
+ GraphicBridge.background(root,'musique','decor_salle_musique');
+ return root
+}
+function element(parent,tag,cls=''){const e=document.createElement(tag);e.className=cls;parent.append(e);return e}
+function button(parent,label,fn){const b=element(parent,'button');b.textContent=label;b.onclick=fn;return b}
+function loadTunes(){
+ const raw=JSON.parse(localStorage.getItem(albumKey)||'[]');
+ if(!Array.isArray(raw)||!raw.every(t=>t&&[0,1,2].includes(t.instrument)&&Array.isArray(t.notes)&&t.notes.length>0&&t.notes.length<=16&&t.notes.every(n=>Number.isInteger(n)&&n>=0&&n<8)))throw Error('Carnet illisible');
+ return raw
+}
+musique3=function(){
+ const root=screen('La musique',home);if(!root)return;
+ const grid=element(root,'div','musicGridG');
+ const menu=[...labels,'Mes mélodies','Le jeu de l’écho','Mes comptines','Les instruments'];
+ menu.forEach((title,i)=>{
+ const b=button(grid,title,[()=>play(0),()=>play(1),()=>play(2),album,()=>play(1,[],2),()=>{songs();queueMicrotask(()=>{const back=m.querySelector('.nav39');if(back)back.onclick=musique3})},()=>musicInstrumentsBeta7()][i]);
+ const icon=document.createElement('span');icon.className='musicIconG';icon.setAttribute('aria-hidden','true');
+ icon.innerHTML=GraphicBridge.attach(icons[i],'musique',['piano','xylophone','cloches','notes','notes','menu_comptines','menu_instruments'][i],'school');b.prepend(icon)
+ })
+};
+function album(){
+ const root=screen('Mes mélodies',musique3);if(!root)return;
+ button(root,'Créer une mélodie',()=>play(0,[]));
+ const grid=element(root,'div','musicGridG');
+ try{const tunes=loadTunes();
+ if(!tunes.length)element(grid,'p').textContent='Joue quelques notes et touche Garder.';
+ tunes.slice().reverse().forEach((t,i)=>{
+ const b=button(grid,'Mélodie '+(tunes.length-i)+' · '+labels[t.instrument],()=>play(t.instrument,t.notes,0,true));
+ const line=element(b,'span','musicLineG');draw(line,t.notes)
+ })
+ }catch{element(root,'p').textContent='Les mélodies ne sont pas accessibles sur cet appareil.'}
+}
+function draw(line,values){
+ line.replaceChildren();
+ for(const n of values){const b=element(line,'span');b.textContent=n===7?'Do↑':notes[n];b.style.backgroundColor=shades[n]}
+}
+function play(instrument,initial=[],level=0,fromAlbum=false){
+ const echo=level>0,root=screen(echo?'Le jeu de l’écho':labels[instrument],fromAlbum?album:musique3);if(!root)return;
+ const message=element(root,'div');message.setAttribute('role','status');
+ const instruction=echo?'Touche Écouter. Regarde les touches, puis joue les mêmes notes.':'Touche les couleurs pour jouer. Tu peux réécouter et garder ta mélodie.';
+ message.textContent=instruction;
+ const line=element(root,'div','musicLineG'),keyboard=element(root,'div','musicKeysG'),controls=element(root,'div');
+ const sequence=initial.slice(),keys=[],timers=new Set(),voices=new Set(),flashes=new Map();
+ let playing=false,disposed=false,started=!echo,won=false,changed=false;
+ const target=[];
+ if(echo){
+  keyboard.style.gridTemplateColumns='repeat(3,1fr)';
+  for(let i=0;i<level;i++){
+   const choices=[0,2,4].filter(x=>x!==target.at(-1));target.push(choices[Math.floor(Math.random()*choices.length)])
+  }
+ }
+ function later(fn,ms){const id=setTimeout(()=>{timers.delete(id);if(root.isConnected&&!disposed)fn()},ms);timers.add(id);return id}
+ function sound(n){
+  try{
+   const ac=window.ac||(window.ac=new (window.AudioContext||window.webkitAudioContext)());
+   if(ac.state!=='running')ac.resume().catch(()=>{if(root.isConnected)message.textContent='Le son est indisponible.'});
+   const now=ac.currentTime;
+   const partials=[[[1,.12,.65],[2,.035,.3],[3,.018,.2]],[[1,.15,.32],[4,.035,.09]],[[1,.095,.95],[2.7,.035,.58],[4.1,.018,.3]]][instrument];
+   for(const [ratio,volume,duration] of partials){
+    if(voices.size>=18){const old=voices.values().next().value;old.stop();voices.delete(old)}
+    const osc=ac.createOscillator(),gain=ac.createGain();osc.frequency.value=hz[n]*ratio;
+    gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+.009);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    osc.connect(gain);gain.connect(ac.destination);voices.add(osc);
+    osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect()};
+    osc.start(now);osc.stop(now+duration+.01)
+   }
+  }catch{message.textContent='Le son est indisponible.'}
+  const key=keys[n];key.classList.add('isOnG');
+  const old=flashes.get(n);if(old!==undefined){clearTimeout(old);timers.delete(old)}
+  flashes.set(n,later(()=>{key.classList.remove('isOnG');flashes.delete(n)},290))
+ }
+ function stop(){
+  timers.forEach(id=>clearTimeout(id));timers.clear();flashes.clear();
+  for(const osc of voices){try{osc.stop()}catch{}}voices.clear();
+  keys.forEach(b=>{if(b.classList.contains('isOnG'))b.classList.remove('isOnG')});playing=false;
+  if(!disposed){refresh();message.textContent='Lecture arrêtée.'}
+ }
+ function visibility(){if(document.hidden)stop()}
+ const observer=new MutationObserver(()=>{if(!root.isConnected)dispose()});
+ function dispose(){if(disposed)return;disposed=true;observer.disconnect();document.removeEventListener('visibilitychange',visibility);stop();if(cancel===dispose)cancel=()=>{}}
+ cancel=dispose;observer.observe(m,{childList:true,subtree:true});document.addEventListener('visibilitychange',visibility);
+ function press(n){
+  if(playing||won||!started||disposed)return;
+  if(echo){
+   if(n!==target[sequence.length]){message.textContent='Essaie une autre touche ou écoute encore.';sound(n);return}
+   sequence.push(n);won=sequence.length===target.length;
+   message.textContent=won?'Bravo, tu as retrouvé la mélodie !':'Continue !'
+  }else{
+   if(sequence.length<16){sequence.push(n);changed=true}
+   message.textContent=sequence.length===16?'Les 16 notes sont remplies. Tu peux encore jouer ou garder ta mélodie.':notes[n]
+  }
+  refresh();sound(n)
+ }
+ for(const i of echo?[0,2,4]:[0,1,2,3,4,5,6,7]){
+  const key=button(keyboard,i===7?'Do↑':notes[i],()=>press(i));keys[i]=key;
+  key.dataset.keyG=i;key.style.backgroundColor=shades[i];key.setAttribute('aria-label',notes[i]);
+  if(instrument===1)key.style.height='clamp(78px,'+(28-i*1.9)+'vh,225px)';
+  if(instrument===2){key.style.borderRadius='50% 50% 24% 24%';const icon=element(key,'span');icon.textContent='♪';icon.setAttribute('aria-hidden','true')}
+ }
+ function replay(){
+  if(playing)return;
+  stop();try{speechSynthesis.cancel()}catch{}
+  const tune=echo?target:sequence;
+  if(echo){sequence.length=0;started=false;won=false}
+  playing=true;refresh();message.textContent='Écoute bien.';
+  const beat=echo?780:490;
+  function tick(i){
+   if(i===tune.length){playing=false;started=true;message.textContent=echo?'À toi de jouer !':'À toi de créer !';refresh();return}
+   if(!echo)Array.from(line.children).forEach((el,k)=>el.classList.toggle('playingG',k===i));
+   sound(tune[i]);later(()=>tick(i+1),beat)
+  }
+  tick(0)
+ }
+ const listen=button(controls,echo?'Écouter':'Réécouter',replay);
+ const halt=button(controls,'Arrêter',stop);
+ const guide=button(controls,'La consigne',()=>say(instruction));
+ let next,undo,clear,save;
+ if(echo){
+  next=button(controls,'Encore',()=>play(1,[],Math.min(4,level+1)));
+  for(const size of [2,3,4]){
+   const b=button(controls,size+' notes',()=>play(1,[],size));b.setAttribute('aria-pressed',String(level===size))
+  }
+ }else{
+  undo=button(controls,'Enlever une note',()=>{sequence.pop();changed=true;refresh();message.textContent='Tu peux continuer.'});
+  clear=button(controls,'Nouvelle mélodie',()=>{sequence.length=0;changed=false;refresh();message.textContent=instruction});
+  save=button(controls,'Garder',()=>{
+   try{const tunes=loadTunes();tunes.push({instrument,notes:sequence.slice()});localStorage.setItem(albumKey,JSON.stringify(tunes));changed=false;refresh();message.textContent='Ta mélodie est gardée !'}
+   catch{message.textContent='Impossible de garder la mélodie sur cet appareil.'}
+  });
+  button(controls,'Mes mélodies',album)
+ }
+ function refresh(){
+  root.dataset.playing=String(playing);draw(line,sequence);
+  keys.forEach(k=>k.disabled=playing||!started||won);
+  guide.disabled=playing;halt.disabled=!playing;listen.disabled=playing||(!echo&&!sequence.length);
+  if(echo){next.disabled=!won;for(let i=sequence.length;i<level;i++)element(line,'span').textContent='○'}
+  else{clear.disabled=undo.disabled=playing||!sequence.length;save.disabled=playing||!sequence.length||!changed}
+ }
+ refresh()
+}
+})();
+</script>
+<style>.music8Controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto}.music8Controls button{min-height:44px;padding:8px 14px}.music8Controls button[aria-pressed=true]{outline:3px solid #6b459d;background:#e8d9ff}.music8Track{display:flex;align-items:stretch;gap:6px;min-width:0}.music8Track .tile{flex:1;min-width:0;overflow-wrap:anywhere}.music8Track .music8Star{width:50px;min-height:48px;flex-shrink:0;font-size:25px;padding:4px;background:#fff2c7;color:#674500}.music8Track .music8Star[aria-pressed=true]{background:#ffd878}.music8Status{min-height:1.5em;text-align:center}</style><script>
+(function(){
+ const key='giulia-music-favorites-v1';let filter='all',mode='single';
+ const button=(label,action)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b};
+ function favorites(){try{const x=JSON.parse(localStorage.getItem(key)||'[]');return new Set(Array.isArray(x)?x.filter(v=>typeof v==='string'&&v.length<=120):[])}catch(e){return new Set()}}
+ function toggle(t){const set=favorites(),id=String(t.id),added=!set.has(id);if(added)set.add(id);else set.delete(id);localStorage.setItem(key,JSON.stringify([...set]));return added}
+ function playQueue(tracks,index,playMode){
+  if(locked||!tracks[index])return;
+  playPrivate(tracks[index]);const audio=musicAudio,root=m.querySelector('#trackTitle');
+  if(!audio||!root)return;
+  const panel=document.createElement('div');panel.className='music8Controls';panel.id='music8Playback';
+  const status=document.createElement('p');status.className='music8Status';status.id='music8Position';status.setAttribute('role','status');status.textContent='Comptine '+(index+1)+' sur '+tracks.length;
+  const active=()=>root.isConnected&&musicAudio===audio&&!locked;
+  if(playMode!=='single'){
+   const prev=button('Précédente',()=>{if(active()&&index>0)playQueue(tracks,index-1,playMode)});prev.disabled=index===0;
+   const next=button('Suivante',()=>{if(active()&&index+1<tracks.length)playQueue(tracks,index+1,playMode)});next.disabled=index===tracks.length-1;panel.append(prev,next)
+  }
+  const fav=button(favorites().has(String(tracks[index].id))?'★ Favori':'☆ Favori',()=>{try{const on=toggle(tracks[index]);fav.textContent=on?'★ Favori':'☆ Favori';fav.setAttribute('aria-pressed',String(on))}catch(e){status.textContent='Impossible de conserver ce favori.'}});
+  fav.setAttribute('aria-pressed',String(favorites().has(String(tracks[index].id))));panel.append(fav);root.after(panel,status);
+  audio.addEventListener('ended',()=>{if(!active())return;if(playMode!=='single'&&index+1<tracks.length)playQueue(tracks,index+1,playMode);else status.textContent=playMode==='single'?'Comptine terminée.':'Liste terminée.'},{once:true})
+ }
+ privateSongs=async function(){
+  if(locked)return;
+  show('<h2>Mes chansons</h2><div id="music8Filters" class="music8Controls"></div><div id="music8Modes" class="music8Controls"></div><p id="music8Status" role="status" class="music8Status"></p><div class="grid" id="privateList"></div>');
+  const root=m.querySelector('#privateList'),status=m.querySelector('#music8Status');if(!root)return;
+  try{
+   const tracks=(await musicOp('readonly',o=>o.getAll())).filter(t=>t&&t.blob instanceof Blob);if(!root.isConnected||locked)return;
+   function render(){
+    if(!root.isConnected)return;const favs=favorites(),visible=tracks.filter(t=>filter==='all'||favs.has(String(t.id)));root.replaceChildren();
+    const filters=m.querySelector('#music8Filters'),modes=m.querySelector('#music8Modes');filters.replaceChildren();modes.replaceChildren();
+    for(const [id,label] of [['all','Toutes les comptines'],['favorites','Mes favoris']]){const b=button(label,()=>{filter=id;render()});b.setAttribute('aria-pressed',String(filter===id));filters.append(b)}
+    for(const [id,label] of [['single','Une seule'],['continuous','À la suite'],['shuffle','Aléatoire']]){const b=button(label,()=>{mode=id;render()});b.setAttribute('aria-pressed',String(mode===id));modes.append(b)}
+    const start=t=>{if(!root.isConnected||locked)return;let list=[t];if(mode==='continuous')list=visible.slice(visible.indexOf(t));if(mode==='shuffle')list=[t,...shuffle(visible.filter(x=>x.id!==t.id))];playQueue(list,0,mode)};
+    status.textContent=visible.length===0?(tracks.length?'Aucun favori pour le moment.':'Demande à un parent d’ajouter une chanson.'):(visible.length+' comptine'+(visible.length===1?'':'s'));
+    for(const t of visible){
+     const row=document.createElement('div');row.className='music8Track';
+     const b=button((/nez rouge|clown/i.test(t.title)?'🤡 ':'🎵 ')+t.title,()=>start(t));b.className='tile';
+     const active=favs.has(String(t.id)),star=button(active?'★':'☆',()=>{try{toggle(t);render()}catch(e){status.textContent='Impossible de conserver ce favori sur cet appareil.'}});star.className='music8Star';star.setAttribute('aria-label',(active?'Retirer des favoris : ':'Ajouter aux favoris : ')+t.title);star.setAttribute('aria-pressed',String(active));row.append(b,star);root.append(row)
+    }
+   }render()
+  }catch(e){if(root.isConnected)status.textContent='Bibliothèque indisponible.'}
+ };
+})();
+</script></html>

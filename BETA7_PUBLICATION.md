@@ -10,10 +10,11 @@
 ## Contrôles avant publication
 - [x] Ancienne CI : 175/175 tests (run 49306473787), y compris migration bêta 6 vers bêta 7 avec 11 packs synthétiques et échec d'une mise à jour incohérente.
 - [x] 11 archives réelles : 904/904 ressources passent les fonctions du noyau d'importation après le correctif des couleurs SVG majuscules; 60 coloriages / 538 régions.
-- [ ] Nouvelle CI du correctif parents : 176 tests attendus, sans échec.
+- [x] Nouvelle CI du correctif parents : 176/176, run 49308491480.
 - [ ] Contrôle de l'installation et de la persistance des 11 véritables ZIP avec interface complète et IndexedDB. Test local dédié : GIULIA_REAL_PACKS=/chemin/prive npx playwright test --config tests/browser/real-packs.config.cjs.
-- [ ] Vérifier la branche main toujours sur la version publique 4.3.0-beta.6, puis publier uniquement le commit validé.
-- [ ] Après déploiement, vérifier version.json, le service worker et l'ouverture de l'application avant tout essai sur tablette.
+- [x] Main avancée au commit validé 44a024e359bd63055fbabd648d201ceb870eab83 sans force.
+- [x] Pages 49309443599 : déploiement confirmé.
+- [ ] Ouverture publique indépendante et version sur tablette non confirmées (outil d'accès public bloqué).
 
 ## Instructions à l'utilisatrice après publication
 1. Dans l'espace parents, exporter les sauvegardes disponibles et conserver les ZIP originaux. Ne pas supprimer l'application ni ses données.
