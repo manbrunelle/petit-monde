@@ -41,6 +41,10 @@
         "decor_menu_principal": [
           "commun_decor_menu_principal",
           "decor_menu_principal"
+        ],
+        "ballon": [
+          "commun_ballon",
+          "ballon"
         ]
       },
       "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."
@@ -4462,6 +4466,22 @@
         "decor_jardin": [
           "musique_decor_jardin",
           "decor_jardin"
+        ],
+        "chapeau_clown": [
+          "musique_chapeau_clown",
+          "chapeau_clown"
+        ],
+        "chaussures_clown": [
+          "musique_chaussures_clown",
+          "chaussures_clown"
+        ],
+        "nez_rouge": [
+          "musique_nez_rouge",
+          "nez_rouge"
+        ],
+        "visage_souriant": [
+          "musique_visage_souriant",
+          "visage_souriant"
         ]
       },
       "note": "Slots actifs : menus, comptines, clown et imagier. Noms confirmés dans le rapport d'import; les 22 autres images ne sont pas déclarées comme utilisées."
@@ -4697,6 +4717,46 @@
         "casque_velo": [
           "histoires_casque_velo",
           "casque_velo"
+        ],
+        "decor_bateau": [
+          "histoires_decor_bateau",
+          "decor_bateau"
+        ],
+        "papa_enzo": [
+          "histoires_papa_enzo",
+          "papa_enzo"
+        ],
+        "mamie_cilou": [
+          "histoires_mamie_cilou",
+          "mamie_cilou"
+        ],
+        "mamie_nathalie": [
+          "histoires_mamie_nathalie",
+          "mamie_nathalie"
+        ],
+        "maminette": [
+          "histoires_maminette",
+          "maminette"
+        ],
+        "nanou": [
+          "histoires_nanou",
+          "nanou"
+        ],
+        "papinou": [
+          "histoires_papinou",
+          "papinou"
+        ],
+        "papou": [
+          "histoires_papou",
+          "papou"
+        ],
+        "tenue_plage": [
+          "histoires_tenue_plage",
+          "tenue_plage"
+        ],
+        "tenue_pluie": [
+          "histoires_tenue_pluie",
+          "tenue_pluie"
         ]
       },
       "note": "Correspondances supplémentaires vérifiées sur les noms des fichiers des ZIP originaux optimisés."
@@ -4885,6 +4945,22 @@
         "buisson": [
           "parc_buisson",
           "buisson"
+        ],
+        "menu_manipulation": [
+          "parc_menu_manipulation",
+          "menu_manipulation"
+        ],
+        "cadre_carte": [
+          "parc_cadre_carte",
+          "cadre_carte"
+        ],
+        "panneau_direction": [
+          "parc_panneau_direction",
+          "panneau_direction"
+        ],
+        "cachette": [
+          "parc_cachette",
+          "cachette"
         ]
       },
       "note": "Slots d'usage du code; noms proposés non confirmés dans les ZIP réels."

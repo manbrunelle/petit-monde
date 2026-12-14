@@ -1957,7 +1957,7 @@ test('Musique : accueil, comptines et trois instruments tactiles sans toucher au
  try{
  const page=await context.newPage();await open(page);
  const tap=name=>page.getByRole('button',{name,exact:true}).tap();
- await page.evaluate(()=>home());await tap('La musique');await expect(page.locator('.musicGridG button')).toHaveCount(7);
+ await page.evaluate(()=>home());await tap('La musique');for(const title of ['Mon piano','Mon xylophone','Mes cloches','Mes comptines','Mes mélodies','Les instruments','Je reproduis le rythme','Danse avec le clown','Mon petit orchestre','Les sons doux','Les nuances musicales'])await expect(page.getByRole('button',{name:title,exact:true})).toBeVisible();
  await tap('Mes comptines');await expect(page.getByText('Mes chansons musicales',{exact:false})).toBeVisible();await tap('Retour');
  for(const name of ['Mon piano','Mon xylophone','Mes cloches']){
   await tap(name);await expect(page.locator('[data-key-g]')).toHaveCount(8);
@@ -2173,4 +2173,33 @@ test('Diagnostic lot 4 : orchestre, choix bornés et arrêt du son',async({page}
  for(const id of ['piano','triangle','cloches','tambour'])await root.locator('[data-orchestra-instrument="'+id+'"]').click();
  await expect(root).toHaveAttribute('data-orchestra-selected','3');await root.getByRole('button',{name:'Rapide',exact:true}).click();await root.getByRole('button',{name:'Un peu plus fort'}).click();
  await root.getByRole('button',{name:'Jouer ensemble'}).click();await expect(root).toHaveAttribute('data-orchestra-playing','true');await root.getByRole('button',{name:'Arrêter',exact:true}).click();await expect(root).toHaveAttribute('data-orchestra-playing','false');
+});
+
+test('Diagnostic lot 5 : manipulation des anneaux et panier, ordre exact',async({page})=>{
+ await open(page);await install(page,zip(['cerceau','cachette','cadre_carte','menu_manipulation','panier_basket','panneau_direction'].map((id,i)=>['parc_'+id+'.png',png(10+i)])),'parc');
+ await page.evaluate(()=>parc3());await page.getByRole('button',{name:'Mes jeux de manipulation',exact:true}).click();
+ await page.getByRole('button',{name:'Les anneaux',exact:true}).click();
+ await page.locator('[data-ring="2"]').click();await page.getByRole('button',{name:'Poser l’anneau'}).click();await expect(page.locator('#ringsNext')).toHaveAttribute('data-rings-placed','0');
+ for(let i=0;i<3;i++){await page.locator('[data-ring="'+i+'"]').click();await page.getByRole('button',{name:'Poser l’anneau'}).click()}
+ await expect(page.locator('#ringsNext')).toHaveAttribute('data-rings-placed','3');await page.locator('#ringsNext').getByRole('button',{name:'Retour',exact:true}).click();
+ await page.getByRole('button',{name:'La balle dans le panier'}).click();for(let i=0;i<3;i++){await page.getByRole('button',{name:'Prendre le ballon'}).click();await page.getByRole('button',{name:'Mettre dans le panier'}).click()}await expect(page.locator('#basketGameNext')).toHaveAttribute('data-basket-count','3');
+});
+test('Diagnostic lot 5 : nuances sonores, comparaison de fréquences et accessoires du clown',async({page})=>{
+ await open(page);await install(page,zip(['chapeau_clown','nez_rouge','chaussures_clown','visage_souriant'].map((id,i)=>['musique_'+id+'.png',png(20+i)])),'musique');
+ await page.evaluate(()=>{window.testPitches=[];const old=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.testPitches.push(this.frequency.value);return old.apply(this,args)};musique3()});
+ await page.getByRole('button',{name:'Les nuances musicales',exact:true}).click();await page.getByRole('button',{name:'Grave ou aigu ?',exact:true}).click();
+ const root=page.locator('#soundCompareNext');await expect(root.locator('[data-sound-answer="0"]')).toBeDisabled();
+ for(let i=0;i<2;i++){await root.locator('[data-listen="'+i+'"]').click();await expect(root.locator('[data-listen="'+i+'"]')).toBeEnabled()}
+ const pitches=await page.evaluate(()=>window.testPitches);expect(pitches.slice(-2).sort((a,b)=>a-b)).toEqual([220,660]);
+ await root.locator('[data-sound-answer="'+(pitches.at(-2)===660?0:1)+'"]').click();await expect(root.getByRole('status')).toContainText('Bravo');
+ await root.getByRole('button',{name:'Retour',exact:true}).click();await page.getByRole('button',{name:'Habille le clown'}).click();
+ for(const id of ['chapeau_clown','nez_rouge','chaussures_clown']){const b=page.locator('[data-clown-item="'+id+'"]');await expect(b.locator('[data-graphic-resolved="musique_'+id+'"]')).toBeVisible();await b.click()}await expect(page.locator('#clownDressNext')).toHaveAttribute('data-clown-items','3');
+});
+test('Diagnostic lot 5 : histoires à choix et noms de famille locaux',async({page})=>{
+ await open(page);await install(page,zip(['mamie_cilou','papa_enzo','tenue_pluie','tenue_plage'].map((id,i)=>['histoires_'+id+'.png',png(30+i)])),'histoires');
+ await page.evaluate(()=>{localStorage.setItem('role:mamie 1','Mamie test');stories()});
+ await page.getByRole('button',{name:'À toi de choisir la suite',exact:true}).click();await page.getByRole('button',{name:'Une journée avec la famille',exact:true}).click();
+ const b=page.locator('[data-family-role="mamie 1"]');await expect(b).toContainText('Mamie test');await expect(b.locator('[data-graphic-resolved="histoires_mamie_cilou"]')).toBeVisible();await b.click();
+ await page.getByRole('button',{name:'Faire un dessin',exact:true}).click();await expect(page.locator('#familyChoiceNext')).toHaveAttribute('data-story-stage','draw');await expect(page.locator('#familyChoiceNext')).toContainText('Mamie test');
+ await page.getByRole('button',{name:'Une autre aventure'}).click();await page.getByRole('button',{name:'La promenade au bord de l’eau'}).click();await page.getByRole('button',{name:'De la pluie'}).click();await expect(page.locator('#waterChoiceNext')).toHaveAttribute('data-story-stage','rain');await expect(page.locator('#waterChoiceNext [data-graphic-resolved="histoires_tenue_pluie"]')).toBeVisible();
 });

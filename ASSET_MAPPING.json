@@ -1207,7 +1207,8 @@
         "decor_peinture"
       ],
       "commun": [
-        "decor_menu_principal"
+        "decor_menu_principal",
+        "ballon"
       ],
       "saison": [
         "decor_printemps",
@@ -1302,7 +1303,17 @@
         "tenue_jour",
         "couverture_velo",
         "velo",
-        "casque_velo"
+        "casque_velo",
+        "decor_bateau",
+        "papa_enzo",
+        "mamie_cilou",
+        "mamie_nathalie",
+        "maminette",
+        "nanou",
+        "papinou",
+        "papou",
+        "tenue_plage",
+        "tenue_pluie"
       ],
       "parc": [
         "menu_observation",
@@ -1341,7 +1352,11 @@
         "depart",
         "arrivee",
         "rocher",
-        "buisson"
+        "buisson",
+        "menu_manipulation",
+        "cadre_carte",
+        "panneau_direction",
+        "cachette"
       ],
       "musique": [
         "menu_rythmes",
@@ -1361,7 +1376,11 @@
         "enceinte",
         "casque",
         "menu_calme",
-        "decor_jardin"
+        "decor_jardin",
+        "chapeau_clown",
+        "chaussures_clown",
+        "nez_rouge",
+        "visage_souriant"
       ]
     }
   }
