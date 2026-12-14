@@ -2920,7 +2920,7 @@ function play(instrument,initial=[],level=0,fromAlbum=false){
  function stop(){
   timers.forEach(id=>clearTimeout(id));timers.clear();flashes.clear();
   for(const osc of voices){try{osc.stop()}catch{}}voices.clear();
-  keys.forEach(b=>b.classList.remove('isOnG'));playing=false;
+  keys.forEach(b=>{if(b.classList.contains('isOnG'))b.classList.remove('isOnG')});playing=false;
   if(!disposed){refresh();message.textContent='Lecture arrêtée.'}
  }
  function visibility(){if(document.hidden)stop()}

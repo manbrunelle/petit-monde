@@ -1761,11 +1761,14 @@ test('Musique : écho progressif et nouvel essai sans pénalité',async({page})=
  await open(page);await page.evaluate(()=>musique3());
  const click=name=>page.getByRole('button',{name,exact:true}).click();
  await click('Le jeu de l’écho');
+ await page.evaluate(()=>{window.musicalPitches=[];const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...args){window.musicalPitches.push(this.frequency.value);return start.apply(this,args)}});
  for(let size=2;size<=4;size++){
  await expect(page.locator('.musicLineG span')).toHaveCount(size);
- await page.evaluate(()=>{window.listened=[];new MutationObserver(records=>{for(const r of records)if(r.target.classList.contains('isOnG'))window.listened.push(r.target.dataset.keyG)}).observe(document.querySelector('.musicKeysG'),{subtree:true,attributes:true,attributeFilter:['class']})});
+ await page.evaluate(()=>{window.musicalPitches=[];window.listened=[];new MutationObserver(records=>{for(const key of new Set(records.map(r=>r.target)))if(key.classList.contains('isOnG'))window.listened.push(key.dataset.keyG)}).observe(document.querySelector('.musicKeysG'),{subtree:true,attributes:true,attributeFilter:['class']})});
  await click('Écouter');await expect(page.locator('#musicRoomG [role=status]')).toHaveText('À toi de jouer !');
  const notes=await page.evaluate(()=>window.listened.slice());expect(notes.length).toBe(size);
+ const pitches=await page.evaluate(()=>window.musicalPitches.slice());expect(pitches.length).toBe(size*2);
+ notes.forEach((note,i)=>expect(pitches[i*2]).toBeCloseTo(({0:261.63,2:329.63,4:392})[note],1));
  const key=n=>page.locator('[data-key-g="'+n+'"]');await key(notes[0]==='0'?'2':'0').click();
  await expect(page.locator('#musicRoomG [role=status]')).toContainText('Essaie');
  for(const note of notes)await key(note).click();
