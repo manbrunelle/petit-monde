@@ -15,6 +15,7 @@ export const TOPICS=[
  {id:'english',label:'Premiers mots anglais',keys:['anglais','english','hello','bonjour'],answer:'En anglais, hello veut dire bonjour, et thank you veut dire merci.',task:'Essaie de dire hello à un adulte.'},
  {id:'measure',label:'Mesurer',keys:['longueur','centimetre','metre','mesure'],answer:'Pour mesurer une longueur, compare-la à une unité. Un mètre contient cent centimètres.',task:'Compare deux longueurs avec une règle et un adulte.'},
  {id:'multiply',label:'Les groupes',keys:['multiplication','multiplier'],answer:'Multiplier, c’est par exemple compter plusieurs groupes de même taille. Trois groupes de deux objets font six objets.',task:'Fais trois groupes de deux cubes.'},
+ {id:'light',label:'La lumière',keys:['lumiere','transparent','opaque','lampe'],answer:'La lumière traverse une vitre transparente. Un carton opaque la bloque et forme une ombre.',task:'Compare les deux obstacles dans le laboratoire virtuel.'},
  {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
