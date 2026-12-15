@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {createProgress,recordAnswer,newBoard,playMove} from './core.mjs';
+let n=0;
+function check(condition){assert.ok(condition);n++}
+let p=createProgress();
+check(p.level===0);
+for(let i=0;i<9;i++)p=recordAnswer(p,{correct:true,assisted:false});
+check(p.level===0);
+p=recordAnswer(p,{correct:true,assisted:false});
+check(p.level===1&&p.attempts.length===0);
+for(let i=0;i<10;i++)p=recordAnswer(p,{correct:true,assisted:true});
+check(p.level===0&&p.reviews===1);
+for(let i=0;i<10;i++)p=recordAnswer(p,{correct:false,assisted:false});
+check(p.level===0);
+let q=newBoard();
+check(playMove(q,0,'O')===q);
+q=playMove(q,0,'X');
+check(q.cells[0]==='X'&&q.turn==='O');
+check(playMove(q,0,'O')===q);
+for(const [i,s] of [[3,'O'],[1,'X'],[4,'O'],[2,'X']])q=playMove(q,i,s);
+check(q.winner==='X');
+check(playMove(q,8,'O')===q);
+q=newBoard();
+for(const [i,s] of [[0,'X'],[1,'O'],[2,'X'],[4,'O'],[3,'X'],[5,'O'],[7,'X'],[6,'O'],[8,'X']])q=playMove(q,i,s);
+check(q.draw&&!q.winner);
+console.log(n+' tests réussis');
