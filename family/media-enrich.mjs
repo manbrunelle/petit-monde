@@ -1,3 +1,4 @@
+import {recognizeWithPack,ocrReady} from './ocr-offline.mjs';
 import {mediaBlob,bookTemplate} from './media.mjs';
 export const GENRES=['dinos','vehicles','sea','animals','space'];
 export const THEMES={dinos:'les dinosaures',vehicles:'les véhicules',sea:'la mer',animals:'les animaux',space:'les étoiles'};
@@ -14,7 +15,7 @@ export function originalStory({hero,companion,theme,audience,names={},length='sh
  pages.splice(2,0,...extra.slice(0,length==='short'?0:length==='medium'?2:4));return {...b,pages}
 }
 export async function recognizePhotoLocal(blob,env=globalThis){
- mediaBlob(blob,'image');if(typeof env.TextDetector!=='function'||typeof env.createImageBitmap!=='function')throw Error('Reconnaissance locale non disponible sur cet appareil. Saisis le texte manuellement.');
+ mediaBlob(blob,'image');if(await ocrReady(env.caches))return recognizeWithPack(blob,env);if(typeof env.TextDetector!=='function'||typeof env.createImageBitmap!=='function')throw Error('Reconnaissance locale non disponible sur cet appareil. Saisis le texte manuellement.');
  // Native experimental detector only. No HTTP, cloud OCR, uploads or remote script.
  const detector=new env.TextDetector();const bitmap=await env.createImageBitmap(blob);
  try{if(bitmap.width*bitmap.height>24000000)throw Error('Photo trop grande');const rows=await detector.detect(bitmap);if(!Array.isArray(rows))throw Error('Résultat OCR invalide');return rows.map(r=>String(r.rawValue||'')).filter(Boolean).join('\n').slice(0,6000)}finally{bitmap.close()}
