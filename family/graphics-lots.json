@@ -1,0 +1,1396 @@
+{
+  "schema": 1,
+  "lots": [
+    {
+      "id": "00-commun-lot-01",
+      "pack": "00-commun",
+      "type": "background",
+      "assets": [
+        "00-commun/accueil-famille",
+        "00-commun/choix-profil",
+        "00-commun/menu-arthur",
+        "00-commun/menu-travail",
+        "00-commun/menu-detente",
+        "00-commun/mission-jour",
+        "00-commun/ecran-pause",
+        "00-commun/ecran-voyage"
+      ]
+    },
+    {
+      "id": "00-commun-lot-02",
+      "pack": "00-commun",
+      "type": "background",
+      "assets": [
+        "00-commun/carte-aventures",
+        "00-commun/ecran-chargement",
+        "00-commun/ecran-reussite",
+        "00-commun/ecran-revision",
+        "00-commun/ecran-jumelage"
+      ]
+    },
+    {
+      "id": "00-commun-lot-03",
+      "pack": "00-commun",
+      "type": "character",
+      "assets": [
+        "00-commun/rex-neutre",
+        "00-commun/rex-parle",
+        "00-commun/rex-ecoute",
+        "00-commun/rex-explique",
+        "00-commun/rex-bravo",
+        "00-commun/rex-reflechit",
+        "00-commun/rex-repos",
+        "00-commun/rex-question"
+      ]
+    },
+    {
+      "id": "00-commun-lot-04",
+      "pack": "00-commun",
+      "type": "character",
+      "assets": [
+        "00-commun/rex-encourage",
+        "00-commun/rex-lit",
+        "00-commun/rex-montre"
+      ]
+    },
+    {
+      "id": "00-commun-lot-05",
+      "pack": "00-commun",
+      "type": "ui",
+      "assets": [
+        "00-commun/bouton-retour",
+        "00-commun/bouton-ecouter",
+        "00-commun/bouton-aide",
+        "00-commun/bouton-valider",
+        "00-commun/bouton-rejouer",
+        "00-commun/bouton-parametres",
+        "00-commun/icone-progression",
+        "00-commun/icone-collection"
+      ]
+    },
+    {
+      "id": "00-commun-lot-06",
+      "pack": "00-commun",
+      "type": "ui",
+      "assets": [
+        "00-commun/icone-sauvegarde",
+        "00-commun/icone-connexion",
+        "00-commun/icone-qr",
+        "00-commun/icone-micro",
+        "00-commun/icone-livre",
+        "00-commun/icone-minuteur",
+        "00-commun/icone-mode-solo",
+        "00-commun/icone-mode-equipe"
+      ]
+    },
+    {
+      "id": "00-commun-lot-07",
+      "pack": "00-commun",
+      "type": "ui",
+      "assets": [
+        "00-commun/icone-parent",
+        "00-commun/icone-audio-pause",
+        "00-commun/icone-audio-reprise",
+        "00-commun/icone-ocr",
+        "00-commun/icone-import",
+        "00-commun/icone-export",
+        "00-commun/icone-hors-ligne",
+        "00-commun/icone-indice"
+      ]
+    },
+    {
+      "id": "00-commun-lot-08",
+      "pack": "00-commun",
+      "type": "ui",
+      "assets": [
+        "00-commun/icone-cadenas",
+        "00-commun/icone-temps",
+        "00-commun/icone-mission",
+        "00-commun/icone-statistiques"
+      ]
+    },
+    {
+      "id": "00-commun-lot-09",
+      "pack": "00-commun",
+      "type": "sprite",
+      "assets": [
+        "00-commun/rex-marche",
+        "00-commun/rex-salue",
+        "00-commun/rex-bravo-boucle"
+      ]
+    },
+    {
+      "id": "01-famille-lot-01",
+      "pack": "01-famille",
+      "type": "background",
+      "assets": [
+        "01-famille/village-foret",
+        "01-famille/village-mer",
+        "01-famille/village-espace",
+        "01-famille/maison-salon",
+        "01-famille/maison-cuisine",
+        "01-famille/maison-chambre",
+        "01-famille/maison-jardin",
+        "01-famille/maison-salle-bain"
+      ]
+    },
+    {
+      "id": "01-famille-lot-02",
+      "pack": "01-famille",
+      "type": "background",
+      "assets": [
+        "01-famille/maison-entree",
+        "01-famille/maison-chambre-enfant",
+        "01-famille/maison-chambre-parents",
+        "01-famille/maison-bureau",
+        "01-famille/village-grille",
+        "01-famille/maison-grille"
+      ]
+    },
+    {
+      "id": "01-famille-lot-03",
+      "pack": "01-famille",
+      "type": "character",
+      "assets": [
+        "01-famille/adulte-1",
+        "01-famille/adulte-2",
+        "01-famille/enfant-aine",
+        "01-famille/enfant-cadet",
+        "01-famille/chien-braque"
+      ]
+    },
+    {
+      "id": "01-famille-lot-04",
+      "pack": "01-famille",
+      "type": "object",
+      "assets": [
+        "01-famille/maison",
+        "01-famille/arbre",
+        "01-famille/chemin",
+        "01-famille/jardin",
+        "01-famille/musee",
+        "01-famille/garage",
+        "01-famille/mare",
+        "01-famille/banc"
+      ]
+    },
+    {
+      "id": "01-famille-lot-05",
+      "pack": "01-famille",
+      "type": "object",
+      "assets": [
+        "01-famille/lit",
+        "01-famille/table",
+        "01-famille/bibliotheque",
+        "01-famille/tapis",
+        "01-famille/fauteuil",
+        "01-famille/lampe",
+        "01-famille/fenetre",
+        "01-famille/porte"
+      ]
+    },
+    {
+      "id": "01-famille-lot-06",
+      "pack": "01-famille",
+      "type": "object",
+      "assets": [
+        "01-famille/etagere",
+        "01-famille/chaise",
+        "01-famille/canape",
+        "01-famille/bureau",
+        "01-famille/commode",
+        "01-famille/armoire",
+        "01-famille/douche",
+        "01-famille/lavabo"
+      ]
+    },
+    {
+      "id": "01-famille-lot-07",
+      "pack": "01-famille",
+      "type": "object",
+      "assets": [
+        "01-famille/miroir",
+        "01-famille/four",
+        "01-famille/frigo",
+        "01-famille/evier",
+        "01-famille/plante-pot",
+        "01-famille/cloture",
+        "01-famille/pont",
+        "01-famille/brouette"
+      ]
+    },
+    {
+      "id": "01-famille-lot-08",
+      "pack": "01-famille",
+      "type": "object",
+      "assets": [
+        "01-famille/bac-fleurs",
+        "01-famille/sol-herbe",
+        "01-famille/sol-sable",
+        "01-famille/sol-carrelage",
+        "01-famille/sol-bois"
+      ]
+    },
+    {
+      "id": "01-famille-lot-09",
+      "pack": "01-famille",
+      "type": "layer",
+      "assets": [
+        "01-famille/tenue-quotidien",
+        "01-famille/tenue-explorateur",
+        "01-famille/tenue-marin",
+        "01-famille/tenue-mecanicien",
+        "01-famille/tenue-astronaute",
+        "01-famille/cheveux-courts",
+        "01-famille/cheveux-longs",
+        "01-famille/cheveux-boucles"
+      ]
+    },
+    {
+      "id": "01-famille-lot-10",
+      "pack": "01-famille",
+      "type": "layer",
+      "assets": [
+        "01-famille/cheveux-attaches",
+        "01-famille/chapeau",
+        "01-famille/casquette",
+        "01-famille/lunettes",
+        "01-famille/bottes",
+        "01-famille/basket",
+        "01-famille/sac-dos"
+      ]
+    },
+    {
+      "id": "01-famille-lot-11",
+      "pack": "01-famille",
+      "type": "sprite",
+      "assets": [
+        "01-famille/avatar-marche",
+        "01-famille/chien-remue-queue"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-01",
+      "pack": "02-ecole",
+      "type": "background",
+      "assets": [
+        "02-ecole/salle-classe",
+        "02-ecole/atelier-ecriture",
+        "02-ecole/atelier-maths",
+        "02-ecole/coin-lecture",
+        "02-ecole/coin-anglais",
+        "02-ecole/carte-geographie"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-02",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/cube-unite",
+        "02-ecole/barre-dizaine",
+        "02-ecole/plaque-centaine",
+        "02-ecole/bande-numerique",
+        "02-ecole/piece-1-euro",
+        "02-ecole/piece-2-euros",
+        "02-ecole/billet-5-euros",
+        "02-ecole/horloge-cadran"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-03",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/horloge-aiguille-heure",
+        "02-ecole/horloge-aiguille-minute",
+        "02-ecole/regle",
+        "02-ecole/triangle",
+        "02-ecole/carre",
+        "02-ecole/cercle",
+        "02-ecole/rectangle",
+        "02-ecole/cube"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-04",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/sphere",
+        "02-ecole/cylindre",
+        "02-ecole/cone",
+        "02-ecole/pyramide",
+        "02-ecole/livre",
+        "02-ecole/crayon",
+        "02-ecole/ardoise",
+        "02-ecole/ligne-boucles"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-05",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/ligne-vagues",
+        "02-ecole/ligne-ronds",
+        "02-ecole/ligne-ponts",
+        "02-ecole/ligne-brisee",
+        "02-ecole/jeton-compter",
+        "02-ecole/groupe-objets",
+        "02-ecole/bande-mesure",
+        "02-ecole/metre"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-06",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/balance",
+        "02-ecole/piece-50-centimes",
+        "02-ecole/piece-20-centimes",
+        "02-ecole/piece-10-centimes",
+        "02-ecole/billet-10-euros",
+        "02-ecole/billet-20-euros",
+        "02-ecole/calendrier",
+        "02-ecole/jour-nuit"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-07",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/sequence-images",
+        "02-ecole/lettre-mobile",
+        "02-ecole/syllabe-mobile",
+        "02-ecole/carte-vocabulaire",
+        "02-ecole/ardoise-dictee",
+        "02-ecole/fleche-direction",
+        "02-ecole/tableau-revision",
+        "02-ecole/tableau-lecture"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-08",
+      "pack": "02-ecole",
+      "type": "object",
+      "assets": [
+        "02-ecole/anglais-chat",
+        "02-ecole/anglais-chien",
+        "02-ecole/anglais-rouge",
+        "02-ecole/anglais-bleu",
+        "02-ecole/anglais-pomme",
+        "02-ecole/anglais-ecole"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-09",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/cursive-a",
+        "02-ecole/cursive-b",
+        "02-ecole/cursive-c",
+        "02-ecole/cursive-d",
+        "02-ecole/cursive-e",
+        "02-ecole/cursive-f",
+        "02-ecole/cursive-g",
+        "02-ecole/cursive-h"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-10",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/cursive-i",
+        "02-ecole/cursive-j",
+        "02-ecole/cursive-k",
+        "02-ecole/cursive-l",
+        "02-ecole/cursive-m",
+        "02-ecole/cursive-n",
+        "02-ecole/cursive-o",
+        "02-ecole/cursive-p"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-11",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/cursive-q",
+        "02-ecole/cursive-r",
+        "02-ecole/cursive-s",
+        "02-ecole/cursive-t",
+        "02-ecole/cursive-u",
+        "02-ecole/cursive-v",
+        "02-ecole/cursive-w",
+        "02-ecole/cursive-x"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-12",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/cursive-y",
+        "02-ecole/cursive-z",
+        "02-ecole/majuscule-a",
+        "02-ecole/majuscule-b",
+        "02-ecole/majuscule-c",
+        "02-ecole/majuscule-d",
+        "02-ecole/majuscule-e",
+        "02-ecole/majuscule-f"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-13",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/majuscule-g",
+        "02-ecole/majuscule-h",
+        "02-ecole/majuscule-i",
+        "02-ecole/majuscule-j",
+        "02-ecole/majuscule-k",
+        "02-ecole/majuscule-l",
+        "02-ecole/majuscule-m",
+        "02-ecole/majuscule-n"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-14",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/majuscule-o",
+        "02-ecole/majuscule-p",
+        "02-ecole/majuscule-q",
+        "02-ecole/majuscule-r",
+        "02-ecole/majuscule-s",
+        "02-ecole/majuscule-t",
+        "02-ecole/majuscule-u",
+        "02-ecole/majuscule-v"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-15",
+      "pack": "02-ecole",
+      "type": "letter",
+      "assets": [
+        "02-ecole/majuscule-w",
+        "02-ecole/majuscule-x",
+        "02-ecole/majuscule-y",
+        "02-ecole/majuscule-z"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-16",
+      "pack": "02-ecole",
+      "type": "number",
+      "assets": [
+        "02-ecole/chiffre-0",
+        "02-ecole/chiffre-1",
+        "02-ecole/chiffre-2",
+        "02-ecole/chiffre-3",
+        "02-ecole/chiffre-4",
+        "02-ecole/chiffre-5",
+        "02-ecole/chiffre-6",
+        "02-ecole/chiffre-7"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-17",
+      "pack": "02-ecole",
+      "type": "number",
+      "assets": [
+        "02-ecole/chiffre-8",
+        "02-ecole/chiffre-9"
+      ]
+    },
+    {
+      "id": "02-ecole-lot-18",
+      "pack": "02-ecole",
+      "type": "sprite",
+      "assets": [
+        "02-ecole/regroupement-dizaine",
+        "02-ecole/geste-trace-boucle"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-01",
+      "pack": "03-dinos",
+      "type": "background",
+      "assets": [
+        "03-dinos/ile-dinos",
+        "03-dinos/chantier-fouilles",
+        "03-dinos/musee-interieur",
+        "03-dinos/musee-vitrine",
+        "03-dinos/vallee-jurassique",
+        "03-dinos/vallee-cretace",
+        "03-dinos/salle-reconstitution",
+        "03-dinos/zone-sable"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-02",
+      "pack": "03-dinos",
+      "type": "character",
+      "assets": [
+        "03-dinos/triceratops",
+        "03-dinos/diplodocus",
+        "03-dinos/tyrannosaure",
+        "03-dinos/velociraptor",
+        "03-dinos/stegosaure",
+        "03-dinos/ankylosaure",
+        "03-dinos/parasaurolophus",
+        "03-dinos/brachiosaure"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-03",
+      "pack": "03-dinos",
+      "type": "character",
+      "assets": [
+        "03-dinos/iguanodon",
+        "03-dinos/spinosaurus"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-04",
+      "pack": "03-dinos",
+      "type": "object",
+      "assets": [
+        "03-dinos/oeuf",
+        "03-dinos/empreinte",
+        "03-dinos/fossile-feuille",
+        "03-dinos/fossile-os",
+        "03-dinos/pinceau",
+        "03-dinos/sable",
+        "03-dinos/vitrine",
+        "03-dinos/table-fouilles"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-05",
+      "pack": "03-dinos",
+      "type": "object",
+      "assets": [
+        "03-dinos/statue",
+        "03-dinos/panneau",
+        "03-dinos/squelette-crane",
+        "03-dinos/squelette-colonne",
+        "03-dinos/squelette-queue",
+        "03-dinos/squelette-patte-avant",
+        "03-dinos/squelette-patte-arriere",
+        "03-dinos/squelette-support"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-06",
+      "pack": "03-dinos",
+      "type": "object",
+      "assets": [
+        "03-dinos/sable-case",
+        "03-dinos/sable-degage",
+        "03-dinos/empreinte-pied",
+        "03-dinos/fossile-coquille",
+        "03-dinos/loupe",
+        "03-dinos/carnet-fouille",
+        "03-dinos/etiquette-fossile",
+        "03-dinos/os-decouvert"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-07",
+      "pack": "03-dinos",
+      "type": "object",
+      "assets": [
+        "03-dinos/silhouette-triceratops",
+        "03-dinos/silhouette-diplodocus",
+        "03-dinos/silhouette-tyrannosaure"
+      ]
+    },
+    {
+      "id": "03-dinos-lot-08",
+      "pack": "03-dinos",
+      "type": "sprite",
+      "assets": [
+        "03-dinos/pinceau-fouille",
+        "03-dinos/dino-marche",
+        "03-dinos/dino-mange",
+        "03-dinos/oeuf-eclosion"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-01",
+      "pack": "04-vehicules",
+      "type": "background",
+      "assets": [
+        "04-vehicules/garage",
+        "04-vehicules/route",
+        "04-vehicules/chantier",
+        "04-vehicules/gare",
+        "04-vehicules/caserne",
+        "04-vehicules/atelier-montage",
+        "04-vehicules/garage-vitrine",
+        "04-vehicules/piste-essai"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-02",
+      "pack": "04-vehicules",
+      "type": "object",
+      "assets": [
+        "04-vehicules/voiture",
+        "04-vehicules/camion",
+        "04-vehicules/camion-pompier",
+        "04-vehicules/train",
+        "04-vehicules/tracteur",
+        "04-vehicules/ambulance",
+        "04-vehicules/pelle-mecanique",
+        "04-vehicules/autobus"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-03",
+      "pack": "04-vehicules",
+      "type": "object",
+      "assets": [
+        "04-vehicules/velo",
+        "04-vehicules/carrosserie",
+        "04-vehicules/roue-avant",
+        "04-vehicules/roue-arriere",
+        "04-vehicules/phare",
+        "04-vehicules/volant",
+        "04-vehicules/pont-elevateur",
+        "04-vehicules/etabli"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-04",
+      "pack": "04-vehicules",
+      "type": "object",
+      "assets": [
+        "04-vehicules/parking",
+        "04-vehicules/panneau",
+        "04-vehicules/cle",
+        "04-vehicules/tournevis",
+        "04-vehicules/silhouette-voiture",
+        "04-vehicules/carrosserie-support",
+        "04-vehicules/emplacement-roue",
+        "04-vehicules/emplacement-phare"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-05",
+      "pack": "04-vehicules",
+      "type": "object",
+      "assets": [
+        "04-vehicules/emplacement-volant",
+        "04-vehicules/moteur-maquette",
+        "04-vehicules/portiere",
+        "04-vehicules/pare-chocs",
+        "04-vehicules/siege",
+        "04-vehicules/feu-rouge",
+        "04-vehicules/passage-pieton",
+        "04-vehicules/ceinture"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-06",
+      "pack": "04-vehicules",
+      "type": "object",
+      "assets": [
+        "04-vehicules/casque-velo"
+      ]
+    },
+    {
+      "id": "04-vehicules-lot-07",
+      "pack": "04-vehicules",
+      "type": "sprite",
+      "assets": [
+        "04-vehicules/roue-tourne",
+        "04-vehicules/voiture-avance",
+        "04-vehicules/train-roule"
+      ]
+    },
+    {
+      "id": "05-mer-lot-01",
+      "pack": "05-mer",
+      "type": "background",
+      "assets": [
+        "05-mer/port-mediterraneen",
+        "05-mer/bateau-pont",
+        "05-mer/fond-marin",
+        "05-mer/plage",
+        "05-mer/criee",
+        "05-mer/quai-port",
+        "05-mer/bateau-cabine"
+      ]
+    },
+    {
+      "id": "05-mer-lot-02",
+      "pack": "05-mer",
+      "type": "character",
+      "assets": [
+        "05-mer/poulpe",
+        "05-mer/dorade",
+        "05-mer/sar",
+        "05-mer/rouget",
+        "05-mer/seiche",
+        "05-mer/crabe",
+        "05-mer/homard",
+        "05-mer/langouste"
+      ]
+    },
+    {
+      "id": "05-mer-lot-03",
+      "pack": "05-mer",
+      "type": "character",
+      "assets": [
+        "05-mer/poisson-generique"
+      ]
+    },
+    {
+      "id": "05-mer-lot-04",
+      "pack": "05-mer",
+      "type": "object",
+      "assets": [
+        "05-mer/bateau-petit-metier",
+        "05-mer/phare",
+        "05-mer/filet",
+        "05-mer/bouee",
+        "05-mer/gilet-sauvetage",
+        "05-mer/caisse-poisson",
+        "05-mer/coquillage",
+        "05-mer/balance-poisson"
+      ]
+    },
+    {
+      "id": "05-mer-lot-05",
+      "pack": "05-mer",
+      "type": "object",
+      "assets": [
+        "05-mer/panier",
+        "05-mer/bac-glace",
+        "05-mer/carte-especes",
+        "05-mer/ancre",
+        "05-mer/cordage",
+        "05-mer/epuisette",
+        "05-mer/carte-marine"
+      ]
+    },
+    {
+      "id": "05-mer-lot-06",
+      "pack": "05-mer",
+      "type": "sprite",
+      "assets": [
+        "05-mer/bateau-flotte",
+        "05-mer/poisson-nage",
+        "05-mer/poulpe-nage"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-01",
+      "pack": "06-animaux",
+      "type": "background",
+      "assets": [
+        "06-animaux/reserve-foret",
+        "06-animaux/mare",
+        "06-animaux/prairie",
+        "06-animaux/ferme"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-02",
+      "pack": "06-animaux",
+      "type": "character",
+      "assets": [
+        "06-animaux/chien",
+        "06-animaux/grenouille",
+        "06-animaux/tetard",
+        "06-animaux/abeille",
+        "06-animaux/tortue",
+        "06-animaux/chat",
+        "06-animaux/fourmi",
+        "06-animaux/oiseau"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-03",
+      "pack": "06-animaux",
+      "type": "character",
+      "assets": [
+        "06-animaux/lapin",
+        "06-animaux/cheval"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-04",
+      "pack": "06-animaux",
+      "type": "object",
+      "assets": [
+        "06-animaux/nid",
+        "06-animaux/fleur",
+        "06-animaux/gamelle",
+        "06-animaux/arbre",
+        "06-animaux/graine",
+        "06-animaux/empreinte-chien",
+        "06-animaux/empreinte-chat",
+        "06-animaux/empreinte-oiseau"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-05",
+      "pack": "06-animaux",
+      "type": "object",
+      "assets": [
+        "06-animaux/abri-animal",
+        "06-animaux/auge",
+        "06-animaux/abreuvoir",
+        "06-animaux/ruche",
+        "06-animaux/carapace",
+        "06-animaux/cycle-grenouille"
+      ]
+    },
+    {
+      "id": "06-animaux-lot-06",
+      "pack": "06-animaux",
+      "type": "sprite",
+      "assets": [
+        "06-animaux/grenouille-saute",
+        "06-animaux/abeille-vole",
+        "06-animaux/chien-marche",
+        "06-animaux/oiseau-vole"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-01",
+      "pack": "07-sciences",
+      "type": "background",
+      "assets": [
+        "07-sciences/laboratoire",
+        "07-sciences/jardin-experiences"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-02",
+      "pack": "07-sciences",
+      "type": "object",
+      "assets": [
+        "07-sciences/glacon",
+        "07-sciences/goutte-eau",
+        "07-sciences/recipient",
+        "07-sciences/bouchon-liege",
+        "07-sciences/pierre",
+        "07-sciences/vitre",
+        "07-sciences/carton",
+        "07-sciences/aimant"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-03",
+      "pack": "07-sciences",
+      "type": "object",
+      "assets": [
+        "07-sciences/trombone",
+        "07-sciences/graine",
+        "07-sciences/plante",
+        "07-sciences/arc-en-ciel",
+        "07-sciences/lampe",
+        "07-sciences/ombre",
+        "07-sciences/bac-eau",
+        "07-sciences/niveau-eau"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-04",
+      "pack": "07-sciences",
+      "type": "object",
+      "assets": [
+        "07-sciences/thermometre",
+        "07-sciences/bac-glace",
+        "07-sciences/eau-liquide",
+        "07-sciences/faisceau-lumiere",
+        "07-sciences/ecran-opaque",
+        "07-sciences/ecran-transparent",
+        "07-sciences/support-aimant",
+        "07-sciences/bille-metal"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-05",
+      "pack": "07-sciences",
+      "type": "object",
+      "assets": [
+        "07-sciences/bille-bois",
+        "07-sciences/balance-experience",
+        "07-sciences/germination-1",
+        "07-sciences/germination-2",
+        "07-sciences/germination-3"
+      ]
+    },
+    {
+      "id": "07-sciences-lot-06",
+      "pack": "07-sciences",
+      "type": "sprite",
+      "assets": [
+        "07-sciences/glace-fond",
+        "07-sciences/liege-flotte",
+        "07-sciences/pierre-coule",
+        "07-sciences/lumiere-traverse",
+        "07-sciences/graine-germe",
+        "07-sciences/aimant-attire"
+      ]
+    },
+    {
+      "id": "08-espace-lot-01",
+      "pack": "08-espace",
+      "type": "background",
+      "assets": [
+        "08-espace/observatoire",
+        "08-espace/espace",
+        "08-espace/surface-lune",
+        "08-espace/carte-orbites",
+        "08-espace/station-spatiale"
+      ]
+    },
+    {
+      "id": "08-espace-lot-02",
+      "pack": "08-espace",
+      "type": "object",
+      "assets": [
+        "08-espace/soleil",
+        "08-espace/mercure",
+        "08-espace/venus",
+        "08-espace/terre",
+        "08-espace/mars",
+        "08-espace/jupiter",
+        "08-espace/saturne",
+        "08-espace/uranus"
+      ]
+    },
+    {
+      "id": "08-espace-lot-03",
+      "pack": "08-espace",
+      "type": "object",
+      "assets": [
+        "08-espace/neptune",
+        "08-espace/lune",
+        "08-espace/fusee",
+        "08-espace/satellite",
+        "08-espace/etoile",
+        "08-espace/orbite-1",
+        "08-espace/orbite-2",
+        "08-espace/orbite-3"
+      ]
+    },
+    {
+      "id": "08-espace-lot-04",
+      "pack": "08-espace",
+      "type": "object",
+      "assets": [
+        "08-espace/orbite-4",
+        "08-espace/orbite-5",
+        "08-espace/orbite-6",
+        "08-espace/orbite-7",
+        "08-espace/orbite-8",
+        "08-espace/astronaute",
+        "08-espace/telescope",
+        "08-espace/cratere"
+      ]
+    },
+    {
+      "id": "08-espace-lot-05",
+      "pack": "08-espace",
+      "type": "object",
+      "assets": [
+        "08-espace/phase-lune-pleine",
+        "08-espace/phase-lune-croissant"
+      ]
+    },
+    {
+      "id": "08-espace-lot-06",
+      "pack": "08-espace",
+      "type": "sprite",
+      "assets": [
+        "08-espace/terre-tourne",
+        "08-espace/lune-orbite",
+        "08-espace/fusee-decolle"
+      ]
+    },
+    {
+      "id": "09-corps-lot-01",
+      "pack": "09-corps",
+      "type": "background",
+      "assets": [
+        "09-corps/atelier-corps"
+      ]
+    },
+    {
+      "id": "09-corps-lot-02",
+      "pack": "09-corps",
+      "type": "object",
+      "assets": [
+        "09-corps/silhouette-corps",
+        "09-corps/cerveau",
+        "09-corps/poumons",
+        "09-corps/coeur",
+        "09-corps/estomac",
+        "09-corps/intestins",
+        "09-corps/squelette",
+        "09-corps/muscle"
+      ]
+    },
+    {
+      "id": "09-corps-lot-03",
+      "pack": "09-corps",
+      "type": "object",
+      "assets": [
+        "09-corps/oeil",
+        "09-corps/oreille",
+        "09-corps/nez",
+        "09-corps/main",
+        "09-corps/savon",
+        "09-corps/silhouette-face",
+        "09-corps/silhouette-dos",
+        "09-corps/emplacement-cerveau"
+      ]
+    },
+    {
+      "id": "09-corps-lot-04",
+      "pack": "09-corps",
+      "type": "object",
+      "assets": [
+        "09-corps/emplacement-poumons",
+        "09-corps/emplacement-coeur",
+        "09-corps/emplacement-estomac",
+        "09-corps/emplacement-intestins",
+        "09-corps/os-bras",
+        "09-corps/os-jambe",
+        "09-corps/brosse-dents",
+        "09-corps/dent"
+      ]
+    },
+    {
+      "id": "09-corps-lot-05",
+      "pack": "09-corps",
+      "type": "object",
+      "assets": [
+        "09-corps/eau-mains"
+      ]
+    },
+    {
+      "id": "09-corps-lot-06",
+      "pack": "09-corps",
+      "type": "sprite",
+      "assets": [
+        "09-corps/coeur-bat",
+        "09-corps/poumons-respirent",
+        "09-corps/lavage-mains"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-01",
+      "pack": "10-geographie",
+      "type": "background",
+      "assets": [
+        "10-geographie/carte-village",
+        "10-geographie/carte-france",
+        "10-geographie/carte-europe",
+        "10-geographie/planisphere",
+        "10-geographie/montagne",
+        "10-geographie/plaine",
+        "10-geographie/littoral",
+        "10-geographie/ville"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-02",
+      "pack": "10-geographie",
+      "type": "background",
+      "assets": [
+        "10-geographie/foret"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-03",
+      "pack": "10-geographie",
+      "type": "object",
+      "assets": [
+        "10-geographie/boussole",
+        "10-geographie/pont",
+        "10-geographie/ecole",
+        "10-geographie/maison",
+        "10-geographie/legende-carte",
+        "10-geographie/fleche-nord",
+        "10-geographie/fleche-sud",
+        "10-geographie/fleche-est"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-04",
+      "pack": "10-geographie",
+      "type": "object",
+      "assets": [
+        "10-geographie/fleche-ouest",
+        "10-geographie/case-depart",
+        "10-geographie/case-arrivee",
+        "10-geographie/case-chemin",
+        "10-geographie/case-foret",
+        "10-geographie/case-pont",
+        "10-geographie/case-eau",
+        "10-geographie/repere-maison"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-05",
+      "pack": "10-geographie",
+      "type": "object",
+      "assets": [
+        "10-geographie/repere-ecole",
+        "10-geographie/continent-europe",
+        "10-geographie/continent-afrique",
+        "10-geographie/continent-asie",
+        "10-geographie/continent-amerique-nord",
+        "10-geographie/continent-amerique-sud",
+        "10-geographie/continent-oceanie",
+        "10-geographie/continent-antarctique"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-06",
+      "pack": "10-geographie",
+      "type": "object",
+      "assets": [
+        "10-geographie/ocean-atlantique",
+        "10-geographie/ocean-pacifique"
+      ]
+    },
+    {
+      "id": "10-geographie-lot-07",
+      "pack": "10-geographie",
+      "type": "sprite",
+      "assets": [
+        "10-geographie/explorateur-marche"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-01",
+      "pack": "11-histoires",
+      "type": "background",
+      "assets": [
+        "11-histoires/bibliotheque",
+        "11-histoires/lecture-soir",
+        "11-histoires/conte-dinos",
+        "11-histoires/conte-vehicules",
+        "11-histoires/conte-mer",
+        "11-histoires/conte-animaux",
+        "11-histoires/conte-espace",
+        "11-histoires/conte-famille"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-02",
+      "pack": "11-histoires",
+      "type": "background",
+      "assets": [
+        "11-histoires/conte-sciences",
+        "11-histoires/conte-voyage"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-03",
+      "pack": "11-histoires",
+      "type": "object",
+      "assets": [
+        "11-histoires/couverture-vierge",
+        "11-histoires/page-vierge",
+        "11-histoires/marque-page",
+        "11-histoires/casque-audio",
+        "11-histoires/microphone",
+        "11-histoires/lune-sommeil",
+        "11-histoires/livre-ouvert",
+        "11-histoires/page-tournee"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-04",
+      "pack": "11-histoires",
+      "type": "object",
+      "assets": [
+        "11-histoires/etiquette-auteur",
+        "11-histoires/icone-favori",
+        "11-histoires/icone-page-suivante",
+        "11-histoires/icone-page-precedente",
+        "11-histoires/icone-voix-parent",
+        "11-histoires/icone-enregistrement",
+        "11-histoires/icone-photo",
+        "11-histoires/icone-ocr"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-05",
+      "pack": "11-histoires",
+      "type": "object",
+      "assets": [
+        "11-histoires/icone-sommeil"
+      ]
+    },
+    {
+      "id": "11-histoires-lot-06",
+      "pack": "11-histoires",
+      "type": "sprite",
+      "assets": [
+        "11-histoires/page-tourne",
+        "11-histoires/micro-actif"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-01",
+      "pack": "12-jeux",
+      "type": "background",
+      "assets": [
+        "12-jeux/salle-jeux",
+        "12-jeux/tournoi",
+        "12-jeux/air-palet",
+        "12-jeux/baby-foot",
+        "12-jeux/ping-pong",
+        "12-jeux/circuit",
+        "12-jeux/mini-golf",
+        "12-jeux/bowling"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-02",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/morpion",
+        "12-jeux/puissance-4",
+        "12-jeux/memory",
+        "12-jeux/petits-chevaux",
+        "12-jeux/jeu-oie",
+        "12-jeux/dominos",
+        "12-jeux/cochons",
+        "12-jeux/observation"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-03",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/dames",
+        "12-jeux/bataille-navale",
+        "12-jeux/cartes",
+        "12-jeux/devine-personnage",
+        "12-jeux/petits-carres",
+        "12-jeux/echecs",
+        "12-jeux/yams",
+        "12-jeux/palet"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-04",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/raquette",
+        "12-jeux/balle",
+        "12-jeux/quille",
+        "12-jeux/de",
+        "12-jeux/jeton",
+        "12-jeux/pion",
+        "12-jeux/trophee",
+        "12-jeux/plateau-morpion"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-05",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/plateau-puissance4",
+        "12-jeux/dos-carte",
+        "12-jeux/carte-memory",
+        "12-jeux/pion-rouge",
+        "12-jeux/pion-bleu",
+        "12-jeux/pion-vert",
+        "12-jeux/pion-jaune",
+        "12-jeux/grille-navale"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-06",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/bateau-navale",
+        "12-jeux/tir-rate",
+        "12-jeux/tir-touche",
+        "12-jeux/domino-vierge",
+        "12-jeux/cochon-debout",
+        "12-jeux/cochon-couche",
+        "12-jeux/cochon-nez",
+        "12-jeux/echecs-roi"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-07",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/echecs-dame",
+        "12-jeux/echecs-tour",
+        "12-jeux/echecs-fou",
+        "12-jeux/echecs-cavalier",
+        "12-jeux/echecs-pion",
+        "12-jeux/carte-coeur",
+        "12-jeux/carte-pique",
+        "12-jeux/carte-trefle"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-08",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/carte-carreau",
+        "12-jeux/piste-petits-chevaux",
+        "12-jeux/plateau-oie",
+        "12-jeux/plateau-dames",
+        "12-jeux/plateau-carres",
+        "12-jeux/feuille-yams",
+        "12-jeux/balle-golf",
+        "12-jeux/obstacle-course"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-09",
+      "pack": "12-jeux",
+      "type": "object",
+      "assets": [
+        "12-jeux/voiture-course",
+        "12-jeux/joueur-babyfoot",
+        "12-jeux/table-pingpong",
+        "12-jeux/piste-bowling"
+      ]
+    },
+    {
+      "id": "12-jeux-lot-10",
+      "pack": "12-jeux",
+      "type": "sprite",
+      "assets": [
+        "12-jeux/palet-glisse",
+        "12-jeux/balle-rebondit",
+        "12-jeux/de-roule",
+        "12-jeux/quille-tombe",
+        "12-jeux/voiture-course-avance"
+      ]
+    }
+  ]
+}
