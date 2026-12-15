@@ -1,0 +1,3296 @@
+{
+  "schema": 1,
+  "note": "Inventaire initial extensible, aucune ressource générée ou installée. Les modèles cursifs doivent être validés pédagogiquement, les avatars sont génériques et personnalisés localement.",
+  "assets": [
+    {
+      "id": "00-commun/accueil-famille",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "accueil-famille.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/choix-profil",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "choix-profil.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/menu-arthur",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "menu-arthur.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/menu-travail",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "menu-travail.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/menu-detente",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "menu-detente.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/mission-jour",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "mission-jour.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/ecran-pause",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "ecran-pause.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/ecran-voyage",
+      "pack": "00-commun",
+      "type": "background",
+      "file": "ecran-voyage.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-retour",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-retour.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-ecouter",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-ecouter.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-aide",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-aide.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-valider",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-valider.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-rejouer",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-rejouer.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/bouton-parametres",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "bouton-parametres.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-progression",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-progression.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-collection",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-collection.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-sauvegarde",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-sauvegarde.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-connexion",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-connexion.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-qr",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-qr.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-micro",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-micro.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-livre",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-livre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/icone-minuteur",
+      "pack": "00-commun",
+      "type": "ui",
+      "file": "icone-minuteur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-neutre",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-neutre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-parle",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-parle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-ecoute",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-ecoute.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-explique",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-explique.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-bravo",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-bravo.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-reflechit",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-reflechit.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "00-commun/rex-repos",
+      "pack": "00-commun",
+      "type": "character",
+      "file": "rex-repos.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/village-foret",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "village-foret.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/village-mer",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "village-mer.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/village-espace",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "village-espace.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/maison-salon",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "maison-salon.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/maison-cuisine",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "maison-cuisine.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/maison-chambre",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "maison-chambre.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/maison-jardin",
+      "pack": "01-famille",
+      "type": "background",
+      "file": "maison-jardin.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/maison",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "maison.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/arbre",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "arbre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/chemin",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "chemin.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/jardin",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "jardin.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/musee",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "musee.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/garage",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "garage.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/mare",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "mare.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/banc",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "banc.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/lit",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "lit.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/table",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "table.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/bibliotheque",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "bibliotheque.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tapis",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "tapis.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/fauteuil",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "fauteuil.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/lampe",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "lampe.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/fenetre",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "fenetre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/porte",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "porte.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/etagere",
+      "pack": "01-famille",
+      "type": "object",
+      "file": "etagere.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/adulte-1",
+      "pack": "01-famille",
+      "type": "character",
+      "file": "adulte-1.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/adulte-2",
+      "pack": "01-famille",
+      "type": "character",
+      "file": "adulte-2.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/enfant-aine",
+      "pack": "01-famille",
+      "type": "character",
+      "file": "enfant-aine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/enfant-cadet",
+      "pack": "01-famille",
+      "type": "character",
+      "file": "enfant-cadet.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/chien-braque",
+      "pack": "01-famille",
+      "type": "character",
+      "file": "chien-braque.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tenue-quotidien",
+      "pack": "01-famille",
+      "type": "layer",
+      "file": "tenue-quotidien.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tenue-explorateur",
+      "pack": "01-famille",
+      "type": "layer",
+      "file": "tenue-explorateur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tenue-marin",
+      "pack": "01-famille",
+      "type": "layer",
+      "file": "tenue-marin.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tenue-mecanicien",
+      "pack": "01-famille",
+      "type": "layer",
+      "file": "tenue-mecanicien.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "01-famille/tenue-astronaute",
+      "pack": "01-famille",
+      "type": "layer",
+      "file": "tenue-astronaute.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/salle-classe",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "salle-classe.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/atelier-ecriture",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "atelier-ecriture.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/atelier-maths",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "atelier-maths.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/coin-lecture",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "coin-lecture.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/coin-anglais",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "coin-anglais.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/carte-geographie",
+      "pack": "02-ecole",
+      "type": "background",
+      "file": "carte-geographie.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cube-unite",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "cube-unite.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/barre-dizaine",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "barre-dizaine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/plaque-centaine",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "plaque-centaine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/bande-numerique",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "bande-numerique.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/piece-1-euro",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "piece-1-euro.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/piece-2-euros",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "piece-2-euros.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/billet-5-euros",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "billet-5-euros.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/horloge-cadran",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "horloge-cadran.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/horloge-aiguille-heure",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "horloge-aiguille-heure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/horloge-aiguille-minute",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "horloge-aiguille-minute.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/regle",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "regle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/triangle",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "triangle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/carre",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "carre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cercle",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "cercle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/rectangle",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "rectangle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cube",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "cube.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/sphere",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "sphere.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cylindre",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "cylindre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cone",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "cone.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/pyramide",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "pyramide.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/livre",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "livre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/crayon",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "crayon.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/ardoise",
+      "pack": "02-ecole",
+      "type": "object",
+      "file": "ardoise.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-a",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-a.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-b",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-b.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-c",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-c.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-d",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-d.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-e",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-e.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-f",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-f.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-g",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-g.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-h",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-h.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-i",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-i.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-j",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-j.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-k",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-k.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-l",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-l.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-m",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-m.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-n",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-n.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-o",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-o.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-p",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-p.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-q",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-q.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-r",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-r.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-s",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-s.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-t",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-t.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-u",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-u.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-v",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-v.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-w",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-w.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-x",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-x.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-y",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-y.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/cursive-z",
+      "pack": "02-ecole",
+      "type": "letter",
+      "file": "cursive-z.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-0",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-0.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-1",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-1.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-2",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-2.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-3",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-3.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-4",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-4.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-5",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-5.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-6",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-6.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-7",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-7.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-8",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-8.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "02-ecole/chiffre-9",
+      "pack": "02-ecole",
+      "type": "number",
+      "file": "chiffre-9.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/ile-dinos",
+      "pack": "03-dinos",
+      "type": "background",
+      "file": "ile-dinos.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/chantier-fouilles",
+      "pack": "03-dinos",
+      "type": "background",
+      "file": "chantier-fouilles.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/musee-interieur",
+      "pack": "03-dinos",
+      "type": "background",
+      "file": "musee-interieur.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/musee-vitrine",
+      "pack": "03-dinos",
+      "type": "background",
+      "file": "musee-vitrine.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/triceratops",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "triceratops.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/diplodocus",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "diplodocus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/tyrannosaure",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "tyrannosaure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/velociraptor",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "velociraptor.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/stegosaure",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "stegosaure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/ankylosaure",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "ankylosaure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/parasaurolophus",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "parasaurolophus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/brachiosaure",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "brachiosaure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/iguanodon",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "iguanodon.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/spinosaurus",
+      "pack": "03-dinos",
+      "type": "character",
+      "file": "spinosaurus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/oeuf",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "oeuf.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/empreinte",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "empreinte.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/fossile-feuille",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "fossile-feuille.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/fossile-os",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "fossile-os.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/pinceau",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "pinceau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/sable",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "sable.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/vitrine",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "vitrine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/table-fouilles",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "table-fouilles.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/statue",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "statue.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/panneau",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "panneau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/squelette-crane",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "squelette-crane.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/squelette-colonne",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "squelette-colonne.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/squelette-queue",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "squelette-queue.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/squelette-patte-avant",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "squelette-patte-avant.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "03-dinos/squelette-patte-arriere",
+      "pack": "03-dinos",
+      "type": "object",
+      "file": "squelette-patte-arriere.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/garage",
+      "pack": "04-vehicules",
+      "type": "background",
+      "file": "garage.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/route",
+      "pack": "04-vehicules",
+      "type": "background",
+      "file": "route.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/chantier",
+      "pack": "04-vehicules",
+      "type": "background",
+      "file": "chantier.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/gare",
+      "pack": "04-vehicules",
+      "type": "background",
+      "file": "gare.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/caserne",
+      "pack": "04-vehicules",
+      "type": "background",
+      "file": "caserne.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/voiture",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "voiture.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/camion",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "camion.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/camion-pompier",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "camion-pompier.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/train",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "train.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/tracteur",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "tracteur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/ambulance",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "ambulance.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/pelle-mecanique",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "pelle-mecanique.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/autobus",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "autobus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/velo",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "velo.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/carrosserie",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "carrosserie.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/roue-avant",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "roue-avant.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/roue-arriere",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "roue-arriere.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/phare",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "phare.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/volant",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "volant.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/pont-elevateur",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "pont-elevateur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/etabli",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "etabli.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/parking",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "parking.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/panneau",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "panneau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/cle",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "cle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "04-vehicules/tournevis",
+      "pack": "04-vehicules",
+      "type": "object",
+      "file": "tournevis.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/port-mediterraneen",
+      "pack": "05-mer",
+      "type": "background",
+      "file": "port-mediterraneen.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/bateau-pont",
+      "pack": "05-mer",
+      "type": "background",
+      "file": "bateau-pont.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/fond-marin",
+      "pack": "05-mer",
+      "type": "background",
+      "file": "fond-marin.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/plage",
+      "pack": "05-mer",
+      "type": "background",
+      "file": "plage.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/poulpe",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "poulpe.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/dorade",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "dorade.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/sar",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "sar.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/rouget",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "rouget.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/seiche",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "seiche.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/crabe",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "crabe.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/homard",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "homard.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/langouste",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "langouste.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/poisson-generique",
+      "pack": "05-mer",
+      "type": "character",
+      "file": "poisson-generique.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/bateau-petit-metier",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "bateau-petit-metier.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/phare",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "phare.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/filet",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "filet.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/bouee",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "bouee.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/gilet-sauvetage",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "gilet-sauvetage.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/caisse-poisson",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "caisse-poisson.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "05-mer/coquillage",
+      "pack": "05-mer",
+      "type": "object",
+      "file": "coquillage.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/reserve-foret",
+      "pack": "06-animaux",
+      "type": "background",
+      "file": "reserve-foret.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/mare",
+      "pack": "06-animaux",
+      "type": "background",
+      "file": "mare.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/prairie",
+      "pack": "06-animaux",
+      "type": "background",
+      "file": "prairie.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/ferme",
+      "pack": "06-animaux",
+      "type": "background",
+      "file": "ferme.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/chien",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "chien.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/grenouille",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "grenouille.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/tetard",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "tetard.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/abeille",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "abeille.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/tortue",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "tortue.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/chat",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "chat.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/fourmi",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "fourmi.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/oiseau",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "oiseau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/lapin",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "lapin.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/cheval",
+      "pack": "06-animaux",
+      "type": "character",
+      "file": "cheval.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/nid",
+      "pack": "06-animaux",
+      "type": "object",
+      "file": "nid.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/fleur",
+      "pack": "06-animaux",
+      "type": "object",
+      "file": "fleur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/gamelle",
+      "pack": "06-animaux",
+      "type": "object",
+      "file": "gamelle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/arbre",
+      "pack": "06-animaux",
+      "type": "object",
+      "file": "arbre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "06-animaux/graine",
+      "pack": "06-animaux",
+      "type": "object",
+      "file": "graine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/laboratoire",
+      "pack": "07-sciences",
+      "type": "background",
+      "file": "laboratoire.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/jardin-experiences",
+      "pack": "07-sciences",
+      "type": "background",
+      "file": "jardin-experiences.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/glacon",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "glacon.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/goutte-eau",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "goutte-eau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/recipient",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "recipient.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/bouchon-liege",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "bouchon-liege.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/pierre",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "pierre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/vitre",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "vitre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/carton",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "carton.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/aimant",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "aimant.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/trombone",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "trombone.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/graine",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "graine.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/plante",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "plante.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/arc-en-ciel",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "arc-en-ciel.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/lampe",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "lampe.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "07-sciences/ombre",
+      "pack": "07-sciences",
+      "type": "object",
+      "file": "ombre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/observatoire",
+      "pack": "08-espace",
+      "type": "background",
+      "file": "observatoire.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/espace",
+      "pack": "08-espace",
+      "type": "background",
+      "file": "espace.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/surface-lune",
+      "pack": "08-espace",
+      "type": "background",
+      "file": "surface-lune.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/soleil",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "soleil.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/mercure",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "mercure.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/venus",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "venus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/terre",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "terre.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/mars",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "mars.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/jupiter",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "jupiter.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/saturne",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "saturne.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/uranus",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "uranus.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/neptune",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "neptune.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/lune",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "lune.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/fusee",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "fusee.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/satellite",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "satellite.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "08-espace/etoile",
+      "pack": "08-espace",
+      "type": "object",
+      "file": "etoile.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/atelier-corps",
+      "pack": "09-corps",
+      "type": "background",
+      "file": "atelier-corps.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/silhouette-corps",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "silhouette-corps.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/cerveau",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "cerveau.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/poumons",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "poumons.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/coeur",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "coeur.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/estomac",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "estomac.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/intestins",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "intestins.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/squelette",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "squelette.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/muscle",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "muscle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/oeil",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "oeil.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/oreille",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "oreille.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/nez",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "nez.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/main",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "main.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "09-corps/savon",
+      "pack": "09-corps",
+      "type": "object",
+      "file": "savon.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/carte-village",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "carte-village.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/carte-france",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "carte-france.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/carte-europe",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "carte-europe.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/planisphere",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "planisphere.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/montagne",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "montagne.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/plaine",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "plaine.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/littoral",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "littoral.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/ville",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "ville.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/foret",
+      "pack": "10-geographie",
+      "type": "background",
+      "file": "foret.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/boussole",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "boussole.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/pont",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "pont.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/ecole",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "ecole.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/maison",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "maison.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/legende-carte",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "legende-carte.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/fleche-nord",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "fleche-nord.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/fleche-sud",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "fleche-sud.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/fleche-est",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "fleche-est.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "10-geographie/fleche-ouest",
+      "pack": "10-geographie",
+      "type": "object",
+      "file": "fleche-ouest.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/bibliotheque",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "bibliotheque.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/lecture-soir",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "lecture-soir.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/conte-dinos",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "conte-dinos.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/conte-vehicules",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "conte-vehicules.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/conte-mer",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "conte-mer.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/conte-animaux",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "conte-animaux.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/conte-espace",
+      "pack": "11-histoires",
+      "type": "background",
+      "file": "conte-espace.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/couverture-vierge",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "couverture-vierge.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/page-vierge",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "page-vierge.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/marque-page",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "marque-page.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/casque-audio",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "casque-audio.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/microphone",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "microphone.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "11-histoires/lune-sommeil",
+      "pack": "11-histoires",
+      "type": "object",
+      "file": "lune-sommeil.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/salle-jeux",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "salle-jeux.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/tournoi",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "tournoi.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/air-palet",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "air-palet.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/baby-foot",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "baby-foot.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/ping-pong",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "ping-pong.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/circuit",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "circuit.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/mini-golf",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "mini-golf.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/bowling",
+      "pack": "12-jeux",
+      "type": "background",
+      "file": "bowling.webp",
+      "width": 1600,
+      "height": 900,
+      "alpha": false,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/morpion",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "morpion.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/puissance-4",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "puissance-4.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/memory",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "memory.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/petits-chevaux",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "petits-chevaux.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/jeu-oie",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "jeu-oie.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/dominos",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "dominos.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/cochons",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "cochons.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/observation",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "observation.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/dames",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "dames.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/bataille-navale",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "bataille-navale.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/cartes",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "cartes.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/devine-personnage",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "devine-personnage.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/petits-carres",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "petits-carres.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/echecs",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "echecs.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/yams",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "yams.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/palet",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "palet.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/raquette",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "raquette.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/balle",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "balle.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/quille",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "quille.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/de",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "de.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/jeton",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "jeton.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/pion",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "pion.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    },
+    {
+      "id": "12-jeux/trophee",
+      "pack": "12-jeux",
+      "type": "object",
+      "file": "trophee.webp",
+      "width": 512,
+      "height": 512,
+      "alpha": true,
+      "status": "planned"
+    }
+  ]
+}
