@@ -95,4 +95,25 @@ try{
  })()`,true);
  if(expanded!==6)throw Error('Tests école étendue incomplets : '+expanded);
  console.log(expanded+' tests interfaces pédagogiques étendues hors connexion réussis');
+ const media=await evaluate(`(async()=>{
+  const {mediaStore,newMedia,bookTemplate,putBook,putVoice,packMedia,inspectMedia}=await import('./media.mjs'),{mountMedia}=await import('./media-ui.mjs'),{mountSchool}=await import('./school-ui.mjs'),{newSchool}=await import('./school.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0;const until=async fn=>{for(let i=0;i<80;i++){if(fn())return;await new Promise(r=>setTimeout(r,25))}throw Error('Interface média indisponible')};
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent.includes(t));if(!b)throw Error('Commande absente '+t);b.click()};
+  const db=await mediaStore(),photo=new Blob([Uint8Array.of(137,80,78,71)],{type:'image/png'}),audio=new Blob(['synthetic'],{type:'audio/webm'});
+  const book={...bookTemplate('Livre privé de test','Auteur fictif',['older'],'a'.repeat(32)),cover:photo,pages:[{image:photo,audio,text:'Texte de test.'},{image:null,audio:null,text:'Page suivante.'}]};
+  let saved=putVoice(putBook(newMedia(),book),{person:'adult1',key:'welcome',audio});await db.save(saved,()=>true);if((await db.load()).books[0].pages[0].image.size!==4)throw Error('Blob non conservé');n++;
+  let denied=false;try{await db.save(newMedia(),()=>false)}catch{denied=true}if(!denied||(await db.load()).books.length!==1)throw Error('Écriture non autorisée');n++;
+  const archive=await inspectMedia(await packMedia(await db.load()));if(archive.voices[0].audio.size!==9)throw Error('Audio absent de l’archive');n++;
+  await db.restore(newMedia(),()=>true);if((await db.load()).books.length!==0||!(await db.rescue()))throw Error('Restauration non atomique');n++;
+  denied=false;try{await db.restore(archive,()=>true)}catch{denied=true}if(!denied||(await db.load()).books.length!==0)throw Error('Copie de secours écrasée');n++;
+  await db.recover(()=>true);if((await db.load()).books.length!==1)throw Error('Secours non récupéré');await db.release(()=>true);n++;
+  db.close();
+  let stop=mountMedia(root,{profile:'younger',valid:()=>true});await until(()=>root.textContent.includes('Aucune histoire importée'));n++;stop();root.replaceChildren();
+  stop=mountMedia(root,{profile:'older',valid:()=>true});await until(()=>root.textContent.includes('Livre privé de test'));click('Écouter ou feuilleter');if(!root.textContent.includes('Page 1 / 2')||!root.querySelector('img')||!root.querySelector('select[aria-label="Minuteur de sommeil"]'))throw Error('Lecteur absent');click('Page suivante');if(!root.textContent.includes('Page 2 / 2'))throw Error('Pagination absente');n++;stop();root.replaceChildren();
+  stop=mountMedia(root,{profile:'adult1',valid:()=>true,authorized:()=>true,mode:'studio'});await until(()=>root.textContent.includes('Studio vocal familial'));if(root.querySelectorAll('button').length<14)throw Error('Studio incomplet');n++;stop();root.replaceChildren();
+  let school=newSchool();stop=mountSchool(root,{mode:'work',load:()=>school,save:x=>school=x,onGames:()=>{}});click('Mes missions dans la vraie vie');click('J’ai essayé avec un adulte');if(!school.missions?.letter)throw Error('Mission non persistée');click('Retour');click('Additionner');click('Voir la démonstration');if(!root.textContent.includes('Étape 1 /'))throw Error('Leçon absente');n++;stop();root.remove();
+  return n;
+ })()`,true);
+ if(media!==10)throw Error('Tests médias incomplets : '+media);
+ console.log(media+' tests médias, stockage et interfaces hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
