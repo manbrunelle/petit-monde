@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {pbkdf2Sync,webcrypto} from 'node:crypto';
+import {makePinCrypto} from './pin-crypto.mjs';
+const c=makePinCrypto(webcrypto),a=c.random(),b=c.random();
+assert.match(a,/^[a-f0-9]{32}$/);
+assert.notEqual(a,b);
+const hash=await c.derive('123456',a);
+assert.match(hash,/^[a-f0-9]{64}$/);
+assert.equal(hash,pbkdf2Sync('123456',Buffer.from(a,'hex'),600000,32,'sha256').toString('hex'));
+assert.equal(hash,await c.derive('123456',a));
+assert.notEqual(hash,await c.derive('123457',a));
+assert.notEqual(hash,await c.derive('123456',b));
+assert.throws(()=>makePinCrypto({}));
+console.log('8 tests Web Crypto réussis');
