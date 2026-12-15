@@ -1,0 +1,22 @@
+// Original craft validators from 4.3.0-rc.1, isolated from the UI.
+const gridValid=(()=>{const materials=[["papier_colore","Papier coloré","🟨"],["feuille_verte","Feuille verte","🍃"],["plume","Plume","🪶"],["papillon","Papillon","🦋"],["coccinelle","Coccinelle","🐞"],["bouton","Bouton","🔘"],["paillettes","Paillettes","✨"]],cardMaterials=[["papillon","Papillon","🦋"],["coccinelle","Coccinelle","🐞"],["paillettes","Paillettes","✨"],["plume","Plume","🪶"],["bouton","Bouton","🔘"],["tampon","Tampon","⭐"],["feuille_verte","Feuille verte","🍃"]],outfits=[["stories","tenue_jour","Tenue de jour","👕"],["stories","tenue_hiver","Tenue d’hiver","🧥"],["stories","tenue_pluie","Tenue de pluie","🌧️"],["stories","tenue_plage","Tenue de plage","☀️"],["stories","pantalon","Pantalon","👖"],["stories","bonnet","Bonnet","🧢"],["stories","echarpe","Écharpe","🧣"],["saison","chapeau_soleil","Chapeau de soleil","👒"],["saison","lunettes_soleil","Lunettes de soleil","🕶️"]];
+const colors=[['rouge','#e94d59'],['jaune','#f6d54b'],['bleu','#418bdb'],['vert','#55ad79'],['rose','#e98ab4'],['violet','#9b78cc'],['orange','#f3a24e'],['blanc','#ffffff']];
+const config={mosaic:{title:'Mes mosaïques',icon:'mosaique',size:36,cols:6},collage:{title:'Mes collages',icon:'papier_colore',size:6,cols:3},beads:{title:'Mes perles',icon:'perle_fil',size:8,cols:4},card:{title:'Mes cartes',icon:'carte_vierge',size:6,cols:3},dress:{title:'J’habille mon personnage',icon:'personnage_base',size:3,cols:3}};
+const pattern=['rouge','jaune','rouge','jaune','rouge','jaune','rouge','jaune'];
+const options=mode=>mode==='mosaic'||mode==='beads'?colors.map(x=>x[0]):mode==='collage'?materials.map(x=>x[0]):mode==='card'?cardMaterials.map(x=>x[0]):outfits.map(x=>x[1]);
+function valid(r){if(!r||r.type!=='craft-v1'||!Object.hasOwn(config,r.mode)||!Array.isArray(r.values)||r.values.length!==config[r.mode].size)return false;const allowed=options(r.mode);return r.values.every(x=>x===null||typeof x==='string'&&allowed.includes(x))}
+return valid})();
+const freeValid=(()=>{const W=900,H=600;const stickers=[["gommette_soleil","Soleil","☀️"],["gommette_etoile","Étoile","⭐"],["gommette_coeur","Cœur","❤️"],["gommette_fleur","Fleur","🌸"],["gommette_papillon","Papillon","🦋"],["gommette_arc_en_ciel","Arc-en-ciel","🌈"],["gommette_poisson","Poisson","🐟"],["gommette_requin","Requin","🦈"],["gommette_poulpe","Poulpe","🐙"],["gommette_dauphin","Dauphin","🐬"],["gommette_tortue","Tortue","🐢"],["gommette_chien","Chien","🐶"],["gommette_chat","Chat","🐱"],["gommette_lapin","Lapin","🐰"],["gommette_cheval","Cheval","🐴"],["gommette_pomme","Pomme","🍎"],["gommette_fraise","Fraise","🍓"],["gommette_voiture","Voiture","🚗"],["gommette_velo","Vélo","🚲"],["gommette_bateau","Bateau","⛵"],["gommette_ballon","Ballon","🎈"]],materials=[["papier_colore","Papier coloré","🟨"],["feuille_verte","Feuille verte","🍃"],["plume","Plume","🪶"],["papillon","Papillon","🦋"],["coccinelle","Coccinelle","🐞"],["bouton","Bouton","🔘"],["paillettes","Paillettes","✨"],["tampon","Tampon","⭐"]];
+const sets={stickers,collage:materials},titles={stickers:'Mes gommettes libres',collage:'Mon collage libre',sand:'Le sable magique'};
+const colors={rouge:'#e94d59',jaune:'#f6d54b',bleu:'#418bdb',vert:'#55ad79',rose:'#e98ab4',violet:'#9b78cc',orange:'#f3a24e',blanc:'#ffffff'};
+const outfitData={tenue_jour:['histoires','👕'],tenue_hiver:['histoires','🧥'],tenue_pluie:['histoires','🌧️'],tenue_plage:['histoires','☀️'],pantalon:['histoires','👖'],bonnet:['histoires','🧢'],echarpe:['histoires','🧣'],chapeau_soleil:['saison','👒'],lunettes_soleil:['saison','🕶️']};
+const models=[['ligne','La ligne','➖'],['vague','La vague','〰️'],['spirale','La spirale','🌀'],['boucle','Les boucles','➰'],['chemin','Le chemin','↪️'],['points_relier','Les points','⋯']];
+const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+const point=p=>Array.isArray(p)&&p.length===2&&finite(p[0],0,W)&&finite(p[1],0,H);
+function valid(r){
+ if(!r||r.type!=='craft-free-v1'||!Object.hasOwn(titles,r.mode)||!Array.isArray(r.values))return false;
+ if(r.mode==='sand')return r.values.length<=60&&r.values.every(s=>s&&Object.hasOwn(colors,s.color)&&finite(s.width,8,36)&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=400&&s.points.every(point));
+ return r.values.length<=50&&r.values.every(o=>o&&sets[r.mode].some(s=>s[0]===o.id)&&finite(o.x,0,W)&&finite(o.y,0,H)&&finite(o.size,56,180));
+}
+return valid})();
+export const GiuliaCraft=Object.freeze({valid:r=>gridValid(r)||freeValid(r)});
