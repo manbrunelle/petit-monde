@@ -12,6 +12,7 @@ export function mountGraphics(root,{authorized}){
  btn(area,'Vérifier le ZIP sans installer',async()=>{pending=null;const f=file.files[0];if(!f)throw Error('Choisis un ZIP');const v=await inspectPack(f,catalog);if(!live())return;pending={file:f,verified:v};report.textContent=v.pack+' : '+v.records.length+' images valides, '+v.missing.length+' non présentes dans ce ZIP.'});
  btn(area,'Installer le pack vérifié',async()=>{if(!pending||pending.file!==file.files[0])throw Error('Vérifie le ZIP avant import');if(!confirm('Installer ces images ? Les autres ressources du pack sont conservées.'))return;await db.install(pending.verified,live);pending=null;msg.textContent='Pack installé.';await render()});
  for(const p of catalog.packs){const r=await db.read(p.id);if(!live())return;const card=el('section',undefined,area);card.className='game-tile';el('h3',p.id,card);const installed=new Set(r?.current?.records.map(x=>x.id)||[]);el('p',installed.size+' / '+p.count+' fichiers présents',card);
+ btn(card,'Exporter le modèle de manifeste',()=>download({format:'notre-univers-graphics',schema:1,pack:p.id,assets:catalog.assets.filter(a=>a.pack===p.id&&!installed.has(a.id)).map(a=>({id:a.id,file:a.file,sha256:'A_CALCULER'}))},p.id+'-manifest-modele.json'));
  btn(card,'Exporter les ressources manquantes',()=>download(catalog.assets.filter(a=>a.pack===p.id&&!installed.has(a.id)),p.id+'-manquants.json'));
  if(r?.previous)btn(card,'Restaurer la version précédente',async()=>{if(!confirm('Restaurer ce pack uniquement ?'))return;await db.restore(p.id,live);await render()})
  }
