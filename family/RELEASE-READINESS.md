@@ -1,13 +1,13 @@
 # Objectif final : Notre Univers utilisable par quatre profils sur téléphones et tablettes
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
-- Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
+- Architecture, sécurité et socle familial : 12 % / 90 % / 94 %.
 - Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 97 %.
-- Production ET intégration graphique : 28 % / 15 % / 38 %.
+- Production ET intégration graphique : 28 % / 15 % / 40 %.
 - Intégration de Giulia et préparation des appareils : 15 % / 35 % / 67 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % à l'étape précédente, 63 % à l'étape précédente, 64 % à l'étape précédente, 65 % à l'étape précédente, 66 % à l'étape précédente, 67 % à l'étape précédente, 68 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % à l'étape précédente, 63 % à l'étape précédente, 64 % à l'étape précédente, 65 % à l'étape précédente, 66 % à l'étape précédente, 67 % à l'étape précédente, 68 % à l'étape précédente, 69 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -59,3 +59,5 @@ Maison : neuf pièces indépendantes en plus du plan général, déplacement ato
 Dix routines de jeu symbolique réparties dans les neuf pièces, étapes ordonnées, reprise individuelle et rejeu, interactions scénarisées avec les personnages virtuels et le chien. Les données restent dans le village et ses sauvegardes; aucun message n’est envoyé, aucune corvée réelle n’est enregistrée. Les animations existantes sont réutilisées si importées. Aucun transfert réel, aucune production graphique.
 
 Préproduction : direction artistique et référence à approuver pour chacun des 13 packs, validation des gabarits de toutes les ressources et dossier exportable avec les 106 prompts enrichis. Aucun fichier de production généré, aucune approbation artistique enregistrée. Les sauvegardes partielles préservent les noms et compteurs absents; la tendance adaptative récente survit au renouvellement d'un bloc de maîtrise lorsque le niveau ne change pas. Le seuil de 70 % reste indicatif et tout lancement de génération exige l'accord explicite de la famille.
+
+Audit de finalisation documenté (FUNCTIONAL-AUDIT.md). Protocole de 21 références sur 13 packs, validation parentale locale attachée à l’empreinte exacte des fichiers, export de l’état réel et invalidation après remplacement. Contrôle de visibilité des six poses lors de l’import. Appui clavier de course limité à une voie, conservation des checkpoints nuls dans les restaurations partielles. Les références restent toutes à produire et à approuver; aucun essai physique ni transfert réel n’a été réalisé.

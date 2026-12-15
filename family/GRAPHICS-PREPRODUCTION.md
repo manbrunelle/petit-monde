@@ -90,3 +90,12 @@ Pièces distinctes, contraste entre joueurs, pas d’information cachée dans le
 4. Ne publier qu'après les essais de la famille et la validation de la récupération non destructive de Giulia.
 
 Le panneau parental permet d'exporter le dossier de préproduction et les prompts de chaque lot. Aucun pilote n'est généré dans ce commit.
+
+## Protocole d'approbation des 21 références
+
+- Rex : neutre, bravo, salut animé.
+- Famille : quatre bases humaines, chien, tenue quotidienne et lunettes. Vérifier la superposition sur les quatre bases avant de produire les autres couches.
+- Onze autres univers : un pilote par pack, indiqué dans le tableau ci-dessus.
+- Dans le panneau parental, installer un ZIP pilote vérifié puis examiner chaque référence, confirmer ses critères et approuver ou demander une correction. Le registre exporté rattache la décision au SHA-256 exact. Un nouveau fichier impose une nouvelle revue ; une restauration du même fichier retrouve son approbation.
+- Les six cellules de chaque planche doivent contenir des pixels visibles. La cohérence du mouvement, l'absence de débordement, l'alignement et la qualité artistique restent des contrôles humains.
+- Aucun statut approuvé ne peut être attribué à un fichier absent. L'approbation ne lance pas la génération et n'autorise pas une publication.

@@ -9,6 +9,7 @@ export function catalogIndex(c){
 }
 export async function loadCatalog(){const r=await fetch(new URL('./graphics-inventory.json',import.meta.url),{credentials:'same-origin'});if(!r.ok)fail('Catalogue inaccessible');const c=await r.json();catalogIndex(c);return c}
 const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+export function spriteVisibility(data,a){if(!a.animation)return true;const {columns,rows,frames}=a.animation,w=a.width/columns,h=a.height/rows;if(data.length!==a.width*a.height*4||!Number.isInteger(w)||!Number.isInteger(h))return false;for(let frame=0;frame<frames;frame++){let visible=false;const left=frame%columns*w,top=Math.floor(frame/columns)*h;for(let y=top;y<top+h&&!visible;y++)for(let x=left;x<left+w;x++)if(data[(y*a.width+x)*4+3]>0){visible=true;break}if(!visible)return false}return true}
 export async function inspectImage(bytes,a){
  if(bytes.length<20||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP'||new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(4,true)+8!==bytes.length)fail('WebP invalide : '+a.id);
  // No native animated WebP: declared spritesheets are static.
@@ -16,7 +17,7 @@ export async function inspectImage(bytes,a){
  while(offset+8<=bytes.length){const tag=String.fromCharCode(...bytes.slice(offset,offset+4)),len=v.getUint32(offset+4,true);if(tag==='ANIM'||tag==='ANMF'||offset+8+len+(len%2)>bytes.length)fail('WebP animé ou tronqué');offset+=8+len+(len%2)}
  if(offset!==bytes.length)fail('WebP tronqué');
  if(!globalThis.GraphicLibrary)await import('../graphic-library.js');const [w,h]=globalThis.GraphicLibrary.imageDimensions(bytes,'image/webp');if(w!==a.width||h!==a.height)fail('Dimensions incompatibles : '+a.id);const blob=new Blob([bytes],{type:'image/webp'}),bitmap=await createImageBitmap(blob);
- try{if(bitmap.width!==a.width||bitmap.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const data=ctx.getImageData(0,0,c.width,c.height).data;let transparent=false,visible=false;for(let i=3;i<data.length;i+=4){if(data[i]<255)transparent=true;if(data[i]>0)visible=true;if(transparent&&visible)break}if(!visible||transparent!==a.alpha)fail('Transparence incompatible : '+a.id);return blob}finally{bitmap.close()}
+ try{if(bitmap.width!==a.width||bitmap.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const data=ctx.getImageData(0,0,c.width,c.height).data;let transparent=false,visible=false;for(let i=3;i<data.length;i+=4){if(data[i]<255)transparent=true;if(data[i]>0)visible=true;if(transparent&&visible)break}if(!visible||transparent!==a.alpha)fail('Transparence incompatible : '+a.id);if(!spriteVisibility(data,a))fail('Pose vide dans la planche : '+a.id);return blob}finally{bitmap.close()}
 }
 export async function inspectPack(file,catalog,{entries,decode=inspectImage}={}){
  if(!(file instanceof Blob)||file.size<22||file.size>MAX_PACK)fail('Taille de ZIP invalide');const index=catalogIndex(catalog);
@@ -29,11 +30,13 @@ export async function inspectPack(file,catalog,{entries,decode=inspectImage}={})
  return {pack:m.pack,records,missing:[...index.values()].filter(a=>a.pack===m.pack&&!seen.has(a.id)).map(a=>a.id)}
 }
 export function mergePack(old,verified){const byId=new Map((old?.records||[]).map(r=>[r.id,r]));for(const r of verified.records)byId.set(r.id,r);return {pack:verified.pack,records:[...byId.values()]}}
+// Approval is tied to the exact bytes reviewed, never to the filename alone.
+export function setGraphicReview(old,id,sha256,decision,authorized){if(!authorized)fail('Accès parent requis');if(!old?.current?.records?.some(r=>r.id===id&&r.sha256===sha256)||!/^[a-f0-9]{64}$/.test(sha256)||!['approved','revise'].includes(decision))fail('Référence absente ou remplacée');return {...old,reviews:{...old.reviews,[id]:{sha256,decision}}}}
 export async function graphicsStore(factory=globalThis.indexedDB){
  const db=await new Promise((ok,no)=>{const r=factory.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('packs');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Fermez les autres onglets'))});
  db.onversionchange=()=>db.close();
  const read=key=>new Promise((ok,no)=>{const t=db.transaction('packs','readonly'),r=t.objectStore('packs').get(key);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)});
  function change(pack,auth,fn){return new Promise((ok,no)=>{if(!auth())return no(Error('Accès parent requis'));const t=db.transaction('packs','readwrite'),os=t.objectStore('packs'),r=os.get(pack);let err; r.onsuccess=()=>{try{if(!auth())fail('Accès parent verrouillé');const next=fn(r.result||{current:null,previous:null});os.put(next,pack)}catch(e){err=e;t.abort()}};t.oncomplete=()=>ok();t.onabort=()=>no(err||t.error||Error('Import annulé'))})}
- return {read,install:(v,auth)=>change(v.pack,auth,old=>({current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {current:old.previous,previous:old.current}}),close:()=>db.close()}
+ return {read,install:(v,auth)=>change(v.pack,auth,old=>({...old,current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {...old,current:old.previous,previous:old.current}}),review:(pack,id,sha256,decision,auth)=>change(pack,auth,old=>setGraphicReview(old,id,sha256,decision,auth())),close:()=>db.close()}
 }
 export async function resolveAsset(id){const pack=id.split('/')[0],db=await graphicsStore();try{return (await db.read(pack))?.current?.records.find(r=>r.id===id)?.blob||null}finally{db.close()}}

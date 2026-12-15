@@ -1,0 +1,27 @@
+# Audit de finalisation — Notre Univers
+
+Base de référence : 28461221b5d7b8e10539bc99532ca4f019134f9c. Les workflows de cette base ont terminé avec succès (4 418 tests et assertions comptés dans les journaux familiaux ; OCR séparé). Ce registre distingue les tests automatisés de la validation humaine. Aucun appareil familial n'a été testé ici.
+
+| Domaine | Contrôles automatisés existants | Vérification encore nécessaire |
+|---|---|---|
+| Profils | Accès parental, séparation des données, sauvegardes | Quatre profils sur appareils physiques, verrouillage et reprise |
+| Arthur | Adaptation, répétitions, révisions et graphisme | Relecture pédagogique CP et observation d'une séance, compréhension des consignes |
+| Giulia | Archives synthétiques, copies médias et réédition, protection de l'original | Export authentique, comparaison des inventaires et essai de restitution sur copie, jamais sur l'original |
+| Maison | Pièces, positions, routines et couches | Alignement des graphismes produits, ergonomie tactile |
+| Jeux classiques | Règles, coups, sauvegarde avant validation | Essais familiaux, accessibilité et règles complètes |
+| Arcades | Moteurs locaux, pause, sauvegarde, clavier | Deux joueurs tactiles, performances, reprise et confort |
+| Multijoueur | Jumelage WebRTC Chromium, rejet de snapshots, reprise | Deux appareils physiques sur réseau familial, déconnexion/reconnexion, hôte/participant ; Pong, course et baby-foot restent locaux |
+| Rex | Thèmes locaux, garde des entrées, réponses et commandes | Relecture des réponses, voix et micro hors ligne ; pas d'IA conversationnelle générale |
+| Histoires et voix | Bibliothèque, favoris, marque-pages, média et OCR | Lecture des enregistrements réels, droits d'usage, OCR sur appareil, minuteur |
+| Sauvegardes | Empreintes, import partiel, secours et tests de quota | Restauration complète des données, médias et packs dans environnement séparé |
+| Graphismes | Inventaire, import, gabarits et association | 21 références pilotes, 649 ressources réelles, lisibilité, exactitude et rendu |
+| Publication | Branche expérimentale et contrôles isolés | Autorisation explicite, installation, bêta et corrections avant stable |
+
+## Scénarios bloquants avant version stable
+1. Sur une copie de travail, exporter les données familiales, les médias, les packs et l'archive historique; vérifier empreintes et inventaires. Reconstituer sur un appareil de test et comparer. Conserver l'original.
+2. Tester les quatre profils, mode avion, audio, OCR local, reprise de partie, perte de réseau, verrouillage et retour d'arrière-plan.
+3. Vérifier les jeux à deux sur même écran et entre appareils; aucune promesse de mode réseau non implémenté.
+4. Valider les 21 références puis les lots, avec examen dans les activités et relecture pédagogique.
+5. Obtenir l'accord avant toute publication. La mesure de progression n'est ni un nombre de scénarios humains réussis ni une estimation de durée.
+
+Corrections de ce lot : invalidation des approbations par empreinte, détection des cellules animées vides, déplacements de voie au clavier par appui unique, préservation des points de reprise explicitement nuls lors d'une restauration partielle. Les nouveaux tests sont exécutés par le workflow de la branche.

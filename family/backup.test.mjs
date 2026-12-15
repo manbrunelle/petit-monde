@@ -45,6 +45,7 @@ check(snapshot(storage)['data:older'].completed===9);
 check(!!map.get(RESCUE_KEY));
 check(map.get('drawing')==='historical'&&map.get(PREFIX+'pin')==='private');
 b.release(()=>true);const partial=await b.pack({'name:older':'Autre'});await b.restore(partial,()=>true);check(snapshot(storage)['name:older']==='Autre');check(snapshot(storage)['data:older'].completed===9);check(snapshot(storage)['data:younger'].completed===2);await b.recover(()=>true);check(snapshot(storage)['name:older']==='Test');b.release(()=>true);
+writeData(storage,'local-coop-checkpoint',null);await b.restore(await b.pack({'name:older':'Autre'}),()=>true);check(Object.hasOwn(snapshot(storage),'local-coop-checkpoint')&&snapshot(storage)['local-coop-checkpoint']===null);b.release(()=>true);
 const codec=legacyCodec({GraphicLibrary:globalThis.GraphicLibrary,GiuliaCraft,crypto:webcrypto});
 const stores={'private-music':['tracks'],'sea-pack33':['art'],'farm-pack41':['art'],'school-pack52':['art'],'giulia-graphic-library-v1':['packs','assets','staging'],'giulia-atelier-v1':['pictures'],'giulia-voice-v1':['recordings','phrases']};
 const state={settings:{childName:'Synthetic',pin:'1234'},dbs:Object.entries(stores).map(([name,names])=>({name,stores:names.map(name=>({name,rows:[]}))}))};
