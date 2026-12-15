@@ -9,6 +9,7 @@ export function privateView(session,role){
  else{
   state={game:g,players:s.players,variant:s.variant,turn:s.turn,finished:s.finished,winners:s.winners,message:s.message,scores:s.scores};
   const only=(a)=>a.map((v,i)=>i===role?v:null);
+  if(g==='foosball')Object.assign(state,{phase:s.phase,attacker:s.attacker,target:s.target,shot:null});
   if(g==='domino')Object.assign(state,{hands:only(s.hands),counts:s.hands.map(h=>h.length),chain:s.chain,pileCount:s.pile.length});
   if(g==='cards')Object.assign(state,{hands:only(s.hands),counts:s.hands.map(h=>h.length),discard:[s.discard.at(-1)],pileCount:s.pile.length});
   if(g==='naval')Object.assign(state,{size:s.size,fleets:s.fleets.map((f,i)=>i===role?f:f.filter(x=>s.shots[role].includes(x))),shots:only(s.shots)});
@@ -27,6 +28,7 @@ export function readPrivateView(v,invitation){
  if(g==='memory'){if(!Array.isArray(s.deck)||s.deck.length>32||!Array.isArray(s.open)||!Array.isArray(s.matched)||s.deck.some((x,i)=>s.open.includes(i)||s.matched.includes(i)?!Number.isInteger(x)||x<0||x>15:x!==null))throw Error('Cartes secrètes exposées')}
  else{
   if(!Array.isArray(s.legal)||s.legal.length>256||!Array.isArray(s.winners)||s.game!==g||typeof s.message!=='string')throw Error('Vue privée invalide');
+  if(g==='foosball'&&s.shot!==null)throw Error('Tir secret exposé');
   if((g==='cards'||g==='domino')&&!only(s.hands))throw Error('Main adverse exposée');
   if(g==='guess'&&![s.targets,s.candidates,s.asked,s.answers].every(only))throw Error('Personnage adverse exposé');
   if(g==='naval'&&(!only(s.shots)||!Array.isArray(s.fleets)||s.fleets.length!==2||!Array.isArray(s.shots[p])||!Array.isArray(s.fleets[1-p])||s.fleets[1-p].some(x=>!s.shots[p].includes(x))))throw Error('Flotte adverse exposée');
