@@ -99,3 +99,31 @@ Le panneau parental permet d'exporter le dossier de préproduction et les prompt
 - Dans le panneau parental, installer un ZIP pilote vérifié puis examiner chaque référence, confirmer ses critères et approuver ou demander une correction. Le registre exporté rattache la décision au SHA-256 exact. Un nouveau fichier impose une nouvelle revue ; une restauration du même fichier retrouve son approbation.
 - Les six cellules de chaque planche doivent contenir des pixels visibles. La cohérence du mouvement, l'absence de débordement, l'alignement et la qualité artistique restent des contrôles humains.
 - Aucun statut approuvé ne peut être attribué à un fichier absent. L'approbation ne lance pas la génération et n'autorise pas une publication.
+
+## File de lancement sans doublons
+
+Les six premiers pilotes définissent les bases. Après leur approbation, quinze autres références peuvent être préparées. Les 628 ressources restantes conservent leurs identifiants de lot initiaux. Les séries sont bloquées tant que leurs pilotes et les six bases ne sont pas approuvés. Un fichier installé n’est pas régénéré automatiquement; une demande de correction d’un pilote reste explicite. Le plan est exportable et ne déclenche aucun générateur.
+
+| Étape | Fichier de référence | Lot d'origine |
+|---|---|---|
+| Bases | 00-commun/rex-neutre.webp | 00-commun-lot-03 |
+| Bases | 01-famille/adulte-1.webp | 01-famille-lot-03 |
+| Bases | 01-famille/adulte-2.webp | 01-famille-lot-03 |
+| Bases | 01-famille/enfant-aine.webp | 01-famille-lot-03 |
+| Bases | 01-famille/enfant-cadet.webp | 01-famille-lot-03 |
+| Bases | 01-famille/chien-braque.webp | 01-famille-lot-03 |
+| Pilotes suivants | 00-commun/rex-bravo.webp | 00-commun-lot-03 |
+| Pilotes suivants | 00-commun/rex-salue.webp | 00-commun-lot-09 |
+| Pilotes suivants | 01-famille/tenue-quotidien.webp | 01-famille-lot-09 |
+| Pilotes suivants | 01-famille/lunettes.webp | 01-famille-lot-10 |
+| Pilotes suivants | 02-ecole/salle-classe.webp | 02-ecole-lot-01 |
+| Pilotes suivants | 03-dinos/ile-dinos.webp | 03-dinos-lot-01 |
+| Pilotes suivants | 04-vehicules/garage.webp | 04-vehicules-lot-01 |
+| Pilotes suivants | 05-mer/port-mediterraneen.webp | 05-mer-lot-01 |
+| Pilotes suivants | 06-animaux/reserve-foret.webp | 06-animaux-lot-01 |
+| Pilotes suivants | 07-sciences/laboratoire.webp | 07-sciences-lot-01 |
+| Pilotes suivants | 08-espace/observatoire.webp | 08-espace-lot-01 |
+| Pilotes suivants | 09-corps/atelier-corps.webp | 09-corps-lot-01 |
+| Pilotes suivants | 10-geographie/carte-village.webp | 10-geographie-lot-01 |
+| Pilotes suivants | 11-histoires/bibliotheque.webp | 11-histoires-lot-01 |
+| Pilotes suivants | 12-jeux/salle-jeux.webp | 12-jeux-lot-01 |

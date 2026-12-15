@@ -25,3 +25,7 @@ Base de référence : 28461221b5d7b8e10539bc99532ca4f019134f9c. Les workflows de
 5. Obtenir l'accord avant toute publication. La mesure de progression n'est ni un nombre de scénarios humains réussis ni une estimation de durée.
 
 Corrections de ce lot : invalidation des approbations par empreinte, détection des cellules animées vides, déplacements de voie au clavier par appui unique, préservation des points de reprise explicitement nuls lors d'une restauration partielle. Les nouveaux tests sont exécutés par le workflow de la branche.
+
+## Contrôles de lancement graphique
+
+La base du lot suivant (5e369515bfbb0e0c5d5e02ea783964d6f3ea3423) a réussi 4 448 tests/ assertions et son workflow OCR. La file proposée couvre les 649 identifiants sans duplication : 21 pilotes et 628 ressources de série. Les dépendances sont vérifiées par empreinte. Les six bases peuvent être produites dès accord explicite; cela ne signifie ni que les séries sont approuvées ni que l’application est prête à publier. Pour Giulia, chaque extraction revérifie l’inventaire et affiche sa base historique, notamment lorsqu’elle provient d’un profil distinct. Aucun transfert réel, aucun essai physique.
