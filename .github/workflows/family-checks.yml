@@ -24,3 +24,5 @@ jobs:
           node family/backup.test.mjs
           node family/games.test.mjs
           node family/connected.test.mjs
+      - name: Liaison WebRTC dans Chromium
+        run: node family/browser-check.mjs
