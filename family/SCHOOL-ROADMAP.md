@@ -1,0 +1,15 @@
+# Mission Explorateur — socle expérimental
+
+## Pédagogie
+Neuf entrées d'activité, dont huit compétences évaluées indépendamment et un atelier de graphisme non noté. L'enfant ne choisit pas son niveau. Une fenêtre de dix activités distingue réussite autonome, réussite aidée et difficulté; neuf réussites autonomes permettent de monter, trois ou moins de redescendre, sans modifier les autres compétences. Le parent définit un horizon GS/CP/CE1/CE2 et une mission quotidienne de zéro, une ou deux activités. L'aide et le passage accompagné permettent de terminer la mission sans boucle de blocage. Les niveaux sont des indicateurs internes, pas une mesure officielle des acquis. Le tableau parental présente les réponses autonomes, l'aide et les entraînements déclarés.
+
+Les premiers exercices couvrent quantités, calcul, suites, lettres, syllabes, sons/rimes et lecture/compréhension. L'atelier tactile permet de suivre des tracés sans prétendre reconnaître la qualité du geste. L'application utilise les voix du système, selon leur disponibilité; les voix familiales et les leçons animées plus complètes restent à développer.
+
+Références : https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A?s=09 ; https://eduscol.education.gouv.fr/4341/enseigner-au-cycle-1 ; https://www.education.gouv.fr/bo/2026/Hebdo19/MENE2608627A . Ces sources structurent la feuille de route, sans revendiquer une couverture exhaustive ni une validation institutionnelle. À compléter : écriture cursive, correspondances graphèmes-phonèmes progressives, vocabulaire, oral, compréhension, résolution de problèmes, mesures, géométrie, repérage temporel et spatial, autres domaines de maternelle, puis contenus détaillés CP/CE1/CE2, séances hors écran et audit par âge. Prévoir des banques d'exercices plus variées, révisions espacées, validation sur tablette et avec un adulte.
+
+## Jeux
+Les trois variantes arcade locales (baby-foot, ping-pong, course) utilisent un pas fixe, des commandes tactiles simultanées ou un adversaire local, pause et sauvegarde séparée. Elles ne sont pas encore connectées entre appareils. Les règles historiques au tour par tour restent intactes. Les échecs permettent le choix des quatre promotions. Les autres règles classiques restent à enrichir.
+Les rencontres de tournoi à deux participants peuvent être jouées et reprises depuis le tableau du tournoi; le moteur calcule le résultat et refuse un résultat manuel contradictoire après lancement. Les résultats saisis à la main restent possibles pour les rencontres non lancées. Les rencontres réseau et les variantes arcade ne sont pas reliées automatiquement au tournoi.
+
+## Données
+Progression et réglages d'Arthur dans le snapshot familial, clé school:older; les arcades sont séparées des jeux historiques, et les tournois conservent leurs rencontres. Les anciens exports sans ces clés préservent les nouvelles données. Les sept fichiers historiques de Giulia sont conservés sans changement. La migration des données réellement installées et les essais matériels demeurent à effectuer. Aucune publication ou fusion sur main.
