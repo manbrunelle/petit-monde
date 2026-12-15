@@ -2,6 +2,7 @@ import {arcadeStep,validateArcade} from './arcade.mjs';
 export function checkpointArcade(state,save,valid=()=>true){if(!valid())return {ok:false,error:'Profil indisponible'};try{save(validateArcade(state));return {ok:true}}catch(e){return {ok:false,error:e?.message||'Erreur de stockage'}}}
 export function mountArcade(root,{initial,save,valid=()=>true}){
  let s=validateArcade(initial),running=false,dead=false,raf=0,last=0,acc=0,checkpoint=0,controls=[null,null],pointers=new Map();
+ if(s.game==='racing')s={...s,speed:[0,0]};
  const el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;root.append(e);return e};
  el('p',s.game==='racing'?'Maintiens le doigt sur ta moitié : change de voie pour éviter les obstacles.':'Déplace ta raquette ou ta ligne de joueurs sur ta moitié du terrain.');
  const info=el('p','');info.setAttribute('aria-live','polite');const canvas=el('canvas');canvas.width=600;canvas.height=360;canvas.className='air-field';canvas.setAttribute('aria-label','Terrain arcade local');const c=canvas.getContext('2d');
