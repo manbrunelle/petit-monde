@@ -1,3 +1,4 @@
+import {graphicsSession} from './graphics-binding.mjs';
 import {mountGraphics} from './family-graphics-ui.mjs';
 import {mountVillage,newVillage} from './village.mjs';
 import {mountLabs,newLabProgress} from './discovery-labs.mjs';
@@ -26,14 +27,14 @@ import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
 import {newBoard,playMove} from './core.mjs';
 const main=document.querySelector('#main'),nav=document.querySelector('#nav');
-let model,view='profiles',generation=0,cleanup=()=>{};
+let model,view='profiles',generation=0,cleanup=()=>{},screenGraphics=graphicsSession();
 const gameStore=createGameStore(localStorage);
 function node(tag,text,parent=main){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el}
 function button(parent,label,fn,cls){const b=node('button',label,parent);b.type='button';if(cls)b.className=cls;b.onclick=()=>{try{fn()}catch(e){showError(e)}};return b}
 function showError(e){const status=document.querySelector('#status')||node('p',undefined);status.id='status';status.setAttribute('role','alert');status.textContent=e.message||'Action impossible';}
 function status(){const p=node('p','');p.id='status';p.setAttribute('aria-live','polite');return p}
-function title(t){node('h1',t)}
-function clear(next){cleanup();cleanup=()=>{};generation++;view=next;main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){button(nav,'Profils',()=>{model.lock();choose()});button(nav,'Verrouiller',()=>{model.lock();choose()})}}
+function title(t){const h=node('h1',t);screenGraphics.attach(h,'shell.screen.'+view)}
+function clear(next){screenGraphics.close();screenGraphics=graphicsSession();cleanup();cleanup=()=>{};generation++;view=next;main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){button(nav,'Profils',()=>{model.lock();choose()});button(nav,'Verrouiller',()=>{model.lock();choose()})}}
 function input(form,id,labelText,secret=false){const l=node('label',labelText,form);l.htmlFor=id;const x=node('input',undefined,form);x.id=id;x.type=secret?'password':'text';x.required=true;x.maxLength=secret?6:40;if(secret){x.inputMode='numeric';x.pattern='[0-9]{6}';x.autocomplete='off'}return x}
 function formSubmit(form,label,handler){const b=node('button',label,form);b.type='submit';b.className='primary';form.onsubmit=async e=>{e.preventDefault();b.disabled=true;const g=generation;try{await handler(g)}catch(err){if(g===generation)showError(err)}finally{b.disabled=false}}}
 function setup(){clear('setup');title('Configuration par un adulte');node('p','Avant de confier cet appareil à un enfant, choisissez un code parental à six chiffres. Ce verrou local ne remplace pas un compte sécurisé.');const f=node('form');const a=input(f,'pin','Code parental',true),b=input(f,'confirmation','Confirmer le code',true);formSubmit(f,'Créer le verrou',async g=>{await model.setupPin(a.value,b.value);if(g===generation)choose()});status()}
@@ -92,7 +93,7 @@ function games(){
  if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
  button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);button(main,'Arcades en temps réel',arcadeScreen);
  const search=node('input');search.placeholder='Rechercher un jeu';search.setAttribute('aria-label','Rechercher un jeu');const savedOnly=node('button','Afficher les parties enregistrées');savedOnly.type='button';savedOnly.setAttribute('aria-pressed','false');let only=false;const grid=node('div');grid.className='grid';const id=model.current();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const filter=()=>{for(const t of grid.children)t.hidden=(only&&t.dataset.saved!=='true')||!norm(t.dataset.label).includes(norm(search.value))};search.oninput=filter;savedOnly.onclick=()=>{only=!only;savedOnly.setAttribute('aria-pressed',String(only));filter()};
- for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';tile.dataset.label=labels[game];node('h2',labels[game],tile);
+ for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';tile.dataset.label=labels[game];const heading=node('h2',labels[game],tile);screenGraphics.attach(heading,'games.card.'+game);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
   tile.dataset.saved=String(!!saved);if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
   if(!Object.hasOwn(EXTRA,game))button(tile,'Jouer seul',()=>{if(saved&&!confirm('Remplacer la partie enregistrée ?'))return;playSession(createSession(game,{solo:true,junior:id==='younger',...(game==='memory'?{deck:shuffledDeck(id==='younger'?3:6),players:2}:{})}))});
