@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay} from './school.mjs';
+import {ORIGINAL_SKILLS as SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay} from './school.mjs';
 import {createBackup,writeData,snapshot} from './backup.mjs';
 import {createSession,advance} from './game-session.mjs';
 import {newTournament,saveTournamentMatch,validateTournament,standings,recordResult} from './tournaments.mjs';
