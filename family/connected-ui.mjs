@@ -5,7 +5,7 @@ import {createDirectLink} from './direct-link.mjs';
 import {createRoom,createGuest} from './room.mjs';
 import {createSession} from './game-session.mjs';
 import {shuffledDeck} from './games.mjs';
-const names={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).filter(([,v])=>!v.hidden).map(([k,v])=>[k,v.label]))};
+const names={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 export function mountConnected(root,{owner,store,authorize}){
  let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0,lastBoardKey='';
@@ -45,8 +45,9 @@ export function mountConnected(root,{owner,store,authorize}){
   const isHost=mode==='host',s=isHost?r.session:r.session,role=isHost?(s.game==='morpion'?'X':s.game==='connect4'?1:0):r.invitation?.role;
   const paused=r.paused||isHost&&!r.started||!isHost&&!r.accepted;
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
+  if(r.invitation?.private)info.textContent+=' · Sauvegarde complète sur l’appareil hôte';
   if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
-  if(!s||!isHost&&!r.accepted){lastBoardKey='';board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? La partie enregistrée pour ce jeu sera remplacée au lancement.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
+  if(!s||!isHost&&!r.accepted){lastBoardKey='';board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? Pour les jeux secrets, seul l’hôte enregistre la partie complète. Pour les autres, la sauvegarde locale peut être remplacée.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
   if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
   const boardKey=[s.game,s.revision,paused,isHost?r.started:r.accepted,r.manualPause,role].join(':');if(boardKey===lastBoardKey)return;lastBoardKey=boardKey;
   board.replaceChildren();
@@ -70,7 +71,7 @@ export function mountConnected(root,{owner,store,authorize}){
   }
  }
  function paintAir(s,paused,role){const c=board.querySelector('canvas');if(!c)return;const ctx=c.getContext('2d'),v=s.state;ctx.fillStyle='#e2f1e9';ctx.fillRect(0,0,600,360);ctx.strokeStyle='#417d79';ctx.strokeRect(2,2,596,356);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,360);ctx.stroke();v.paddles.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,20,0,7);ctx.fillStyle=i?'#b84f41':'#286eaa';ctx.fill()});ctx.beginPath();ctx.arc(v.puck.x,v.puck.y,10,0,7);ctx.fillStyle='#222';ctx.fill();board.querySelector('.air-status').textContent=v.scores.join(' – ')+(paused?' · Pause':'')+' · Joueur '+(role+1)}
- function hostStart(game,players,resume){if(mode)return;if(!confirm('Les parties de ce jeu seront enregistrées dans le profil courant. Continuer ?'))return;mode='host';setup.replaceChildren();const initial=resume||createSession(game,game==='memory'?{deck:shuffledDeck(6),players}:Object.hasOwn(EXTRA,game)?{players,variant:variant.value,seed:crypto.getRandomValues(new Uint32Array(1))[0]}:{});room=createRoom({session:initial,roomId:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),save,changed:render});for(let i=1;i<room.report().capacity;i++)pairing(panels,'host','peer'+i);render(room.report());
+ function hostStart(game,players,resume){if(mode)return;if(!confirm('Les parties de ce jeu seront enregistrées dans le profil courant. Continuer ?'))return;mode='host';setup.replaceChildren();const initial=resume||createSession(game,game==='memory'?{deck:shuffledDeck(6),players}:Object.hasOwn(EXTRA,game)?{players,variant:variant.value,seed:crypto.getRandomValues(new Uint32Array(1))[0]}:{});room=createRoom({session:initial,roomId:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),save,changed:render,privateViews:true});for(let i=1;i<room.report().capacity;i++)pairing(panels,'host','peer'+i);render(room.report());
   timers.push(setInterval(()=>{if(!disposed)room.pulse()},1000));
   if(game==='air'){function loop(t){if(disposed)return;if(lastTick)acc+=Math.min(100,t-lastTick);lastTick=t;while(acc>=1000/60){room.tick();acc-=1000/60}if(t-lastPaint>=70){lastPaint=t;room.sync()}frame=requestAnimationFrame(loop)}frame=requestAnimationFrame(loop)}
  }
@@ -78,7 +79,7 @@ export function mountConnected(root,{owner,store,authorize}){
  const count=el('select',undefined,setup);for(const n of [2,3,4]){const o=el('option',n+' joueurs',count);o.value=n}count.disabled=true;const variant=el('select',undefined,setup);for(const [v,l] of [['classic','Classique'],['junior','Junior']]){const o=el('option',l,variant);o.value=v}variant.disabled=true;select.onchange=()=>{count.disabled=select.value!=='memory'&&!(EXTRA[select.value]?.max>2);if(count.disabled)count.value='2';variant.disabled=!Object.hasOwn(EXTRA,select.value)};
  btn(setup,'Créer',()=>hostStart(select.value,Number(count.value)));
  btn(setup,'Reprendre une partie enregistrée',()=>{const s=store.load(owner,select.value);if(!s)throw Error('Aucune partie');if(s.options.solo)throw Error('Cette partie est solo : crée un nouveau salon');hostStart(s.game,s.state.players||2,s)});
- btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});
+ btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save,privateViews:true});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});
  const visibility=()=>{if(document.hidden){room?.pause();guest?.disconnect()}};document.addEventListener('visibilitychange',visibility);
  return ()=>{disposed=true;document.removeEventListener('visibilitychange',visibility);timers.forEach(clearInterval);qrCleanups.forEach(fn=>fn());cancelAnimationFrame(frame);room?.checkpoint();guest?.disconnect();for(const l of links.values())l.close();guestLink?.close()};
 }
