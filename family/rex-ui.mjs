@@ -1,13 +1,14 @@
+import {graphicsSession} from './graphics-binding.mjs';
 import {TOPICS,rexAnswer,localRecognition} from './rex.mjs';
 import {localSpeech} from './media-ui.mjs';
 export function mountRex(root,{authorized,enabled}){
- let dead=false,recognition=null,epoch=0,timer=null;
+ const graphics=graphicsSession();let dead=false,recognition=null,epoch=0,timer=null;
  const valid=()=>!dead&&authorized()&&enabled();
  const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;root.append(n);return n};
  const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=()=>{if(valid())fn()};return b};
- el('h2','🦖 Dis, Rex !');el('p','Un adulte reste avec toi. Je connais quelques sujets et je fonctionne sans Internet. Je ne suis pas un adulte ni une IA conversationnelle.');
+ const mascot=el('h2','🦖 Dis, Rex !');graphics.attach(mascot,'rex.neutral');el('p','Un adulte reste avec toi. Je connais quelques sujets et je fonctionne sans Internet. Je ne suis pas un adulte ni une IA conversationnelle.');
  const input=el('textarea');input.maxLength=240;input.placeholder='Pose une question ou choisis un sujet';input.setAttribute('aria-label','Question à Rex');input.autocomplete='off';const output=el('p','');output.setAttribute('aria-live','polite');let answer='';
- function ask(q){if(!valid())return;stop();globalThis.speechSynthesis?.cancel();const r=rexAnswer(q);answer=r.answer+(r.task?' '+r.task:'');output.textContent=answer;input.value=''}
+ function ask(q){if(!valid())return;stop();globalThis.speechSynthesis?.cancel();const r=rexAnswer(q);graphics.attach(mascot,r.kind==='adult'?'rex.adult':'rex.answer');answer=r.answer+(r.task?' '+r.task:'');output.textContent=answer;input.value=''}
  btn('Poser ma question',()=>ask(input.value));btn('Écouter la réponse',()=>{if(answer&&!localSpeech(answer))output.textContent=answer+' (Voix française locale indisponible.)'});
  for(const t of TOPICS)btn(t.label,()=>ask(t.keys[0]));
  function stop(){epoch++;clearTimeout(timer);try{recognition?.abort()}catch{}recognition=null}
@@ -15,5 +16,5 @@ export function mountRex(root,{authorized,enabled}){
  btn('Arrêter le microphone',stop);
  const guard=setInterval(()=>{if(!valid()){stop();answer='';input.value='';root.replaceChildren();globalThis.speechSynthesis?.cancel()}},500);
  const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);
- return ()=>{dead=true;clearInterval(guard);document.removeEventListener('visibilitychange',hide);stop();answer='';input.value='';globalThis.speechSynthesis?.cancel()}
+ return ()=>{dead=true;graphics.close();clearInterval(guard);document.removeEventListener('visibilitychange',hide);stop();answer='';input.value='';globalThis.speechSynthesis?.cancel()}
 }
