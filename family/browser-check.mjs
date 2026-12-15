@@ -80,4 +80,19 @@ try{
  })()`,true);
  if(school!==8)throw Error('Tests école et arcade incomplets : '+school);
  console.log(school+' tests interfaces pédagogiques et arcade hors connexion réussis');
+ const expanded=await evaluate(`(async()=>{
+  const {mountSchool}=await import('./school-ui.mjs'),{newSchool,record,localDay}=await import('./school.mjs');
+  const root=document.createElement('div');document.body.append(root);let s=newSchool(),n=0;
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent.includes(t));if(!b)throw Error('Commande absente '+t);b.click()};
+  const stop=mountSchool(root,{mode:'work',load:()=>s,save:x=>s=x,onGames:()=>{}});
+  for(const [label,selector] of [['Dizaines et unités','.ten-bar'],['La petite boutique','.school-coin'],['L’heure et la journée','canvas']]){
+   click(label);if(!root.querySelector(selector))throw Error('Support absent '+label);click('Explique-moi');click('Passer avec de l’aide');click('Retour');n++;
+  }
+  click('Petites dictées');const field=root.querySelector('input[aria-label="Écris le mot entendu"]');if(!field||!root.querySelector('.row[hidden]'))throw Error('Dictée non interactive');click('Voir les choix');if(root.querySelector('.row[hidden]'))throw Error('Aide non affichée');click('Retour');n++;
+  click('Graphisme');click('Cursive et chiffres');if(!root.textContent.includes('Boucles ascendantes'))throw Error('Modèle absent');click('J’ai terminé');if(s.practice!==1)throw Error('Tracé non enregistré');click('Retour');n++;
+  click('Mes aventures');for(const label of ['Île des dinosaures','Garage des véhicules','Port de pêche','Réserve des animaux','Laboratoire des sciences'])if(!root.textContent.includes(label))throw Error('Aventure absente '+label);click('Explorer');click('Passer avec de l’aide');if(!s.skills.dinos)throw Error('Découverte non enregistrée');n++;
+  stop();root.remove();return n;
+ })()`,true);
+ if(expanded!==6)throw Error('Tests école étendue incomplets : '+expanded);
+ console.log(expanded+' tests interfaces pédagogiques étendues hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
