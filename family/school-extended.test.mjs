@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {SKILLS,newSchool,record,progress,dueSkills,nextSkill,addDays,exerciseFor,validateSchool} from './school.mjs';
+import {EXTENDED,ADVENTURES} from './school-content.mjs';
+import {GUIDED} from './handwriting.mjs';
+import {createBackup,snapshot,writeData} from './backup.mjs';
+import {legacyBot} from './solo.mjs';
+import {createSession,advance} from './game-session.mjs';
+let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
+check(Object.keys(SKILLS).length===25);check(Object.keys(EXTENDED).length===16);check(ADVENTURES.length===5);
+for(const k of Object.keys(EXTENDED))for(let level=0;level<6;level++){
+ const e=exerciseFor(k,level,42);check(e.options.length===3&&new Set(e.options).size===3&&e.options.includes(e.answer));check(e.prompt.length>0&&e.lesson.length>0&&e.steps.length>0);
+ for(let seed=0;seed<64;seed++){const x=exerciseFor(k,level,Math.imul(seed+1,2654435761)>>>0);assert.ok(x.options.includes(x.answer)&&new Set(x.options).size===3,k)}
+ check(JSON.stringify(e)===JSON.stringify(exerciseFor(k,level,42)));
+}
+for(const k of ['tens','problems','money','time']){const e=exerciseFor(k,0,42);check(!!e.visual)}
+check(exerciseFor('dictation',0,42).listen!==null);
+check(addDays('2026-12-31',1)==='2027-01-01');check(addDays('2028-02-28',1)==='2028-02-29');throws(()=>addDays('2026-02-30',1));
+let s=newSchool(),d='2026-12-15';s=record(s,'tens',{correct:true,assisted:false,day:d});
+check(progress(s,'tens').due==='2026-12-16');check(progress(s,'tens').interval===1);check(!dueSkills(s,d).includes('tens'));
+s=record(s,'tens',{correct:true,assisted:false,day:d});check(progress(s,'tens').due==='2026-12-16');
+check(dueSkills(s,'2026-12-16').includes('tens'));check(nextSkill(s,'2026-12-16')==='tens');
+s=record(s,'tens',{correct:true,assisted:false,day:'2026-12-16'});check(progress(s,'tens').interval===2);check(progress(s,'tens').due==='2026-12-18');
+s=record(s,'tens',{correct:true,assisted:false,day:'2026-12-18'});check(progress(s,'tens').interval===4);check(progress(s,'tens').due==='2026-12-22');
+s=record(s,'tens',{correct:true,assisted:true,day:'2026-12-22'});check(progress(s,'tens').interval===1);check(progress(s,'tens').due==='2026-12-23');
+check(progress(s,'phonemes').total===0);check(progress(s,'tens').autonomous===4);
+for(let i=0;i<10;i++)s=record(s,'phonemes',{correct:true,assisted:false,day:d});check(progress(s,'phonemes').level===1);check(progress(s,'tens').level===0);
+const previous=newSchool();previous.skills.number={level:1,total:10,correct:10,helped:0,autonomous:10,recent:[],last:d};check(validateSchool(previous).skills.number.level===1);
+throws(()=>validateSchool({...s,skills:{tens:{...s.skills.tens,interval:31}}}));
+check(GUIDED.length===13);for(const g of GUIDED)check(g.strokes.every(st=>st.length>=2&&st.every(([x,y])=>x>=0&&x<=300&&y>=0&&y<=160)));
+const map=new Map([['drawing','historical']]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+writeData(storage,'school:older',s);const b=createBackup(storage,async t=>createHash('sha256').update(t).digest('hex')),archive=await b.pack();check((await b.inspect(archive))['school:older'].skills.tens.due==='2026-12-23');await b.restore(await b.pack({}),()=>true);check(snapshot(storage)['school:older'].skills.phonemes.level===1);check(map.get('drawing')==='historical');
+let m=createSession('memory',{deck:[0,1,2,0,1,2],players:2,solo:true,junior:true});
+for(let i=0;i<100&&!m.state.finished;i++){const st=m.state;const a=st.turn===1?legacyBot('memory',st,m.actions,true):st.open.length===2?{type:'close',player:0}:{type:'flip',index:st.deck.findIndex((_,j)=>!st.matched.includes(j)&&!st.open.includes(j)),player:0};assert.ok(a);const next=advance(m,a);assert.notEqual(next,m);m=next}
+check(m.state.finished);
+console.log(n+' tests compétences étendues, révisions et Memory réussis');
