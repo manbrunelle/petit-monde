@@ -56,4 +56,13 @@ try{
  })()`,true);
  if(ui!==14)throw Error('Tests UI incomplets : '+ui);
  console.log(ui+' tests interface jeux et QR hors connexion réussis');
+ const more=await evaluate(`(async()=>{
+  const {createSession}=await import('./game-session.mjs'),{MORE}=await import('./more-games.mjs'),{renderExtra}=await import('./extra-ui.mjs'),{privateView}=await import('./private-view.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0;
+  for(const game of Object.keys(MORE)){const s=createSession(game,{variant:'junior'});root.replaceChildren();let action=null;renderExtra(root,s.state,{action:a=>action=a});const buttons=[...root.querySelectorAll('button:not(:disabled)')];if(!buttons.length)throw Error('Commande absente '+game);buttons[0].click();if(!action&&game!=='chess')throw Error('Action absente '+game);n++}
+  for(const game of ['domino','naval','cards','guess','foosball']){const s=createSession(game,{variant:'junior'});const v=privateView(s,1);root.replaceChildren();renderExtra(root,v.state,{player:1,paused:true,action:()=>{throw Error('Action non autorisée')}});if(root.querySelector('button:not(:disabled)'))throw Error('Action en pause '+game);n++}
+  root.remove();return n;
+ })()`,true);
+ if(more!==12)throw Error('Nouvelles interfaces incomplètes : '+more);
+ console.log(more+' tests nouvelles interfaces et vues privées réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
