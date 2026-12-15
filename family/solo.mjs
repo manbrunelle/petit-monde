@@ -5,9 +5,9 @@ export function legacyBot(game,s,history=[],junior=false){
  if(s.winner||s.draw||s.finished)return null;
  if(game==='memory'){
   if(s.open.length===2)return {type:'close',player:1};const possible=s.deck.map((_,i)=>i).filter(i=>!s.matched.includes(i)&&!s.open.includes(i));
-  const seen=new Set(history.filter(a=>a.type==='flip').map(a=>a.index));let i=possible[0];
-  if(s.open.length===1){const match=possible.find(x=>seen.has(x)&&s.deck[x]===s.deck[s.open[0]]);if(match!==undefined&&!junior)i=match;else i=possible.find(x=>!seen.has(x))??i}
-  else {const pair=possible.find(x=>seen.has(x)&&possible.some(y=>y!==x&&seen.has(y)&&s.deck[x]===s.deck[y]));i=(!junior&&pair!==undefined?pair:possible.find(x=>!seen.has(x)))??i}
+  const seen=new Set(history.filter(a=>a.type==='flip').map(a=>a.index));const last=new Map();history.forEach((a,j)=>{if(a.type==='flip')last.set(a.index,j)});possible.sort((a,b)=>(last.get(a)??-1)-(last.get(b)??-1));let i=possible[0];
+  if(s.open.length===1){const match=possible.find(x=>seen.has(x)&&s.deck[x]===s.deck[s.open[0]]);if(match!==undefined&&(!junior||possible.every(x=>seen.has(x))))i=match;else i=possible.find(x=>!seen.has(x))??i}
+  else {const pair=possible.find(x=>seen.has(x)&&possible.some(y=>y!==x&&seen.has(y)&&s.deck[x]===s.deck[y]));i=(pair!==undefined&&(!junior||possible.every(x=>seen.has(x)))?pair:possible.find(x=>!seen.has(x)))??i}
   return i===undefined?null:{type:'flip',index:i,player:1};
  }
  const player=game==='morpion'?'O':2,opponent=game==='morpion'?'X':1,actions=game==='morpion'?s.cells.flatMap((v,index)=>v===null?[{type:'move',index,player}]:[]):Array.from({length:7},(_,col)=>({type:'drop',col,player})).filter(a=>s.cells[a.col]===null);
