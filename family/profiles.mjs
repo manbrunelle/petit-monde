@@ -1,9 +1,11 @@
+import {snapshot,writeData} from './backup.mjs';
 // Local experimental profile model; not a network authentication system.
 export function createFamily({storage,derive,random,now=()=>Date.now()}){
  const prefix="notre-univers:v1:",ids=["older","younger","adult1","adult2"],children=ids.slice(0,2),defaults={older:"Grand frère",younger:"Petite sœur",adult1:"Parent 1",adult2:"Parent 2"};
  const valid=id=>ids.includes(id),adult=id=>valid(id)&&!children.includes(id);
- const get=(k,fallback)=>{const s=storage.getItem(prefix+k);return s===null?fallback:JSON.parse(s)};
- const put=(k,v)=>storage.setItem(prefix+k,JSON.stringify(v));
+ const dataKey=k=>k==="last-child"||k.startsWith("name:")||k.startsWith("data:");
+ const get=(k,fallback)=>{if(dataKey(k))return snapshot(storage)[k]??fallback;const s=storage.getItem(prefix+k);return s===null?fallback:JSON.parse(s)};
+ const put=(k,v)=>dataKey(k)?writeData(storage,k,v):storage.setItem(prefix+k,JSON.stringify(v));
  const pinOk=pin=>typeof pin==="string"&&/^\d{6}$/.test(pin);
  const credential=()=>get("pin",null);
  const validateCredential=c=>c&&typeof c.salt==="string"&&/^[a-f0-9]{32}$/.test(c.salt)&&typeof c.hash==="string"&&/^[a-f0-9]{64}$/.test(c.hash);
