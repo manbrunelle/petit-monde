@@ -11,6 +11,7 @@ export function createSession(game,options={}){
  return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players}:Object.hasOwn(EXTRA,game)?extraOptions(game,options):{},revision:0,actions:[],state};
 }
 export function advance(session,action){
+ if(!action||typeof action!=='object'||Array.isArray(action)||Object.keys(action).length>8||Object.entries(action).some(([k,v])=>!['type','player','index','col','x','y','side','key','from','to','aim','power'].includes(k)||!['string','number'].includes(typeof v)||typeof v==='string'&&v.length>32||typeof v==='number'&&!Number.isFinite(v)))return session;
  const state=applyAction(session.game,session.state,action);
  if(state===session.state)return session;
  if(!Number.isSafeInteger(session.revision)||session.revision>=Number.MAX_SAFE_INTEGER)fail('Révision invalide');
@@ -47,7 +48,7 @@ export function createHost(session,assignments){
  const valid=rolesFor(current);
  if(peers.size!==valid.length||new Set(peers.values()).size!==valid.length||[...peers.values()].some(p=>!valid.includes(p)))fail('Joueurs invalides');
  return {
-  snapshot:()=>copy(current),pause:()=>{paused=true},resume:()=>{paused=false},
+  snapshot:()=>copy(current),resetPeerSequence:id=>lastSeq.delete(id),pause:()=>{paused=true},resume:()=>{paused=false},
   receive(peerId,message){
    if(paused)return {ok:false,reason:'paused',revision:current.revision};
    if(!peers.has(peerId)||!message||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
