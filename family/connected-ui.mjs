@@ -1,0 +1,78 @@
+import {createDirectLink} from './direct-link.mjs';
+import {createRoom,createGuest} from './room.mjs';
+import {createSession} from './game-session.mjs';
+import {shuffledDeck} from './games.mjs';
+const names={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet'};
+const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
+export function mountConnected(root,{owner,store,authorize}){
+ let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0;
+ const links=new Map(),timers=[];
+ const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n};
+ const btn=(p,label,fn)=>{const b=el('button',label,p);b.type='button';b.onclick=async()=>{try{await fn()}catch(e){if(!disposed)notice.textContent=e.message}};return b};
+ const notice=el('p','Un adulte doit autoriser le jumelage sur chaque appareil. Aucune découverte publique.');
+ const setup=el('div'),panels=el('div'),board=el('div'),info=el('p','');
+ function save(s){store.save(owner,s)}
+ function pairing(parent,kind,id){
+  const box=el('section',undefined,parent);box.className='game-tile';el('h3',kind==='host'?'Appareil '+id.slice(-1):'Rejoindre un salon',box);
+  const input=el('textarea',undefined,box);input.rows=4;input.placeholder=kind==='host'?'Coller la réponse de l’autre appareil':'Coller l’invitation de l’hôte';input.setAttribute('aria-label','Code reçu');
+  const output=el('textarea',undefined,box);output.readOnly=true;output.rows=4;output.setAttribute('aria-label','Code à transmettre');
+  const code=el('p','',box),status=el('p','Non connecté',box);
+  let link,attached=false,approved=false;
+  function onState(s){
+   if(disposed||!link)return;
+   status.textContent=s.ready?'Jumelage confirmé':s.transport+' · '+s.channel;
+   code.textContent=s.code?'Comparer sur les deux écrans : '+s.code:'';
+   confirmButton.disabled=!s.code||approved;
+   if(s.ready&&!attached){attached=true;if(kind==='host')room.attach(id,m=>link.send(m));else {guestLink=link}}
+   if(!s.ready&&attached){attached=false;if(kind==='host')room.disconnect(id);else guest.disconnect()}
+  }
+  function fresh(){if(link)link.close();attached=false;approved=false;
+   link=createDirectLink({onState,onMessage:m=>{if(disposed)return;if(kind==='host')room.receive(id,m);else guest.receive(m)}});
+   if(kind==='host')links.set(id,link);else guestLink=link;
+  }
+  btn(box,kind==='host'?'Créer / recréer invitation':'Lire invitation et créer réponse',async()=>{if(!await authorize()||disposed)return;fresh();output.value=kind==='host'?await link.makeOffer():await link.acceptOffer(input.value);if(!disposed)notice.textContent='Transmettre le code complet en privé à l’autre appareil.'});
+  if(kind==='host')btn(box,'Lire la réponse',async()=>{if(!link)throw Error('Créer une invitation d’abord');await link.acceptAnswer(input.value)});
+  const confirmButton=btn(box,'Les codes sont identiques',()=>{if(!link||!link.state().code)throw Error('Code indisponible');approved=true;link.approve()});confirmButton.disabled=true;
+  btn(box,'Télécharger le code',()=>{if(!output.value)throw Error('Aucun code');const u=URL.createObjectURL(new Blob([output.value],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='invitation-notre-univers.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+  const file=el('input',undefined,box);file.type='file';file.accept='.txt,text/plain';file.setAttribute('aria-label','Importer un code');file.onchange=async()=>{try{const f=file.files[0];if(f&&f.size<=64000)input.value=await f.text();else throw Error('Code invalide')}catch(e){notice.textContent=e.message}};
+ }
+ function render(r){
+  if(disposed)return;
+  const isHost=mode==='host',s=isHost?r.session:r.session,role=isHost?(s.game==='morpion'?'X':s.game==='connect4'?1:0):r.invitation?.role;
+  const paused=r.paused||isHost&&!r.started||!isHost&&!r.accepted;
+  info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
+  if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
+  if(!s||!isHost&&!r.accepted){board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ?'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
+  if(s.game==='air'&&board.querySelector('canvas')){paintAir(s,paused,role);return}
+  board.replaceChildren();
+  if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!r.manualPause))}
+  if(paused)el('p','Partie en pause : attente des joueurs ou liaison insuffisante.',board);
+  const state=s.state,act=a=>{if(paused)return;if(isHost)room.local(a,++seq);else guest.action(a)};
+  if(s.game==='morpion'||s.game==='connect4'){
+   el('p',state.winner?'Victoire : '+state.winner:state.draw?'Match nul':'Au tour de '+state.turn,board);
+   const grid=el('div',undefined,board);grid.className=s.game==='morpion'?'board':'connect-grid';
+   if(s.game==='morpion'){state.cells.forEach((v,i)=>{const b=btn(grid,v||'·',()=>act({type:'move',index:i}));b.disabled=paused||state.turn!==role||!!v||!!state.winner||state.draw})}
+   else{for(let c=0;c<7;c++){const b=btn(grid,'↓',()=>act({type:'drop',col:c}));b.disabled=paused||state.turn!==role||state.cells[c]!==null||!!state.winner||state.draw}state.cells.forEach(v=>{const d=el('div',v===1?'●':v===2?'◆':'·',grid);d.className='disc p'+(v||0)})}
+  }else if(s.game==='memory'){
+   el('p',state.finished?'Partie terminée': 'Au tour du joueur '+(state.turn+1),board);el('p',state.scores.join(' · '),board);
+   const g=el('div',undefined,board);g.className='memory-grid';state.deck.forEach((v,i)=>{const seen=state.open.includes(i)||state.matched.includes(i);const b=btn(g,seen?icons[v]:'?',()=>act({type:'flip',index:i}));b.disabled=paused||state.turn!==role||seen||state.open.length===2||state.finished});
+   if(state.open.length===2){const b=btn(board,'Passer au suivant',()=>act({type:'close'}));b.disabled=paused||state.turn!==role}
+  }else{
+   const c=el('canvas',undefined,board);c.width=600;c.height=360;c.className='air-field';c.setAttribute('aria-label','Terrain de air palet');el('p','',board).className='air-status';let last=0;
+   const move=e=>{if(e.type==='pointerdown')c.setPointerCapture(e.pointerId);if(e.type==='pointermove'&&!c.hasPointerCapture(e.pointerId))return;const t=performance.now();if(t-last<35)return;last=t;const q=c.getBoundingClientRect(),a={type:'paddle',x:Math.max(0,Math.min(600,(e.clientX-q.left)*600/q.width)),y:Math.max(0,Math.min(360,(e.clientY-q.top)*360/q.height))};try{if(mode==='host')room.local(a,++seq);else guest.action(a)}catch(err){notice.textContent=err.message}};
+   c.onpointerdown=c.onpointermove=move;paintAir(s,paused,role);
+  }
+ }
+ function paintAir(s,paused,role){const c=board.querySelector('canvas');if(!c)return;const ctx=c.getContext('2d'),v=s.state;ctx.fillStyle='#e2f1e9';ctx.fillRect(0,0,600,360);ctx.strokeStyle='#417d79';ctx.strokeRect(2,2,596,356);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,360);ctx.stroke();v.paddles.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,20,0,7);ctx.fillStyle=i?'#b84f41':'#286eaa';ctx.fill()});ctx.beginPath();ctx.arc(v.puck.x,v.puck.y,10,0,7);ctx.fillStyle='#222';ctx.fill();board.querySelector('.air-status').textContent=v.scores.join(' – ')+(paused?' · Pause':'')+' · Joueur '+(role+1)}
+ function hostStart(game,players,resume){if(mode)return;if(!confirm('Les parties de ce jeu seront enregistrées dans le profil courant. Continuer ?'))return;mode='host';setup.replaceChildren();const initial=resume||createSession(game,game==='memory'?{deck:shuffledDeck(6),players}:{});room=createRoom({session:initial,roomId:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),save,changed:render});for(let i=1;i<room.report().capacity;i++)pairing(panels,'host','peer'+i);render(room.report());
+  timers.push(setInterval(()=>{if(!disposed)room.pulse()},1000));
+  if(game==='air'){function loop(t){if(disposed)return;if(lastTick)acc+=Math.min(100,t-lastTick);lastTick=t;while(acc>=1000/60){room.tick();acc-=1000/60}if(t-lastPaint>=70){lastPaint=t;room.sync()}frame=requestAnimationFrame(loop)}frame=requestAnimationFrame(loop)}
+ }
+ el('h2','Créer un salon',setup);const select=el('select',undefined,setup);for(const [v,label] of Object.entries(names)){const o=el('option',label,select);o.value=v}
+ const count=el('select',undefined,setup);for(const n of [2,3,4]){const o=el('option',n+' joueurs',count);o.value=n}count.disabled=true;select.onchange=()=>{count.disabled=select.value!=='memory';if(count.disabled)count.value='2'};
+ btn(setup,'Créer',()=>hostStart(select.value,Number(count.value)));
+ btn(setup,'Reprendre une partie enregistrée',()=>{const s=store.load(owner,select.value);if(!s)throw Error('Aucune partie');hostStart(s.game,s.state.players||2,s)});
+ btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});
+ const visibility=()=>{if(document.hidden){room?.pause();guest?.disconnect()}};document.addEventListener('visibilitychange',visibility);
+ return ()=>{disposed=true;document.removeEventListener('visibilitychange',visibility);timers.forEach(clearInterval);cancelAnimationFrame(frame);room?.checkpoint();guest?.disconnect();for(const l of links.values())l.close();guestLink?.close()};
+}
