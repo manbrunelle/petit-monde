@@ -205,4 +205,16 @@ try{
  })()`,true);
  if(edits!==4)throw Error('Tests réédition incomplets : '+edits);
  console.log(edits+' tests réédition non destructive et sauvegarde des créations réussis');
+ const portable=await evaluate(`(async()=>{
+ const {legacyKeepsakeBook}=await import('./legacy-stage.mjs'),{makeCreationCopy,mountCreationEditor}=await import('./creation-editor.mjs'),{addBookWithoutReplace,newMedia,packMedia,inspectMedia}=await import('./media.mjs');await import('../graphic-library.js');
+ const c=document.createElement('canvas');c.width=32;c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,32,32);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const items={},assets=[];for(const slot of ['plume','gommette_soleil','personnage_base','tenue_jour']){items[slot]={key:slot};assets.push([slot,{blob}])}
+ const svg=new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect id="zone_1" x="10" y="10" width="80" height="80" fill="#ffffff"/></svg>'],{type:'image/svg+xml'});
+ const records=[{type:'craft-v1',mode:'collage',values:['plume',null,null,null,null,null]},{type:'craft-free-v1',mode:'stickers',values:[{id:'gommette_soleil',x:200,y:200,size:112}]},{type:'craft-v1',mode:'dress',values:['tenue_jour',null,null]},{type:'imported-coloring-v1',id:'atelier_coloriage_test',values:['#e43649'],blob:svg}];
+ const state={dbs:[{name:'giulia-atelier-v1',stores:[{name:'pictures',rows:records.map((r,i)=>[i,r])}]},{name:'giulia-graphic-library-v1',stores:[{name:'packs',rows:[['atelier',{items}],['histoires',{items}]]},{name:'assets',rows:assets}]}]};let n=0,library=newMedia();
+ for(let i=0;i<records.length;i++){const b=await legacyKeepsakeBook(state,'c'.repeat(64),'giulia-atelier-v1',i);if(!b.creation?.resources?.length)throw Error('Ressources portables absentes '+i);library=addBookWithoutReplace(library,b);n++}
+ const restored=await inspectMedia(await packMedia(library));for(const b of restored.books){const copy=await makeCreationCopy(b,b.creation);const im=await createImageBitmap(copy.pages[0].image);if(im.width!==900)throw Error('Restitution sans archive impossible');im.close();n++}
+ const root=document.createElement('div');document.body.append(root);let saved=null;const b=restored.books[1],stop=mountCreationEditor(root,{book:b,save:async x=>{saved=x}});const click=t=>{const x=[...root.querySelectorAll('button')].find(x=>x.textContent===t);if(!x)throw Error('Commande absente '+t);x.click()};click('À droite');click('Agrandir');click('Garder comme nouvelle création');for(let i=0;i<100&&!saved;i++)await new Promise(r=>setTimeout(r,25));if(!saved||saved.creation.values[0].x!==230||saved.creation.values[0].size!==124||b.creation.values[0].x!==200)throw Error('Gommette non rééditable');n++;stop();root.remove();return n
+ })()`,true);
+ if(portable!==9)throw Error('Tests créations portables incomplets : '+portable);
+ console.log(portable+' tests ressources historiques portables et réédition réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}

@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 92 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 93 %.
 - Production ET intégration graphique : 28 % / 15 % / 30 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 58 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 62 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % à l'étape précédente, 63 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -47,3 +47,5 @@ Copie sélective des dessins raster et comptines compatibles vers le profil Giul
 Restitution en PNG des mosaïques, perles, sable, modèles de tracé et coloriages historiques; collages, gommettes et habillages uniquement si les ressources exactes sont présentes dans les packs de l'archive. Les originaux structurés ne sont ni édités ni remplacés; les copies sont consultables, pas des activités rééditables. Les mappings personnalisés et la comparaison visuelle sur tablette restent à vérifier. Aucun transfert réel ni production graphique.
 
 Copies rééditables indépendantes pour mosaïques, perles, sable, tracés et coloriages intégrés. Éditeur local du profil Giulia, annulation/rétablissement et enregistrement comme nouvelle création; le format média sauvegarde les données structurées compatibles. Les collages, gommettes et coloriages importés restent des copies PNG et nécessitent encore un éditeur fidèle aux ressources historiques. Aucun transfert réel, aucune production graphique.
+
+Copies rééditables avec ressources historiques portables pour collages, cartes, gommettes, habillages et coloriages importés compatibles. Le budget des ressources encodées est de 6 Mio par création, 2 Mio par ressource encodée; les SVG d'objets sont validés puis rasterisés, le modèle SVG de coloriage est revalidé avant rendu. Les copies PNG existantes restent intactes et une nouvelle version indépendante peut être créée. Les ressources absentes ou trop volumineuses ne sont pas inventées; les mappings personnalisés et les essais réels restent nécessaires.
