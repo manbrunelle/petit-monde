@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 88 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 89 %.
 - Production ET intégration graphique : 28 % / 15 % / 30 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 42 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 45 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -39,3 +39,5 @@ Adaptation de la difficulté à court terme sans modifier le score de maîtrise 
 Protection des salons contre les snapshots malformés et échecs de sauvegarde invités, six consignes vocales spécifiques avec repli générique, gestion d'erreur de narration, trois sujets Rex et résumé de migration en lecture seule. La reprise physique entre appareils et le transfert réel des données Giulia ne sont pas validés. Aucune production graphique.
 
 Carnets de visites séparés et sauvegardés, choix de réponses et écoute locale pour les 31 lieux, commandes clavier des arcades locales, reprise des histoires au début et minuteur proposé à cinq minutes. Empreinte du manifeste historique vérifiée et conservée pour les nouvelles copies de Giulia. Les anciennes copies restent compatibles; le transfert réel et les essais physiques ne sont pas effectués.
+
+Parcours coopératifs complets sur écran partagé avec checkpoint indépendant et sauvegarde atomique, récupération locale des snapshots d’aventure invités, plan de révision de trois compétences, copie sélective de voix historiques compatibles avec écoute et destination choisie par un parent (sans remplacement). Aucune migration réelle exécutée; les créations, autres médias et illustrations historiques restent dans l’archive, l’application historique est intacte.

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {createBackup,snapshot,writeData,DATA_KEY,RESCUE_KEY,PREFIX} from './backup.mjs';
+import {legacyVoiceChoices,legacyVoiceAudio,inspectLegacy} from './legacy-stage.mjs';
+import {newMedia,addVoiceWithoutReplace} from './media.mjs';
 import {legacyCodec} from './legacy-codec.mjs';
 import {GiuliaCraft} from './legacy-craft.mjs';
 import '../graphic-library.js';
@@ -60,4 +62,5 @@ await rejects(async()=>codec.inspect(await codec.pack({...state,settings:{...sta
 await rejects(async()=>codec.inspect(await codec.pack({...state,dbs:state.dbs.slice(1)})));
 await rejects(async()=>codec.inspect(await codec.pack({...state,dbs:[...state.dbs,state.dbs[0]]})));
 check(globalThis.GraphicLibrary.PACKS.length===11);
+const phrase='Bonjour test';get('giulia-voice-v1','recordings').push([phrase,{id:phrase,text:phrase,group:'test',blob:new Blob(['voix fictive'],{type:'audio/webm'})}]);const voiceArchive=await codec.pack(state),voiceState=(await codec.inspect(voiceArchive)).state;const entries=legacyVoiceChoices(voiceState);check(entries.length===1&&entries[0].supported);const voice=legacyVoiceAudio(voiceState,phrase);check(await voice.text()==='voix fictive');const copy=addVoiceWithoutReplace(newMedia(),{person:'adult1',key:'welcome',audio:voice});check(copy.voices.length===1);await rejects(async()=>addVoiceWithoutReplace(copy,{person:'adult1',key:'welcome',audio:voice}));check(legacyVoiceChoices(voiceState).length===1);check((await inspectLegacy(voiceArchive)).fingerprint.length===64);await rejects(async()=>legacyVoiceAudio(voiceState,'inconnu'));
 console.log(n+' tests sauvegarde et compatibilité réussis');

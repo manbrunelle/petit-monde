@@ -34,6 +34,7 @@ export function bookTemplate(title,author='',audience=['older','younger'],bookId
 export function putBook(s,b){const books=s.books.filter(x=>x.id!==b.id);books.push(b);return validateMedia({...s,books})}
 export function putVoice(s,v){return validateMedia({...s,voices:[...s.voices.filter(x=>x.person!==v.person||x.key!==v.key),v]})}
 export function visibleBooks(s,profile){return s.books.filter(b=>b.audience.includes(profile))}
+export function addVoiceWithoutReplace(s,v){validateMedia(s);if(selectVoice(s,v.person,v.key))throw Error('Cette consigne possède déjà un enregistrement. Aucun remplacement effectué.');return putVoice(s,v)}
 export function selectVoice(s,person,key){return s.voices.find(v=>v.person===person&&v.key===key)?.audio||null}
 export function selectVoiceWithFallback(s,person,key){const fallback={counting:'math',addition:'math',subtraction:'math',sounds:'reading',dictation:'writing',revision:'lesson'};return selectVoice(s,person,key)||(fallback[key]?selectVoice(s,person,fallback[key]):null)}
 export function openMediaDB(factory=globalThis.indexedDB){return new Promise((ok,no)=>{const r=factory.open(MEDIA_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('library');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Fermez les autres onglets'))})}

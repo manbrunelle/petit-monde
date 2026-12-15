@@ -48,6 +48,7 @@ export function record(s,k,{correct,assisted,day,gate=false}){
  const v={level,total:old.total+1,correct:old.correct+Number(correct),helped:old.helped+Number(assisted),autonomous:old.autonomous+Number(correct&&!assisted),recent,last:day,due,interval};
  return validateSchool({...s,skills:{...s.skills,[k]:v},daily:{...s.daily,done:gate?Math.min(s.settings.gate,s.daily.done+1):s.daily.done}})
 }
+export function reviewPlan(s,day,limit=3){validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>10)fail();return dueSkills(s,day).slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return x.due.localeCompare(y.due)||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)}).slice(0,limit)}
 export function nextSkill(s,day,gate=false){
  const keys=gate?['number','letters','addition','patterns','sounds']:Object.keys(SKILLS).filter(k=>k!=='trace');
  return keys.slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return (x.last===day?1:0)-(y.last===day?1:0)||Number(!!y.due&&y.due<=day)-Number(!!x.due&&x.due<=day)||x.total-y.total})[0]
