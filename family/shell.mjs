@@ -1,3 +1,5 @@
+import {mountSchool,mountSchoolParents} from './school-ui.mjs';
+import {newSchool,unlocked,localDay} from './school.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {newTournament,recordResult,standings,stats} from './tournaments.mjs';
 import {legacyBot,SOLO_RULES} from './solo.mjs';
@@ -25,7 +27,11 @@ function formSubmit(form,label,handler){const b=node('button',label,form);b.type
 function setup(){clear('setup');title('Configuration par un adulte');node('p','Avant de confier cet appareil à un enfant, choisissez un code parental à six chiffres. Ce verrou local ne remplace pas un compte sécurisé.');const f=node('form');const a=input(f,'pin','Code parental',true),b=input(f,'confirmation','Confirmer le code',true);formSubmit(f,'Créer le verrou',async g=>{await model.setupPin(a.value,b.value);if(g===generation)choose()});status()}
 function choose(){clear('profiles');if(!model.hasPin())return setup();title('Qui part à l’aventure ?');node('p','Choisissez votre profil. Les progrès restent séparés.');const grid=node('div');grid.className='grid';for(const p of model.profiles()){const b=button(grid,'',()=>{if(p.role==='adult')auth(p.id);else {model.select(p.id);home()}},'tile');node('span',({older:'🧭',younger:'🌈',adult1:'🔑',adult2:'🔑'})[p.id],b);node('div',p.name,b);if(p.role==='adult')node('small','Code requis',b)}status()}
 function auth(id){clear('auth');title('Espace adulte');const f=node('form');const p=input(f,'pin','Code parental à six chiffres',true);formSubmit(f,'Déverrouiller',async g=>{const ok=await model.unlock(p.value);p.value='';if(g!==generation){model.lock();return}if(!ok)throw Error('Code incorrect ou accès temporairement bloqué.');model.select(id);home()});status()}
-function home(){const id=model.current();if(!id)return choose();clear('home');const p=model.profiles().find(x=>x.id===id);title('Bonjour '+p.name+' !');const grid=node('div');grid.className='grid';if(p.role==='adult'){button(grid,'Gérer les noms des profils',settings,'tile');button(grid,'Sauvegardes et migration',backupScreen,'tile');button(grid,'Salle de jeux',games,'tile')}else{node('p','Activités de démonstration terminées : '+model.read().completed);if(id==='younger'){button(grid,'Ouvrir mon univers existant',legacyHome,'tile');button(grid,'Nouvelle activité · aperçu',exercise,'tile')}else button(grid,'Mon école · aperçu',exercise,'tile');button(grid,'Salle de jeux',games,'tile')}status()}
+function home(){const id=model.current();if(!id)return choose();clear('home');const p=model.profiles().find(x=>x.id===id);title('Bonjour '+p.name+' !');const grid=node('div');grid.className='grid';if(p.role==='adult'){button(grid,'Gérer les noms des profils',settings,'tile');button(grid,'Sauvegardes et migration',backupScreen,'tile');button(grid,'Suivi pédagogique du grand frère',schoolParents,'tile');button(grid,'Salle de jeux',games,'tile')}else{node('p','Activités de démonstration terminées : '+model.read().completed);if(id==='younger'){button(grid,'Ouvrir mon univers existant',legacyHome,'tile');button(grid,'Nouvelle activité · aperçu',exercise,'tile')}else button(grid,'🧭 Mon monde · Mission explorateur',schoolHome,'tile');button(grid,'Salle de jeux',games,'tile')}status()}
+function schoolLoad(){return snapshot(localStorage)['school:older']||newSchool()}
+function schoolSave(s){writeData(localStorage,'school:older',s)}
+function schoolHome(){if(model.current()!=='older')return choose();clear('school');button(nav,'Retour',home);title('Mission explorateur');cleanup=mountSchool(node('div'),{load:schoolLoad,save:schoolSave,onGames:games,valid:()=>model.current()==='older'})}
+function schoolParents(){const authorized=()=>model.authorized()&&['adult1','adult2'].includes(model.current());if(!authorized())return choose();clear('school-parents');button(nav,'Retour',home);title('Espace parents · école');cleanup=mountSchoolParents(node('div'),{load:schoolLoad,save:schoolSave,authorized})}
 function settings(){if(!model.authorized()||!['adult1','adult2'].includes(model.current()))return choose();clear('settings');button(nav,'Retour',home);title('Personnaliser les profils');for(const p of model.profiles()){const f=node('form');const x=input(f,'name-'+p.id,p.name);x.value=p.name;formSubmit(f,'Enregistrer',async()=>{model.rename(p.id,x.value);settings()})}status()}
 function backupScreen(){
  if(!model.authorized()||!['adult1','adult2'].includes(model.current()))return choose();
@@ -62,7 +68,7 @@ function legacyHome(){
 const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 function games(){
- if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
+ if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
  button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);
  const grid=node('div');grid.className='grid';const id=model.current();
  for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
@@ -148,7 +154,7 @@ function playSession(initial){
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
- setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
 
 // Scope limited to /family/; never replace the historical worker.
