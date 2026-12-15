@@ -91,10 +91,10 @@ const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','�
 function games(){
  if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
  button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);button(main,'Arcades en temps réel',arcadeScreen);
- const grid=node('div');grid.className='grid';const id=model.current();
- for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
+ const search=node('input');search.placeholder='Rechercher un jeu';search.setAttribute('aria-label','Rechercher un jeu');const savedOnly=node('button','Afficher les parties enregistrées');savedOnly.type='button';savedOnly.setAttribute('aria-pressed','false');let only=false;const grid=node('div');grid.className='grid';const id=model.current();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const filter=()=>{for(const t of grid.children)t.hidden=(only&&t.dataset.saved!=='true')||!norm(t.dataset.label).includes(norm(search.value))};search.oninput=filter;savedOnly.onclick=()=>{only=!only;savedOnly.setAttribute('aria-pressed',String(only));filter()};
+ for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';tile.dataset.label=labels[game];node('h2',labels[game],tile);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
-  if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
+  tile.dataset.saved=String(!!saved);if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
   if(!Object.hasOwn(EXTRA,game))button(tile,'Jouer seul',()=>{if(saved&&!confirm('Remplacer la partie enregistrée ?'))return;playSession(createSession(game,{solo:true,junior:id==='younger',...(game==='memory'?{deck:shuffledDeck(id==='younger'?3:6),players:2}:{})}))});
   button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(Object.hasOwn(EXTRA,game))extraSetup(game);else if(game==='memory')memorySetup();else playSession(createSession(game))});
  }
