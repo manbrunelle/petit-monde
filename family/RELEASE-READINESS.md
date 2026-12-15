@@ -2,7 +2,7 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 75 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 74 %.
 - Production ET intégration graphique : 28 % / 15 % / 22 %.
 - Intégration de Giulia et préparation des appareils : 15 % / 35 % / 37 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
