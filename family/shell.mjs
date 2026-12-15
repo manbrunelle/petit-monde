@@ -1,3 +1,5 @@
+import {ARCADES,newArcade} from './arcade.mjs';
+import {mountArcade} from './arcade-ui.mjs';
 import {mountSchool,mountSchoolParents} from './school-ui.mjs';
 import {newSchool,unlocked,localDay} from './school.mjs';
 import {snapshot,writeData} from './backup.mjs';
@@ -69,7 +71,7 @@ const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air 
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 function games(){
  if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
- button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);
+ button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);button(main,'Arcades en temps réel',arcadeScreen);
  const grid=node('div');grid.className='grid';const id=model.current();
  for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
@@ -78,6 +80,10 @@ function games(){
   button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(Object.hasOwn(EXTRA,game))extraSetup(game);else if(game==='memory')memorySetup();else playSession(createSession(game))});
  }
  status();
+}
+function arcadeScreen(){
+ const owner=model.current();if(!owner)return choose();clear('arcade-menu');button(nav,'Retour',games);title('Arcades en temps réel');node('p','Deux joueurs sur un même écran ou contre l’ordinateur. La connexion entre appareils reste à développer pour ces variantes.');
+ for(const game of ARCADES){const box=node('section');box.className='game-tile';node('h2',labels[game],box);const key=owner+':'+game,old=snapshot(localStorage).arcades?.[key];const launch=initial=>{clear('arcade');button(nav,'Retour',arcadeScreen);title(labels[game]);cleanup=mountArcade(node('div'),{initial,valid:()=>model.current()===owner,save:s=>writeData(localStorage,'arcades',{...(snapshot(localStorage).arcades||{}),[key]:s})})};if(old)button(box,'Reprendre',()=>launch(old));for(const solo of [false,true])button(box,solo?'Jouer seul':'Jouer à deux',()=>{if(!old||confirm('Remplacer la partie arcade ?'))launch(newArcade(game,solo,owner==='younger'))})}
 }
 function tournamentsScreen(){
  if(!model.current())return choose();clear('tournaments');button(nav,'Retour',games);title('Tournois familiaux');
@@ -155,7 +161,7 @@ function playSession(initial,tournament=null){
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
- setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents','arcade-menu','arcade'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
 
 // Scope limited to /family/; never replace the historical worker.
