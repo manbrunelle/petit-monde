@@ -30,5 +30,6 @@ jobs:
           node family/school-extended.test.mjs
           node family/media.test.mjs
           node family/rex-collection.test.mjs
+          node family/adventures.test.mjs
       - name: Liaison WebRTC dans Chromium
         run: node family/browser-check.mjs
