@@ -24,7 +24,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   engine?.resetPeerSequence(id);p.connected=true;p.send=sendMessage;p.accepted=false;p.probe=createProbe({send:m=>send(p,m)});
   send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length,private:privateViews&&isPrivate(base.game)});sync();
  }
- function reconnect(id,sendMessage){const p=peers.get(id);if(!p||typeof sendMessage!=='function')throw Error('Pair absent');p.connected=true;p.send=sendMessage;p.probe=createProbe({send:m=>send(p,m)});if(!p.accepted)send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length});sync()}
+ function reconnect(id,sendMessage){const p=peers.get(id);if(!p||typeof sendMessage!=='function')throw Error('Pair absent');p.connected=true;p.send=sendMessage;p.probe=createProbe({send:m=>send(p,m)});if(!p.accepted)send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length,private:privateViews&&isPrivate(base.game)});sync()}
  function disconnect(id){const p=peers.get(id);if(p){p.connected=false;if(started)checkpoint();sync()}}
  function receive(id,m){const p=peers.get(id);if(!p?.connected||!m||m.roomId!==roomId)return false;
   if(m.type==='ping'||m.type==='pong'){p.probe.receive(m);return true}
@@ -42,7 +42,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000)checkpoint()}}
  return {attach,reconnect,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
 }
-export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now()}){
+export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(),privateViews=false}){
  let invitation=null,session=null,paused=true,accepted=false,seq=0,saveError=null,lastSeen=0,lastSave=0,lastRevision=-1,started=false;
  const report=()=>({invitation,session,paused,accepted,saveError});
  const probe=createProbe({send:m=>{if(invitation)send({...m,roomId:invitation.roomId})}});
