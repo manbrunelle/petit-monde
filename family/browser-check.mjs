@@ -116,4 +116,18 @@ try{
  })()`,true);
  if(media!==11)throw Error('Tests médias incomplets : '+media);
  console.log(media+' tests médias, stockage et interfaces hors connexion réussis');
+ const rex=await evaluate(`(async()=>{
+  const {mountRex}=await import('./rex-ui.mjs'),{mountCollection,newCollection}=await import('./collection.mjs'),{mountMedia}=await import('./media-ui.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0,allowed=true;
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent.includes(t));if(!b)throw Error('Commande absente '+t);b.click()};
+  const wait=async fn=>{for(let i=0;i<80;i++){if(fn())return;await new Promise(r=>setTimeout(r,25))}throw Error('Interface indisponible')};
+  let stop=mountRex(root,{authorized:()=>allowed,enabled:()=>true});click('Les additions');if(!root.textContent.includes('cinq dinosaures'))throw Error('Réponse absente');n++;
+  const input=root.querySelector('textarea');input.value='mon adresse';click('Poser ma question');if(!root.textContent.includes('adulte de confiance')||input.value)throw Error('Question sensible');n++;
+  allowed=false;await wait(()=>!root.querySelector('textarea'));n++;stop();root.replaceChildren();
+  let collection=newCollection();stop=mountCollection(root,{profile:'older',load:()=>collection,save:s=>collection=s});click('Explorer');click('Découvrir');click('3');if(!collection.solo.includes('tri'))throw Error('Carte personnelle');n++;stop();root.replaceChildren();
+  stop=mountCollection(root,{profile:'younger',load:()=>collection,save:s=>collection=s});click('Aventure à deux');click('Découvrir');click('3');if(!root.textContent.includes('Petite sœur'))throw Error('Tour junior absent');click('🦕');if(!collection.shared.includes('tri'))throw Error('Carte commune');n++;stop();root.replaceChildren();
+  stop=mountMedia(root,{profile:'adult1',authorized:()=>true,mode:'manage'});await wait(()=>root.textContent.includes('Créer une histoire originale'));click('Créer une histoire originale');await wait(()=>root.textContent.includes('Ajouter les pages sélectionnées'));if(!root.querySelector('input[multiple]'))throw Error('Import groupé absent');n++;stop();root.remove();return n
+ })()`,true);
+ if(rex!==6)throw Error('Tests Rex incomplets : '+rex);
+ console.log(rex+' tests interfaces Rex, collections et livres hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
