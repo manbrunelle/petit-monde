@@ -1,16 +1,16 @@
 import {createHost,validateSession} from './game-session.mjs';
 import {createProbe,gameAvailability} from './network.mjs';
 const copy=x=>JSON.parse(JSON.stringify(x));
-export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=>{}}){
+export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=>{},clock=()=>Date.now()}){
  const base=validateSession(session),roles=base.game==='morpion'?['X','O']:base.game==='connect4'?[1,2]:base.game==='memory'?Array.from({length:base.state.players},(_,i)=>i):[0,1];
  if(typeof roomId!=='string'||!/^[a-f0-9]{32}$/.test(roomId))throw Error('Salon invalide');
- const peers=new Map(),assignments={[hostId]:roles[0]};let engine=null,started=false,manualPause=false,saveError=null;
+ const peers=new Map(),assignments={[hostId]:roles[0]};let engine=null,started=false,manualPause=false,saveError=null,lastCheckpoint=0;
  const state=()=>engine?engine.snapshot():copy(base);
  const report=()=>({roomId,game:base.game,capacity:roles.length,started,paused:!canPlay(),manualPause,players:[{id:hostId,role:roles[0],connected:true,accepted:true},...[...peers].map(([id,p])=>({id,role:p.role,connected:p.connected,accepted:p.accepted,quality:p.probe.report().quality}))],session:state(),saveError});
  function canPlay(){return started&&!manualPause&&peers.size===roles.length-1&&[...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality)[base.game])}
  function emit(){changed(report())}
  function send(p,m){if(!p.connected)return;try{p.send({...m,roomId})}catch{p.connected=false}}
- function checkpoint(){try{save(state());saveError=null}catch(e){saveError=e.message||'Sauvegarde impossible'}}
+ function checkpoint(){try{save(state());lastCheckpoint=clock();saveError=null}catch(e){saveError=e.message||'Sauvegarde impossible'}}
  function sync(){const s=state(),paused=!canPlay();if(engine){if(paused)engine.pause();else engine.resume()}
   for(const p of peers.values())if(p.accepted)send(p,{type:'snapshot',session:s,paused,role:p.role,started});
   emit();
@@ -36,11 +36,11 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq});if(result.ok){if(base.game!=='air')checkpoint();sync()}return result.ok}
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;checkpoint();sync()}
- function tick(){if(engine&&base.game==='air'&&canPlay())engine.tick()}
+ function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000)checkpoint()}}
  return {attach,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
 }
-export function createGuest({send,changed=()=>{},save=()=>{}}){
- let invitation=null,session=null,paused=true,accepted=false,seq=0,saveError=null;
+export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now()}){
+ let invitation=null,session=null,paused=true,accepted=false,seq=0,saveError=null,lastSeen=0,lastSave=0;
  const report=()=>({invitation,session,paused,accepted,saveError});
  const probe=createProbe({send:m=>{if(invitation)send({...m,roomId:invitation.roomId})}});
  const transmit=m=>{if(!invitation)throw Error('Invitation absente');send({...m,roomId:invitation.roomId})};
@@ -49,16 +49,17 @@ export function createGuest({send,changed=()=>{},save=()=>{}}){
   if(m.type==='invite'){
    if(!['morpion','connect4','memory','air'].includes(m.game)||!Number.isInteger(m.capacity)||m.capacity<2||m.capacity>4)return false;
    if(invitation&&(invitation.roomId!==m.roomId||invitation.game!==m.game||invitation.role!==m.role))return false;
-   invitation={roomId:m.roomId,game:m.game,role:m.role,capacity:m.capacity};accepted=false;paused=true;changed(report());return true;
+   lastSeen=clock();invitation={roomId:m.roomId,game:m.game,role:m.role,capacity:m.capacity};accepted=false;paused=true;changed(report());return true;
   }
-  if(!invitation||m.roomId!==invitation.roomId)return false;
+  if(!invitation||m.roomId!==invitation.roomId)return false;lastSeen=clock();
   if(m.type==='ping'||m.type==='pong')return probe.receive(m);
-  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){const s=validateSession(m.session);if(s.game!==invitation.game||session&&s.revision<session.revision)return false;session=s;paused=!!m.paused||!m.started;try{save(s);saveError=null}catch(e){saveError=e.message}changed(report());return true}
+  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){const s=validateSession(m.session);if(s.game!==invitation.game||session&&s.revision<session.revision)return false;session=s;paused=!!m.paused||!m.started;if(s.game!=='air'||paused||clock()-lastSave>=1000)try{save(s);lastSave=clock();saveError=null}catch(e){saveError=e.message}changed(report());return true}
   return false;
  }
  function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;transmit({type:'accept'});changed(report())}
  function decline(){transmit({type:'decline'});accepted=false;paused=true;changed(report())}
  function action(a){if(!accepted||paused||!session)return false;transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}
- function disconnect(){paused=true;changed(report())}
- return {receive,accept,decline,action,disconnect,report,request:()=>transmit({type:'request-state'})};
+ function disconnect(){paused=true;if(session)try{save(session);saveError=null}catch(e){saveError=e.message}changed(report())}
+ function watchdog(){if(!paused&&clock()-lastSeen>5000)disconnect()}
+ return {receive,accept,decline,action,disconnect,watchdog,report,request:()=>transmit({type:'request-state'})};
 }
