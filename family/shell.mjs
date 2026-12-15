@@ -1,3 +1,5 @@
+import {EXTRA} from './extra-games.mjs';
+import {mountExtra} from './extra-ui.mjs';
 import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
@@ -54,7 +56,7 @@ function legacyHome(){
  node('p','Accès à l’application historique conservée intégralement. Elle conserve ses propres profils et réglages; pour revenir ici, utilise le bouton retour du navigateur. Sur un autre site, les données historiques ne sont pas automatiquement accessibles.');
  const a=node('a','Ouvrir le Petit Monde');a.href='../index.html';a.className='legacy-link';status();
 }
-const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet'};
+const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 function games(){
  if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
@@ -63,7 +65,7 @@ function games(){
  for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
   if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
-  button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(game==='memory')memorySetup();else playSession(createSession(game))});
+  button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(Object.hasOwn(EXTRA,game))extraSetup(game);else if(game==='memory')memorySetup();else playSession(createSession(game))});
  }
  status();
 }
@@ -84,9 +86,18 @@ function connectedGames(){
  };
  cleanup=mountConnected(root,{owner,store:gameStore,authorize});status();
 }
+function extraSetup(game){
+ const owner=model.current();if(!owner)return choose();clear('extra-setup');button(nav,'Retour',games);title(labels[game]);
+ node('p',EXTRA[game].rule);
+ const select=node('select');select.setAttribute('aria-label','Variante');for(const [v,t] of [['classic','Classique'],['junior','Junior · simplifiée']]){const o=node('option',t,select);o.value=v}select.value=owner==='younger'?'junior':'classic';
+ const players=node('select');players.setAttribute('aria-label','Nombre de joueurs');for(let i=2;i<=EXTRA[game].max;i++){const o=node('option',i+' joueurs',players);o.value=i}
+ const start=solo=>playSession(createSession(game,{players:solo?2:Number(players.value),variant:select.value,solo,seed:crypto.getRandomValues(new Uint32Array(1))[0]}));
+ button(main,'Jouer ensemble',()=>start(false),'primary');button(main,'Jouer contre l’ordinateur',()=>start(true));status();
+}
 function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
 function playSession(initial){
  const owner=model.current();if(!owner)return choose();let session=initial;
+ if(Object.hasOwn(EXTRA,initial.game)){clear('play');button(nav,'Retour',games);title(labels[initial.game]);const root=node('div');cleanup=mountExtra(root,{initial,save:s=>gameStore.save(owner,s),ownerValid:()=>model.current()===owner});return}
  clear('play');button(nav,'Retour',games);title(labels[session.game]);
  const out=status(),area=node('div');const persist=()=>{try{gameStore.save(owner,session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
  function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;session=next;persist();render()}
@@ -119,7 +130,7 @@ function playSession(initial){
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
- setInterval(()=>{if(['settings','home','games','play','memory-setup','legacy','backup','connected'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','legacy','backup','connected'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
 
 // Scope limited to /family/; never replace the historical worker.
