@@ -1,0 +1,20 @@
+name: Notre Univers - OCR local
+on:
+  push:
+    branches: [notre-univers-socle]
+    paths: ['family/ocr-*.mjs', 'family/prepare-ocr.mjs', 'family/sw.js', '.github/workflows/family-ocr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ocr:
+    if: github.ref == 'refs/heads/notre-univers-socle'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node family/prepare-ocr.mjs
+      - run: node family/ocr-smoke.mjs
