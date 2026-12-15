@@ -59,11 +59,11 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
   if(s.game==='morpion'||s.game==='connect4'){
    el('p',state.winner?'Victoire : '+state.winner:state.draw?'Match nul':'Au tour de '+state.turn,board);
    const grid=el('div',undefined,board);grid.className=s.game==='morpion'?'board':'connect-grid';
-   if(s.game==='morpion'){state.cells.forEach((v,i)=>{const b=btn(grid,v||'·',()=>act({type:'move',index:i}));b.disabled=paused||state.turn!==role||!!v||!!state.winner||state.draw})}
-   else{for(let c=0;c<7;c++){const b=btn(grid,'↓',()=>act({type:'drop',col:c}));b.disabled=paused||state.turn!==role||state.cells[c]!==null||!!state.winner||state.draw}state.cells.forEach(v=>{const d=el('div',v===1?'●':v===2?'◆':'·',grid);d.className='disc p'+(v||0)})}
+   if(s.game==='morpion'){graphics.attach(el('p','Morpion',board),'games.board.morpion');state.cells.forEach((v,i)=>{const b=btn(grid,v||'·',()=>act({type:'move',index:i}));b.disabled=paused||state.turn!==role||!!v||!!state.winner||state.draw})}
+   else{graphics.attach(el('p','Puissance 4',board),'games.board.connect4');for(let c=0;c<7;c++){const b=btn(grid,'↓',()=>act({type:'drop',col:c}));b.disabled=paused||state.turn!==role||state.cells[c]!==null||!!state.winner||state.draw}state.cells.forEach(v=>{const d=el('div',v===1?'●':v===2?'◆':'·',grid);d.className='disc p'+(v||0)})}
   }else if(s.game==='memory'){
    el('p',state.finished?'Partie terminée': 'Au tour du joueur '+(state.turn+1),board);el('p',state.scores.join(' · '),board);
-   const g=el('div',undefined,board);g.className='memory-grid';state.deck.forEach((v,i)=>{const seen=state.open.includes(i)||state.matched.includes(i);const b=btn(g,seen?icons[v]:'?',()=>act({type:'flip',index:i}));b.disabled=paused||state.turn!==role||seen||state.open.length===2||state.finished});
+   const g=el('div',undefined,board);g.className='memory-grid';state.deck.forEach((v,i)=>{const seen=state.open.includes(i)||state.matched.includes(i);const b=btn(g,seen?icons[v]:'?',()=>act({type:'flip',index:i}));b.disabled=paused||state.turn!==role||seen||state.open.length===2||state.finished;graphics.attach(b,seen?'games.memory.face':'games.memory.back')});
    if(state.open.length===2){const b=btn(board,'Passer au suivant',()=>act({type:'close'}));b.disabled=paused||state.turn!==role}
   }else{
    const c=el('canvas',undefined,board);c.width=600;c.height=360;c.className='air-field';c.setAttribute('aria-label','Terrain de air palet');el('p','',board).className='air-status';let last=0;

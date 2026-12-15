@@ -20,7 +20,7 @@ export async function inspectLegacy(file,progress){
  return {at,app,blobs,rows,inventory,plan,settings:Object.keys(state.settings).length,packs:graphic.stores.find(s=>s.name==='packs').rows.map(([id])=>id)};
 }
 export async function stageLegacy(file,authorize,progress){
- const report=await inspectLegacy(file,progress);
+ if(!authorize())throw Error('Accès parent verrouillé');const report=await inspectLegacy(file,progress);
  if(!authorize())throw Error('Accès parent verrouillé');
  // Keep the entire original binary, not a converted subset. Never overwrite.
  await tx('readwrite',s=>{if(!authorize())throw Error('Accès parent verrouillé');return s.add({file,report},'giulia-source')});
