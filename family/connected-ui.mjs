@@ -8,7 +8,7 @@ import {shuffledDeck} from './games.mjs';
 const names={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).filter(([,v])=>!v.hidden).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 export function mountConnected(root,{owner,store,authorize}){
- let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0;
+ let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0,lastBoardKey='';
  const links=new Map(),timers=[],qrCleanups=[];
  const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n};
  const btn=(p,label,fn)=>{const b=el('button',label,p);b.type='button';b.onclick=async()=>{try{await fn()}catch(e){if(!disposed)notice.textContent=e.message}};return b};
@@ -30,7 +30,7 @@ export function mountConnected(root,{owner,store,authorize}){
    if(!s.ready&&attached){attached=false;if(kind==='host')room.disconnect(id);else guest.disconnect()}
   }
   function fresh(){if(link)link.close();attached=false;approved=false;everAttached=false;
-   link=createDirectLink({onState,onMessage:m=>{if(disposed)return;if(kind==='host')room.receive(id,m);else guest.receive(m)}});
+   const freshLink=createDirectLink({onState:s=>{if(link===freshLink)onState(s)},onMessage:m=>{if(disposed||link!==freshLink)return;if(kind==='host')room.receive(id,m);else guest.receive(m)}});link=freshLink;
    if(kind==='host')links.set(id,link);else guestLink=link;
   }
   btn(box,kind==='host'?'Créer / recréer invitation':'Lire invitation et créer réponse',async()=>{if(!await authorize()||disposed)return;fresh();output.value=kind==='host'?await link.makeOffer():await link.acceptOffer(input.value);if(!disposed)notice.textContent='Transmettre le code complet en privé à l’autre appareil.'});
@@ -46,8 +46,9 @@ export function mountConnected(root,{owner,store,authorize}){
   const paused=r.paused||isHost&&!r.started||!isHost&&!r.accepted;
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
   if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
-  if(!s||!isHost&&!r.accepted){board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? La partie enregistrée pour ce jeu sera remplacée au lancement.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
+  if(!s||!isHost&&!r.accepted){lastBoardKey='';board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? La partie enregistrée pour ce jeu sera remplacée au lancement.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
   if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
+  const boardKey=[s.game,s.revision,paused,isHost?r.started:r.accepted,r.manualPause,role].join(':');if(boardKey===lastBoardKey)return;lastBoardKey=boardKey;
   board.replaceChildren();
   if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!room.report().manualPause)).className='host-pause'}
   if(paused)el('p','Partie en pause : attente des joueurs ou liaison insuffisante.',board);
