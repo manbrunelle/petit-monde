@@ -9,9 +9,14 @@ import {CARDS} from './collection.mjs';
 import {GAMES} from './games.mjs';
 import {SKILLS} from './school.mjs';
 import {rexAnswer} from './rex.mjs';
+import {GUIDED} from './handwriting.mjs';
+import {checkpointArcade} from './arcade-ui.mjs';
+import {newArcade} from './arcade.mjs';
+import {OBJECTS,build,newVillage} from './village.mjs';
+import {LABS} from './discovery-labs.mjs';
 import {auditCatalog} from './graphics-production.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
-const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===206);check(audit.boundAssets===197);
+const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===312);check(audit.boundAssets===280);
 for(const card of CARDS)check(!!c.slots['collection.card.'+card.id]);
 for(const game of GAMES)check(!!c.slots['games.card.'+game]);
 for(const k of Object.keys(SKILLS))check(!!c.slots['school.skill.'+k]);
@@ -25,4 +30,10 @@ let calls=0,interfere=false;const concurrent=createBackup(storage2,async t=>{if(
 for(const l of 'abcdefghijklmnopqrstuvwxyz')check(!!c.slots['trace.letter.'+l]);
 for(const id of ['casual','explorer','sailor','mechanic','space'])check(!!c.slots['village.outfit.'+id]);
 for(const id of ['dinos','vehicles','sea','animals','space','family','science','travel'])check(!!c.slots['media.theme.'+id]);
+for(const l of 'abcdefghijklmnopqrstuvwxyz')check(c.slots['school.choice.upper.'+l]==='02-ecole/majuscule-'+l);
+for(let i=0;i<10;i++){check(GUIDED.some(x=>x.label==='Chiffre '+i));check(!!c.slots['trace.number.'+i]);check(!!c.slots['school.choice.digit.'+i])}
+for(const k of Object.keys(OBJECTS)){check(!!c.slots['village.object.'+k]);check(build(newVillage(),'house',0,k).house[0]===k)}
+for(const k of Object.keys(LABS))check(!!c.slots['lab.heading.'+k]);
+for(const key of Object.keys(c.slots).filter(k=>k.startsWith('lab.option.'))){const [, ,id,step,opt]=key.split('.');check(!!LABS[id]?.steps[Number(step)]?.[1][Number(opt)])}
+let writes=0;const ar=newArcade('racing');check(!checkpointArcade(ar,()=>writes++,()=>false).ok&&writes===0);check(!checkpointArcade(ar,()=>{throw Error('quota')}).ok);check(checkpointArcade(ar,s=>{assert.equal(s.game,'racing');writes++}).ok&&writes===1);check(!checkpointArcade({...ar,frame:-1},()=>writes++).ok&&writes===1);
 console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes réussis');
