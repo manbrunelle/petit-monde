@@ -33,5 +33,6 @@ jobs:
           node family/adventures.test.mjs
           node family/village.test.mjs
           node family/tactile-cycle.test.mjs
+          node family/family-graphics.test.mjs
       - name: Liaison WebRTC dans Chromium
         run: node family/browser-check.mjs
