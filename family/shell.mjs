@@ -1,3 +1,4 @@
+import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
 import {createBackup,sha256} from './backup.mjs';
@@ -29,11 +30,11 @@ function backupScreen(){
  function download(data,name){if(!authorize())throw Error('Accès parent verrouillé');const blob=data instanceof Blob?data:new Blob([data],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
  let busy=false;
  function action(label,fn){return button(main,label,()=>{if(busy)return;busy=true;const g=generation;Promise.resolve().then(()=>{if(!authorize())throw Error('Accès parent verrouillé');return fn()}).catch(e=>{if(g===generation)out.textContent=e.message}).finally(()=>{busy=false})})}
- action('Exporter les profils familiaux',async()=>download(await backup.pack(),'notre-univers.json'));
+ action('Exporter les profils et les parties',async()=>download(await backup.pack(),'notre-univers.json'));
  const family=node('input');family.type='file';family.accept='.json';family.setAttribute('aria-label','Sauvegarde familiale');
- async function familyText(){const file=family.files[0];if(!file||file.size>100000)throw Error('Choisissez une sauvegarde familiale valide');return file.text()}
+ async function familyText(){const file=family.files[0];if(!file||file.size>2000000)throw Error('Choisissez une sauvegarde familiale valide');return file.text()}
  action('Vérifier la sauvegarde familiale',async()=>{const data=await backup.inspect(await familyText());if(authorize())out.textContent='Sauvegarde vérifiée : '+Object.keys(data).length+' réglages.'});
- action('Restaurer les profils familiaux',async()=>{const text=await familyText();await backup.inspect(text);if(!authorize()||!confirm('Remplacer les profils familiaux ? Une copie de secours sera conservée.'))return;await backup.restore(text,authorize);model.lock();choose()});
+ action('Restaurer les profils et les parties',async()=>{const text=await familyText();await backup.inspect(text);if(!authorize()||!confirm('Remplacer les données familiales ? Une copie de secours sera conservée.'))return;await backup.restore(text,authorize);model.lock();choose()});
  action('Exporter la copie de secours',async()=>{const a=backup.rescue();if(a===null)throw Error('Aucune copie de secours');download(a,'notre-univers-secours.json')});
  action('Récupérer la copie de secours',async()=>{if(!confirm('Revenir aux données précédentes ?'))return;await backup.recover(authorize);model.lock();choose()});
  action('Libérer la copie de secours',async()=>{if(confirm('Avez-vous vérifié votre copie téléchargée ?'))backup.release(authorize)});
@@ -56,7 +57,8 @@ function legacyHome(){
 const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet'};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 function games(){
- if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Jeux sur le même appareil. Le jumelage entre appareils reste à développer.');
+ if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
+ button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');
  const grid=node('div');grid.className='grid';const id=model.current();
  for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
@@ -64,6 +66,23 @@ function games(){
   button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(game==='memory')memorySetup();else playSession(createSession(game))});
  }
  status();
+}
+function connectedGames(){
+ const owner=model.current();if(!owner)return choose();clear('connected');button(nav,'Retour',games);title('Jouer sur plusieurs appareils');
+ const root=node('div');const authorize=async()=>{
+  if(model.current()!==owner)return false;
+  if(['adult1','adult2'].includes(owner))return model.authorized();
+  const g=generation;
+  return new Promise(resolve=>{
+   const d=document.createElement('dialog'),f=document.createElement('form');d.append(f);document.body.append(d);
+   const p=node('p','Un adulte doit autoriser ce jumelage.',f),x=input(f,'pair-pin','Code parental',true);
+   let done=false;const finish=v=>{if(done)return;done=true;d.close();d.remove();resolve(v)};
+   const b=node('button','Autoriser',f);b.type='submit';button(f,'Annuler',()=>finish(false));d.oncancel=e=>{e.preventDefault();finish(false)};
+   f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const ok=await model.unlock(x.value);x.value='';model.lock();if(g!==generation||model.current()!==owner||!ok){p.textContent='Code incorrect ou accès temporairement bloqué.';if(g!==generation)finish(false);return}finish(true)}catch(err){p.textContent=err.message}finally{b.disabled=false}};
+   d.showModal();
+  });
+ };
+ cleanup=mountConnected(root,{owner,store:gameStore,authorize});status();
 }
 function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
 function playSession(initial){
@@ -100,5 +119,5 @@ function playSession(initial){
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
- setInterval(()=>{if(['settings','home','games','play','memory-setup','legacy','backup'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(['settings','home','games','play','memory-setup','legacy','backup','connected'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
