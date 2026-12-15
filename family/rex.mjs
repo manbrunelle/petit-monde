@@ -7,6 +7,8 @@ export const TOPICS=[
  {id:'letters',label:'Les lettres',keys:['lettre','alphabet','syllabe','lecture','lire'],answer:'Les lettres représentent des sons. On rapproche les sons pour lire une syllabe, par exemple m et a donnent ma.',task:'Dis ma, puis mi, doucement.'},
  {id:'animals',label:'Les animaux',keys:['animal','chien','chat','mammifère'],answer:'Les animaux ont besoin d’eau, de nourriture adaptée et d’un environnement qui leur convient. Les mammifères nourrissent leurs petits avec du lait.',task:'Observe un animal avec un adulte.'},
  {id:'science',label:'Les sciences',keys:['glace','ombre','aimant','science','plante'],answer:'On peut apprendre en observant. La glace fond quand elle se réchauffe. Une ombre apparaît quand un objet bloque la lumière.',task:'Observe un glaçon qui fond avec un adulte.'},
+ {id:'geometry',label:'Les formes',keys:['triangle','cercle','carre','rectangle','geometrie'],answer:'Un triangle a trois côtés. Un carré a quatre côtés de même longueur. Un cercle n’a pas de coin.',task:'Cherche avec un adulte des objets qui ressemblent à ces formes.'},
+ {id:'time',label:'Lire l’heure',keys:['horloge','heure','aiguille','minute'],answer:'Sur une horloge, la petite aiguille indique les heures et la grande les minutes. Quand la grande est sur le 12, il est une heure pile.',task:'Regarde une horloge avec un adulte.'},
  {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
