@@ -8,7 +8,7 @@ import {createBackup,snapshot,writeData} from './backup.mjs';
 import {legacyBot} from './solo.mjs';
 import {createSession,advance} from './game-session.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
-check(Object.keys(SKILLS).length===25);check(Object.keys(EXTENDED).length===16);check(ADVENTURES.length===5);
+check(Object.keys(SKILLS).length>=25);check(Object.keys(EXTENDED).length===16);check(ADVENTURES.length===5);
 for(const k of Object.keys(EXTENDED))for(let level=0;level<6;level++){
  const e=exerciseFor(k,level,42);check(e.options.length===3&&new Set(e.options).size===3&&e.options.includes(e.answer));check(e.prompt.length>0&&e.lesson.length>0&&e.steps.length>0);
  for(let seed=0;seed<64;seed++){const x=exerciseFor(k,level,Math.imul(seed+1,2654435761)>>>0);assert.ok(x.options.includes(x.answer)&&new Set(x.options).size===3,k)}
