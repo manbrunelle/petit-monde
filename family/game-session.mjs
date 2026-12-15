@@ -7,8 +7,9 @@ const copy=v=>JSON.parse(JSON.stringify(v));
 const slots=['older','younger','adult1','adult2'];
 const finite=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
 export function createSession(game,options={}){
+ if(options.solo!==undefined&&typeof options.solo!=='boolean')fail('Mode solo invalide');if(game==='memory'&&options.solo&&(options.players??2)!==2)fail('Mode solo à deux');
  const state=newGame(game,options);
- return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players}:Object.hasOwn(EXTRA,game)?extraOptions(game,options):{},revision:0,actions:[],state};
+ return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players,...(options.solo?{solo:true,junior:!!options.junior}:{})}:Object.hasOwn(EXTRA,game)?extraOptions(game,options):options.solo?{solo:true,junior:!!options.junior}:{},revision:0,actions:[],state};
 }
 export function advance(session,action){
  if(!action||typeof action!=='object'||Array.isArray(action)||Object.keys(action).length>8||Object.entries(action).some(([k,v])=>!['type','player','index','col','x','y','side','key','from','to','aim','power'].includes(k)||!['string','number'].includes(typeof v)||typeof v==='string'&&v.length>32||typeof v==='number'&&!Number.isFinite(v)))return session;
@@ -24,7 +25,7 @@ export function validateSession(raw){
  if(raw.game==='air'){
   const s=raw.state;
   if(raw.actions.length||!s||!Array.isArray(s.scores)||s.scores.length!==2||s.scores.some(v=>!Number.isInteger(v)||v<0||v>5)||s.scores.every(v=>v===5)||s.finished!==s.scores.some(n=>n===5)||!s.puck||!finite(s.puck.x,0,600)||!finite(s.puck.y,10,350)||!finite(s.puck.vx,-11,11)||!finite(s.puck.vy,-11,11)||!Array.isArray(s.paddles)||s.paddles.length!==2||s.paddles.some((p,i)=>!p||!finite(p.x,i?320:20,i?580:280)||!finite(p.y,20,340)))fail('État air palet invalide');
-  return {schema:1,game:'air',options:{},revision:raw.revision,actions:[],state:copy({puck:s.puck,paddles:s.paddles,scores:s.scores,finished:s.finished})};
+  return {schema:1,game:'air',options:raw.options?.solo===true?{solo:true,junior:!!raw.options.junior}:{},revision:raw.revision,actions:[],state:copy({puck:s.puck,paddles:s.paddles,scores:s.scores,finished:s.finished})};
  }
  if(raw.revision!==raw.actions.length)fail('Historique incohérent');
  let s=createSession(raw.game,raw.options);
