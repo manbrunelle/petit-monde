@@ -15,7 +15,8 @@ export async function inspectLegacy(file,progress){
  const {state,at,app,blobs}=await codec.inspect(file,progress);
  const rows=state.dbs.reduce((n,d)=>n+d.stores.reduce((m,s)=>m+s.rows.length,0),0);
  const graphic=state.dbs.find(d=>d.name==='giulia-graphic-library-v1');
- return {at,app,blobs,rows,settings:Object.keys(state.settings).length,packs:graphic.stores.find(s=>s.name==='packs').rows.map(([id])=>id)};
+ const inventory=state.dbs.map(d=>({database:d.name,stores:d.stores.map(s=>({name:s.name,records:s.rows.length}))}));
+ return {at,app,blobs,rows,inventory,settings:Object.keys(state.settings).length,packs:graphic.stores.find(s=>s.name==='packs').rows.map(([id])=>id)};
 }
 export async function stageLegacy(file,authorize,progress){
  const report=await inspectLegacy(file,progress);
