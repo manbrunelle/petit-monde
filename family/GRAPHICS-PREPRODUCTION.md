@@ -127,3 +127,7 @@ Les six premiers pilotes définissent les bases. Après leur approbation, quinze
 | Pilotes suivants | 10-geographie/carte-village.webp | 10-geographie-lot-01 |
 | Pilotes suivants | 11-histoires/bibliotheque.webp | 11-histoires-lot-01 |
 | Pilotes suivants | 12-jeux/salle-jeux.webp | 12-jeux-lot-01 |
+
+## Ajustement après réception des premiers pilotes familiaux
+
+Les quatre illustrations familiales approuvées sont déjà habillées et leurs proportions diffèrent. Ne jamais dessiner le calque quotidien générique par-dessus ces bases. Les tenues originales constituent l’apparence quotidienne. Pour les autres tenues, il faut des variantes adaptées à chaque avatar, contrôlées sans modifier les fichiers originaux. Les lunettes utilisent une transformation par profil, liée au SHA-256 du fichier de base et de la monture. Tout fichier remplacé ou calque non calibré reste en attente, les choix sont conservés sans superposition incorrecte. Les repères des yeux et de la silhouette sont documentés dans le fichier de calibrage fourni séparément. Les 21 références ont été regroupées et contrôlées hors dépôt : 19 approuvées dans la conversation, deux à valider. Aucun fichier personnel n’est ajouté au dépôt. L’accord de lancement des séries est distinct de leur préparation.
