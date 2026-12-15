@@ -38,4 +38,22 @@ try{
  await wait(async()=>await evaluate('document.readyState==="complete" && location.pathname.endsWith("/family/index.html") && navigator.onLine===false && document.querySelector("#main h1")?.textContent==="Configuration par un adulte"'));
  console.log('Interface familiale rechargée sans Internet');
  console.log('3 tests hors connexion navigateur réussis');
+ const ui=await evaluate(`(async()=>{
+  const {createSession}=await import('./game-session.mjs'),{EXTRA}=await import('./extra-games.mjs'),{renderExtra,mountExtra}=await import('./extra-ui.mjs'),{qrMatrix,drawQR,makeFrames,frameCollector}=await import('./qr.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0;
+  for(const game of Object.keys(EXTRA)){
+   let s=createSession(game,{variant:'junior'}),action=null;root.replaceChildren();renderExtra(root,s.state,{action:a=>action=a});
+   if(!root.querySelector('button:not(:disabled)'))throw Error('Jeu sans commande '+game);n++;
+  }
+  root.replaceChildren();let saved;const done=mountExtra(root,{initial:createSession('goose',{variant:'junior',solo:true,seed:1}),save:s=>saved=s});
+  [...root.querySelectorAll('button')].find(x=>x.textContent.includes('Lancer le dé')).click();
+  await new Promise(r=>setTimeout(r,850));if(!saved||saved.revision<2||saved.state.turn!==0)throw Error('Solo non fonctionnel');done();n++;
+  root.replaceChildren();let secret=mountExtra(root,{initial:createSession('naval',{variant:'junior'}),save:()=>{}});
+  if(root.textContent.includes('Tes bateaux'))throw Error('Secret affiché avant passage');[...root.querySelectorAll('button')].find(x=>x.textContent.includes('Je suis le joueur')).click();if(!root.textContent.includes('Tes bateaux'))throw Error('Main non affichée');secret();n++;
+  const canvas=document.createElement('canvas'),text='NU1:example';drawQR(canvas,text);if(canvas.width!==325||canvas.getContext('2d').getImageData(20,20,1,1).data[0]!==0)throw Error('QR non rendu');n++;
+  const frames=await makeFrames('Invitation locale '.repeat(60)),collector=frameCollector();let result;for(const f of frames)result=await collector.add(f);if(result.text!=='Invitation locale '.repeat(60))throw Error('QR incomplet');n++;
+  root.remove();return n;
+ })()`,true);
+ if(ui!==14)throw Error('Tests UI incomplets : '+ui);
+ console.log(ui+' tests interface jeux et QR hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
