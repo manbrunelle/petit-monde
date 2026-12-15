@@ -15,6 +15,8 @@ export const SKILLS=Object.freeze({...ORIGINAL_SKILLS,...EXTENDED});
 export const STAGES=['GS','CP','CE1','CE2'];
 const own=(o,k)=>Object.hasOwn(o,k),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,dayOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
 export const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+export const REAL_MISSIONS=Object.freeze([{id:'letter',title:'Chasseur de lettres',task:'Avec un adulte, trouve trois objets dont le nom commence par le son m.'},{id:'measure',title:'Petit architecte',task:'Compare la longueur de deux objets avec des cubes ou une règle.'},{id:'sort',title:'Explorateur des formes',task:'Trie des objets sans danger selon leur forme.'},{id:'story',title:'Grand frère conteur',task:'Invente une courte histoire et raconte-la à quelqu’un de ta famille.'},{id:'nature',title:'Naturaliste',task:'Observe un animal ou une plante avec un adulte et décris ce que tu vois.'},{id:'paper',title:'Atelier papier',task:'Trace des boucles puis une lettre sur du papier avec un adulte.'},{id:'shop',title:'Marchand',task:'Joue à acheter deux objets avec de fausses pièces.'},{id:'boat',title:'Capitaine',task:'Dessine un bateau et explique comment il flotte, avec un adulte.'}]);
+export function completeMission(s,id,day){if(!REAL_MISSIONS.some(m=>m.id===id)||!dayOK(day))fail();const missions={...(s.missions||{}),[id]:day};return validateSchool({...s,missions})}
 export function newSchool(){return {schema:1,settings:{gate:2,stage:'GS'},skills:{},daily:{day:'',done:0,override:false},practice:0}}
 export function addDays(day,n){if(!dayOK(day)||!Number.isInteger(n)||n<0||n>365)fail();const d=new Date(day+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==day)fail();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
 export function dueSkills(s,day){return Object.keys(s.skills).filter(k=>s.skills[k].due&&s.skills[k].due<=day).sort((a,b)=>s.skills[a].due.localeCompare(s.skills[b].due))}
@@ -22,6 +24,7 @@ function fail(){throw Error('Données pédagogiques invalides')}
 export function validateSchool(s){
  if(s?.schema!==1||!int(s.settings?.gate,0,2)||!STAGES.includes(s.settings?.stage)||!s.skills||typeof s.skills!=='object'||Array.isArray(s.skills)||!int(s.practice,0,10000000)||!s.daily||!(s.daily.day===''||dayOK(s.daily.day))||!int(s.daily.done,0,2)||typeof s.daily.override!=='boolean')fail();
  for(const [k,v] of Object.entries(s.skills)){if(!own(SKILLS,k)||k==='trace'||!int(v?.level,0,5)||!int(v.total,0,10000000)||!int(v.correct,0,v.total)||!int(v.helped,0,v.total)||!int(v.autonomous,0,v.correct)||!Array.isArray(v.recent)||v.recent.length>9||v.recent.some(x=>!int(x,0,2))||!(v.last===''||dayOK(v.last))||v.due!==undefined&&!dayOK(v.due)||v.interval!==undefined&&!int(v.interval,1,30))fail()}
+ if(s.missions!==undefined&&(!s.missions||typeof s.missions!=='object'||Array.isArray(s.missions)||Object.entries(s.missions).some(([k,v])=>!REAL_MISSIONS.some(m=>m.id===k)||!dayOK(v))))fail();
  return JSON.parse(JSON.stringify(s))
 }
 const empty=()=>({level:0,total:0,correct:0,helped:0,autonomous:0,recent:[],last:''});
