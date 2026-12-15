@@ -130,4 +130,14 @@ try{
  })()`,true);
  if(rex!==6)throw Error('Tests Rex incomplets : '+rex);
  console.log(rex+' tests interfaces Rex, collections et livres hors connexion réussis');
+ const village=await evaluate(`(async()=>{
+  const {mountVillage,newVillage}=await import('./village.mjs'),{mountLabs,newLabProgress,LABS}=await import('./discovery-labs.mjs');const root=document.createElement('div');document.body.append(root);let s=newVillage(),p=newLabProgress(),n=0;
+  let stop=mountVillage(root,{load:()=>s,save:x=>s=x,profile:'older'});const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent===t);if(!b)throw Error('Commande absente '+t);b.click()};
+  const cell=()=>root.querySelector('.village-grid button');if(root.querySelectorAll('.village-grid button').length!==36)throw Error('Grille absente');cell().click();if(s.village[0]!=='house')throw Error('Placement absent');n++;
+  click('Maison familiale');click('🛏️ Lit');cell().click();if(s.house[0]!=='bed')throw Error('Maison absente');n++;
+  click('Effacer');cell().click();if(s.house[0])throw Error('Effacement absent');n++;click('🦖');if(s.avatars.older.icon!=='🦖')throw Error('Avatar absent');n++;stop();root.replaceChildren();
+  stop=mountLabs(root,{load:()=>p,save:x=>p=x});for(const [id,l] of Object.entries(LABS)){const section=[...root.querySelectorAll('section')].find(x=>x.textContent.includes(l.title));section.querySelector('button').click();for(const q of l.steps)click(q[1][q[2]]);if(!p.done.includes(id))throw Error('Atelier non conservé '+id);click('Autres ateliers');n++}stop();root.remove();return n
+ })()`,true);
+ if(village!==10)throw Error('Tests village incomplets : '+village);
+ console.log(village+' tests interfaces construction et ateliers hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
