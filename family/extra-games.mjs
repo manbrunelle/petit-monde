@@ -1,5 +1,6 @@
+import {MORE,newMore,legalMore,applyMore,botMore} from './more-games.mjs';
 // Original family variants. Deterministic state for validated replay; no real-money mechanics.
-export const EXTRA=Object.freeze({
+export const ORIGINAL_EXTRA=Object.freeze({
  horses:{label:'Petits chevaux',max:4,rule:'Lance le dé, avance un cheval. Un 6 permet de sortir et de rejouer. Ramène tous tes chevaux à la maison.'},
  goose:{label:"Jeu de l’oie",max:4,rule:'Lance le dé et avance. Les oies donnent un bonus, les obstacles font reculer. Arrive exactement à la dernière case.'},
  domino:{label:'Dominos',max:4,hidden:true,rule:'Pose un domino dont un côté correspond à une extrémité. Pioche si nécessaire. Vide ta main.'},
@@ -11,6 +12,7 @@ export const EXTRA=Object.freeze({
  draughts:{label:'Dames',max:2,rule:'Avance en diagonale, capture les pions adverses. Les prises sont obligatoires. Un pion arrivé au bout devient une dame.'},
  bowling:{label:'Bowling',max:4,rule:'Choisis la direction et la force du lancer. Fais tomber le plus de quilles en deux lancers par manche.'}
 });
+export const EXTRA=Object.freeze({...ORIGINAL_EXTRA,...MORE});
 const range=n=>Array.from({length:n},(_,i)=>i);
 const clone=x=>JSON.parse(JSON.stringify(x));
 const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
@@ -32,6 +34,7 @@ const people=range(16).map(i=>({id:i,hat:!!(i&1),glasses:!!(i&2),smile:!!(i&4),a
 export const PEOPLE=Object.freeze(people.map(Object.freeze));
 export function newExtra(game,o){
  const options=extraOptions(game,o),s={game,...options,rng:options.seed,turn:0,finished:false,winners:[],message:'',scores:range(options.players).map(()=>0)};
+ if(Object.hasOwn(MORE,game))return newMore(game,s);
  const j=junior(s);
  switch(game){
  case 'horses':return {...s,goal:j?12:24,horses:range(s.players).map(()=>Array(j?1:2).fill(-1)),die:0};
@@ -63,6 +66,7 @@ function movesD(s){
 }
 export function legalExtra(s){
  if(s.finished)return [];
+ if(Object.hasOwn(MORE,s.game))return legalMore(s);
  switch(s.game){
  case 'horses':return s.die?horseMoves(s).map(index=>({type:'move',index})):[{type:'roll'}];
  case 'goose':return [{type:'roll'}];
@@ -79,6 +83,7 @@ export function legalExtra(s){
 }
 function actionMatches(a,b){return Object.keys(b).every(k=>a[k]===b[k])}
 export function applyExtra(old,a){
+ if(Object.hasOwn(MORE,old.game))return applyMore(old,a);
  if(!a||old.finished||a.player!==old.turn)return old;
  const move=legalExtra(old).find(x=>actionMatches(a,x));if(!move)return old;
  const s=clone(old),p=s.turn,j=junior(s);s.message='';
@@ -101,6 +106,7 @@ export function applyExtra(old,a){
  return old;
 }
 export function botExtra(s){
+ if(Object.hasOwn(MORE,s.game))return botMore(s);
  const legal=legalExtra(s);if(!legal.length)return null;
  let a=legal[0];if(s.game==='pigs'&&s.pot>=7)a=legal.find(x=>x.type==='bank')||a;
  if(s.game==='observe')a=legal.find(x=>s.b.includes(x.index))||a;
