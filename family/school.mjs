@@ -1,5 +1,6 @@
+import {EXTENDED,expandedExercise} from './school-content.mjs';
 // Local pedagogical prototype. Levels are internal, never selected by the child.
-export const SKILLS=Object.freeze({
+export const ORIGINAL_SKILLS=Object.freeze({
  number:{label:'Nombres et quantités',area:'Mathématiques',icon:'🦖'},
  addition:{label:'Additionner',area:'Mathématiques',icon:'➕'},
  subtraction:{label:'Retirer',area:'Mathématiques',icon:'➖'},
@@ -10,14 +11,17 @@ export const SKILLS=Object.freeze({
  reading:{label:'Comprendre des mots et phrases',area:'Lecture',icon:'📖'},
  trace:{label:'Graphisme et geste d’écriture',area:'Écriture',icon:'✏️'}
 });
+export const SKILLS=Object.freeze({...ORIGINAL_SKILLS,...EXTENDED});
 export const STAGES=['GS','CP','CE1','CE2'];
 const own=(o,k)=>Object.hasOwn(o,k),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,dayOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
 export const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 export function newSchool(){return {schema:1,settings:{gate:2,stage:'GS'},skills:{},daily:{day:'',done:0,override:false},practice:0}}
+export function addDays(day,n){if(!dayOK(day)||!Number.isInteger(n)||n<0||n>365)fail();const d=new Date(day+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==day)fail();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+export function dueSkills(s,day){return Object.keys(s.skills).filter(k=>s.skills[k].due&&s.skills[k].due<=day).sort((a,b)=>s.skills[a].due.localeCompare(s.skills[b].due))}
 function fail(){throw Error('Données pédagogiques invalides')}
 export function validateSchool(s){
  if(s?.schema!==1||!int(s.settings?.gate,0,2)||!STAGES.includes(s.settings?.stage)||!s.skills||typeof s.skills!=='object'||Array.isArray(s.skills)||!int(s.practice,0,10000000)||!s.daily||!(s.daily.day===''||dayOK(s.daily.day))||!int(s.daily.done,0,2)||typeof s.daily.override!=='boolean')fail();
- for(const [k,v] of Object.entries(s.skills)){if(!own(SKILLS,k)||k==='trace'||!int(v?.level,0,5)||!int(v.total,0,10000000)||!int(v.correct,0,v.total)||!int(v.helped,0,v.total)||!int(v.autonomous,0,v.correct)||!Array.isArray(v.recent)||v.recent.length>9||v.recent.some(x=>!int(x,0,2))||!(v.last===''||dayOK(v.last)))fail()}
+ for(const [k,v] of Object.entries(s.skills)){if(!own(SKILLS,k)||k==='trace'||!int(v?.level,0,5)||!int(v.total,0,10000000)||!int(v.correct,0,v.total)||!int(v.helped,0,v.total)||!int(v.autonomous,0,v.correct)||!Array.isArray(v.recent)||v.recent.length>9||v.recent.some(x=>!int(x,0,2))||!(v.last===''||dayOK(v.last))||v.due!==undefined&&!dayOK(v.due)||v.interval!==undefined&&!int(v.interval,1,30))fail()}
  return JSON.parse(JSON.stringify(s))
 }
 const empty=()=>({level:0,total:0,correct:0,helped:0,autonomous:0,recent:[],last:''});
@@ -32,12 +36,13 @@ export function record(s,k,{correct,assisted,day,gate=false}){
  if(typeof correct!=='boolean'||typeof assisted!=='boolean'||!own(SKILLS,k)||k==='trace')fail();
  s=normalizeDay(s,day);const old=progress(s,k),recent=[...old.recent,correct&&!assisted?2:correct?1:0];let level=old.level;
  if(recent.length===10){const n=recent.filter(x=>x===2).length;if(n>=9)level=Math.max(level,Math.min(5,[2,3,4,5][STAGES.indexOf(s.settings.stage)],level+1));else if(n<=3)level=Math.max(0,level-1);recent.length=0}
- const v={level,total:old.total+1,correct:old.correct+Number(correct),helped:old.helped+Number(assisted),autonomous:old.autonomous+Number(correct&&!assisted),recent,last:day};
+ const autonomous=correct&&!assisted;const interval=!autonomous?1:!old.due?1:day>=old.due?Math.min(30,(old.interval||1)*2):old.interval||1;const due=autonomous&&old.due&&day<old.due?old.due:addDays(day,interval);
+ const v={level,total:old.total+1,correct:old.correct+Number(correct),helped:old.helped+Number(assisted),autonomous:old.autonomous+Number(correct&&!assisted),recent,last:day,due,interval};
  return validateSchool({...s,skills:{...s.skills,[k]:v},daily:{...s.daily,done:gate?Math.min(s.settings.gate,s.daily.done+1):s.daily.done}})
 }
 export function nextSkill(s,day,gate=false){
  const keys=gate?['number','letters','addition','patterns','sounds']:Object.keys(SKILLS).filter(k=>k!=='trace');
- return keys.slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return (x.last===day?1:0)-(y.last===day?1:0)||x.total-y.total})[0]
+ return keys.slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return (x.last===day?1:0)-(y.last===day?1:0)||Number(!!y.due&&y.due<=day)-Number(!!x.due&&x.due<=day)||x.total-y.total})[0]
 }
 const words=[['chat','cha'],['lapin','la'],['vélo','vé'],['moto','mo'],['bateau','ba'],['papa','pa'],['tortue','tor'],['dino','di']];
 const syll=[['chat',1],['moto',2],['vélo',2],['chocolat',3],['éléphant',3],['lapin',2],['papa',2],['ananas',3]];
@@ -46,6 +51,7 @@ function rng(seed){let n=seed>>>0;return max=>{n=(Math.imul(n,1664525)+101390422
 function choices(answer,others,r){const a=[...new Set([answer,...others])].slice(0,3);for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 export function exerciseFor(k,level,seed=1){
  if(!own(SKILLS,k)||k==='trace'||!int(level,0,5))fail();const r=rng(seed),max=[5,10,10,20,100,1000][level];let prompt,answer,options,lesson,visual=null,listen=null;
+ if(own(EXTENDED,k))return expandedExercise(k,level,r,choices);
  const numbers=(n)=>choices(n,[n+1,n>0?n-1:n+2],r);
  if(k==='number'){const n=1+r(max);answer=n;options=numbers(n);if(level<2){prompt='Combien vois-tu de dinosaures ?';visual={kind:'dots',a:n,b:0};lesson='Touche chaque dinosaure une seule fois, en comptant de un en un.'}else{prompt='Quel nombre vient juste après '+(n-1)+' ?';lesson='Avance d’une case sur la bande numérique.'}}
  if(k==='addition'||k==='subtraction'){let a=1+r(Math.max(1,Math.floor(max/2))),b=1+r(Math.max(1,Math.floor(max/2)));if(k==='subtraction'){a+=b;answer=a-b}else answer=a+b;options=numbers(answer);prompt=level<2?(k==='addition'?'Combien de dinosaures en tout ?':'Combien reste-t-il de dinosaures ?'):a+(k==='addition'?' + ':' − ')+b+' = ?';visual=level<2?{kind:k==='addition'?'add':'remove',a,b}:null;lesson=k==='addition'?'Réunis les deux groupes, puis compte tous les objets. '+a+' plus '+b+' font '+answer+'.':'Commence avec '+a+' objets, retire '+b+' objets, puis compte ceux qui restent.'}
