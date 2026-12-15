@@ -1,3 +1,4 @@
+import {snapshot,writeData} from './backup.mjs';
 import {GAMES,newGame,applyAction} from './games.mjs';
 const PREFIX='notre-univers:games:v1:';
 const fail=m=>{throw Error(m)};
@@ -30,11 +31,11 @@ export function validateSession(raw){
  return s;
 }
 export function createGameStore(storage){
- const key=(profile,game)=>{if(!slots.includes(profile)||!GAMES.includes(game))fail('Profil ou jeu invalide');return PREFIX+profile+':'+game};
+ const key=(profile,game)=>{if(!slots.includes(profile)||!GAMES.includes(game))fail('Profil ou jeu invalide');return profile+':'+game};
  return {
-  save(profile,session){const valid=validateSession(session);storage.setItem(key(profile,valid.game),JSON.stringify(valid))},
-  load(profile,game){const raw=storage.getItem(key(profile,game));if(raw===null)return null;if(raw.length>1000000)fail('Partie trop volumineuse');const s=validateSession(JSON.parse(raw));if(s.game!==game)fail('Jeu incohérent');return s},
-  remove(profile,game){storage.removeItem(key(profile,game))}
+  save(profile,session){const valid=validateSession(session);writeData(storage,'games',{...(snapshot(storage).games||{}),[key(profile,valid.game)]:valid})},
+  load(profile,game){const raw=snapshot(storage).games?.[key(profile,game)];return raw===undefined?null:validateSession(raw)},
+  remove(profile,game){const games={...(snapshot(storage).games||{})};delete games[key(profile,game)];writeData(storage,'games',games)}
  };
 }
 // Authoritative host: the transport must authenticate peerId separately.
