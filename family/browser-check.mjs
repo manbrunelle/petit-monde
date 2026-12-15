@@ -65,4 +65,19 @@ try{
  })()`,true);
  if(more!==12)throw Error('Nouvelles interfaces incomplètes : '+more);
  console.log(more+' tests nouvelles interfaces et vues privées réussis');
+ const school=await evaluate(`(async()=>{
+  const {mountSchool,mountSchoolParents}=await import('./school-ui.mjs'),{newSchool,localDay,unlocked}=await import('./school.mjs'),{newArcade}=await import('./arcade.mjs'),{mountArcade}=await import('./arcade-ui.mjs');
+  const root=document.createElement('div');document.body.append(root);let s=newSchool(),n=0,games=0;
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent.includes(t));if(!b)throw Error('Commande absente '+t);b.click()};
+  const stop=mountSchool(root,{load:()=>s,save:x=>s=x,onGames:()=>games++});
+  if(root.textContent.includes('Mode détente'))throw Error('Déverrouillage prématuré');n++;
+  click('Commencer la mission');click('Explique-moi');click('Passer avec de l’aide');click('Continuer');click('Passer avec de l’aide');click('Continuer');
+  if(!unlocked(s,localDay()))throw Error('Mission non persistée');click('Mode détente');if(games!==1)throw Error('Détente non accessible');n++;
+  click('Mode travail');click('Graphisme');if(!root.querySelector('canvas'))throw Error('Tracé absent');click('J’ai terminé');if(s.practice!==1)throw Error('Tracé non enregistré');n++;stop();
+  root.replaceChildren();let allowed=false;mountSchoolParents(root,{load:()=>s,save:x=>s=x,authorized:()=>allowed});const gate=root.querySelector('select[aria-label="Exercices de la mission quotidienne"]');gate.value='0';click('Enregistrer');if(s.settings.gate!==2)throw Error('Accès parent non protégé');n++;allowed=true;click('Enregistrer');if(s.settings.gate!==0)throw Error('Réglage parent non enregistré');n++;
+  for(const g of ['pong','foosball','racing']){root.replaceChildren();let saved;const done=mountArcade(root,{initial:newArcade(g,true,true),save:x=>saved=x});click('Démarrer');await new Promise(r=>setTimeout(r,300));click('Pause');if(!saved||saved.frame<1)throw Error('Arcade non démarrée '+g);done();n++}
+  root.remove();return n;
+ })()`,true);
+ if(school!==8)throw Error('Tests école et arcade incomplets : '+school);
+ console.log(school+' tests interfaces pédagogiques et arcade hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
