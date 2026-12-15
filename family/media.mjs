@@ -2,6 +2,7 @@
 export const MEDIA_DB='notre-univers-family-media-v1';
 export const MAX_BYTES=48*1024*1024,MAX_ITEM=8*1024*1024;
 export const VOICE_KEYS=['welcome','instruction','lesson','success','retry','break','bedtime'];
+export const ALL_VOICE_KEYS=[...VOICE_KEYS,'math','reading','writing','adventure','team','story'];
 const fail=m=>{throw Error(m)};
 const text=(v,n)=>typeof v==='string'&&v.length<=n;
 const id=v=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
@@ -14,7 +15,7 @@ export function mediaBlob(b,kind){
  return b
 }
 export function validateMedia(s){
- if(s?.schema!==1||!Array.isArray(s.books)||s.books.length>100||!Array.isArray(s.voices)||s.voices.length>14)fail('Bibliothèque invalide');
+ if(s?.schema!==1||!Array.isArray(s.books)||s.books.length>100||!Array.isArray(s.voices)||s.voices.length>ALL_VOICE_KEYS.length*2)fail('Bibliothèque invalide');
  let bytes=0;const ids=new Set(),keys=new Set();
  const add=(b,k)=>{if(b!==null){mediaBlob(b,k);bytes+=b.size}};
  for(const b of s.books){
@@ -23,7 +24,7 @@ export function validateMedia(s){
   for(const p of b.pages){if(!p||!text(p.text,6000))fail('Page invalide');add(p.image,'image');add(p.audio,'audio');if(!p.image&&!p.audio&&!p.text.trim())fail('Page vide')}
   add(b.audio,'audio');
  }
- for(const v of s.voices){const k=v?.person+':'+v?.key;if(!['adult1','adult2'].includes(v?.person)||!VOICE_KEYS.includes(v.key)||keys.has(k)||!v.audio)fail('Consigne invalide');keys.add(k);add(v.audio,'audio')}
+ for(const v of s.voices){const k=v?.person+':'+v?.key;if(!['adult1','adult2'].includes(v?.person)||!ALL_VOICE_KEYS.includes(v.key)||keys.has(k)||!v.audio)fail('Consigne invalide');keys.add(k);add(v.audio,'audio')}
  if(bytes>MAX_BYTES)fail('Bibliothèque trop volumineuse (48 Mio maximum)');
  return s
 }
@@ -60,7 +61,7 @@ export async function packMedia(s){
 export async function inspectMedia(t){
  if(typeof t!=='string'||t.length>MAX_ARCHIVE)fail('Archive trop volumineuse');const a=JSON.parse(t);
  if(a?.format!=='notre-univers-media'||a.schema!==1||typeof a.payload!=='string'||await digest(new TextEncoder().encode(a.payload))!==a.sha256)fail('Archive incompatible ou corrompue');
- const s=JSON.parse(a.payload);if(s?.schema!==1||!Array.isArray(s.books)||s.books.length>100||!Array.isArray(s.voices)||s.voices.length>14)fail('Archive invalide');
+ const s=JSON.parse(a.payload);if(s?.schema!==1||!Array.isArray(s.books)||s.books.length>100||!Array.isArray(s.voices)||s.voices.length>ALL_VOICE_KEYS.length*2)fail('Archive invalide');
  const books=[],voices=[];let total=0;const read=async(b,k)=>{const v=await decode(b,k);total+=v?.size||0;if(total>MAX_BYTES)fail('Archive trop volumineuse');return v};
  for(const b of s.books){if(!Array.isArray(b.pages)||b.pages.length>80)fail('Pages invalides');const pages=[];for(const p of b.pages)pages.push({text:p.text,image:await read(p.image,'image'),audio:await read(p.audio,'audio')});books.push({id:b.id,title:b.title,author:b.author,audience:b.audience,cover:await read(b.cover,'image'),audio:await read(b.audio,'audio'),pages})}
  for(const v of s.voices)voices.push({person:v.person,key:v.key,audio:await read(v.audio,'audio')});return validateMedia({schema:1,books,voices})
