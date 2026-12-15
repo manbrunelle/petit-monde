@@ -19,7 +19,7 @@ export function validateData(input){
  }
  return out;
 }
-function vCheckGames(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>16)fail('Parties invalides');for(const [key,session] of Object.entries(v)){const [id,game,...rest]=key.split(':');if(rest.length||!ids.includes(id)||!GAMES.includes(game)||validateSession(session).game!==game)fail('Partie non autorisée')}}
+function vCheckGames(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>ids.length*GAMES.length)fail('Parties invalides');for(const [key,session] of Object.entries(v)){const [id,game,...rest]=key.split(':');if(rest.length||!ids.includes(id)||!GAMES.includes(game)||validateSession(session).game!==game)fail('Partie non autorisée')}}
 export function snapshot(storage){
  const raw=storage.getItem(DATA_KEY);
  const data=raw===null?{}:validateData(JSON.parse(raw));
