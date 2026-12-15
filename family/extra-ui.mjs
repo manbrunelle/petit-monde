@@ -50,9 +50,9 @@ export function mountExtra(root,{initial,save,ownerValid=()=>true}){
  const game=initial.game,rule=EXTRA[game];
  const controls=document.createElement('div'),board=document.createElement('div'),status=document.createElement('p');root.append(controls,status,board);
  const read=document.createElement('button');read.textContent='🔊 Écouter les règles';read.onclick=()=>{if(!sayRule(game))status.textContent=rule.rule};controls.append(read);
- const text=document.createElement('p');text.textContent=rule.rule;controls.append(text);
- function persist(){try{save(session);status.textContent='Partie enregistrée'}catch(e){status.textContent='Sauvegarde impossible : '+e.message}}
- function act(a){if(dead||!ownerValid())return;const before=session.state.turn,next=advance(session,a);if(next===session)return;session=next;hidden=!!rule.hidden&&!session.options.solo&&before!==next.state.turn&&!next.state.finished;persist();render()}
+ const text=document.createElement('p');text.textContent=rule.rule;controls.append(text);const retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer la sauvegarde';retry.onclick=()=>{if(!dead&&ownerValid()&&persist())render()};controls.append(retry);
+ function persist(next=session){try{save(next);status.textContent='Partie enregistrée';return true}catch(e){status.textContent='Sauvegarde impossible : '+e.message;return false}}
+ function act(a){if(dead||!ownerValid())return;const before=session.state.turn,next=advance(session,a);if(next===session)return;if(!persist(next)){clearTimeout(timer);return}session=next;hidden=!!rule.hidden&&!session.options.solo&&before!==next.state.turn&&!next.state.finished;render()}
  function render(){if(dead)return;clearTimeout(timer);board.replaceChildren();const s=session.state,bot=session.options.solo&&s.turn===1&&!s.finished;
   if(hidden){renderExtra(board,s,{hidden:true});const b=document.createElement('button');b.textContent='Je suis le joueur '+(s.turn+1);b.onclick=()=>{hidden=false;render()};board.append(b);return}
   if(bot){const p=document.createElement('p');p.textContent='L’ordinateur réfléchit…';board.append(p);timer=setTimeout(()=>{if(!dead&&ownerValid()){const a=botExtra(s);if(a)act(a)}},500);return}
