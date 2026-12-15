@@ -1,0 +1,21 @@
+/* Notre Univers experimental offline shell; separate from Giulia. */
+const VERSION='1.0.0-exp.1',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
+const scope=new URL(self.registration.scope);
+const assets=['index.html','manifest.webmanifest','shell.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
+const allowed=new Set(assets);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ try{await cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))}catch(e){await caches.delete(CACHE);throw e}
+ // No skipWaiting: an active game must not be disrupted by a shell upgrade.
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()
+})()));
+self.addEventListener('fetch',event=>{
+ const req=event.request,u=new URL(req.url);
+ if(req.method!=='GET'||u.origin!==scope.origin)return;
+ const shell=new URL('index.html',scope).href;
+ const root=req.mode==='navigate'&&(u.pathname===scope.pathname||u.pathname===new URL(shell).pathname);
+ if(!root&&!allowed.has(u.href))return;
+ event.respondWith(caches.open(CACHE).then(async c=>(await c.match(root?shell:req))||fetch(req)));
+});
