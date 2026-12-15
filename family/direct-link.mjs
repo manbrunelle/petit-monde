@@ -29,7 +29,7 @@ export function createDirectLink({RTC=globalThis.RTCPeerConnection,onState=()=>{
  function sendRaw(m){const data=JSON.stringify(m);if(closed||!channel||channel.readyState!=='open'||data.length>262144||channel.bufferedAmount>524288)throw Error('Liaison indisponible ou saturée');channel.send(data)}
  function bind(c){if(channel){c.close();return}channel=c;if(c.label!=='notre-univers-v1'){c.close();return}
   c.onopen=()=>{if(approved&&code)try{sendRaw({type:'approve',code})}catch{}notify()};c.onclose=notify;c.onerror=notify;
-  c.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>262144)return;try{const m=JSON.parse(e.data);if(m?.type==='approve'&&code&&m.code===code){remoteApproved=true;notify()}else if(state().ready&&m?.type==='data')onMessage(m.body)}catch{}};
+  c.onmessage=e=>{if(typeof e.data!=='string'||e.data.length>262144)return;try{const m=JSON.parse(e.data);if(m?.type==='approve'&&code&&m.code===code){const first=!remoteApproved;remoteApproved=true;if(first&&approved)try{sendRaw({type:'approve',code})}catch{}notify()}else if(state().ready&&m?.type==='data')onMessage(m.body)}catch{}};
  }
  pc.ondatachannel=e=>bind(e.channel);pc.onconnectionstatechange=notify;
  async function finish(){code=await verificationCode(offer,answer);notify();return code}
