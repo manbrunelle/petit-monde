@@ -107,7 +107,7 @@ function extraSetup(game){
  node('p',EXTRA[game].rule);
  const select=node('select');select.setAttribute('aria-label','Variante');for(const [v,t] of [['classic','Classique'],['junior','Junior · simplifiée']]){const o=node('option',t,select);o.value=v}select.value=owner==='younger'?'junior':'classic';
  const players=node('select');players.setAttribute('aria-label','Nombre de joueurs');for(let i=2;i<=EXTRA[game].max;i++){const o=node('option',i+' joueurs',players);o.value=i}
- const start=solo=>playSession(createSession(game,{players:solo?2:Number(players.value),variant:select.value,solo,seed:crypto.getRandomValues(new Uint32Array(1))[0]}));
+ const start=solo=>playSession(createSession(game,{players:solo?2:Number(players.value),variant:select.value,solo,...(game==='bowling'&&select.value==='classic'?{rulesVersion:2}:{}),seed:crypto.getRandomValues(new Uint32Array(1))[0]}));
  button(main,'Jouer ensemble',()=>start(false),'primary');button(main,'Jouer contre l’ordinateur',()=>start(true));status();
 }
 function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
