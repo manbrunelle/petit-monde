@@ -40,19 +40,22 @@ export function createGameStore(storage){
 // Authoritative host: the transport must authenticate peerId separately.
 export function createHost(session,assignments){
  let current=validateSession(session),paused=false;
- const peers=new Map(Object.entries(assignments));
+ const peers=new Map(Object.entries(assignments)),lastSeq=new Map();
  const valid=current.game==='morpion'?['X','O']:current.game==='connect4'?[1,2]:current.game==='memory'?Array.from({length:current.state.players},(_,i)=>i):[0,1];
  if(peers.size!==valid.length||new Set(peers.values()).size!==valid.length||[...peers.values()].some(p=>!valid.includes(p)))fail('Joueurs invalides');
  return {
   snapshot:()=>copy(current),pause:()=>{paused=true},resume:()=>{paused=false},
   receive(peerId,message){
    if(paused)return {ok:false,reason:'paused',revision:current.revision};
-   if(!peers.has(peerId)||!message||message.revision!==current.revision||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
+   if(!peers.has(peerId)||!message||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
+   if(current.game==='air'){
+    if(message.action.type!=='paddle'||!Number.isSafeInteger(message.seq)||message.seq<1||message.seq<=(lastSeq.get(peerId)||0)||!Number.isSafeInteger(message.revision)||message.revision<Math.max(0,current.revision-180)||message.revision>current.revision)return {ok:false,reason:'invalid-or-stale',revision:current.revision};
+   }else if(message.revision!==current.revision)return {ok:false,reason:'invalid-or-stale',revision:current.revision};
    const player=peers.get(peerId);
    if(message.action.player!==player)return {ok:false,reason:'wrong-player',revision:current.revision};
    const next=advance(current,message.action);
    if(next===current)return {ok:false,reason:'illegal-move',revision:current.revision};
-   current=next;return {ok:true,snapshot:copy(current)};
+   if(current.game==='air')lastSeq.set(peerId,message.seq);current=next;return {ok:true,snapshot:copy(current)};
   },
   tick(){if(!paused&&current.game==='air')current=advance(current,{type:'tick'});return copy(current)}
  };
