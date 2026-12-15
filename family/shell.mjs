@@ -1,7 +1,7 @@
 import {mountSchool,mountSchoolParents} from './school-ui.mjs';
 import {newSchool,unlocked,localDay} from './school.mjs';
 import {snapshot,writeData} from './backup.mjs';
-import {newTournament,recordResult,standings,stats} from './tournaments.mjs';
+import {newTournament,recordResult,standings,stats,saveTournamentMatch} from './tournaments.mjs';
 import {legacyBot,SOLO_RULES} from './solo.mjs';
 import {EXTRA} from './extra-games.mjs';
 import {mountExtra} from './extra-ui.mjs';
@@ -82,12 +82,12 @@ function games(){
 function tournamentsScreen(){
  if(!model.current())return choose();clear('tournaments');button(nav,'Retour',games);title('Tournois familiaux');
  const names=Object.fromEntries(model.profiles().map(p=>[p.id,p.name])),data=snapshot(localStorage).tournaments||[];
- node('p','Tournois à deux, trois ou quatre. Les résultats sont saisis manuellement après les parties. Aucun classement scolaire.');
+ node('p','Tournois à deux, trois ou quatre. Lance une rencontre pour calculer son résultat automatiquement, ou saisis un résultat manuel. Aucun classement scolaire.');
  const game=node('select');game.setAttribute('aria-label','Jeu du tournoi');for(const g of GAMES){const o=node('option',labels[g],game);o.value=g}
  const chosen=[];for(const [id,name] of Object.entries(names)){const l=node('label'),x=node('input',undefined,l);x.type='checkbox';x.style.width='auto';x.checked=true;node('span',name,l);chosen.push([id,x])}
  button(main,'Créer un tournoi',()=>{if(data.length>=100)throw Error('Limite de tournois atteinte');writeData(localStorage,'tournaments',[...data,newTournament(chosen.filter(([,x])=>x.checked).map(([id])=>id),game.value)]);tournamentsScreen()},'primary');
  for(let i=data.length-1;i>=0;i--){const t=data[i],section=node('section');section.className='game-tile';node('h2',labels[t.game],section);for(const r of standings(t))node('p',names[r.id]+' · '+r.points+' pts · '+r.wins+' V / '+r.draws+' N / '+r.losses+' D',section);
-  t.matches.forEach((m,j)=>{const l=node('label',names[m.a]+' — '+names[m.b],section),sel=node('select',undefined,l);for(const [v,k] of [['','À jouer'],[m.a,names[m.a]+' gagne'],[m.b,names[m.b]+' gagne'],['draw','Match nul']]){const o=node('option',k,sel);o.value=v}sel.value=m.result||'';sel.onchange=()=>{try{const current=snapshot(localStorage).tournaments||[],next=current.slice();next[i]=recordResult(current[i],j,sel.value||null);writeData(localStorage,'tournaments',next);tournamentsScreen()}catch(e){showError(e)}}});
+  t.matches.forEach((m,j)=>{const l=node('label',names[m.a]+' — '+names[m.b],section),sel=node('select',undefined,l);for(const [v,k] of [['','À jouer'],[m.a,names[m.a]+' gagne'],[m.b,names[m.b]+' gagne'],['draw','Match nul']]){const o=node('option',k,sel);o.value=v}sel.value=m.result||'';sel.disabled=!!m.session;if(m.result===null)button(section,m.session?'Reprendre la rencontre':'Jouer '+names[m.a]+' / '+names[m.b],()=>{const current=(snapshot(localStorage).tournaments||[])[i],match=current?.matches[j];if(!match||match.result!==null)throw Error('Rencontre indisponible');const initial=match.session||createSession(current.game,current.game==='memory'?{deck:shuffledDeck(6),players:2}:Object.hasOwn(EXTRA,current.game)?{players:2,seed:crypto.getRandomValues(new Uint32Array(1))[0],...(current.game==='bowling'?{rulesVersion:2}:{})}:{});playSession(initial,{index:i,match:j,a:match.a,b:match.b,game:current.game})});sel.onchange=()=>{try{const current=snapshot(localStorage).tournaments||[],next=current.slice();next[i]=recordResult(current[i],j,sel.value||null);writeData(localStorage,'tournaments',next);tournamentsScreen()}catch(e){showError(e)}}});
  }
  node('h2','Statistiques des tournois');for(const r of stats(data))node('p',names[r.id]+' · '+r.played+' parties · '+r.wins+' victoires · '+r.draws+' nuls');status();
 }
@@ -117,11 +117,12 @@ function extraSetup(game){
  button(main,'Jouer ensemble',()=>start(false),'primary');button(main,'Jouer contre l’ordinateur',()=>start(true));status();
 }
 function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
-function playSession(initial){
+function playSession(initial,tournament=null){
  const owner=model.current();if(!owner)return choose();let session=initial;
- if(Object.hasOwn(EXTRA,initial.game)){clear('play');button(nav,'Retour',games);title(labels[initial.game]);const root=node('div');cleanup=mountExtra(root,{initial,save:s=>gameStore.save(owner,s),ownerValid:()=>model.current()===owner});return}
- clear('play');button(nav,'Retour',games);title(labels[session.game]);
- const out=status(),area=node('div');node('p',SOLO_RULES[session.game]||'');let botTimer;const persist=()=>{try{gameStore.save(owner,session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
+ const back=tournament?tournamentsScreen:games;const save=s=>{if(!tournament)return gameStore.save(owner,s);const all=snapshot(localStorage).tournaments||[],t=all[tournament.index],m=t?.matches[tournament.match];if(!m||m.a!==tournament.a||m.b!==tournament.b||t.game!==tournament.game)throw Error('Rencontre modifiée');all[tournament.index]=saveTournamentMatch(t,tournament.match,s);writeData(localStorage,'tournaments',all)};
+ if(Object.hasOwn(EXTRA,initial.game)){clear('play');button(nav,'Retour',back);title(labels[initial.game]);const root=node('div');cleanup=mountExtra(root,{initial,save,ownerValid:()=>model.current()===owner});return}
+ clear('play');button(nav,'Retour',back);title(labels[session.game]);if(tournament)node('p','Rencontre familiale : joueur 1 / joueur 2');
+ const out=status(),area=node('div');node('p',SOLO_RULES[session.game]||'');let botTimer;const persist=()=>{try{save(session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
  function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;session=next;persist();render()}
  function render(){
   clearTimeout(botTimer);const s=session.state;area.replaceChildren();let msg='';
