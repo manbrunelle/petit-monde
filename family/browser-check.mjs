@@ -140,4 +140,19 @@ try{
  })()`,true);
  if(village!==10)throw Error('Tests village incomplets : '+village);
  console.log(village+' tests interfaces construction et ateliers hors connexion réussis');
+ const tactile=await evaluate(`(async()=>{
+  const {mountTask,TASKS}=await import('./tactile-labs.mjs'),{mountSchool}=await import('./school-ui.mjs'),{newSchool}=await import('./school.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0,finished=[];
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent===t&&!x.disabled);if(!b)throw Error('Commande absente '+t);b.click()};
+  for(const [id,t] of Object.entries(TASKS)){root.replaceChildren();const stop=mountTask(root,{id,finish:x=>finished.push(x),back:()=>{}});
+   if(t.kind==='dig')for(const i of t.buried)root.querySelector('[data-dig="'+i+'"]').click();
+   if(['dig','assemble'].includes(t.kind))for(let i=0;i<t.parts.length;i++){root.querySelectorAll('.row button')[i].click();root.querySelectorAll('.assembly-grid button')[i].click()}
+   if(t.kind==='route')for(const i of t.path.slice(1))root.querySelectorAll('.touch-grid button')[i].click();
+   if(t.kind==='experiment')for(const name of t.parts)click(name);
+   if(!finished.includes(id))throw Error('Manipulation incomplète '+id);n++;stop()}
+  root.replaceChildren();let school=newSchool();const stop=mountSchool(root,{mode:'work',load:()=>school,save:x=>school=x,onGames:()=>{}});for(const label of ['English · mes premiers mots','Longueurs et mesures','Groupes et multiplication']){const b=[...root.querySelectorAll('button')].find(x=>x.textContent.includes(label));if(!b)throw Error('Compétence absente '+label);b.click();if(!root.textContent.includes('Explique-moi'))throw Error('Exercice absent');click('Passer avec de l’aide');click('Retour');n++}
+  stop();root.remove();return n
+ })()`,true);
+ if(tactile!==9)throw Error('Tests tactiles incomplets : '+tactile);
+ console.log(tactile+' tests interfaces tactiles et cycle scolaire hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
