@@ -195,4 +195,14 @@ try{
  })()`,true);
  if(memories!==7)throw Error('Tests restitution incomplets : '+memories);
  console.log(memories+' tests restitution historique PNG et sauvegardes réussis');
+ const edits=await evaluate(`(async()=>{
+ const {makeCreationCopy,mountCreationEditor}=await import('./creation-editor.mjs'),{legacyKeepsakeBook}=await import('./legacy-stage.mjs'),{addBookWithoutReplace,newMedia,packMedia,inspectMedia}=await import('./media.mjs');
+ let n=0;const r={type:'craft-v1',mode:'mosaic',values:Array(36).fill('rouge')},state={dbs:[{name:'giulia-atelier-v1',stores:[{name:'pictures',rows:[[1,r]]}]}]},b=await legacyKeepsakeBook(state,'b'.repeat(64),'giulia-atelier-v1',1);if(!b.creation||b.creation.values[0]!=='rouge')throw Error('Données rééditables absentes');n++;
+ const root=document.createElement('div');document.body.append(root);let library=addBookWithoutReplace(newMedia(),b),saved=null;const stop=mountCreationEditor(root,{book:b,save:async x=>{library=addBookWithoutReplace(library,x);saved=x}});const click=t=>{const x=[...root.querySelectorAll('button')].find(x=>x.textContent===t);if(!x)throw Error('Commande absente '+t);x.click()};
+ click('bleu');click('Case 1');click('Annuler');click('Rétablir');click('Garder comme nouvelle création');for(let i=0;i<100&&!saved;i++)await new Promise(r=>setTimeout(r,25));if(!saved||saved.creation.values[0]!=='bleu'||b.creation.values[0]!=='rouge'||r.values[0]!=='rouge'||saved.id===b.id)throw Error('Édition destructive ou copie absente');n++;
+ const archive=await inspectMedia(await packMedia(library));if(archive.books.length!==2||archive.books.find(x=>x.id===saved.id).creation.values[0]!=='bleu')throw Error('Réédition perdue après restauration');n++;
+ const again=await makeCreationCopy(saved,{...saved.creation,values:Array(36).fill('vert')});if(again.creation.values[0]!=='vert'||saved.creation.values[0]!=='bleu')throw Error('Réédition successive incorrecte');n++;stop();root.remove();return n
+ })()`,true);
+ if(edits!==4)throw Error('Tests réédition incomplets : '+edits);
+ console.log(edits+' tests réédition non destructive et sauvegarde des créations réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}

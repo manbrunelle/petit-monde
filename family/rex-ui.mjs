@@ -16,6 +16,6 @@ export function mountRex(root,{authorized,enabled}){
  btn('🎙️ Question vocale locale',async()=>{stop();const e=epoch;output.textContent='Vérification de la reconnaissance locale…';const r=await localRecognition();if(!valid()||e!==epoch)return;if(!r){output.textContent='Reconnaissance vocale locale indisponible. Écris ta question ou demande à un adulte.';return}recognition=r;r.onresult=ev=>{if(valid()&&e===epoch){input.value=String(ev.results[0][0].transcript).slice(0,240);output.textContent='Vérifie la question avec ton adulte avant de l’envoyer.'}};r.onerror=()=>{if(valid()&&e===epoch)output.textContent='Micro indisponible.'};r.onend=()=>{if(recognition===r){clearTimeout(timer);recognition=null}};try{r.start();timer=setTimeout(stop,15000)}catch{stop();output.textContent='Micro indisponible.'}});
  btn('Arrêter le microphone',stop);
  const guard=setInterval(()=>{if(!valid()){stop();answer='';input.value='';root.replaceChildren();globalThis.speechSynthesis?.cancel()}},500);
- const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);
+ const hide=()=>{if(document.hidden){stop();globalThis.speechSynthesis?.cancel()}};document.addEventListener('visibilitychange',hide);
  return ()=>{dead=true;graphics.close();clearInterval(guard);document.removeEventListener('visibilitychange',hide);stop();answer='';input.value='';globalThis.speechSynthesis?.cancel()}
 }

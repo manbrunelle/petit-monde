@@ -1,3 +1,4 @@
+import {cleanEditableCreation} from './legacy-render.mjs';
 // Separate local database: never opens or changes Giulia's historical databases.
 export const LEGACY_AUTHOR='Souvenirs de Giulia · archive historique';
 export const MEDIA_DB='notre-univers-family-media-v1';
@@ -21,6 +22,7 @@ export function validateMedia(s){
  const add=(b,k)=>{if(b!==null){mediaBlob(b,k);bytes+=b.size}};
  for(const b of s.books){
   if(!id(b?.id)||ids.has(b.id)||!text(b.title,120)||!b.title.trim()||!text(b.author,120)||!Array.isArray(b.pages)||b.pages.length>80||!Array.isArray(b.audience)||!b.audience.length||new Set(b.audience).size!==b.audience.length||b.audience.some(x=>!['older','younger'].includes(x)))fail('Livre invalide');
+  if(Object.hasOwn(b,'creation')){const c=cleanEditableCreation(b.creation);if(JSON.stringify(c)!==JSON.stringify(b.creation)||b.author!==LEGACY_AUTHOR||b.audience.length!==1||b.audience[0]!=='younger'||b.pages.length!==1||!b.pages[0]?.image||b.pages[0].audio!==null)fail('Copie de création invalide');bytes+=new TextEncoder().encode(JSON.stringify(c)).length}
   ids.add(b.id);add(b.cover,'image');
   for(const p of b.pages){if(!p||!text(p.text,6000))fail('Page invalide');add(p.image,'image');add(p.audio,'audio');if(!p.image&&!p.audio&&!p.text.trim())fail('Page vide')}
   add(b.audio,'audio');
@@ -67,7 +69,7 @@ export async function inspectMedia(t){
  if(a?.format!=='notre-univers-media'||a.schema!==1||typeof a.payload!=='string'||await digest(new TextEncoder().encode(a.payload))!==a.sha256)fail('Archive incompatible ou corrompue');
  const s=JSON.parse(a.payload);if(s?.schema!==1||!Array.isArray(s.books)||s.books.length>100||!Array.isArray(s.voices)||s.voices.length>ALL_VOICE_KEYS.length*2)fail('Archive invalide');
  const books=[],voices=[];let total=0;const read=async(b,k)=>{const v=await decode(b,k);total+=v?.size||0;if(total>MAX_BYTES)fail('Archive trop volumineuse');return v};
- for(const b of s.books){if(!Array.isArray(b.pages)||b.pages.length>80)fail('Pages invalides');const pages=[];for(const p of b.pages)pages.push({text:p.text,image:await read(p.image,'image'),audio:await read(p.audio,'audio')});books.push({id:b.id,title:b.title,author:b.author,audience:b.audience,cover:await read(b.cover,'image'),audio:await read(b.audio,'audio'),pages})}
+ for(const b of s.books){if(!Array.isArray(b.pages)||b.pages.length>80)fail('Pages invalides');const pages=[];for(const p of b.pages)pages.push({text:p.text,image:await read(p.image,'image'),audio:await read(p.audio,'audio')});books.push({id:b.id,title:b.title,author:b.author,audience:b.audience,cover:await read(b.cover,'image'),audio:await read(b.audio,'audio'),pages,...(Object.hasOwn(b,'creation')?{creation:b.creation}:{})})}
  for(const v of s.voices)voices.push({person:v.person,key:v.key,audio:await read(v.audio,'audio')});return validateMedia({schema:1,books,voices})
 }
 export function sleepDeadline(minutes,now=Date.now()){if(![0,5,10,15,20,30,45,60].includes(minutes))fail('Minuteur invalide');return minutes?now+minutes*60000:null}
