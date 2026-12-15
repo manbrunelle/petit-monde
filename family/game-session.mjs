@@ -1,0 +1,59 @@
+import {GAMES,newGame,applyAction} from './games.mjs';
+const PREFIX='notre-univers:games:v1:';
+const fail=m=>{throw Error(m)};
+const copy=v=>JSON.parse(JSON.stringify(v));
+const slots=['older','younger','adult1','adult2'];
+const finite=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
+export function createSession(game,options={}){
+ const state=newGame(game,options);
+ return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players}:{},revision:0,actions:[],state};
+}
+export function advance(session,action){
+ const state=applyAction(session.game,session.state,action);
+ if(state===session.state)return session;
+ if(!Number.isSafeInteger(session.revision)||session.revision>=Number.MAX_SAFE_INTEGER)fail('Révision invalide');
+ const actions=session.game==='air'?[]:[...session.actions,copy(action)];
+ if(actions.length>4096)fail('Partie trop longue');
+ return {...session,revision:session.revision+1,actions,state};
+}
+export function validateSession(raw){
+ if(!raw||raw.schema!==1||!GAMES.includes(raw.game)||!Number.isSafeInteger(raw.revision)||raw.revision<0||!Array.isArray(raw.actions)||raw.actions.length>4096)fail('Partie invalide');
+ if(raw.game==='air'){
+  const s=raw.state;
+  if(raw.actions.length||!s||!Array.isArray(s.scores)||s.scores.length!==2||s.scores.some(v=>!Number.isInteger(v)||v<0||v>5)||s.scores.every(v=>v===5)||s.finished!==s.scores.some(n=>n===5)||!s.puck||!finite(s.puck.x,0,600)||!finite(s.puck.y,10,350)||!finite(s.puck.vx,-11,11)||!finite(s.puck.vy,-11,11)||!Array.isArray(s.paddles)||s.paddles.length!==2||s.paddles.some((p,i)=>!p||!finite(p.x,i?320:20,i?580:280)||!finite(p.y,20,340)))fail('État air palet invalide');
+  return {schema:1,game:'air',options:{},revision:raw.revision,actions:[],state:copy({puck:s.puck,paddles:s.paddles,scores:s.scores,finished:s.finished})};
+ }
+ if(raw.revision!==raw.actions.length)fail('Historique incohérent');
+ let s=createSession(raw.game,raw.options);
+ for(const a of raw.actions){const next=advance(s,a);if(next===s)fail('Coup invalide');s=next}
+ if(JSON.stringify(s.state)!==JSON.stringify(raw.state))fail('État de partie incohérent');
+ return s;
+}
+export function createGameStore(storage){
+ const key=(profile,game)=>{if(!slots.includes(profile)||!GAMES.includes(game))fail('Profil ou jeu invalide');return PREFIX+profile+':'+game};
+ return {
+  save(profile,session){const valid=validateSession(session);storage.setItem(key(profile,valid.game),JSON.stringify(valid))},
+  load(profile,game){const raw=storage.getItem(key(profile,game));if(raw===null)return null;if(raw.length>1000000)fail('Partie trop volumineuse');const s=validateSession(JSON.parse(raw));if(s.game!==game)fail('Jeu incohérent');return s},
+  remove(profile,game){storage.removeItem(key(profile,game))}
+ };
+}
+// Authoritative host: the transport must authenticate peerId separately.
+export function createHost(session,assignments){
+ let current=validateSession(session),paused=false;
+ const peers=new Map(Object.entries(assignments));
+ const valid=current.game==='morpion'?['X','O']:current.game==='connect4'?[1,2]:current.game==='memory'?Array.from({length:current.state.players},(_,i)=>i):[0,1];
+ if(peers.size!==valid.length||new Set(peers.values()).size!==valid.length||[...peers.values()].some(p=>!valid.includes(p)))fail('Joueurs invalides');
+ return {
+  snapshot:()=>copy(current),pause:()=>{paused=true},resume:()=>{paused=false},
+  receive(peerId,message){
+   if(paused)return {ok:false,reason:'paused',revision:current.revision};
+   if(!peers.has(peerId)||!message||message.revision!==current.revision||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
+   const player=peers.get(peerId);
+   if(message.action.player!==player)return {ok:false,reason:'wrong-player',revision:current.revision};
+   const next=advance(current,message.action);
+   if(next===current)return {ok:false,reason:'illegal-move',revision:current.revision};
+   current=next;return {ok:true,snapshot:copy(current)};
+  },
+  tick(){if(!paused&&current.game==='air')current=advance(current,{type:'tick'});return copy(current)}
+ };
+}
