@@ -14,7 +14,7 @@ export function renderExtra(root,s,{player=s.turn,paused=false,action,hidden=fal
  const row=()=>{const r=el('div');r.className='row';return r};
  const grid=(cols)=>{const g=el('div');g.style.display='grid';g.style.gridTemplateColumns='repeat('+cols+', minmax(0,1fr))';g.style.gap='4px';g.style.maxWidth='620px';return g};
  const active=!paused&&!s.finished&&player===s.turn&&!hidden;
- const legal=legalExtra(s);
+ const legal=s.legal||legalExtra(s);
  const play=(a)=>{if(active)action({...a,player:s.turn})};
  const show=(a,label,parent=root)=>btn(parent,label,()=>play(a),!active);
  const find=(type)=>legal.find(x=>x.type===type);
