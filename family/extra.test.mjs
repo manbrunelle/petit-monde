@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
-import {EXTRA,newExtra,legalExtra,applyExtra,botExtra} from './extra-games.mjs';
+import {ORIGINAL_EXTRA as EXTRA,newExtra,legalExtra,applyExtra,botExtra} from './extra-games.mjs';
 import {createSession,advance,validateSession,createGameStore} from './game-session.mjs';
 import {createBackup} from './backup.mjs';
 import {createRoom,createGuest} from './room.mjs';
