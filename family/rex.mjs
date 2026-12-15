@@ -12,6 +12,9 @@ export const TOPICS=[
  {id:'space',label:'L’espace',keys:['planete','soleil','lune','etoile','espace'],answer:'La Terre tourne autour du Soleil. La Lune tourne autour de la Terre. Le Soleil est une étoile.',task:'Dessine les trois astres avec un adulte.'},
  {id:'body',label:'Le corps humain',keys:['coeur','oreille','squelette','muscle'],answer:'Le cœur pompe le sang. Les oreilles servent à entendre. Les os soutiennent notre corps et les muscles aident à bouger.',task:'Observe comment ton bras se plie.'},
  {id:'geography',label:'Les paysages',keys:['montagne','paysage','continent','geographie'],answer:'La Terre présente des paysages variés : montagnes, plaines, forêts et océans. Une carte aide à se repérer.',task:'Observe une carte avec un adulte.'},
+ {id:'english',label:'Premiers mots anglais',keys:['anglais','english','hello','bonjour'],answer:'En anglais, hello veut dire bonjour, et thank you veut dire merci.',task:'Essaie de dire hello à un adulte.'},
+ {id:'measure',label:'Mesurer',keys:['longueur','centimetre','metre','mesure'],answer:'Pour mesurer une longueur, compare-la à une unité. Un mètre contient cent centimètres.',task:'Compare deux longueurs avec une règle et un adulte.'},
+ {id:'multiply',label:'Les groupes',keys:['multiplication','multiplier'],answer:'Multiplier, c’est par exemple compter plusieurs groupes de même taille. Trois groupes de deux objets font six objets.',task:'Fais trois groupes de deux cubes.'},
  {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
