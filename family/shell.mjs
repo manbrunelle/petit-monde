@@ -1,3 +1,4 @@
+import {legacyBot,SOLO_RULES} from './solo.mjs';
 import {EXTRA} from './extra-games.mjs';
 import {mountExtra} from './extra-ui.mjs';
 import {mountConnected} from './connected-ui.mjs';
@@ -65,6 +66,7 @@ function games(){
  for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
   let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
   if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
+  if(!Object.hasOwn(EXTRA,game))button(tile,'Jouer seul',()=>{if(saved&&!confirm('Remplacer la partie enregistrée ?'))return;playSession(createSession(game,{solo:true,junior:id==='younger',...(game==='memory'?{deck:shuffledDeck(id==='younger'?3:6),players:2}:{})}))});
   button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(Object.hasOwn(EXTRA,game))extraSetup(game);else if(game==='memory')memorySetup();else playSession(createSession(game))});
  }
  status();
@@ -99,16 +101,18 @@ function playSession(initial){
  const owner=model.current();if(!owner)return choose();let session=initial;
  if(Object.hasOwn(EXTRA,initial.game)){clear('play');button(nav,'Retour',games);title(labels[initial.game]);const root=node('div');cleanup=mountExtra(root,{initial,save:s=>gameStore.save(owner,s),ownerValid:()=>model.current()===owner});return}
  clear('play');button(nav,'Retour',games);title(labels[session.game]);
- const out=status(),area=node('div');const persist=()=>{try{gameStore.save(owner,session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
+ const out=status(),area=node('div');node('p',SOLO_RULES[session.game]||'');let botTimer;const persist=()=>{try{gameStore.save(owner,session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
  function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;session=next;persist();render()}
  function render(){
-  const s=session.state;area.replaceChildren();let msg='';
+  clearTimeout(botTimer);const s=session.state;area.replaceChildren();let msg='';
+  const bot=session.options.solo&&s.turn===(session.game==='morpion'?'O':session.game==='connect4'?2:1)&&!s.finished&&!s.winner&&!s.draw;
+  if(bot){out.textContent='L’ordinateur réfléchit…';botTimer=setTimeout(()=>{if(model.current()===owner){const a=legacyBot(session.game,s,session.actions,session.options.junior);if(a)act(a)}},500);return}
   if(session.game==='morpion'){msg=s.winner?'Victoire de '+s.winner:s.draw?'Match nul':'Au tour de '+s.turn;const grid=node('div',undefined,area);grid.className='board';for(let i=0;i<9;i++){const b=button(grid,s.cells[i]||'·',()=>act({type:'move',index:i,player:s.turn}));b.disabled=!!s.cells[i]||!!s.winner||s.draw;b.setAttribute('aria-label','Case '+(i+1)+', '+(s.cells[i]||'vide'))}}
   else if(session.game==='connect4'){msg=s.winner?'Victoire du joueur '+s.winner:s.draw?'Match nul':'Au tour du joueur '+s.turn;const grid=node('div',undefined,area);grid.className='connect-grid';for(let c=0;c<7;c++){const b=button(grid,'↓',()=>act({type:'drop',col:c,player:s.turn}));b.disabled=!!s.winner||s.draw||s.cells[c]!==null;b.setAttribute('aria-label','Jouer colonne '+(c+1))}for(const cell of s.cells){const el=node('div',cell===1?'●':cell===2?'◆':'·',grid);el.className='disc p'+(cell||0)}}
   else if(session.game==='memory'){msg=s.finished?'Partie terminée':'Au tour du joueur '+(s.turn+1);node('p',s.scores.map((n,i)=>'J'+(i+1)+' : '+n).join(' · '),area);const grid=node('div',undefined,area);grid.className='memory-grid';for(let i=0;i<s.deck.length;i++){const seen=s.open.includes(i)||s.matched.includes(i);const b=button(grid,seen?icons[s.deck[i]]:'?',()=>act({type:'flip',index:i,player:s.turn}));b.disabled=seen||s.open.length===2||s.finished;b.setAttribute('aria-label',seen?icons[s.deck[i]]:'Carte '+(i+1))}if(s.open.length===2)button(area,'Passer au joueur suivant',()=>act({type:'close',player:s.turn}),'primary')}
   if(out.textContent.startsWith('Sauvegarde impossible'))return;out.textContent=msg;
  }
- if(session.game!=='air'){persist();render();return}
+ if(session.game!=='air'){cleanup=()=>clearTimeout(botTimer);persist();render();return}
  const canvas=node('canvas',undefined,area);canvas.width=600;canvas.height=360;canvas.className='air-field';canvas.setAttribute('aria-label','Terrain de air palet');const ctx=canvas.getContext('2d');
  let running=false,frame=0,last=0,acc=0,lastSave=0;const pointers=new Map();
  function draw(){const s=session.state;ctx.fillStyle='#e2f1e9';ctx.fillRect(0,0,600,360);ctx.strokeStyle='#417d79';ctx.lineWidth=3;ctx.strokeRect(2,2,596,356);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,360);ctx.stroke();ctx.beginPath();ctx.arc(300,180,48,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#264b4d';ctx.fillRect(0,125,8,110);ctx.fillRect(592,125,8,110);
@@ -118,10 +122,10 @@ function playSession(initial){
  const control=button(area,'Démarrer',()=>{if(running)pause();else start()},'primary');
  function pause(){running=false;cancelAnimationFrame(frame);pointers.clear();control.textContent='Reprendre';persist();draw()}
  function start(){if(session.state.finished||model.current()!==owner)return;running=true;last=0;acc=0;lastSave=performance.now();control.textContent='Pause';frame=requestAnimationFrame(loop)}
- function loop(t){if(!running)return;if(model.current()!==owner){pause();return}if(last)acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){session=advance(session,{type:'tick'});acc-=1000/60}draw();if(t-lastSave>=1000){persist();lastSave=t}if(session.state.finished){pause();return}frame=requestAnimationFrame(loop)}
+ function loop(t){if(!running)return;if(model.current()!==owner){pause();return}if(last)acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){if(session.options.solo)session=advance(session,legacyBot('air',session.state,[],session.options.junior));session=advance(session,{type:'tick'});acc-=1000/60}draw();if(t-lastSave>=1000){persist();lastSave=t}if(session.state.finished){pause();return}frame=requestAnimationFrame(loop)}
  function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*360/r.height]}
  function move(e){if(!running||!pointers.has(e.pointerId))return;const [x,y]=point(e);session=advance(session,{type:'paddle',player:pointers.get(e.pointerId),x:Math.max(0,Math.min(600,x)),y:Math.max(0,Math.min(360,y))});draw()}
- canvas.onpointerdown=e=>{if(!running)return;const [x]=point(e);const player=x<300?0:1;if([...pointers.values()].includes(player))return;pointers.set(e.pointerId,player);canvas.setPointerCapture(e.pointerId);move(e)};
+ canvas.onpointerdown=e=>{if(!running)return;const [x]=point(e);const player=x<300?0:1;if(session.options.solo&&player===1)return;if([...pointers.values()].includes(player))return;pointers.set(e.pointerId,player);canvas.setPointerCapture(e.pointerId);move(e)};
  canvas.onpointermove=move;canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
  const hide=()=>{if(document.hidden&&running)pause()};document.addEventListener('visibilitychange',hide);
  cleanup=()=>{if(running)pause();else persist();document.removeEventListener('visibilitychange',hide);cancelAnimationFrame(frame)};
