@@ -1,0 +1,16 @@
+{
+  "name": "Notre Univers — prototype",
+  "short_name": "Notre Univers",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f3eb",
+  "theme_color": "#193b3c",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
