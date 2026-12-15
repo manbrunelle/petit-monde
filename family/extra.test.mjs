@@ -27,7 +27,7 @@ for(const [game,def] of Object.entries(EXTRA)){
  else check(gameAvailability('weak')[game]);
 }
 let h=newExtra('horses',{variant:'junior',seed:42});h=applyExtra(h,{type:'roll',player:0});check(h.die>=1&&h.die<=6);h=applyExtra(h,{type:'move',index:0,player:0});check(h.horses[0][0]===0);
-let o=newExtra('goose',{variant:'junior'});o={...o,positions:[19,0],rng:0};o=applyExtra(o,{type:'roll',player:0});check(o.finished&&o.winners[0]===0);
+let o=newExtra('goose',{variant:'junior'});o={...o,positions:[18,0],rng:0};o=applyExtra(o,{type:'roll',player:0});check(o.finished&&o.winners[0]===0);
 let p=newExtra('pigs',{});p={...p,pot:50};p=applyExtra(p,{type:'bank',player:0});check(p.finished&&p.scores[0]===50);
 let d=newExtra('domino',{variant:'junior'});d={...d,hands:[[[1,2]],[[0,0]]],chain:[[0,1]]};d=applyExtra(d,{type:'place',index:0,side:1,player:0});check(d.finished&&d.chain.at(-1)[1]===2);
 let b=newExtra('naval',{variant:'junior'});const hit=b.fleets[1][0];b=applyExtra(b,{type:'shot',index:hit,player:0});check(b.scores[0]===1&&b.turn===1);
