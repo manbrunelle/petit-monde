@@ -1,3 +1,4 @@
+import {CYCLE_SKILLS,cycleExercise} from './cycle-content.mjs';
 import {EXTENDED,expandedExercise} from './school-content.mjs';
 // Local pedagogical prototype. Levels are internal, never selected by the child.
 export const ORIGINAL_SKILLS=Object.freeze({
@@ -11,7 +12,7 @@ export const ORIGINAL_SKILLS=Object.freeze({
  reading:{label:'Comprendre des mots et phrases',area:'Lecture',icon:'📖'},
  trace:{label:'Graphisme et geste d’écriture',area:'Écriture',icon:'✏️'}
 });
-export const SKILLS=Object.freeze({...ORIGINAL_SKILLS,...EXTENDED});
+export const SKILLS=Object.freeze({...ORIGINAL_SKILLS,...EXTENDED,...CYCLE_SKILLS});
 export const STAGES=['GS','CP','CE1','CE2'];
 const own=(o,k)=>Object.hasOwn(o,k),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,dayOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
 export const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -54,6 +55,7 @@ function rng(seed){let n=seed>>>0;return max=>{n=(Math.imul(n,1664525)+101390422
 function choices(answer,others,r){const a=[...new Set([answer,...others])].slice(0,3);for(let i=a.length-1;i>0;i--){const j=r(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 export function exerciseFor(k,level,seed=1){
  if(!own(SKILLS,k)||k==='trace'||!int(level,0,5))fail();const r=rng(seed),max=[5,10,10,20,100,1000][level];let prompt,answer,options,lesson,visual=null,listen=null;
+ if(own(CYCLE_SKILLS,k))return cycleExercise(k,level,r,choices);
  if(own(EXTENDED,k))return expandedExercise(k,level,r,choices);
  const numbers=(n)=>choices(n,[n+1,n>0?n-1:n+2],r);
  if(k==='number'){const n=1+r(max);answer=n;options=numbers(n);if(level<2){prompt='Combien vois-tu de dinosaures ?';visual={kind:'dots',a:n,b:0};lesson='Touche chaque dinosaure une seule fois, en comptant de un en un.'}else{prompt='Quel nombre vient juste après '+(n-1)+' ?';lesson='Avance d’une case sur la bande numérique.'}}
