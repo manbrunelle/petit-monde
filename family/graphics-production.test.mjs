@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {productionLots,auditCatalog,promptLot} from './graphics-production.mjs';
+import {productionLots,auditCatalog,promptLot,productionBrief,ART_DIRECTION} from './graphics-production.mjs';
 import {spriteFrame} from './sprite-player.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
 const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),saved=JSON.parse(await readFile(new URL('./graphics-lots.json',import.meta.url),'utf8'));
@@ -8,4 +8,5 @@ const lots=productionLots(c);check(lots.length===106);check(JSON.stringify(lots)
 const a=auditCatalog(c);check(a.total===649&&a.installed===0);check(a.boundSlots===686&&a.boundAssets===649);check(a.unbound.length===0);check(a.missing.length===649);check(auditCatalog(c,[c.assets[0].id]).installed===1);throws(()=>auditCatalog({...c,slots:{oops:'missing'}}));
 for(const l of lots){const p=promptLot(c,l);check(l.assets.every(id=>p.includes(c.assets.find(a=>a.id===id).file)));check(p.includes('SHA-256'))}
 const sprite=c.assets.find(a=>a.animation);check(spriteFrame(sprite,0).i===0);check(spriteFrame(sprite,200).x===512);check(spriteFrame(sprite,600).y===512);check(spriteFrame(sprite,1000).i===0);check(spriteFrame(sprite,600,true).i===0);throws(()=>spriteFrame(sprite,-1));throws(()=>spriteFrame(c.assets[0],0));
+const brief=productionBrief(c);check(brief.total===649&&brief.lotCount===106&&brief.spriteCount===41&&brief.approvalRequired);check(brief.packs.length===13);for(const p of brief.packs){check(p.visual==='pending'&&p.production==='not-started');check(c.assets.some(a=>a.id===p.reference));check(p.lots.every(l=>l.prompt.includes(p.guide)&&l.prompt.includes('SHA-256')));check(p.lots.flatMap(l=>l.assets).length===p.assets)}check(Object.keys(ART_DIRECTION).length===13);throws(()=>productionBrief({...c,packs:c.packs.slice(1)}));throws(()=>productionBrief({...c,packs:c.packs.map((p,i)=>i===0?{...p,count:p.count+1}:p)}));throws(()=>promptLot(c,{...lots[0],assets:[lots[1].assets[0],lots[1].assets[0]]}));throws(()=>promptLot(c,{...lots[0],assets:[lots.find(l=>l.pack!==lots[0].pack).assets[0]]}));
 console.log(n+' tests ciblés lots, diagnostic et planches animées réussis');
