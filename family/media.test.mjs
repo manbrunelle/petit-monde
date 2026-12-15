@@ -1,3 +1,4 @@
+import {newLab,moveLab,labValue} from './lesson-lab.mjs';
 import assert from 'node:assert/strict';
 import {newMedia,bookTemplate,putBook,putVoice,visibleBooks,selectVoice,validateMedia,mediaBlob,packMedia,inspectMedia,sleepDeadline,MAX_ITEM,VOICE_KEYS} from './media.mjs';
 import {GUIDED} from './handwriting.mjs';
@@ -20,4 +21,8 @@ check(sleepDeadline(0,100)===null);check(sleepDeadline(5,100)===300100);check(sl
 const letters=GUIDED.map(g=>/^Lettre ([a-z]) ·/.exec(g.label)?.[1]).filter(Boolean);check(new Set(letters).size===26);check(GUIDED.length===32);for(const g of GUIDED)check(g.strokes.every(st=>st.length>=2&&st.every(([x,y])=>x>=0&&x<=300&&y>=0&&y<=160)));
 check(REAL_MISSIONS.length===8);let school=newSchool();school=completeMission(school,'letter','2026-12-15');check(school.missions.letter==='2026-12-15');check(Object.keys(school.skills).length===0);school=completeMission(school,'letter','2026-12-16');check(Object.keys(school.missions).length===1);throws(()=>completeMission(school,'unknown','2026-12-15'));throws(()=>validateSchool({...school,missions:{letter:123}}));
 const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};writeData(storage,'school:older',school);const backup=createBackup(storage,async t=>createHash('sha256').update(t).digest('hex'));check((await backup.inspect(await backup.pack()))['school:older'].missions.letter==='2026-12-16');check(snapshot(storage)['school:older'].practice===0);
+let lab=newLab({kind:'add',a:3,b:2});check(labValue(lab)===3);lab=moveLab(moveLab(lab));check(labValue(lab)===5);check(moveLab(lab).moved===2);check(labValue(moveLab(lab,-1))===4);
+lab=newLab({kind:'remove',a:5,b:2});check(labValue(moveLab(moveLab(lab)))===3);
+lab=newLab({kind:'tens',t:2,u:3});for(let i=0;i<23;i++)lab=moveLab(lab);check(labValue(lab)===23);check(Math.floor(labValue(lab)/10)===2);
+lab=newLab({kind:'dots',a:4,b:0});check(labValue(moveLab(lab))===1);throws(()=>moveLab(lab,2));
 console.log(n+' tests médias, cursive et missions réelles réussis');
