@@ -1,3 +1,4 @@
+import {EXTRA} from './extra-games.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 export function networkQuality(samples,now=Date.now()){
  const recent=samples.filter(s=>s&&finite(s.at)&&s.at<=now&&now-s.at<=15000).slice(-20);
@@ -18,7 +19,7 @@ export function networkQuality(samples,now=Date.now()){
 }
 export function gameAvailability(quality){
  const linked=['excellent','moderate','weak'].includes(quality);
- return {morpion:linked,connect4:linked,memory:linked,air:quality==='excellent'};
+ return {morpion:linked,connect4:linked,memory:linked,air:quality==='excellent',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,linked&&!v.hidden]))};
 }
 // Inject a private authenticated peer channel; no server or discovery implied.
 export function createProbe({send,now=()=>performance.now(),wall=()=>Date.now(),timeout=1500}){
