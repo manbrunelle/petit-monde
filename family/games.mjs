@@ -1,5 +1,6 @@
+import {EXTRA,newExtra,applyExtra} from './extra-games.mjs';
 import {newBoard,playMove} from './core.mjs';
-export const GAMES=Object.freeze(['morpion','connect4','memory','air']);
+export const GAMES=Object.freeze(['morpion','connect4','memory','air',...Object.keys(EXTRA)]);
 const range=(n)=>Array.from({length:n},(_,i)=>i);
 const safe=(v,a,b)=>typeof v==='number'&&Number.isFinite(v)&&v>=a&&v<=b;
 export function newConnect(){return {cells:Array(42).fill(null),turn:1,winner:null,draw:false}}
@@ -53,10 +54,12 @@ export function newGame(game,options={}){
  if(game==='connect4')return newConnect();
  if(game==='memory')return newMemory(options.deck,options.players??2);
  if(game==='air')return newAir();
+ if(Object.hasOwn(EXTRA,game))return newExtra(game,options);
  throw Error('Jeu inconnu');
 }
 export function applyAction(game,state,action){
  if(!action||typeof action!=='object')return state;
+ if(Object.hasOwn(EXTRA,game))return applyExtra(state,action);
  if(game==='morpion'&&action.type==='move')return playMove(state,action.index,action.player);
  if(game==='connect4'&&action.type==='drop')return drop(state,action.col,action.player);
  if(game==='memory'&&action.type==='flip')return flip(state,action.index,action.player);
