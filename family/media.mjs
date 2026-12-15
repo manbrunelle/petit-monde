@@ -1,4 +1,5 @@
 // Separate local database: never opens or changes Giulia's historical databases.
+export const LEGACY_AUTHOR='Souvenirs de Giulia · archive historique';
 export const MEDIA_DB='notre-univers-family-media-v1';
 export const MAX_BYTES=48*1024*1024,MAX_ITEM=8*1024*1024;
 export const VOICE_KEYS=['welcome','instruction','lesson','success','retry','break','bedtime'];
@@ -32,6 +33,7 @@ export function bookTemplate(title,author='',audience=['older','younger'],bookId
  const b={id:bookId,title,author,audience,cover:null,pages:[],audio:null};validateMedia({schema:1,books:[b],voices:[]});return b
 }
 export function putBook(s,b){const books=s.books.filter(x=>x.id!==b.id);books.push(b);return validateMedia({...s,books})}
+export function addBookWithoutReplace(s,b){validateMedia(s);if(s.books.some(x=>x.id===b.id))throw Error('Ce souvenir est déjà présent. Aucun remplacement effectué.');return putBook(s,b)}
 export function putVoice(s,v){return validateMedia({...s,voices:[...s.voices.filter(x=>x.person!==v.person||x.key!==v.key),v]})}
 export function visibleBooks(s,profile){return s.books.filter(b=>b.audience.includes(profile))}
 export function addVoiceWithoutReplace(s,v){validateMedia(s);if(selectVoice(s,v.person,v.key))throw Error('Cette consigne possède déjà un enregistrement. Aucun remplacement effectué.');return putVoice(s,v)}

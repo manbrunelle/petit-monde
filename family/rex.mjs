@@ -32,7 +32,7 @@ export function rexAnswer(question){
  const math=/^\s*(?:combien (?:font|fait)\s+)?(\d{1,2})\s*(\+|\-|×|x|plus|moins|fois)\s*(\d{1,2})\s*\?*\s*$/.exec(q);
  if(math){const a=Number(math[1]),b=Number(math[3]),plus=math[2]==='+'||math[2]==='plus',times=['×','x','fois'].includes(math[2]),v=times?a*b:plus?a+b:a-b;if(v>=0&&v<=100)return {kind:'lesson',answer:times?'Fais '+a+' groupes de '+b+' objets. Compte tous les objets. Le résultat est '+v+'.':(plus?'Ajoute ':'Retire ')+b+' à '+a+'. Tu peux compter avec des objets. Le résultat est '+v+'.'};return fallback}
  if(/(?:\b(?:adresse|numero|telephone|portable|mdp|password|identite|nom complet|code postal|code pin|localisation|contact|harcele|menace|frapper|blessure|blesse|sang|abus|agress|disparaitre|me faire mal|mal au|empoison|brulure)\b|\b\d{5,}\b)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
- const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')));
+ const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')||normalize(k).includes(' ')&&(' '+tokens.join(' ')+' ').includes(' '+normalize(k)+' ')));
  if(hits.length!==1)return fallback;
  return {kind:'lesson',answer:hits[0].answer,task:hits[0].task}
 }

@@ -8,7 +8,7 @@ import {mountCollection,newCollection} from './collection.mjs';
 import {mountRex} from './rex-ui.mjs';
 import {rexSettings} from './rex.mjs';
 import {mountMedia,audioController,VOICE_LABELS} from './media-ui.mjs';
-import {mediaStore,selectVoiceWithFallback,addVoiceWithoutReplace,ALL_VOICE_KEYS} from './media.mjs';
+import {mediaStore,selectVoiceWithFallback,addVoiceWithoutReplace,addBookWithoutReplace,ALL_VOICE_KEYS} from './media.mjs';
 import {ARCADES,newArcade} from './arcade.mjs';
 import {mountArcade} from './arcade-ui.mjs';
 import {mountSchool,mountSchoolParents} from './school-ui.mjs';
@@ -22,7 +22,7 @@ import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
 import {describeBackup,createBackup,sha256} from './backup.mjs';
-import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy,migrationSummary,listStagedVoices,readStagedVoice} from './legacy-stage.mjs';
+import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy,migrationSummary,listStagedVoices,readStagedVoice,listStagedKeepsakes,readStagedKeepsake} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
 import {newBoard,playMove} from './core.mjs';
@@ -72,7 +72,7 @@ function backupScreen(){
  action('Exporter la copie de secours',async()=>{const a=backup.rescue();if(a===null)throw Error('Aucune copie de secours');download(a,'notre-univers-secours.json')});
  action('Récupérer la copie de secours',async()=>{if(!confirm('Revenir aux données précédentes ?'))return;await backup.recover(authorize);model.lock();choose()});
  action('Libérer la copie de secours',async()=>{if(confirm('Avez-vous vérifié votre copie téléchargée ?'))backup.release(authorize)});
- screenGraphics.attach(node('h2','Importer une copie de Giulia'),'shell.parent');node('p','Cette étape conserve le fichier original vérifié. Elle ne modifie ni ne remplace les données de Giulia. Les activités ne sont pas encore reliées à cette copie.');
+ screenGraphics.attach(node('h2','Importer une copie de Giulia'),'shell.parent');node('p','Cette étape conserve le fichier original vérifié. Elle ne modifie ni ne remplace les données de Giulia. Les voix, dessins et comptines compatibles peuvent être copiés individuellement dans les espaces familiaux.');
  const legacy=node('input');legacy.type='file';legacy.accept='.giulia';legacy.setAttribute('aria-label','Sauvegarde Giulia');
  const file=()=>{if(!legacy.files[0])throw Error('Choisissez une sauvegarde .giulia');return legacy.files[0]};
  const progress=t=>{if(authorize()){out.textContent=t;screenGraphics.attach(out,'shell.loading')}};
@@ -90,6 +90,11 @@ function backupScreen(){
  action('Lister les voix de la copie originale',async()=>{const rows=await listStagedVoices(authorize,progress);if(!authorize())return;source.replaceChildren();for(const v of rows){const o=node('option',v.group+' · '+v.text+(v.supported?'':' (format incompatible)'),source);o.value=v.id;o.disabled=!v.supported}source.disabled=!rows.some(v=>v.supported);if(!source.disabled)source.value=rows.find(v=>v.supported).id;out.textContent=rows.filter(v=>v.supported).length+' / '+rows.length+' voix compatibles.'});
  action('Écouter la voix historique',async()=>{if(source.disabled||!source.value)throw Error('Choisissez une voix compatible');const blob=await readStagedVoice(source.value,authorize,progress);if(authorize())player.play(blob,()=>{},()=>{if(authorize())out.textContent='Lecture impossible sur cet appareil.'})});
  action('Copier vers le studio vocal',async()=>{if(source.disabled||!source.value)throw Error('Choisissez une voix compatible');const id=source.value,owner=person.value,destination=key.value;if(!confirm('Copier cet enregistrement dans la consigne choisie ? La source restera intacte.'))return;const audio=await readStagedVoice(id,authorize,progress);if(!authorize())throw Error('Accès parent verrouillé');const db=await mediaStore();try{await db.update(s=>addVoiceWithoutReplace(s,{person:owner,key:destination,audio}),authorize);if(authorize())out.textContent='Voix copiée dans le studio familial. Archive originale intacte.'}finally{db.close()}});
+ node('h2','Retrouver les souvenirs de Giulia');node('p','Les dessins raster et les comptines compatibles peuvent rejoindre sa boîte à histoires. Les mosaïques, collages et autres créations structurées restent préservés dans le fichier original, sans conversion approximative.');
+ const memory=node('select');memory.setAttribute('aria-label','Souvenir historique');memory.disabled=true;let entries=[];
+ action('Lister les créations et comptines',async()=>{entries=await listStagedKeepsakes(authorize,progress);if(!authorize())return;memory.replaceChildren();for(const [i,v] of entries.entries()){const o=node('option',v.title+(v.supported?'':' (conservé dans l’archive)'),memory);o.value=String(i);o.disabled=!v.supported}memory.disabled=!entries.some(v=>v.supported);if(!memory.disabled)memory.value=String(entries.findIndex(v=>v.supported));out.textContent=entries.filter(v=>v.supported).length+' / '+entries.length+' souvenirs compatibles.'});
+ action('Copier le souvenir vers Giulia',async()=>{const v=entries[Number(memory.value)];if(memory.disabled||!v?.supported)throw Error('Choisissez un souvenir compatible');if(!confirm('Copier ce souvenir dans le profil enfant de Giulia ? L’original restera intact.'))return;const b=await readStagedKeepsake(v.db,v.key,authorize,progress);if(!authorize())throw Error('Accès parent verrouillé');const db=await mediaStore();try{await db.update(s=>addBookWithoutReplace(s,b),authorize);if(authorize())out.textContent='Souvenir copié dans la boîte à histoires de Giulia.'}finally{db.close()}});
+
 
 }
 function exercise(){const id=model.current();if(!['older','younger'].includes(id))return choose();clear('exercise');button(nav,'Retour',home);title('Première activité de démonstration');node('p',id==='older'?'Combien font 2 + 1 ?':'Combien vois-tu de poissons ? 🐟🐟');const row=node('div');row.className='row';const correct=id==='older'?3:2;let done=false;const out=status();for(const n of [1,2,3])button(row,String(n),()=>{if(done)return;if(n!==correct){out.textContent='Essaie encore !';return}model.complete();done=true;out.textContent='Bravo ! Activité enregistrée.';for(const b of row.querySelectorAll('button'))b.disabled=true})}

@@ -17,7 +17,7 @@ export function arcadeStep(old,controls){
  for(let i=0;i<2;i++){
   const control=s.solo&&i===1?(s.game==='racing'?{lane:Math.floor(s.distance[i]/80)%3,speed:3}:{y:s.players[i]+clamp(s.ball.y-s.players[i],s.junior?-2:-3.5,s.junior?2:3.5)}):controls?.[i];
   if(s.game==='racing'){if(control&&num(control.lane,0,2))s.lanes[i]=Math.round(control.lane);if(control&&num(control.speed,0,5))s.speed[i]=control.speed;
-   const before=s.distance[i],after=Math.min(1000,before+s.speed[i]*.32),obstacle=Math.floor(after/80);s.distance[i]=obstacle!==Math.floor(before/80)&&s.lanes[i]===obstacle%3?before+1:after;
+   const before=s.distance[i],after=Math.min(1000,before+s.speed[i]*.32),obstacle=Math.floor(after/80);s.distance[i]=obstacle!==Math.floor(before/80)&&s.lanes[i]===obstacle%3?Math.min(after,before+1):after;
   }else if(control&&num(control.y,0,360))s.players[i]=clamp(control.y,30,330)
  }
  if(s.game==='racing'){if(s.distance.some(x=>x>=1000)){s.finished=true;s.scores=s.distance.map(x=>x>=1000?1:0)}return s}

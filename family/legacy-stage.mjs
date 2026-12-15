@@ -1,5 +1,5 @@
 import {legacyCodec} from './legacy-codec.mjs';
-import {mediaBlob} from './media.mjs';
+import {mediaBlob,bookTemplate,MAX_ITEM,LEGACY_AUTHOR} from './media.mjs';
 import {GiuliaCraft} from './legacy-craft.mjs';
 const DB='notre-univers-legacy-v1';
 async function open(){
@@ -27,9 +27,17 @@ export function migrationSummary(report){if(!Array.isArray(report?.inventory))th
 // Only copies compatible recordings from the staged, validated original. No source database is opened.
 export function legacyVoiceChoices(state){const rows=state?.dbs?.find(d=>d.name==='giulia-voice-v1')?.stores?.find(s=>s.name==='recordings')?.rows;if(!Array.isArray(rows))throw Error('Archive vocale absente');return rows.map(([id,v])=>{let supported=true;try{mediaBlob(v.blob,'audio')}catch{supported=false}return {id,text:v.text,group:v.group,bytes:v.blob.size,supported}})}
 export function legacyVoiceAudio(state,id){const choice=legacyVoiceChoices(state).find(v=>v.id===id);if(!choice?.supported)throw Error('Enregistrement incompatible');return mediaBlob(state.dbs.find(d=>d.name==='giulia-voice-v1').stores.find(s=>s.name==='recordings').rows.find(([key])=>key===id)[1].blob,'audio')}
-async function stagedVoiceState(authorize,progress){const entry=await getStagedLegacy(authorize);if(!entry)throw Error('Aucune copie originale conservée');const {state}=await decodeLegacy(entry.file,progress);const fingerprint=new TextDecoder().decode(await entry.file.slice(12,76).arrayBuffer());if(entry.report.fingerprint&&entry.report.fingerprint!==fingerprint)throw Error('Empreinte de la copie incohérente');if(!authorize())throw Error('Accès parent verrouillé');return state}
-export async function listStagedVoices(authorize,progress){return legacyVoiceChoices(await stagedVoiceState(authorize,progress))}
-export async function readStagedVoice(id,authorize,progress){const state=await stagedVoiceState(authorize,progress);if(!authorize())throw Error('Accès parent verrouillé');return legacyVoiceAudio(state,id)}
+async function stagedVoiceState(authorize,progress){const entry=await getStagedLegacy(authorize);if(!entry)throw Error('Aucune copie originale conservée');const {state}=await decodeLegacy(entry.file,progress);const fingerprint=new TextDecoder().decode(await entry.file.slice(12,76).arrayBuffer());if(entry.report.fingerprint&&entry.report.fingerprint!==fingerprint)throw Error('Empreinte de la copie incohérente');if(!authorize())throw Error('Accès parent verrouillé');return {state,fingerprint}}
+export async function listStagedVoices(authorize,progress){return legacyVoiceChoices((await stagedVoiceState(authorize,progress)).state)}
+export async function readStagedVoice(id,authorize,progress){const {state}=await stagedVoiceState(authorize,progress);if(!authorize())throw Error('Accès parent verrouillé');return legacyVoiceAudio(state,id)}
+// Selective migration into the family media library, never the historic databases.
+function legacyEntries(state){const entries=[];for(const db of state.dbs){if(db.name==='private-music'){for(const [key,v] of db.stores.find(s=>s.name==='tracks').rows)entries.push({db:db.name,key,kind:'audio',title:v.title||'Comptine',value:v.blob})}else if(db.name.startsWith('giulia-atelier-v1')){for(const [key,v] of db.stores.find(s=>s.name==='pictures').rows)entries.push({db:db.name,key,kind:typeof v==='string'?'image':'structured',title:typeof v==='string'?'Dessin '+key:'Création '+key+' · '+v.type,value:v})}}return entries}
+function rasterBlob(value){const m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(value);if(!m||m[2].length>Math.ceil(MAX_ITEM/3)*4)throw Error('Dessin trop volumineux ou incompatible');return mediaBlob(new Blob([Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0))],{type:m[1]}),'image')}
+function entryBlob(e){return e.kind==='image'?rasterBlob(e.value):e.kind==='audio'?mediaBlob(e.value,'audio'):null}
+export function legacyKeepsakes(state){return legacyEntries(state).map(e=>{let supported=false;try{supported=!!entryBlob(e)}catch{}return {db:e.db,key:e.key,kind:e.kind,title:e.title.slice(0,120),supported}})}
+export async function legacyKeepsakeBook(state,fingerprint,db,key){if(!/^[a-f0-9]{64}$/.test(fingerprint))throw Error('Empreinte invalide');const e=legacyEntries(state).find(x=>x.db===db&&x.key===key);if(!e)throw Error('Souvenir introuvable');const blob=entryBlob(e);if(!blob)throw Error('Création structurée : conservée dans l’archive originale');const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([fingerprint,db,key]))),id=Array.from(new Uint8Array(digest).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');const title=(e.kind==='audio'?'Comptine · ':'Dessin · ')+e.title;const b=bookTemplate(title.slice(0,120),LEGACY_AUTHOR,['younger'],id);return {...b,pages:[{text:'',image:e.kind==='image'?blob:null,audio:e.kind==='audio'?blob:null}]}}
+export async function listStagedKeepsakes(authorize,progress){const {state}=await stagedVoiceState(authorize,progress);return legacyKeepsakes(state)}
+export async function readStagedKeepsake(db,key,authorize,progress){const {state,fingerprint}=await stagedVoiceState(authorize,progress);const book=await legacyKeepsakeBook(state,fingerprint,db,key);if(!authorize())throw Error('Accès parent verrouillé');return book}
 export async function stageLegacy(file,authorize,progress){
  if(!authorize())throw Error('Accès parent verrouillé');const report=await inspectLegacy(file,progress);
  if(!authorize())throw Error('Accès parent verrouillé');

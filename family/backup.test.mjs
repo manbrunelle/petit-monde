@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {createBackup,snapshot,writeData,DATA_KEY,RESCUE_KEY,PREFIX} from './backup.mjs';
-import {legacyVoiceChoices,legacyVoiceAudio,inspectLegacy} from './legacy-stage.mjs';
-import {newMedia,addVoiceWithoutReplace} from './media.mjs';
+import {legacyVoiceChoices,legacyVoiceAudio,inspectLegacy,legacyKeepsakes,legacyKeepsakeBook} from './legacy-stage.mjs';
+import {newMedia,addVoiceWithoutReplace,addBookWithoutReplace,packMedia,inspectMedia,visibleBooks} from './media.mjs';
 import {legacyCodec} from './legacy-codec.mjs';
 import {GiuliaCraft} from './legacy-craft.mjs';
 import '../graphic-library.js';
@@ -63,4 +63,5 @@ await rejects(async()=>codec.inspect(await codec.pack({...state,dbs:state.dbs.sl
 await rejects(async()=>codec.inspect(await codec.pack({...state,dbs:[...state.dbs,state.dbs[0]]})));
 check(globalThis.GraphicLibrary.PACKS.length===11);
 const phrase='Bonjour test';get('giulia-voice-v1','recordings').push([phrase,{id:phrase,text:phrase,group:'test',blob:new Blob(['voix fictive'],{type:'audio/webm'})}]);const voiceArchive=await codec.pack(state),voiceState=(await codec.inspect(voiceArchive)).state;const entries=legacyVoiceChoices(voiceState);check(entries.length===1&&entries[0].supported);const voice=legacyVoiceAudio(voiceState,phrase);check(await voice.text()==='voix fictive');const copy=addVoiceWithoutReplace(newMedia(),{person:'adult1',key:'welcome',audio:voice});check(copy.voices.length===1);await rejects(async()=>addVoiceWithoutReplace(copy,{person:'adult1',key:'welcome',audio:voice}));check(legacyVoiceChoices(voiceState).length===1);check((await inspectLegacy(voiceArchive)).fingerprint.length===64);await rejects(async()=>legacyVoiceAudio(voiceState,'inconnu'));
+get('giulia-atelier-v1','pictures').push([3,'data:image/png;base64,iVBORw0KGgo=']);const memoryArchive=await codec.pack(state),memoryState=(await codec.inspect(memoryArchive)).state,fp=(await inspectLegacy(memoryArchive)).fingerprint,memories=legacyKeepsakes(memoryState);check(memories.length===4);check(memories.filter(v=>v.supported).length===2);const draw=await legacyKeepsakeBook(memoryState,fp,'giulia-atelier-v1',3);check(draw.pages[0].image.type==='image/png');check(draw.audience.length===1&&draw.audience[0]==='younger');const tune=await legacyKeepsakeBook(memoryState,fp,'private-music',1);check(await tune.pages[0].audio.text()==='audio');check((await legacyKeepsakeBook(memoryState,fp,'private-music',1)).id===tune.id);let savedMemories=addBookWithoutReplace(addBookWithoutReplace(newMedia(),draw),tune);check(visibleBooks(savedMemories,'older').length===0);check(visibleBooks(savedMemories,'younger').length===2);await rejects(async()=>addBookWithoutReplace(savedMemories,tune));await rejects(()=>legacyKeepsakeBook(memoryState,fp,'giulia-atelier-v1',1));check((await inspectMedia(await packMedia(savedMemories))).books.length===2);check(legacyKeepsakes(memoryState).length===4);
 console.log(n+' tests sauvegarde et compatibilité réussis');
