@@ -656,9 +656,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "village.asset.village-foret"
+        "explorer.theme.forest"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/village-mer",
@@ -675,9 +675,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "village.asset.village-mer"
+        "explorer.theme.sea"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/village-espace",
@@ -694,9 +694,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "village.asset.village-espace"
+        "explorer.theme.space"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/maison-salon",
@@ -1207,9 +1207,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tenue-quotidien"
+        "village.outfit.casual"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/tenue-explorateur",
@@ -1226,9 +1226,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tenue-explorateur"
+        "village.outfit.explorer"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/tenue-marin",
@@ -1245,9 +1245,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tenue-marin"
+        "village.outfit.sailor"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/tenue-mecanicien",
@@ -1264,9 +1264,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tenue-mecanicien"
+        "village.outfit.mechanic"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "01-famille/tenue-astronaute",
@@ -1283,9 +1283,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tenue-astronaute"
+        "village.outfit.space"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/salle-classe",
@@ -1825,9 +1825,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-a"
+        "trace.letter.a"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-b",
@@ -1843,9 +1843,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-b"
+        "trace.letter.b"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-c",
@@ -1861,9 +1861,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-c"
+        "trace.letter.c"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-d",
@@ -1879,9 +1879,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-d"
+        "trace.letter.d"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-e",
@@ -1897,9 +1897,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-e"
+        "trace.letter.e"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-f",
@@ -1915,9 +1915,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-f"
+        "trace.letter.f"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-g",
@@ -1933,9 +1933,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-g"
+        "trace.letter.g"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-h",
@@ -1951,9 +1951,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-h"
+        "trace.letter.h"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-i",
@@ -1969,9 +1969,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-i"
+        "trace.letter.i"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-j",
@@ -1987,9 +1987,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-j"
+        "trace.letter.j"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-k",
@@ -2005,9 +2005,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-k"
+        "trace.letter.k"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-l",
@@ -2023,9 +2023,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-l"
+        "trace.letter.l"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-m",
@@ -2041,9 +2041,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-m"
+        "trace.letter.m"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-n",
@@ -2059,9 +2059,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-n"
+        "trace.letter.n"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-o",
@@ -2077,9 +2077,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-o"
+        "trace.letter.o"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-p",
@@ -2095,9 +2095,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-p"
+        "trace.letter.p"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-q",
@@ -2113,9 +2113,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-q"
+        "trace.letter.q"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-r",
@@ -2131,9 +2131,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-r"
+        "trace.letter.r"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-s",
@@ -2149,9 +2149,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-s"
+        "trace.letter.s"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-t",
@@ -2167,9 +2167,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-t"
+        "trace.letter.t"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-u",
@@ -2185,9 +2185,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-u"
+        "trace.letter.u"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-v",
@@ -2203,9 +2203,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-v"
+        "trace.letter.v"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-w",
@@ -2221,9 +2221,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-w"
+        "trace.letter.w"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-x",
@@ -2239,9 +2239,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-x"
+        "trace.letter.x"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-y",
@@ -2257,9 +2257,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-y"
+        "trace.letter.y"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-z",
@@ -2275,9 +2275,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cursive-z"
+        "trace.letter.z"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/chiffre-0",
@@ -2311,9 +2311,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.chiffre-1"
+        "trace.number.1"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/chiffre-2",
@@ -2329,9 +2329,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.chiffre-2"
+        "trace.number.2"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/chiffre-3",
@@ -2347,9 +2347,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.chiffre-3"
+        "trace.number.3"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/chiffre-4",
@@ -2474,9 +2474,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "collection.dinos.asset.ile-dinos"
+        "school.skill.dinos"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/chantier-fouilles",
@@ -2854,9 +2854,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.vitrine"
+        "explorer.furniture.dinos.0"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/table-fouilles",
@@ -2873,9 +2873,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.table-fouilles"
+        "explorer.furniture.dinos.1"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/statue",
@@ -2892,9 +2892,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.statue"
+        "explorer.furniture.dinos.3"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/panneau",
@@ -2911,9 +2911,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.panneau"
+        "explorer.furniture.dinos.2"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/squelette-crane",
@@ -3025,9 +3025,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "collection.vehicles.asset.garage"
+        "school.skill.vehicles"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/route",
@@ -3386,9 +3386,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.pont-elevateur"
+        "explorer.furniture.vehicles.0"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/etabli",
@@ -3405,9 +3405,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.etabli"
+        "explorer.furniture.vehicles.1"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/parking",
@@ -3424,9 +3424,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.parking"
+        "explorer.furniture.vehicles.3"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/panneau",
@@ -3443,9 +3443,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.panneau"
+        "explorer.furniture.vehicles.2"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/cle",
@@ -3499,9 +3499,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "collection.fishing.asset.port-mediterraneen"
+        "school.skill.fishing"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "05-mer/bateau-pont",
@@ -3859,9 +3859,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "collection.animals.asset.reserve-foret"
+        "school.skill.animals"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "06-animaux/mare",
@@ -4202,9 +4202,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "collection.science.asset.laboratoire"
+        "school.skill.science"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "07-sciences/jardin-experiences",
@@ -5427,9 +5427,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-dinos"
+        "media.theme.dinos"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-vehicules",
@@ -5446,9 +5446,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-vehicules"
+        "media.theme.vehicles"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-mer",
@@ -5465,9 +5465,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-mer"
+        "media.theme.sea"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-animaux",
@@ -5484,9 +5484,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-animaux"
+        "media.theme.animals"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-espace",
@@ -5503,9 +5503,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-espace"
+        "media.theme.space"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/couverture-vierge",
@@ -7631,9 +7631,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ligne-boucles"
+        "trace.shape.loops"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/ligne-vagues",
@@ -7649,9 +7649,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ligne-vagues"
+        "trace.shape.waves"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/ligne-ronds",
@@ -7667,9 +7667,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ligne-ronds"
+        "trace.shape.rounds"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/ligne-ponts",
@@ -11433,9 +11433,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-famille"
+        "media.theme.family"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-sciences",
@@ -11452,9 +11452,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-sciences"
+        "media.theme.science"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/conte-voyage",
@@ -11471,9 +11471,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.conte-voyage"
+        "media.theme.travel"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/livre-ouvert",
@@ -12898,6 +12898,67 @@
     "media.reader": "11-histoires/livre-ouvert",
     "rex.neutral": "00-commun/rex-neutre",
     "rex.answer": "00-commun/rex-explique",
-    "rex.adult": "00-commun/rex-reflechit"
+    "rex.adult": "00-commun/rex-reflechit",
+    "trace.letter.a": "02-ecole/cursive-a",
+    "trace.letter.b": "02-ecole/cursive-b",
+    "trace.letter.c": "02-ecole/cursive-c",
+    "trace.letter.d": "02-ecole/cursive-d",
+    "trace.letter.e": "02-ecole/cursive-e",
+    "trace.letter.f": "02-ecole/cursive-f",
+    "trace.letter.g": "02-ecole/cursive-g",
+    "trace.letter.h": "02-ecole/cursive-h",
+    "trace.letter.i": "02-ecole/cursive-i",
+    "trace.letter.j": "02-ecole/cursive-j",
+    "trace.letter.k": "02-ecole/cursive-k",
+    "trace.letter.l": "02-ecole/cursive-l",
+    "trace.letter.m": "02-ecole/cursive-m",
+    "trace.letter.n": "02-ecole/cursive-n",
+    "trace.letter.o": "02-ecole/cursive-o",
+    "trace.letter.p": "02-ecole/cursive-p",
+    "trace.letter.q": "02-ecole/cursive-q",
+    "trace.letter.r": "02-ecole/cursive-r",
+    "trace.letter.s": "02-ecole/cursive-s",
+    "trace.letter.t": "02-ecole/cursive-t",
+    "trace.letter.u": "02-ecole/cursive-u",
+    "trace.letter.v": "02-ecole/cursive-v",
+    "trace.letter.w": "02-ecole/cursive-w",
+    "trace.letter.x": "02-ecole/cursive-x",
+    "trace.letter.y": "02-ecole/cursive-y",
+    "trace.letter.z": "02-ecole/cursive-z",
+    "trace.number.1": "02-ecole/chiffre-1",
+    "trace.number.2": "02-ecole/chiffre-2",
+    "trace.number.3": "02-ecole/chiffre-3",
+    "trace.shape.loops": "02-ecole/ligne-boucles",
+    "trace.shape.waves": "02-ecole/ligne-vagues",
+    "trace.shape.rounds": "02-ecole/ligne-ronds",
+    "explorer.theme.forest": "01-famille/village-foret",
+    "explorer.theme.sea": "01-famille/village-mer",
+    "explorer.theme.space": "01-famille/village-espace",
+    "explorer.furniture.dinos.0": "03-dinos/vitrine",
+    "explorer.furniture.dinos.1": "03-dinos/table-fouilles",
+    "explorer.furniture.dinos.2": "03-dinos/panneau",
+    "explorer.furniture.dinos.3": "03-dinos/statue",
+    "explorer.furniture.vehicles.0": "04-vehicules/pont-elevateur",
+    "explorer.furniture.vehicles.1": "04-vehicules/etabli",
+    "explorer.furniture.vehicles.2": "04-vehicules/panneau",
+    "explorer.furniture.vehicles.3": "04-vehicules/parking",
+    "village.outfit.casual": "01-famille/tenue-quotidien",
+    "village.outfit.explorer": "01-famille/tenue-explorateur",
+    "village.outfit.sailor": "01-famille/tenue-marin",
+    "village.outfit.mechanic": "01-famille/tenue-mecanicien",
+    "village.outfit.space": "01-famille/tenue-astronaute",
+    "media.theme.dinos": "11-histoires/conte-dinos",
+    "media.theme.vehicles": "11-histoires/conte-vehicules",
+    "media.theme.sea": "11-histoires/conte-mer",
+    "media.theme.animals": "11-histoires/conte-animaux",
+    "media.theme.space": "11-histoires/conte-espace",
+    "media.theme.family": "11-histoires/conte-famille",
+    "media.theme.science": "11-histoires/conte-sciences",
+    "media.theme.travel": "11-histoires/conte-voyage",
+    "school.skill.dinos": "03-dinos/ile-dinos",
+    "school.skill.vehicles": "04-vehicules/garage",
+    "school.skill.fishing": "05-mer/port-mediterraneen",
+    "school.skill.animals": "06-animaux/reserve-foret",
+    "school.skill.science": "07-sciences/laboratoire"
   }
 }
