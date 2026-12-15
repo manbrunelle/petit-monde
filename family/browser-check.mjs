@@ -168,4 +168,15 @@ try{
  })()`,true);
  if(graphic!==9)throw Error('Tests graphiques incomplets : '+graphic);
  console.log(graphic+' tests import ZIP réel, IndexedDB et simulations hors connexion réussis');
+ const finishing=await evaluate(`(async()=>{
+  const {mountMedia}=await import('./media-ui.mjs'),{mediaStore,bookTemplate,putBook}=await import('./media.mjs'),{graphicsSession}=await import('./graphics-binding.mjs'),{graphicsStore,loadCatalog}=await import('./family-graphics.mjs');
+  const root=document.createElement('div');document.body.append(root);let n=0,marks={};const until=async fn=>{for(let i=0;i<80;i++){if(fn())return;await new Promise(r=>setTimeout(r,25))}throw Error('Interface indisponible')};
+  const db=await mediaStore(),id='b'.repeat(32);const book={...bookTemplate('Livre test reprise','Auteur fictif',['older','younger'],id),pages:[{text:'Première page',image:null,audio:null},{text:'Deuxième page',image:null,audio:null}]};await db.update(s=>putBook(s,book),()=>true);db.close();
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent===t);if(!b)throw Error('Commande absente '+t);b.click()};
+  const open=()=>mountMedia(root,{profile:'older',valid:()=>true,loadBookmarks:()=>marks,saveBookmarks:x=>marks=x});let stop=open();await until(()=>root.textContent.includes('Livre test reprise'));const tile=[...root.querySelectorAll('section')].find(x=>x.textContent.includes('Livre test reprise'));tile.querySelectorAll('button')[1].click();if(!marks.older[id].favorite)throw Error('Favori absent');n++;
+  click('Mes favoris');if(!root.textContent.includes('Livre test reprise'))throw Error('Filtre favori absent');n++;click('Écouter ou feuilleter');click('Page suivante');if(marks.older[id].page!==1)throw Error('Marque-page absent');n++;stop();root.replaceChildren();stop=open();await until(()=>root.textContent.includes('Livre test reprise'));const t=[...root.querySelectorAll('section')].find(x=>x.textContent.includes('Livre test reprise'));t.querySelector('button').click();if(!root.textContent.includes('Page 2 / 2'))throw Error('Reprise absente');n++;stop();root.replaceChildren();
+  const g=graphicsSession(),b=document.createElement('button');b.textContent='Secours textuel';root.append(b);if(await g.attach(b,'slot-inexistant')||b.textContent!=='Secours textuel')throw Error('Secours graphique absent');n++;g.close();root.remove();return n
+ })()`,true);
+ if(finishing!==5)throw Error('Tests finalisation incomplets : '+finishing);
+ console.log(finishing+' tests interfaces favoris, reprise et secours graphique réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
