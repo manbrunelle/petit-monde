@@ -18,7 +18,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.accueil-famille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/choix-profil",
@@ -36,7 +40,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.choix-profil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/menu-arthur",
@@ -54,7 +62,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.menu-arthur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/menu-travail",
@@ -72,7 +84,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.menu-travail"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/menu-detente",
@@ -90,7 +106,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.menu-detente"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/mission-jour",
@@ -108,7 +128,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.mission-jour"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-pause",
@@ -126,7 +150,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-pause"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-voyage",
@@ -144,7 +172,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-voyage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-retour",
@@ -162,7 +194,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-retour"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-ecouter",
@@ -180,7 +216,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-ecouter"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-aide",
@@ -198,7 +238,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-aide"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-valider",
@@ -216,7 +260,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-valider"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-rejouer",
@@ -234,7 +282,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-rejouer"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/bouton-parametres",
@@ -252,7 +304,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.bouton-parametres"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-progression",
@@ -270,7 +326,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-progression"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-collection",
@@ -288,7 +348,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-collection"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-sauvegarde",
@@ -306,7 +370,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-sauvegarde"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-connexion",
@@ -324,7 +392,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-connexion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-qr",
@@ -342,7 +414,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-qr"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-micro",
@@ -360,7 +436,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-micro"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-livre",
@@ -378,7 +458,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-livre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-minuteur",
@@ -396,7 +480,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-minuteur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-neutre",
@@ -414,7 +502,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-neutre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-parle",
@@ -432,7 +524,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-parle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-ecoute",
@@ -450,7 +546,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-ecoute"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-explique",
@@ -468,7 +568,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-explique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-bravo",
@@ -486,7 +590,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-bravo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-reflechit",
@@ -504,7 +612,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-reflechit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-repos",
@@ -522,7 +634,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-repos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/village-foret",
@@ -537,7 +653,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.village-foret"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/village-mer",
@@ -552,7 +672,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.village-mer"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/village-espace",
@@ -567,7 +691,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.village-espace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-salon",
@@ -582,7 +710,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-salon"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-cuisine",
@@ -597,7 +729,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-cuisine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-chambre",
@@ -612,7 +748,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-chambre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-jardin",
@@ -627,7 +767,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-jardin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison",
@@ -642,7 +786,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.maison"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/arbre",
@@ -657,7 +805,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.arbre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/chemin",
@@ -672,7 +824,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.chemin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/jardin",
@@ -687,7 +843,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.jardin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/musee",
@@ -702,7 +862,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.musee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/garage",
@@ -717,7 +881,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.garage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/mare",
@@ -732,7 +900,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.mare"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/banc",
@@ -747,7 +919,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.banc"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/lit",
@@ -762,7 +938,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.lit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/table",
@@ -777,7 +957,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.table"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/bibliotheque",
@@ -792,7 +976,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.bibliotheque"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tapis",
@@ -807,7 +995,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tapis"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/fauteuil",
@@ -822,7 +1014,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.fauteuil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/lampe",
@@ -837,7 +1033,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.lampe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/fenetre",
@@ -852,7 +1052,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.fenetre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/porte",
@@ -867,7 +1071,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.porte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/etagere",
@@ -882,7 +1090,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.etagere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/adulte-1",
@@ -897,7 +1109,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.adulte-1"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/adulte-2",
@@ -912,7 +1128,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.adulte-2"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/enfant-aine",
@@ -927,7 +1147,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.enfant-aine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/enfant-cadet",
@@ -942,7 +1166,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.enfant-cadet"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/chien-braque",
@@ -957,7 +1185,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.chien-braque"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tenue-quotidien",
@@ -972,7 +1204,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tenue-quotidien"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tenue-explorateur",
@@ -987,7 +1223,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tenue-explorateur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tenue-marin",
@@ -1002,7 +1242,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tenue-marin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tenue-mecanicien",
@@ -1017,7 +1261,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tenue-mecanicien"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/tenue-astronaute",
@@ -1032,7 +1280,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.tenue-astronaute"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/salle-classe",
@@ -1046,7 +1298,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.salle-classe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/atelier-ecriture",
@@ -1060,7 +1316,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.atelier-ecriture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/atelier-maths",
@@ -1074,7 +1334,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.atelier-maths"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/coin-lecture",
@@ -1088,7 +1352,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.coin-lecture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/coin-anglais",
@@ -1102,7 +1370,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.coin-anglais"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/carte-geographie",
@@ -1116,7 +1388,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.carte-geographie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cube-unite",
@@ -1130,7 +1406,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cube-unite"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/barre-dizaine",
@@ -1144,7 +1424,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.barre-dizaine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/plaque-centaine",
@@ -1158,7 +1442,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.plaque-centaine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/bande-numerique",
@@ -1172,7 +1460,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.bande-numerique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/piece-1-euro",
@@ -1186,7 +1478,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.piece-1-euro"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/piece-2-euros",
@@ -1200,7 +1496,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.piece-2-euros"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/billet-5-euros",
@@ -1214,7 +1514,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.billet-5-euros"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/horloge-cadran",
@@ -1228,7 +1532,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.horloge-cadran"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/horloge-aiguille-heure",
@@ -1242,7 +1550,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.horloge-aiguille-heure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/horloge-aiguille-minute",
@@ -1256,7 +1568,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.horloge-aiguille-minute"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/regle",
@@ -1270,7 +1586,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.regle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/triangle",
@@ -1284,7 +1604,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.triangle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/carre",
@@ -1298,7 +1622,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.carre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cercle",
@@ -1312,7 +1640,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cercle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/rectangle",
@@ -1326,7 +1658,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.rectangle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cube",
@@ -1340,7 +1676,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cube"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/sphere",
@@ -1354,7 +1694,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.sphere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cylindre",
@@ -1368,7 +1712,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cylindre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cone",
@@ -1382,7 +1730,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cone"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/pyramide",
@@ -1396,7 +1748,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.pyramide"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/livre",
@@ -1410,7 +1766,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.livre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/crayon",
@@ -1424,7 +1784,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.crayon"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ardoise",
@@ -1438,7 +1802,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ardoise"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-a",
@@ -1452,7 +1820,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-a"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-b",
@@ -1466,7 +1838,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-b"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-c",
@@ -1480,7 +1856,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-c"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-d",
@@ -1494,7 +1874,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-d"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-e",
@@ -1508,7 +1892,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-e"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-f",
@@ -1522,7 +1910,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-f"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-g",
@@ -1536,7 +1928,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-g"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-h",
@@ -1550,7 +1946,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-h"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-i",
@@ -1564,7 +1964,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-i"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-j",
@@ -1578,7 +1982,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-j"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-k",
@@ -1592,7 +2000,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-k"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-l",
@@ -1606,7 +2018,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-l"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-m",
@@ -1620,7 +2036,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-m"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-n",
@@ -1634,7 +2054,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-n"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-o",
@@ -1648,7 +2072,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-o"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-p",
@@ -1662,7 +2090,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-p"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-q",
@@ -1676,7 +2108,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-q"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-r",
@@ -1690,7 +2126,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-r"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-s",
@@ -1704,7 +2144,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-s"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-t",
@@ -1718,7 +2162,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-t"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-u",
@@ -1732,7 +2180,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-u"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-v",
@@ -1746,7 +2198,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-v"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-w",
@@ -1760,7 +2216,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-w"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-x",
@@ -1774,7 +2234,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-x"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-y",
@@ -1788,7 +2252,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-y"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/cursive-z",
@@ -1802,7 +2270,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.cursive-z"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-0",
@@ -1816,7 +2288,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-0"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-1",
@@ -1830,7 +2306,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-1"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-2",
@@ -1844,7 +2324,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-2"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-3",
@@ -1858,7 +2342,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-3"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-4",
@@ -1872,7 +2360,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-4"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-5",
@@ -1886,7 +2378,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-5"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-6",
@@ -1900,7 +2396,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-6"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-7",
@@ -1914,7 +2414,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-7"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-8",
@@ -1928,7 +2432,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-8"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/chiffre-9",
@@ -1942,7 +2450,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.chiffre-9"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/ile-dinos",
@@ -1957,7 +2469,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.ile-dinos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/chantier-fouilles",
@@ -1972,7 +2488,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.chantier-fouilles"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/musee-interieur",
@@ -1987,7 +2507,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.musee-interieur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/musee-vitrine",
@@ -2002,7 +2526,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.musee-vitrine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/triceratops",
@@ -2017,7 +2545,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.triceratops"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/diplodocus",
@@ -2032,7 +2564,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.diplodocus"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/tyrannosaure",
@@ -2047,7 +2583,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.tyrannosaure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/velociraptor",
@@ -2062,7 +2602,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.velociraptor"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/stegosaure",
@@ -2077,7 +2621,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.stegosaure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/ankylosaure",
@@ -2092,7 +2640,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.ankylosaure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/parasaurolophus",
@@ -2107,7 +2659,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.parasaurolophus"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/brachiosaure",
@@ -2122,7 +2678,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.brachiosaure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/iguanodon",
@@ -2137,7 +2697,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.iguanodon"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/spinosaurus",
@@ -2152,7 +2716,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.spinosaurus"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/oeuf",
@@ -2167,7 +2735,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.oeuf"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/empreinte",
@@ -2182,7 +2754,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.empreinte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/fossile-feuille",
@@ -2197,7 +2773,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.fossile-feuille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/fossile-os",
@@ -2212,7 +2792,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.fossile-os"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/pinceau",
@@ -2227,7 +2811,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.pinceau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/sable",
@@ -2242,7 +2830,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.sable"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/vitrine",
@@ -2257,7 +2849,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.vitrine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/table-fouilles",
@@ -2272,7 +2868,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.table-fouilles"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/statue",
@@ -2287,7 +2887,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.statue"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/panneau",
@@ -2302,7 +2906,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.panneau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/squelette-crane",
@@ -2317,7 +2925,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.part.0"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/squelette-colonne",
@@ -2332,7 +2944,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.part.1"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/squelette-queue",
@@ -2347,7 +2963,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.part.2"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/squelette-patte-avant",
@@ -2362,7 +2982,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.part.3"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/squelette-patte-arriere",
@@ -2377,7 +3001,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.part.4"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/garage",
@@ -2392,7 +3020,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.garage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/route",
@@ -2407,7 +3039,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.route"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/chantier",
@@ -2422,7 +3058,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.chantier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/gare",
@@ -2437,7 +3077,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.gare"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/caserne",
@@ -2452,7 +3096,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.caserne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/voiture",
@@ -2467,7 +3115,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.voiture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/camion",
@@ -2482,7 +3134,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.camion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/camion-pompier",
@@ -2497,7 +3153,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.camion-pompier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/train",
@@ -2512,7 +3172,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.train"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/tracteur",
@@ -2527,7 +3191,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.tracteur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/ambulance",
@@ -2542,7 +3210,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.ambulance"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/pelle-mecanique",
@@ -2557,7 +3229,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.pelle-mecanique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/autobus",
@@ -2572,7 +3248,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.autobus"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/velo",
@@ -2587,7 +3267,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.velo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/carrosserie",
@@ -2602,7 +3286,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.mechanic.part.0"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/roue-avant",
@@ -2617,7 +3305,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.mechanic.part.1"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/roue-arriere",
@@ -2632,7 +3324,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.mechanic.part.2"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/phare",
@@ -2647,7 +3343,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.mechanic.part.3"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/volant",
@@ -2662,7 +3362,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.mechanic.part.4"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "04-vehicules/pont-elevateur",
@@ -2677,7 +3381,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.pont-elevateur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/etabli",
@@ -2692,7 +3400,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.etabli"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/parking",
@@ -2707,7 +3419,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.parking"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/panneau",
@@ -2722,7 +3438,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.panneau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/cle",
@@ -2737,7 +3457,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.cle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/tournevis",
@@ -2752,7 +3476,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.tournevis"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/port-mediterraneen",
@@ -2766,7 +3494,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.port-mediterraneen"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bateau-pont",
@@ -2780,7 +3512,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.bateau-pont"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/fond-marin",
@@ -2794,7 +3530,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.fond-marin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/plage",
@@ -2808,7 +3548,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.plage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/poulpe",
@@ -2822,7 +3566,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.poulpe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/dorade",
@@ -2836,7 +3584,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.dorade"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/sar",
@@ -2850,7 +3602,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.sar"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/rouget",
@@ -2864,7 +3620,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.rouget"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/seiche",
@@ -2878,7 +3638,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.seiche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/crabe",
@@ -2892,7 +3656,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.crabe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/homard",
@@ -2906,7 +3674,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.homard"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/langouste",
@@ -2920,7 +3692,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.langouste"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/poisson-generique",
@@ -2934,7 +3710,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.poisson-generique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bateau-petit-metier",
@@ -2948,7 +3728,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.bateau-petit-metier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/phare",
@@ -2962,7 +3746,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.phare"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/filet",
@@ -2976,7 +3764,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.filet"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bouee",
@@ -2990,7 +3782,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.bouee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/gilet-sauvetage",
@@ -3004,7 +3800,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.gilet-sauvetage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/caisse-poisson",
@@ -3018,7 +3818,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.caisse-poisson"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/coquillage",
@@ -3032,7 +3836,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.coquillage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/reserve-foret",
@@ -3046,7 +3854,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.reserve-foret"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/mare",
@@ -3060,7 +3872,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.mare"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/prairie",
@@ -3074,7 +3890,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.prairie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/ferme",
@@ -3088,7 +3908,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.ferme"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/chien",
@@ -3102,7 +3926,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.chien"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/grenouille",
@@ -3116,7 +3944,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.grenouille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/tetard",
@@ -3130,7 +3962,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.tetard"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/abeille",
@@ -3144,7 +3980,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.abeille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/tortue",
@@ -3158,7 +3998,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.tortue"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/chat",
@@ -3172,7 +4016,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.chat"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/fourmi",
@@ -3186,7 +4034,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.fourmi"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/oiseau",
@@ -3200,7 +4052,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.oiseau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/lapin",
@@ -3214,7 +4070,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.lapin"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/cheval",
@@ -3228,7 +4088,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.cheval"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/nid",
@@ -3242,7 +4106,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.nid"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/fleur",
@@ -3256,7 +4124,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.fleur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/gamelle",
@@ -3270,7 +4142,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.gamelle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/arbre",
@@ -3284,7 +4160,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.arbre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/graine",
@@ -3298,7 +4178,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.graine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/laboratoire",
@@ -3313,7 +4197,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.laboratoire"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/jardin-experiences",
@@ -3328,7 +4216,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.jardin-experiences"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/glacon",
@@ -3343,7 +4235,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.0"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/goutte-eau",
@@ -3358,7 +4254,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.1"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/recipient",
@@ -3373,7 +4273,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.recipient"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/bouchon-liege",
@@ -3388,7 +4292,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.2"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/pierre",
@@ -3403,7 +4311,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.3"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/vitre",
@@ -3418,7 +4330,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.4"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/carton",
@@ -3433,7 +4349,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.experiments.part.5"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "07-sciences/aimant",
@@ -3448,7 +4368,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.aimant"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/trombone",
@@ -3463,7 +4387,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.trombone"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/graine",
@@ -3478,7 +4406,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.graine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/plante",
@@ -3493,7 +4425,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.plante"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/arc-en-ciel",
@@ -3508,7 +4444,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.arc-en-ciel"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/lampe",
@@ -3523,7 +4463,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.lampe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/ombre",
@@ -3538,7 +4482,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.ombre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/observatoire",
@@ -3552,7 +4500,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.observatoire"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/espace",
@@ -3566,7 +4518,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.espace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/surface-lune",
@@ -3580,7 +4536,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.surface-lune"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/soleil",
@@ -3594,7 +4554,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.soleil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/mercure",
@@ -3608,7 +4572,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.0"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/venus",
@@ -3622,7 +4590,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.1"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/terre",
@@ -3636,7 +4608,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.2"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/mars",
@@ -3650,7 +4626,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.3"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/jupiter",
@@ -3664,7 +4644,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.4"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/saturne",
@@ -3678,7 +4662,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.5"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/uranus",
@@ -3692,7 +4680,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.6"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/neptune",
@@ -3706,7 +4698,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.part.7"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "08-espace/lune",
@@ -3720,7 +4716,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.lune"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/fusee",
@@ -3734,7 +4734,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.fusee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/satellite",
@@ -3748,7 +4752,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.satellite"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/etoile",
@@ -3762,7 +4770,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.etoile"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/atelier-corps",
@@ -3776,7 +4788,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.body.asset.atelier-corps"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/silhouette-corps",
@@ -3790,7 +4806,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.silhouette-corps"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/cerveau",
@@ -3804,7 +4824,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.part.0"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "09-corps/poumons",
@@ -3818,7 +4842,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.part.1"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "09-corps/coeur",
@@ -3832,7 +4860,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.part.2"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "09-corps/estomac",
@@ -3846,7 +4878,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.part.3"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "09-corps/intestins",
@@ -3860,7 +4896,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.part.4"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "09-corps/squelette",
@@ -3874,7 +4914,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.squelette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/muscle",
@@ -3888,7 +4932,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.muscle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/oeil",
@@ -3902,7 +4950,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.oeil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/oreille",
@@ -3916,7 +4968,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.oreille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/nez",
@@ -3930,7 +4986,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.nez"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/main",
@@ -3944,7 +5004,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.main"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/savon",
@@ -3958,7 +5022,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.savon"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/carte-village",
@@ -3973,7 +5041,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.carte-village"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/carte-france",
@@ -3988,7 +5060,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.carte-france"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/carte-europe",
@@ -4003,7 +5079,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.carte-europe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/planisphere",
@@ -4018,7 +5098,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.planisphere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/montagne",
@@ -4033,7 +5117,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.montagne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/plaine",
@@ -4048,7 +5136,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.plaine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/littoral",
@@ -4063,7 +5155,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.littoral"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/ville",
@@ -4078,7 +5174,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.ville"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/foret",
@@ -4093,7 +5193,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.foret"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/boussole",
@@ -4108,7 +5212,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.boussole"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/pont",
@@ -4123,7 +5231,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.pont"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/ecole",
@@ -4138,7 +5250,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.ecole"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/maison",
@@ -4153,7 +5269,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.maison"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/legende-carte",
@@ -4168,7 +5288,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.legende-carte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/fleche-nord",
@@ -4183,7 +5307,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.fleche-nord"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/fleche-sud",
@@ -4198,7 +5326,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.fleche-sud"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/fleche-est",
@@ -4213,7 +5345,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.fleche-est"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/fleche-ouest",
@@ -4228,7 +5364,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.fleche-ouest"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/bibliotheque",
@@ -4243,7 +5383,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.bibliotheque"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/lecture-soir",
@@ -4258,7 +5402,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.lecture-soir"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-dinos",
@@ -4273,7 +5421,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-dinos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-vehicules",
@@ -4288,7 +5440,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-vehicules"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-mer",
@@ -4303,7 +5459,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-mer"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-animaux",
@@ -4318,7 +5478,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-animaux"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-espace",
@@ -4333,7 +5497,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-espace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/couverture-vierge",
@@ -4348,7 +5516,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.couverture-vierge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/page-vierge",
@@ -4363,7 +5535,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.page-vierge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/marque-page",
@@ -4378,7 +5554,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.marque-page"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/casque-audio",
@@ -4393,7 +5573,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.casque-audio"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/microphone",
@@ -4408,7 +5592,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.microphone"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/lune-sommeil",
@@ -4423,7 +5611,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.lune-sommeil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/salle-jeux",
@@ -4440,7 +5632,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.salle-jeux"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/tournoi",
@@ -4457,7 +5653,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.tournoi"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/air-palet",
@@ -4474,7 +5674,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.air-palet"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/baby-foot",
@@ -4491,7 +5695,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.baby-foot"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/ping-pong",
@@ -4508,7 +5716,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.ping-pong"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/circuit",
@@ -4525,7 +5737,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.circuit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/mini-golf",
@@ -4542,7 +5758,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.mini-golf"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/bowling",
@@ -4559,7 +5779,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.bowling"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/morpion",
@@ -4576,7 +5800,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.morpion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/puissance-4",
@@ -4593,7 +5821,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.puissance-4"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/memory",
@@ -4610,7 +5842,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.memory"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/petits-chevaux",
@@ -4627,7 +5863,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.petits-chevaux"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/jeu-oie",
@@ -4644,7 +5884,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.jeu-oie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/dominos",
@@ -4661,7 +5905,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.dominos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/cochons",
@@ -4678,7 +5926,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.cochons"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/observation",
@@ -4695,7 +5947,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.observation"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/dames",
@@ -4712,7 +5968,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.dames"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/bataille-navale",
@@ -4729,7 +5989,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.bataille-navale"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/cartes",
@@ -4746,7 +6010,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.cartes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/devine-personnage",
@@ -4763,7 +6031,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.devine-personnage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/petits-carres",
@@ -4780,7 +6052,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.petits-carres"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs",
@@ -4797,7 +6073,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/yams",
@@ -4814,7 +6094,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.yams"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/palet",
@@ -4831,7 +6115,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.palet"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/raquette",
@@ -4848,7 +6136,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.raquette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/balle",
@@ -4865,7 +6157,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.balle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/quille",
@@ -4882,7 +6178,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.quille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/de",
@@ -4899,7 +6199,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.de"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/jeton",
@@ -4916,7 +6220,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.jeton"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/pion",
@@ -4933,7 +6241,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.pion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/trophee",
@@ -4950,7 +6262,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.trophee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/carte-aventures",
@@ -4968,7 +6284,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.carte-aventures"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-chargement",
@@ -4986,7 +6306,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-chargement"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-reussite",
@@ -5004,7 +6328,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-reussite"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-revision",
@@ -5022,7 +6350,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-revision"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/ecran-jumelage",
@@ -5040,7 +6372,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.ecran-jumelage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-mode-solo",
@@ -5058,7 +6394,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-mode-solo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-mode-equipe",
@@ -5076,7 +6416,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-mode-equipe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-parent",
@@ -5094,7 +6438,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-parent"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-audio-pause",
@@ -5112,7 +6460,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-audio-pause"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-audio-reprise",
@@ -5130,7 +6482,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-audio-reprise"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-ocr",
@@ -5148,7 +6504,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-ocr"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-import",
@@ -5166,7 +6526,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-import"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-export",
@@ -5184,7 +6548,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-export"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-hors-ligne",
@@ -5202,7 +6570,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-hors-ligne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-indice",
@@ -5220,7 +6592,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-indice"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-cadenas",
@@ -5238,7 +6614,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-cadenas"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-temps",
@@ -5256,7 +6636,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-temps"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-mission",
@@ -5274,7 +6658,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-mission"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/icone-statistiques",
@@ -5292,7 +6680,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.icone-statistiques"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-question",
@@ -5310,7 +6702,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-question"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-encourage",
@@ -5328,7 +6724,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-encourage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-lit",
@@ -5346,7 +6746,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-lit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-montre",
@@ -5364,7 +6768,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "shell.home.asset.rex-montre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-marche",
@@ -5388,7 +6796,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.rex-marche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-salue",
@@ -5412,7 +6824,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.rex-salue"
+      ],
+      "integration": "planned"
     },
     {
       "id": "00-commun/rex-bravo-boucle",
@@ -5436,7 +6852,11 @@
         "school.work",
         "rex"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "shell.home.asset.rex-bravo-boucle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-salle-bain",
@@ -5451,7 +6871,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-salle-bain"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-entree",
@@ -5466,7 +6890,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-entree"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-chambre-enfant",
@@ -5481,7 +6909,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-chambre-enfant"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-chambre-parents",
@@ -5496,7 +6928,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-chambre-parents"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-bureau",
@@ -5511,7 +6947,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-bureau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/village-grille",
@@ -5526,7 +6966,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.village-grille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/maison-grille",
@@ -5541,7 +6985,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.maison-grille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/chaise",
@@ -5556,7 +7004,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.chaise"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/canape",
@@ -5571,7 +7023,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.canape"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/bureau",
@@ -5586,7 +7042,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.bureau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/commode",
@@ -5601,7 +7061,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.commode"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/armoire",
@@ -5616,7 +7080,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.armoire"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/douche",
@@ -5631,7 +7099,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.douche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/lavabo",
@@ -5646,7 +7118,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.lavabo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/miroir",
@@ -5661,7 +7137,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.miroir"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/four",
@@ -5676,7 +7156,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.four"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/frigo",
@@ -5691,7 +7175,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.frigo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/evier",
@@ -5706,7 +7194,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.evier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/plante-pot",
@@ -5721,7 +7213,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.plante-pot"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/cloture",
@@ -5736,7 +7232,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.cloture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/pont",
@@ -5751,7 +7251,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.pont"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/brouette",
@@ -5766,7 +7270,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.brouette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/bac-fleurs",
@@ -5781,7 +7289,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.bac-fleurs"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/sol-herbe",
@@ -5796,7 +7308,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.sol-herbe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/sol-sable",
@@ -5811,7 +7327,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.sol-sable"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/sol-carrelage",
@@ -5826,7 +7346,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.sol-carrelage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/sol-bois",
@@ -5841,7 +7365,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.sol-bois"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/cheveux-courts",
@@ -5856,7 +7384,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.cheveux-courts"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/cheveux-longs",
@@ -5871,7 +7403,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.cheveux-longs"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/cheveux-boucles",
@@ -5886,7 +7422,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.cheveux-boucles"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/cheveux-attaches",
@@ -5901,7 +7441,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.cheveux-attaches"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/chapeau",
@@ -5916,7 +7460,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.chapeau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/casquette",
@@ -5931,7 +7479,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.casquette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/lunettes",
@@ -5946,7 +7498,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.lunettes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/bottes",
@@ -5961,7 +7517,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.bottes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/basket",
@@ -5976,7 +7536,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.basket"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/sac-dos",
@@ -5991,7 +7555,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "village.asset.sac-dos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/avatar-marche",
@@ -6012,7 +7580,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.avatar-marche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "01-famille/chien-remue-queue",
@@ -6033,7 +7605,11 @@
         "village",
         "explorer-home"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "village.asset.chien-remue-queue"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ligne-boucles",
@@ -6047,7 +7623,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ligne-boucles"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ligne-vagues",
@@ -6061,7 +7641,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ligne-vagues"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ligne-ronds",
@@ -6075,7 +7659,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ligne-ronds"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ligne-ponts",
@@ -6089,7 +7677,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ligne-ponts"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ligne-brisee",
@@ -6103,7 +7695,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ligne-brisee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/jeton-compter",
@@ -6117,7 +7713,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.jeton-compter"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/groupe-objets",
@@ -6131,7 +7731,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.groupe-objets"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/bande-mesure",
@@ -6145,7 +7749,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.bande-mesure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/metre",
@@ -6159,7 +7767,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.metre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/balance",
@@ -6173,7 +7785,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.balance"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/piece-50-centimes",
@@ -6187,7 +7803,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.piece-50-centimes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/piece-20-centimes",
@@ -6201,7 +7821,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.piece-20-centimes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/piece-10-centimes",
@@ -6215,7 +7839,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.piece-10-centimes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/billet-10-euros",
@@ -6229,7 +7857,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.billet-10-euros"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/billet-20-euros",
@@ -6243,7 +7875,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.billet-20-euros"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/calendrier",
@@ -6257,7 +7893,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.calendrier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/jour-nuit",
@@ -6271,7 +7911,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.jour-nuit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/sequence-images",
@@ -6285,7 +7929,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.sequence-images"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/lettre-mobile",
@@ -6299,7 +7947,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.lettre-mobile"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/syllabe-mobile",
@@ -6313,7 +7965,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.syllabe-mobile"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/carte-vocabulaire",
@@ -6327,7 +7983,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.carte-vocabulaire"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/ardoise-dictee",
@@ -6341,7 +8001,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.ardoise-dictee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/fleche-direction",
@@ -6355,7 +8019,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.fleche-direction"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/tableau-revision",
@@ -6369,7 +8037,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.tableau-revision"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/tableau-lecture",
@@ -6383,7 +8055,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.tableau-lecture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-chat",
@@ -6397,7 +8073,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-chat"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-chien",
@@ -6411,7 +8091,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-chien"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-rouge",
@@ -6425,7 +8109,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-rouge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-bleu",
@@ -6439,7 +8127,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-bleu"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-pomme",
@@ -6453,7 +8145,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-pomme"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/anglais-ecole",
@@ -6467,7 +8163,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.anglais-ecole"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-a",
@@ -6481,7 +8181,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-a"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-b",
@@ -6495,7 +8199,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-b"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-c",
@@ -6509,7 +8217,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-c"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-d",
@@ -6523,7 +8235,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-d"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-e",
@@ -6537,7 +8253,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-e"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-f",
@@ -6551,7 +8271,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-f"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-g",
@@ -6565,7 +8289,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-g"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-h",
@@ -6579,7 +8307,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-h"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-i",
@@ -6593,7 +8325,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-i"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-j",
@@ -6607,7 +8343,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-j"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-k",
@@ -6621,7 +8361,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-k"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-l",
@@ -6635,7 +8379,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-l"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-m",
@@ -6649,7 +8397,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-m"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-n",
@@ -6663,7 +8415,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-n"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-o",
@@ -6677,7 +8433,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-o"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-p",
@@ -6691,7 +8451,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-p"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-q",
@@ -6705,7 +8469,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-q"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-r",
@@ -6719,7 +8487,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-r"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-s",
@@ -6733,7 +8505,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-s"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-t",
@@ -6747,7 +8523,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-t"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-u",
@@ -6761,7 +8541,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-u"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-v",
@@ -6775,7 +8559,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-v"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-w",
@@ -6789,7 +8577,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-w"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-x",
@@ -6803,7 +8595,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-x"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-y",
@@ -6817,7 +8613,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-y"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/majuscule-z",
@@ -6831,7 +8631,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "school.asset.majuscule-z"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/regroupement-dizaine",
@@ -6851,7 +8655,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.regroupement-dizaine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "02-ecole/geste-trace-boucle",
@@ -6871,7 +8679,11 @@
       "activities": [
         "school"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "school.asset.geste-trace-boucle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/vallee-jurassique",
@@ -6886,7 +8698,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.vallee-jurassique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/vallee-cretace",
@@ -6901,7 +8717,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.vallee-cretace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/salle-reconstitution",
@@ -6916,7 +8736,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.salle-reconstitution"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/zone-sable",
@@ -6931,7 +8755,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.zone-sable"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/squelette-support",
@@ -6946,7 +8774,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.squelette-support"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/sable-case",
@@ -6961,7 +8793,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.sand"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/sable-degage",
@@ -6976,7 +8812,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.cleared"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/empreinte-pied",
@@ -6991,7 +8831,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.empreinte-pied"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/fossile-coquille",
@@ -7006,7 +8850,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.fossile-coquille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/loupe",
@@ -7021,7 +8869,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.loupe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/carnet-fouille",
@@ -7036,7 +8888,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.carnet-fouille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/etiquette-fossile",
@@ -7051,7 +8907,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.etiquette-fossile"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/os-decouvert",
@@ -7066,7 +8926,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.fossils.found"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "03-dinos/silhouette-triceratops",
@@ -7081,7 +8945,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.silhouette-triceratops"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/silhouette-diplodocus",
@@ -7096,7 +8964,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.silhouette-diplodocus"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/silhouette-tyrannosaure",
@@ -7111,7 +8983,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.dinos.asset.silhouette-tyrannosaure"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/pinceau-fouille",
@@ -7132,7 +9008,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.pinceau-fouille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/dino-marche",
@@ -7153,7 +9033,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.dino-marche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/dino-mange",
@@ -7174,7 +9058,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.dino-mange"
+      ],
+      "integration": "planned"
     },
     {
       "id": "03-dinos/oeuf-eclosion",
@@ -7195,7 +9083,11 @@
         "collection.dinos",
         "tactile.fossils"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.dinos.asset.oeuf-eclosion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/atelier-montage",
@@ -7210,7 +9102,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.atelier-montage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/garage-vitrine",
@@ -7225,7 +9121,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.garage-vitrine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/piste-essai",
@@ -7240,7 +9140,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.piste-essai"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/silhouette-voiture",
@@ -7255,7 +9159,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.silhouette-voiture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/carrosserie-support",
@@ -7270,7 +9178,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.carrosserie-support"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/emplacement-roue",
@@ -7285,7 +9197,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.emplacement-roue"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/emplacement-phare",
@@ -7300,7 +9216,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.emplacement-phare"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/emplacement-volant",
@@ -7315,7 +9235,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.emplacement-volant"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/moteur-maquette",
@@ -7330,7 +9254,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.moteur-maquette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/portiere",
@@ -7345,7 +9273,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.portiere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/pare-chocs",
@@ -7360,7 +9292,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.pare-chocs"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/siege",
@@ -7375,7 +9311,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.siege"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/feu-rouge",
@@ -7390,7 +9330,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.feu-rouge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/passage-pieton",
@@ -7405,7 +9349,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.passage-pieton"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/ceinture",
@@ -7420,7 +9368,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.ceinture"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/casque-velo",
@@ -7435,7 +9387,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.vehicles.asset.casque-velo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/roue-tourne",
@@ -7456,7 +9412,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.roue-tourne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/voiture-avance",
@@ -7477,7 +9437,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.voiture-avance"
+      ],
+      "integration": "planned"
     },
     {
       "id": "04-vehicules/train-roule",
@@ -7498,7 +9462,11 @@
         "collection.vehicles",
         "tactile.mechanic"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.vehicles.asset.train-roule"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/criee",
@@ -7512,7 +9480,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.criee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/quai-port",
@@ -7526,7 +9498,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.quai-port"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bateau-cabine",
@@ -7540,7 +9516,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.bateau-cabine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/balance-poisson",
@@ -7554,7 +9534,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.balance-poisson"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/panier",
@@ -7568,7 +9552,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.panier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bac-glace",
@@ -7582,7 +9570,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.bac-glace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/carte-especes",
@@ -7596,7 +9588,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.carte-especes"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/ancre",
@@ -7610,7 +9606,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.ancre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/cordage",
@@ -7624,7 +9624,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.cordage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/epuisette",
@@ -7638,7 +9642,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.epuisette"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/carte-marine",
@@ -7652,7 +9660,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.fishing.asset.carte-marine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/bateau-flotte",
@@ -7672,7 +9684,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.bateau-flotte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/poisson-nage",
@@ -7692,7 +9708,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.poisson-nage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "05-mer/poulpe-nage",
@@ -7712,7 +9732,11 @@
       "activities": [
         "collection.fishing"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.fishing.asset.poulpe-nage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/empreinte-chien",
@@ -7726,7 +9750,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.empreinte-chien"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/empreinte-chat",
@@ -7740,7 +9768,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.empreinte-chat"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/empreinte-oiseau",
@@ -7754,7 +9786,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.empreinte-oiseau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/abri-animal",
@@ -7768,7 +9804,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.abri-animal"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/auge",
@@ -7782,7 +9822,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.auge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/abreuvoir",
@@ -7796,7 +9840,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.abreuvoir"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/ruche",
@@ -7810,7 +9858,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.ruche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/carapace",
@@ -7824,7 +9876,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.carapace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/cycle-grenouille",
@@ -7838,7 +9894,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.animals.asset.cycle-grenouille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/grenouille-saute",
@@ -7858,7 +9918,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.grenouille-saute"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/abeille-vole",
@@ -7878,7 +9942,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.abeille-vole"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/chien-marche",
@@ -7898,7 +9966,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.chien-marche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "06-animaux/oiseau-vole",
@@ -7918,7 +9990,11 @@
       "activities": [
         "collection.animals"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.animals.asset.oiseau-vole"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/bac-eau",
@@ -7933,7 +10009,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.bac-eau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/niveau-eau",
@@ -7948,7 +10028,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.niveau-eau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/thermometre",
@@ -7963,7 +10047,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.thermometre"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/bac-glace",
@@ -7978,7 +10066,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.bac-glace"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/eau-liquide",
@@ -7993,7 +10085,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.eau-liquide"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/faisceau-lumiere",
@@ -8008,7 +10104,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.faisceau-lumiere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/ecran-opaque",
@@ -8023,7 +10123,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.ecran-opaque"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/ecran-transparent",
@@ -8038,7 +10142,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.ecran-transparent"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/support-aimant",
@@ -8053,7 +10161,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.support-aimant"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/bille-metal",
@@ -8068,7 +10180,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.bille-metal"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/bille-bois",
@@ -8083,7 +10199,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.bille-bois"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/balance-experience",
@@ -8098,7 +10218,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.balance-experience"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/germination-1",
@@ -8113,7 +10237,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.germination-1"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/germination-2",
@@ -8128,7 +10256,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.germination-2"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/germination-3",
@@ -8143,7 +10275,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "collection.science.asset.germination-3"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/glace-fond",
@@ -8164,7 +10300,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.glace-fond"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/liege-flotte",
@@ -8185,7 +10325,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.liege-flotte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/pierre-coule",
@@ -8206,7 +10350,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.pierre-coule"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/lumiere-traverse",
@@ -8227,7 +10375,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.lumiere-traverse"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/graine-germe",
@@ -8248,7 +10400,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.graine-germe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "07-sciences/aimant-attire",
@@ -8269,7 +10425,11 @@
         "collection.science",
         "tactile.experiments"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "collection.science.asset.aimant-attire"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/carte-orbites",
@@ -8283,7 +10443,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.carte-orbites"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/station-spatiale",
@@ -8297,7 +10461,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.station-spatiale"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-1",
@@ -8311,7 +10479,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-1"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-2",
@@ -8325,7 +10497,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-2"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-3",
@@ -8339,7 +10515,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-3"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-4",
@@ -8353,7 +10533,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-4"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-5",
@@ -8367,7 +10551,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-5"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-6",
@@ -8381,7 +10569,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-6"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-7",
@@ -8395,7 +10587,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-7"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/orbite-8",
@@ -8409,7 +10605,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.orbite-8"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/astronaute",
@@ -8423,7 +10623,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.astronaute"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/telescope",
@@ -8437,7 +10641,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.telescope"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/cratere",
@@ -8451,7 +10659,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.cratere"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/phase-lune-pleine",
@@ -8465,7 +10677,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.phase-lune-pleine"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/phase-lune-croissant",
@@ -8479,7 +10695,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.space.asset.phase-lune-croissant"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/terre-tourne",
@@ -8499,7 +10719,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.terre-tourne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/lune-orbite",
@@ -8519,7 +10743,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.lune-orbite"
+      ],
+      "integration": "planned"
     },
     {
       "id": "08-espace/fusee-decolle",
@@ -8539,7 +10767,11 @@
       "activities": [
         "tactile.space"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.space.asset.fusee-decolle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/silhouette-face",
@@ -8553,7 +10785,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.silhouette-face"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/silhouette-dos",
@@ -8567,7 +10803,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.silhouette-dos"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/emplacement-cerveau",
@@ -8581,7 +10821,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.emplacement-cerveau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/emplacement-poumons",
@@ -8595,7 +10839,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.emplacement-poumons"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/emplacement-coeur",
@@ -8609,7 +10857,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.emplacement-coeur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/emplacement-estomac",
@@ -8623,7 +10875,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.emplacement-estomac"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/emplacement-intestins",
@@ -8637,7 +10893,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.emplacement-intestins"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/os-bras",
@@ -8651,7 +10911,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.os-bras"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/os-jambe",
@@ -8665,7 +10929,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.os-jambe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/brosse-dents",
@@ -8679,7 +10947,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.brosse-dents"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/dent",
@@ -8693,7 +10965,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.dent"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/eau-mains",
@@ -8707,7 +10983,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.body.asset.eau-mains"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/coeur-bat",
@@ -8727,7 +11007,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.body.asset.coeur-bat"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/poumons-respirent",
@@ -8747,7 +11031,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.body.asset.poumons-respirent"
+      ],
+      "integration": "planned"
     },
     {
       "id": "09-corps/lavage-mains",
@@ -8767,7 +11055,11 @@
       "activities": [
         "tactile.body"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.body.asset.lavage-mains"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/case-depart",
@@ -8782,7 +11074,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.case-depart"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/case-arrivee",
@@ -8797,7 +11093,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.case-arrivee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/case-chemin",
@@ -8812,7 +11112,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.path"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "10-geographie/case-foret",
@@ -8827,7 +11131,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.forest"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "10-geographie/case-pont",
@@ -8842,7 +11150,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.case-pont"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/case-eau",
@@ -8857,7 +11169,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.case-eau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/repere-maison",
@@ -8872,7 +11188,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.repere-maison"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/repere-ecole",
@@ -8887,7 +11207,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.school"
+      ],
+      "integration": "tactile-binding"
     },
     {
       "id": "10-geographie/continent-europe",
@@ -8902,7 +11226,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-europe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-afrique",
@@ -8917,7 +11245,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-afrique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-asie",
@@ -8932,7 +11264,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-asie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-amerique-nord",
@@ -8947,7 +11283,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-amerique-nord"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-amerique-sud",
@@ -8962,7 +11302,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-amerique-sud"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-oceanie",
@@ -8977,7 +11321,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-oceanie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/continent-antarctique",
@@ -8992,7 +11340,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.continent-antarctique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/ocean-atlantique",
@@ -9007,7 +11359,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.ocean-atlantique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/ocean-pacifique",
@@ -9022,7 +11378,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "tactile.geography.asset.ocean-pacifique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "10-geographie/explorateur-marche",
@@ -9043,7 +11403,11 @@
         "tactile.geography",
         "school.maps"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "tactile.geography.asset.explorateur-marche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-famille",
@@ -9058,7 +11422,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-famille"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-sciences",
@@ -9073,7 +11441,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-sciences"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/conte-voyage",
@@ -9088,7 +11460,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.conte-voyage"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/livre-ouvert",
@@ -9103,7 +11479,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.livre-ouvert"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/page-tournee",
@@ -9118,7 +11498,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.page-tournee"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/etiquette-auteur",
@@ -9133,7 +11517,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.etiquette-auteur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-favori",
@@ -9148,7 +11536,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-favori"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-page-suivante",
@@ -9163,7 +11555,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-page-suivante"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-page-precedente",
@@ -9178,7 +11574,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-page-precedente"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-voix-parent",
@@ -9193,7 +11593,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-voix-parent"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-enregistrement",
@@ -9208,7 +11612,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-enregistrement"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-photo",
@@ -9223,7 +11631,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-photo"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-ocr",
@@ -9238,7 +11650,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-ocr"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/icone-sommeil",
@@ -9253,7 +11669,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "media.stories.asset.icone-sommeil"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/page-tourne",
@@ -9274,7 +11694,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.page-tourne"
+      ],
+      "integration": "planned"
     },
     {
       "id": "11-histoires/micro-actif",
@@ -9295,7 +11719,11 @@
         "media.stories",
         "media.studio"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "media.stories.asset.micro-actif"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/plateau-morpion",
@@ -9312,7 +11740,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.plateau-morpion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/plateau-puissance4",
@@ -9329,7 +11761,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.plateau-puissance4"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/dos-carte",
@@ -9346,7 +11782,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.dos-carte"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/carte-memory",
@@ -9363,7 +11803,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.carte-memory"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/pion-rouge",
@@ -9380,7 +11824,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.pion-rouge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/pion-bleu",
@@ -9397,7 +11845,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.pion-bleu"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/pion-vert",
@@ -9414,7 +11866,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.pion-vert"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/pion-jaune",
@@ -9431,7 +11887,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.pion-jaune"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/grille-navale",
@@ -9448,7 +11908,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.grille-navale"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/bateau-navale",
@@ -9465,7 +11929,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.bateau-navale"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/tir-rate",
@@ -9482,7 +11950,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.tir-rate"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/tir-touche",
@@ -9499,7 +11971,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.tir-touche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/domino-vierge",
@@ -9516,7 +11992,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.domino-vierge"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/cochon-debout",
@@ -9533,7 +12013,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.cochon-debout"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/cochon-couche",
@@ -9550,7 +12034,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.cochon-couche"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/cochon-nez",
@@ -9567,7 +12055,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.cochon-nez"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-roi",
@@ -9584,7 +12076,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-roi"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-dame",
@@ -9601,7 +12097,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-dame"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-tour",
@@ -9618,7 +12118,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-tour"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-fou",
@@ -9635,7 +12139,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-fou"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-cavalier",
@@ -9652,7 +12160,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-cavalier"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/echecs-pion",
@@ -9669,7 +12181,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.echecs-pion"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/carte-coeur",
@@ -9686,7 +12202,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.carte-coeur"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/carte-pique",
@@ -9703,7 +12223,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.carte-pique"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/carte-trefle",
@@ -9720,7 +12244,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.carte-trefle"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/carte-carreau",
@@ -9737,7 +12265,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.carte-carreau"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/piste-petits-chevaux",
@@ -9754,7 +12286,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.piste-petits-chevaux"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/plateau-oie",
@@ -9771,7 +12307,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.plateau-oie"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/plateau-dames",
@@ -9788,7 +12328,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.plateau-dames"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/plateau-carres",
@@ -9805,7 +12349,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.plateau-carres"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/feuille-yams",
@@ -9822,7 +12370,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.feuille-yams"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/balle-golf",
@@ -9839,7 +12391,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.balle-golf"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/obstacle-course",
@@ -9856,7 +12412,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.obstacle-course"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/voiture-course",
@@ -9873,7 +12433,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.voiture-course"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/joueur-babyfoot",
@@ -9890,7 +12454,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.joueur-babyfoot"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/table-pingpong",
@@ -9907,7 +12475,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.table-pingpong"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/piste-bowling",
@@ -9924,7 +12496,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P1"
+      "priority": "P1",
+      "slots": [
+        "games.asset.piste-bowling"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/palet-glisse",
@@ -9947,7 +12523,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.palet-glisse"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/balle-rebondit",
@@ -9970,7 +12550,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.balle-rebondit"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/de-roule",
@@ -9993,7 +12577,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.de-roule"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/quille-tombe",
@@ -10016,7 +12604,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.quille-tombe"
+      ],
+      "integration": "planned"
     },
     {
       "id": "12-jeux/voiture-course-avance",
@@ -10039,7 +12631,11 @@
         "tournaments",
         "connected"
       ],
-      "priority": "P2"
+      "priority": "P2",
+      "slots": [
+        "games.asset.voiture-course-avance"
+      ],
+      "integration": "planned"
     }
   ],
   "packs": [
@@ -10147,5 +12743,42 @@
       ],
       "count": 73
     }
-  ]
+  ],
+  "slots": {
+    "tactile.fossils.part.0": "03-dinos/squelette-crane",
+    "tactile.fossils.part.1": "03-dinos/squelette-colonne",
+    "tactile.fossils.part.2": "03-dinos/squelette-queue",
+    "tactile.fossils.part.3": "03-dinos/squelette-patte-avant",
+    "tactile.fossils.part.4": "03-dinos/squelette-patte-arriere",
+    "tactile.mechanic.part.0": "04-vehicules/carrosserie",
+    "tactile.mechanic.part.1": "04-vehicules/roue-avant",
+    "tactile.mechanic.part.2": "04-vehicules/roue-arriere",
+    "tactile.mechanic.part.3": "04-vehicules/phare",
+    "tactile.mechanic.part.4": "04-vehicules/volant",
+    "tactile.space.part.0": "08-espace/mercure",
+    "tactile.space.part.1": "08-espace/venus",
+    "tactile.space.part.2": "08-espace/terre",
+    "tactile.space.part.3": "08-espace/mars",
+    "tactile.space.part.4": "08-espace/jupiter",
+    "tactile.space.part.5": "08-espace/saturne",
+    "tactile.space.part.6": "08-espace/uranus",
+    "tactile.space.part.7": "08-espace/neptune",
+    "tactile.body.part.0": "09-corps/cerveau",
+    "tactile.body.part.1": "09-corps/poumons",
+    "tactile.body.part.2": "09-corps/coeur",
+    "tactile.body.part.3": "09-corps/estomac",
+    "tactile.body.part.4": "09-corps/intestins",
+    "tactile.experiments.part.0": "07-sciences/glacon",
+    "tactile.experiments.part.1": "07-sciences/goutte-eau",
+    "tactile.experiments.part.2": "07-sciences/bouchon-liege",
+    "tactile.experiments.part.3": "07-sciences/pierre",
+    "tactile.experiments.part.4": "07-sciences/vitre",
+    "tactile.experiments.part.5": "07-sciences/carton",
+    "tactile.fossils.sand": "03-dinos/sable-case",
+    "tactile.fossils.cleared": "03-dinos/sable-degage",
+    "tactile.fossils.found": "03-dinos/os-decouvert",
+    "tactile.geography.path": "10-geographie/case-chemin",
+    "tactile.geography.forest": "10-geographie/case-foret",
+    "tactile.geography.school": "10-geographie/repere-ecole"
+  }
 }
