@@ -32,7 +32,7 @@ export function mountConnected(root,{owner,store,authorize}){
   }
   btn(box,kind==='host'?'Créer / recréer invitation':'Lire invitation et créer réponse',async()=>{if(!await authorize()||disposed)return;fresh();output.value=kind==='host'?await link.makeOffer():await link.acceptOffer(input.value);if(!disposed)notice.textContent='Transmettre le code complet en privé à l’autre appareil.'});
   if(kind==='host')btn(box,'Lire la réponse',async()=>{if(!link)throw Error('Créer une invitation d’abord');await link.acceptAnswer(input.value)});
-  const confirmButton=btn(box,'Les codes sont identiques',()=>{if(!link||!link.state().code)throw Error('Code indisponible');approved=true;link.approve()});confirmButton.disabled=true;
+  const confirmButton=btn(box,'Les codes sont identiques',async()=>{if(!link||!link.state().code)throw Error('Code indisponible');if(!await authorize()||disposed)return;approved=true;link.approve()});confirmButton.disabled=true;
   btn(box,'Télécharger le code',()=>{if(!output.value)throw Error('Aucun code');const u=URL.createObjectURL(new Blob([output.value],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='invitation-notre-univers.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
   const file=el('input',undefined,box);file.type='file';file.accept='.txt,text/plain';file.setAttribute('aria-label','Importer un code');file.onchange=async()=>{try{const f=file.files[0];if(f&&f.size<=64000)input.value=await f.text();else throw Error('Code invalide')}catch(e){notice.textContent=e.message}};
  }
@@ -43,9 +43,9 @@ export function mountConnected(root,{owner,store,authorize}){
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
   if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
   if(!s||!isHost&&!r.accepted){board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ?'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
-  if(s.game==='air'&&board.querySelector('canvas')){paintAir(s,paused,role);return}
+  if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
   board.replaceChildren();
-  if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!r.manualPause))}
+  if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!room.report().manualPause)).className='host-pause'}
   if(paused)el('p','Partie en pause : attente des joueurs ou liaison insuffisante.',board);
   const state=s.state,act=a=>{if(paused)return;if(isHost)room.local(a,++seq);else guest.action(a)};
   if(s.game==='morpion'||s.game==='connect4'){
