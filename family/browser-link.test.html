@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Tests WebRTC locaux</title><body data-result="running"><pre id="report"></pre><script type="module">
+import {createDirectLink} from './direct-link.mjs';
+import {createRoom,createGuest} from './room.mjs';
+import {createSession} from './game-session.mjs';
+const log=document.querySelector('#report');let n=0;
+const check=(x,message)=>{if(!x)throw Error(message);n++;log.textContent+=message+'\n'};
+const until=async(fn,ms=20000)=>{const end=performance.now()+ms;while(performance.now()<end){if(fn())return;await new Promise(r=>setTimeout(r,40))}throw Error('Délai dépassé')};
+let a,b,room,guest,attached=false;
+try{
+ room=createRoom({session:createSession('morpion'),roomId:'a'.repeat(32)});
+ guest=createGuest({send:m=>b.send(m)});
+ a=createDirectLink({onMessage:m=>room.receive('peer1',m),onState:s=>{if(s.ready&&!attached){attached=true;room.attach('peer1',m=>a.send(m))}}});
+ b=createDirectLink({onMessage:m=>guest.receive(m)});
+ const offer=await a.makeOffer(),answer=await b.acceptOffer(offer);
+ const code=await a.acceptAnswer(answer);check(code===b.state().code,'Codes de vérification identiques');
+ let denied=false;try{a.send({type:'test'})}catch{denied=true}check(denied,'Envoi interdit avant approbation');
+ a.approve();await new Promise(r=>setTimeout(r,200));check(!a.state().ready,'Une seule approbation insuffisante');
+ b.approve();await until(()=>a.state().ready&&b.state().ready);check(true,'Canal WebRTC direct ouvert sans STUN ni TURN');
+ await until(()=>guest.report().invitation!==null);check(guest.report().invitation.game==='morpion','Invitation reçue sur le canal réel');
+ guest.accept();await until(()=>room.report().players[1]?.accepted);
+ for(let i=0;i<6;i++){room.pulse();await new Promise(r=>setTimeout(r,250))}
+ check(room.report().players[1].quality==='excellent','Mesure RTT réelle sur la liaison locale');
+ room.start();await until(()=>!guest.report().paused);check(true,'Salon lancé sur la liaison réelle');
+ room.local({type:'move',index:0});await until(()=>guest.report().session?.revision===1);check(guest.report().session.state.cells[0]==='X','Premier coup synchronisé');
+ guest.action({type:'move',index:4});await until(()=>room.report().session.revision===2);check(room.report().session.state.cells[4]==='O','Réponse synchronisée');
+ a.close();room.disconnect('peer1');check(room.report().paused,'Hôte suspendu après coupure');
+ document.body.dataset.result='success';log.textContent+=n+' tests navigateur WebRTC réussis';
+}catch(e){document.body.dataset.result='failure';log.textContent+='ERREUR: '+e.stack}
+finally{a?.close();b?.close()}
+</script></body></html>
