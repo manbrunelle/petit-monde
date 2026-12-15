@@ -124,11 +124,11 @@ try{
   let stop=mountRex(root,{authorized:()=>allowed,enabled:()=>true});click('Les additions');if(!root.textContent.includes('cinq dinosaures'))throw Error('Réponse absente');n++;
   const input=root.querySelector('textarea');input.value='mon adresse';click('Poser ma question');if(!root.textContent.includes('adulte de confiance')||input.value)throw Error('Question sensible');n++;
   allowed=false;await wait(()=>!root.querySelector('textarea'));n++;stop();root.replaceChildren();
-  let collection=newCollection();stop=mountCollection(root,{profile:'older',load:()=>collection,save:s=>collection=s});click('Explorer');click('Découvrir');click('3');if(!collection.solo.includes('tri'))throw Error('Carte personnelle');n++;stop();root.replaceChildren();
+  let collection=newCollection();stop=mountCollection(root,{profile:'older',load:()=>collection,save:s=>collection=s});click('Atlas des découvertes');click('Dinosaures et fouilles');if(!root.textContent.includes('Vélociraptor'))throw Error('Atlas absent');n++;click('Quiz de découverte');click('Vélociraptor');if(!root.textContent.includes('Bravo !'))throw Error('Quiz atlas');n++;click('Retour aux fiches');click('Retour à l’atlas');click('Retour');click('Explorer');click('Découvrir');click('3');if(!collection.solo.includes('tri'))throw Error('Carte personnelle');n++;stop();root.replaceChildren();
   stop=mountCollection(root,{profile:'younger',load:()=>collection,save:s=>collection=s});click('Aventure à deux');click('Découvrir');click('3');if(!root.textContent.includes('Petite sœur'))throw Error('Tour junior absent');click('🦕');if(!collection.shared.includes('tri'))throw Error('Carte commune');n++;stop();root.replaceChildren();
   stop=mountMedia(root,{profile:'adult1',authorized:()=>true,mode:'manage'});await wait(()=>root.textContent.includes('Créer une histoire originale'));click('Créer une histoire originale');await wait(()=>root.textContent.includes('Ajouter les pages sélectionnées'));if(!root.querySelector('input[multiple]'))throw Error('Import groupé absent');n++;stop();root.remove();return n
  })()`,true);
- if(rex!==6)throw Error('Tests Rex incomplets : '+rex);
+ if(rex!==8)throw Error('Tests Rex incomplets : '+rex);
  console.log(rex+' tests interfaces Rex, collections et livres hors connexion réussis');
  const village=await evaluate(`(async()=>{
   const {mountVillage,newVillage}=await import('./village.mjs'),{mountLabs,newLabProgress,LABS}=await import('./discovery-labs.mjs');const root=document.createElement('div');document.body.append(root);let s=newVillage(),p=newLabProgress(),n=0;
