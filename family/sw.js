@@ -1,8 +1,9 @@
 /* Notre Univers experimental offline shell; separate from Giulia. */
-const VERSION='1.0.0-exp.9',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0-exp.10',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
 const scope=new URL(self.registration.scope);
-const assets=['index.html','manifest.webmanifest','shell.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','extra-games.mjs','extra-ui.mjs','qr.mjs','qr-ui.mjs','more-games.mjs','private-view.mjs','solo.mjs','tournaments.mjs','bowling-classic.mjs','school.mjs','school-ui.mjs','school-content.mjs','handwriting.mjs','media.mjs','media-ui.mjs','lesson-lab.mjs','media-enrich.mjs','rex.mjs','rex-ui.mjs','collection.mjs','adventures.mjs','adventure-coop.mjs','arcade.mjs','arcade-ui.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
+const assets=['index.html','manifest.webmanifest','shell.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','extra-games.mjs','extra-ui.mjs','qr.mjs','qr-ui.mjs','more-games.mjs','private-view.mjs','solo.mjs','tournaments.mjs','bowling-classic.mjs','school.mjs','school-ui.mjs','school-content.mjs','handwriting.mjs','media.mjs','media-ui.mjs','lesson-lab.mjs','media-enrich.mjs','ocr-offline.mjs','rex.mjs','rex-ui.mjs','collection.mjs','adventures.mjs','adventure-coop.mjs','arcade.mjs','arcade-ui.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
 const allowed=new Set(assets);
+const ocr=new Set(['tesseract.min.js','worker.min.js','tesseract-core-lstm.wasm.js','tesseract-core-lstm.wasm','fra.traineddata.gz'].map(p=>new URL('ocr-assets/'+p,scope).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{await cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))}catch(e){await caches.delete(CACHE);throw e}
@@ -14,6 +15,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==scope.origin)return;
+ if(ocr.has(u.href)){event.respondWith((async()=>{if(req.cache==='no-store')return fetch(req);return await (await caches.open('notre-univers-ocr-v1')).match(req)||new Response('Pack OCR indisponible',{status:503})})());return}
  const shell=new URL('index.html',scope).href;
  const root=req.mode==='navigate'&&(u.pathname===scope.pathname||u.pathname===new URL(shell).pathname);
  if(!root&&!allowed.has(u.href))return;
