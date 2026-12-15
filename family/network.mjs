@@ -17,9 +17,9 @@ export function networkQuality(samples,now=Date.now()){
  }
  return {quality,samples:recent.length,loss,p90,jitter};
 }
-export function gameAvailability(quality){
+export function gameAvailability(quality,privateViews=false){
  const linked=['excellent','moderate','weak'].includes(quality);
- return {morpion:linked,connect4:linked,memory:linked,air:quality==='excellent',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,linked&&!v.hidden]))};
+ return {morpion:linked,connect4:linked,memory:linked,air:quality==='excellent',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,linked&&(!v.hidden||privateViews)]))};
 }
 // Inject a private authenticated peer channel; no server or discovery implied.
 export function createProbe({send,now=()=>performance.now(),wall=()=>Date.now(),timeout=1500}){
