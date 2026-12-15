@@ -15,7 +15,7 @@ class Remote{static async available(){return 'available'}}
 check(await localRecognition({SpeechRecognition:Remote})===null);
 class Local{static async available(o){assert.equal(o.processLocally,true);return 'available'}get processLocally(){return this.local}set processLocally(v){this.local=v}}
 const rec=await localRecognition({SpeechRecognition:Local});check(rec.processLocally&&rec.lang==='fr-FR'&&!rec.continuous);
-let c=newCollection();check(CARDS.length===12);for(const card of CARDS){check(card.options[card.answer]!==undefined&&card.junior[card.janswer]!==undefined);c=earn(c,card.id,true)}check(c.shared.length===12&&c.solo.length===0);check(earn(c,CARDS[0].id,true).shared.length===12);c=earn(c,CARDS[0].id);check(c.solo.length===1);throws(()=>earn(c,'bad'));throws(()=>validateCollection({...c,shared:['bad']}));
+let c=newCollection();check(CARDS.length===22);for(const card of CARDS){check(card.options[card.answer]!==undefined&&card.junior[card.janswer]!==undefined);c=earn(c,card.id,true)}check(c.shared.length===22&&c.solo.length===0);check(earn(c,CARDS[0].id,true).shared.length===22);c=earn(c,CARDS[0].id);check(c.solo.length===1);throws(()=>earn(c,'bad'));throws(()=>validateCollection({...c,shared:['bad']}));
 const image=new Blob(['synthetic'],{type:'image/png'}),audio=new Blob(['synthetic'],{type:'audio/webm'});
 let b=bookTemplate('Été au port','Auteur fictif',['older'],'a'.repeat(32));b=appendPhotos(b,[image,image]);check(b.pages.length===2);check(b.pages[0].image===image);throws(()=>appendPhotos(b,[]));throws(()=>appendPhotos(b,[audio]));throws(()=>appendPhotos(b,Array(79).fill(image)));
 check(librarySearch([b],'ete').length===1);check(librarySearch([b],'fictif').length===1);check(librarySearch([b],'train').length===0);
@@ -25,5 +25,5 @@ await rejects(()=>recognizePhotoLocal(image,{}));let closed=false;class Detector
 check(await recognizePhotoLocal(image,{TextDetector:Detector,createImageBitmap:async()=>({width:10,height:10,close(){closed=true}})})==='Bonjour\nla mer');check(closed);
 for(const person of ['adult1','adult2'])for(const key of ALL_VOICE_KEYS)m=putVoice(m,{person,key,audio});check(m.voices.length===26);check((await inspectMedia(await packMedia(m))).voices.length===26);
 const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
-writeData(storage,'collection',c);const backup=createBackup(storage,async t=>createHash('sha256').update(t).digest('hex'));check((await backup.inspect(await backup.pack())).collection.shared.length===12);await backup.restore(await backup.pack({}),()=>true);check(snapshot(storage).collection.shared.length===12);check(!Object.hasOwn(snapshot(storage),'rex-local-consent'));
+writeData(storage,'collection',c);const backup=createBackup(storage,async t=>createHash('sha256').update(t).digest('hex'));check((await backup.inspect(await backup.pack())).collection.shared.length===22);await backup.restore(await backup.pack({}),()=>true);check(snapshot(storage).collection.shared.length===22);check(!Object.hasOwn(snapshot(storage),'rex-local-consent'));
 console.log(n+' tests Rex, collections et bibliothèque enrichie réussis');
