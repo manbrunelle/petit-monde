@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 96 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 97 %.
 - Production ET intégration graphique : 28 % / 15 % / 35 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 64 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 67 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % à l'étape précédente, 63 % à l'étape précédente, 64 % à l'étape précédente, 65 % à l'étape précédente, 66 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % à l'étape précédente, 62 % à l'étape précédente, 63 % à l'étape précédente, 64 % à l'étape précédente, 65 % à l'étape précédente, 66 % à l'étape précédente, 67 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -55,3 +55,5 @@ Correction du scénario SVG avec dimensions obligatoires et remontée des except
 Animations optionnelles raccordées directement à 15 visites, aux expériences de sciences, à la manipulation des dizaines, aux gestes et félicitations scolaires, au changement de page, aux lancers et au démarrage des arcades. Gestion centralisée des ressources, arrêt au démontage ou à la navigation, mode mouvement réduit et lecture unique pour les transitions. Les planches de production restent à générer/importer. Correction du geste de fouille lorsque l'image est affichée et de l'arrêt des consignes vocales en quittant l'école. Tests synthétiques uniquement, aucune migration réelle ni publication.
 
 Maison : neuf pièces indépendantes en plus du plan général, déplacement atomique du mobilier sans écrasement, sol appliqué à la grille et positions des avatars persistantes. Composition des couches de base, tenue et accessoires avec secours emoji et couleur de fond; mouvements de l’avatar et du chien raccordés. Les couches sont superposées sur un canevas commun, l’alignement visuel des illustrations réelles reste à valider après production. Focus clavier des arcades et garde du tracé scolaire renforcés. Aucun transfert réel, aucune production graphique.
+
+Dix routines de jeu symbolique réparties dans les neuf pièces, étapes ordonnées, reprise individuelle et rejeu, interactions scénarisées avec les personnages virtuels et le chien. Les données restent dans le village et ses sauvegardes; aucun message n’est envoyé, aucune corvée réelle n’est enregistrée. Les animations existantes sont réutilisées si importées. Aucun transfert réel, aucune production graphique.
