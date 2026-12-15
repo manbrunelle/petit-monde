@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 73 %.
-- Production ET intégration graphique : 28 % / 15 % / 20 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 75 %.
+- Production ET intégration graphique : 28 % / 15 % / 22 %.
 - Intégration de Giulia et préparation des appareils : 15 % / 35 % / 37 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -20,8 +20,8 @@ Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape
 - Une version finale est explicitement autorisée, publiée et effectivement essayée par la famille.
 
 ## État graphique mesurable
-649 ressources prévues, 106 lots, 206 emplacements explicites correspondant à 197 ressources; 452 ressources sans raccordement explicite. Aucune illustration de production générée. Les associations aux menus, fiches, pièces, supports scolaires et lecteur sont progressives; ne pas confondre destination planifiée et affichage réel. Les tests utilisent uniquement des médias synthétiques.
+649 ressources prévues, 106 lots, 312 emplacements explicites correspondant à 280 ressources; 369 ressources sans raccordement explicite. Aucune illustration de production générée. Les associations aux menus, fiches, pièces, supports scolaires et lecteur sont progressives; ne pas confondre destination planifiée et affichage réel. Les tests utilisent uniquement des médias synthétiques.
 
-La coopération enregistre ensemble les découvertes et le point de reprise. Les restaurations détectent une modification concurrente du snapshot durant le calcul de l’empreinte (ce n’est pas un verrou multi-onglet complet). Les jeux au tour par tour locaux n’acceptent plus un coup si sa sauvegarde échoue; les arcades temps réel restent à fiabiliser. Les raccordements graphiques supplémentaires comprennent les modèles cursifs, les meubles, les tenues, les décors et les thèmes des histoires.
+La coopération enregistre ensemble les découvertes et le point de reprise. Les restaurations détectent une modification concurrente du snapshot durant le calcul de l’empreinte (ce n’est pas un verrou multi-onglet complet). Les jeux au tour par tour locaux n’acceptent plus un coup si sa sauvegarde échoue; les arcades locales s'arrêtent en cas d'échec de sauvegarde et permettent de réessayer; le palet connecté et la validation physique restent à fiabiliser. Les raccordements graphiques supplémentaires comprennent les modèles cursifs, les meubles, les tenues, les décors et les thèmes des histoires.
 
-Aucune modification de main ni publication.
+Les nouveaux raccordements sont utilisés dans les choix de lettres et chiffres, les tracés, les meubles et les questions des ateliers. La conformité des modèles d'écriture reste à relire. Aucune modification de main ni publication.
