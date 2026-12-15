@@ -1,3 +1,4 @@
+import {validateSchool,newSchool} from './school.mjs';
 import {validateTournaments} from './tournaments.mjs';
 import {validateSession} from './game-session.mjs';
 import {GAMES} from './games.mjs';
@@ -15,6 +16,7 @@ export function validateData(input){
   else if(ids.some(id=>k==='name:'+id)){if(typeof v!=='string'||!v.trim()||v.length>40)fail('Nom invalide')}
   else if(ids.slice(0,2).some(id=>k==='data:'+id)){if(!v||Object.keys(v).length!==1||!Number.isSafeInteger(v.completed)||v.completed<0)fail('Progrès invalides')}
   else if(k==='games'){vCheckGames(v)}
+  else if(k==='school:older'){validateSchool(v)}
   else if(k==='tournaments'){validateTournaments(v);if(v.some(t=>!GAMES.includes(t.game)))fail('Jeu de tournoi inconnu')}
   else fail('Clé non autorisée : '+k);
   out[k]=v;
@@ -48,9 +50,9 @@ export function createBackup(storage,digest){
   return validateData(JSON.parse(a.payload));
  }
  async function restore(text,authorize){
-  const data=await inspect(text);if(!Object.hasOwn(data,'games'))data.games=snapshot(storage).games||{};if(!Object.hasOwn(data,'tournaments')&&snapshot(storage).tournaments)data.tournaments=snapshot(storage).tournaments;if(!authorize())fail('Accès parent verrouillé');
+  const data=await inspect(text);if(!Object.hasOwn(data,'games'))data.games=snapshot(storage).games||{};if(!Object.hasOwn(data,'tournaments')&&snapshot(storage).tournaments)data.tournaments=snapshot(storage).tournaments;if(!Object.hasOwn(data,'school:older')&&snapshot(storage)['school:older'])data['school:older']=snapshot(storage)['school:older'];if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(RESCUE_KEY)!==null)fail('Une copie de secours existe déjà');
-  const before=snapshot(storage);const old=await pack({...before,games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{})});if(!authorize())fail('Accès parent verrouillé');
+  const before=snapshot(storage);const old=await pack({...before,games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
   storage.setItem(RESCUE_KEY,old);
   // One atomic setItem; if quota is exceeded the previous snapshot stays intact.
   storage.setItem(DATA_KEY,JSON.stringify(data));
