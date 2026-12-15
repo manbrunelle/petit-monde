@@ -22,7 +22,7 @@ import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
 import {createBackup,sha256} from './backup.mjs';
-import {inspectLegacy,stageLegacy,getStagedLegacy} from './legacy-stage.mjs';
+import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
 import {newBoard,playMove} from './core.mjs';
@@ -78,6 +78,7 @@ function backupScreen(){
  action('Vérifier la sauvegarde Giulia',async()=>report(await inspectLegacy(file(),progress)));
  action('Exporter le rapport de préparation à la migration',async()=>{const r=await inspectLegacy(file(),progress);download(JSON.stringify({format:'notre-univers-migration-inventory',schema:1,...r,applied:false},null,2),'giulia-inventaire.json')});
  action('Conserver la copie originale',async()=>{if(confirm('Conserver une copie privée sans modifier Giulia ?'))report(await stageLegacy(file(),authorize,progress))});
+ action('Revérifier la copie originale conservée',async()=>report(await verifyStagedLegacy(authorize,progress)));
  action('Exporter la copie originale',async()=>{const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});
 }
 function exercise(){const id=model.current();if(!['older','younger'].includes(id))return choose();clear('exercise');button(nav,'Retour',home);title('Première activité de démonstration');node('p',id==='older'?'Combien font 2 + 1 ?':'Combien vois-tu de poissons ? 🐟🐟');const row=node('div');row.className='row';const correct=id==='older'?3:2;let done=false;const out=status();for(const n of [1,2,3])button(row,String(n),()=>{if(done)return;if(n!==correct){out.textContent='Essaie encore !';return}model.complete();done=true;out.textContent='Bravo ! Activité enregistrée.';for(const b of row.querySelectorAll('button'))b.disabled=true})}
