@@ -1,3 +1,4 @@
+import {graphicsSession} from './graphics-binding.mjs';
 import {startAdventure,validateAdventure,answerAdventure,adventureCard,collectAdventure} from './adventures.mjs';
 import {WORLDS} from './collection.mjs';
 import {createDirectLink} from './direct-link.mjs';
@@ -11,7 +12,7 @@ export function receiveAdventure(previous,wire){
  const n=validateAdventure(wire);if(previous&&(n.world!==previous.world||n.revision<previous.revision))throw Error('État obsolète');return n
 }
 export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>null,saveCheckpoint=()=>{},commitHost=null,valid=()=>true}){
- let dead=false,link=null,host=null,state=null,role=null,qrStop=()=>{},busy=false,ready=false;
+ const graphics=graphicsSession();let dead=false,link=null,host=null,state=null,role=null,qrStop=()=>{},busy=false,ready=false;
  const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};
  const status=el('p','Un adulte confirme chaque appareil. Aucune découverte publique.'),setup=el('div'),board=el('div');
  const btn=(p,t,fn)=>{const b=el('button',t,p);b.type='button';b.onclick=async()=>{if(dead||!valid()||busy)return;busy=true;try{await fn()}catch(e){if(!dead)status.textContent=e.message}finally{busy=false}};return b};
@@ -20,7 +21,7 @@ export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>n
  const input=el('textarea',undefined,setup),output=el('textarea',undefined,setup);input.placeholder='Code reçu';output.readOnly=true;output.placeholder='Code à transmettre';
  const verification=el('p','',setup);
  function publish(){if(role===0&&ready){state=host.state();render();link.send({type:'adventure-state',state})}}
- function render(){board.replaceChildren();if(!ready||!state){el('p','En attente du jumelage.',board);return}if(state.done){el('h2','Aventure terminée ensemble !',board);return}const c=adventureCard(state);el('h2',c.icon+' '+c.name,board);el('p','Étape '+(state.index+1)+' · '+(state.turn===0?'Grand frère':'Petite sœur'),board);el('p',state.turn===0?c.a:c.j,board);if(role!==state.turn){el('p','Attends le tour de ton partenaire.',board);return}
+ function render(){board.replaceChildren();if(!ready||!state){el('p','En attente du jumelage.',board);return}if(state.done){el('h2','Aventure terminée ensemble !',board);return}const c=adventureCard(state);graphics.attach(el('h2',c.icon+' '+c.name,board),'collection.card.'+c.id);el('p','Étape '+(state.index+1)+' · '+(state.turn===0?'Grand frère':'Petite sœur'),board);el('p',state.turn===0?c.a:c.j,board);if(role!==state.turn){el('p','Attends le tour de ton partenaire.',board);return}
  btn(board,'Un indice',()=>{status.textContent=role===0?c.fact:'Observe le symbole : '+c.icon});const revision=state.revision;(role===0?c.options:c.junior).forEach((v,i)=>btn(board,v,()=>{if(!ready||revision!==state.revision)return;if(role===0){if(!host.answer(0,i,revision)){status.textContent='Essaie encore';return}publish()}else link.send({type:'adventure-answer',index:i,revision})}));
  }
  function fresh(r){link?.close();ready=false;role=r;state=null;const l=createDirectLink({onState:s=>{if(dead||link!==l)return;verification.textContent=s.code?'Comparer les codes : '+s.code:'';const was=ready;ready=s.ready;if(ready&&!was){if(role===0&&host)publish();else if(role===1)l.send({type:'adventure-request'})}if(!ready||role===1)render()},onMessage:m=>{if(dead||link!==l||!valid()||!ready||!m)return;try{if(role===0&&m.type==='adventure-request'){publish()}else if(role===0&&m.type==='adventure-answer'){if(host.answer(1,m.index,m.revision))publish();else{publish();l.send({type:'adventure-retry'})}}else if(role===1&&m.type==='adventure-state'){const n=receiveAdventure(state,m.state);persist(n);state=n;render()}else if(role===1&&m.type==='adventure-retry')status.textContent='Essaie encore'}catch(e){status.textContent=e.message}}});link=l;return l}
@@ -31,5 +32,5 @@ export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>n
  btn(setup,'Les codes sont identiques',async()=>{if(!link||!await authorize()||dead)return;link.approve()});
  qrStop=mountQR(setup,{output,input,notice:status});render();
  const hide=()=>{if(document.hidden){link?.close();ready=false;render();status.textContent='Aventure interrompue. Reprends le parcours puis confirme un nouveau jumelage.'}};document.addEventListener('visibilitychange',hide);
- return ()=>{dead=true;document.removeEventListener('visibilitychange',hide);qrStop();link?.close()}
+ return ()=>{dead=true;graphics.close();document.removeEventListener('visibilitychange',hide);qrStop();link?.close()}
 }
