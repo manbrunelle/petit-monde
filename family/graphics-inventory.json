@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Catalogue de production v2 : aucune illustration produite. Associations de destination, pas preuve de raccordement à l'interface. Les éléments scientifiques, cartes et écritures devront être validés.",
+  "note": "Catalogue de production v2, aucune illustration produite. Les emplacements explicites sont associés aux écrans et activités ; les autres destinations restent planifiées.",
   "assets": [
     {
       "id": "00-commun/accueil-famille",
@@ -20,9 +20,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "shell.home.asset.accueil-famille"
+        "shell.screen.home"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/choix-profil",
@@ -42,9 +42,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "shell.home.asset.choix-profil"
+        "shell.screen.profiles"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/menu-arthur",
@@ -64,9 +64,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "shell.home.asset.menu-arthur"
+        "shell.screen.school"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/menu-travail",
@@ -306,9 +306,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.bouton-parametres"
+        "shell.screen.settings"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/icone-progression",
@@ -372,9 +372,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.icone-sauvegarde"
+        "shell.screen.backup"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/icone-connexion",
@@ -504,9 +504,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.rex-neutre"
+        "shell.screen.rex",
+        "rex.neutral"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/rex-parle",
@@ -570,9 +571,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.rex-explique"
+        "rex.answer"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/rex-bravo",
@@ -614,9 +615,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.rex-reflechit"
+        "rex.adult"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/rex-repos",
@@ -1372,9 +1373,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "school.asset.coin-anglais"
+        "school.skill.english"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/carte-geographie",
@@ -1390,9 +1391,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "school.asset.carte-geographie"
+        "school.skill.maps"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cube-unite",
@@ -1408,9 +1409,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.cube-unite"
+        "school.visual.unit"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/barre-dizaine",
@@ -1426,9 +1427,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.barre-dizaine"
+        "school.skill.tens",
+        "school.visual.ten"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/plaque-centaine",
@@ -1444,9 +1446,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.plaque-centaine"
+        "school.skill.multiplication"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/bande-numerique",
@@ -1462,9 +1464,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.bande-numerique"
+        "school.skill.number"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/piece-1-euro",
@@ -1480,9 +1482,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.piece-1-euro"
+        "school.skill.money",
+        "school.visual.coin1"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/piece-2-euros",
@@ -1498,9 +1501,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.piece-2-euros"
+        "school.visual.coin2"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/billet-5-euros",
@@ -1516,9 +1519,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.billet-5-euros"
+        "school.visual.coin5"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/horloge-cadran",
@@ -1534,9 +1537,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.horloge-cadran"
+        "school.skill.time"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/horloge-aiguille-heure",
@@ -1588,9 +1591,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.regle"
+        "school.skill.measures"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/triangle",
@@ -1606,9 +1609,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.triangle"
+        "school.skill.geometry"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/carre",
@@ -1768,9 +1771,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.livre"
+        "school.skill.reading"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/crayon",
@@ -1786,9 +1789,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.crayon"
+        "school.skill.phonemes"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/ardoise",
@@ -1804,9 +1807,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ardoise"
+        "school.skill.trace"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/cursive-a",
@@ -2547,9 +2550,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.triceratops"
+        "collection.card.tri"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/diplodocus",
@@ -2566,9 +2569,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.diplodocus"
+        "collection.card.diplo"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/tyrannosaure",
@@ -2585,9 +2588,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.tyrannosaure"
+        "collection.card.trex"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/velociraptor",
@@ -2737,9 +2740,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.oeuf"
+        "collection.card.egg"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/empreinte",
@@ -2794,9 +2797,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.dinos.asset.fossile-os"
+        "collection.card.fossil"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "03-dinos/pinceau",
@@ -3155,9 +3158,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.camion-pompier"
+        "collection.card.fire"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/train",
@@ -3174,9 +3177,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.train"
+        "collection.card.train"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/tracteur",
@@ -3193,9 +3196,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.tracteur"
+        "collection.card.dig"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/ambulance",
@@ -3212,9 +3215,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.ambulance"
+        "collection.card.ambulance"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/pelle-mecanique",
@@ -3231,9 +3234,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.vehicles.asset.pelle-mecanique"
+        "collection.card.excavator"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "04-vehicules/autobus",
@@ -3568,9 +3571,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.fishing.asset.poulpe"
+        "collection.card.oct"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "05-mer/dorade",
@@ -3712,9 +3715,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.fishing.asset.poisson-generique"
+        "collection.card.fish"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "05-mer/bateau-petit-metier",
@@ -3730,9 +3733,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.fishing.asset.bateau-petit-metier"
+        "collection.card.boat"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "05-mer/phare",
@@ -3748,9 +3751,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.fishing.asset.phare"
+        "collection.card.lighthouse"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "05-mer/filet",
@@ -3928,9 +3931,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.animals.asset.chien"
+        "collection.card.dog"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "06-animaux/grenouille",
@@ -3946,9 +3949,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.animals.asset.grenouille"
+        "collection.card.frog"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "06-animaux/tetard",
@@ -3982,9 +3985,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.animals.asset.abeille"
+        "collection.card.bee"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "06-animaux/tortue",
@@ -4000,9 +4003,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.animals.asset.tortue"
+        "collection.card.turtle"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "06-animaux/chat",
@@ -4237,9 +4240,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "tactile.experiments.part.0"
+        "tactile.experiments.part.0",
+        "collection.card.ice"
       ],
-      "integration": "tactile-binding"
+      "integration": "screen-binding"
     },
     {
       "id": "07-sciences/goutte-eau",
@@ -4370,9 +4374,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.science.asset.aimant"
+        "collection.card.magnet"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "07-sciences/trombone",
@@ -4408,9 +4412,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.science.asset.graine"
+        "collection.card.seed"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "07-sciences/plante",
@@ -4446,9 +4450,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "collection.science.asset.arc-en-ciel"
+        "collection.card.rainbow"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "07-sciences/lampe",
@@ -5385,9 +5389,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "media.stories.asset.bibliotheque"
+        "shell.screen.media"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/lecture-soir",
@@ -5518,9 +5522,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "media.stories.asset.couverture-vierge"
+        "media.cover"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/page-vierge",
@@ -5594,9 +5598,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "media.stories.asset.microphone"
+        "media.studio"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/lune-sommeil",
@@ -5634,9 +5638,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.salle-jeux"
+        "shell.screen.games"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/tournoi",
@@ -5655,9 +5659,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.tournoi"
+        "shell.screen.tournaments"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/air-palet",
@@ -5676,9 +5680,10 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.air-palet"
+        "games.card.air",
+        "shell.screen.connected"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/baby-foot",
@@ -5697,9 +5702,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.baby-foot"
+        "games.card.foosball"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/ping-pong",
@@ -5718,9 +5723,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.ping-pong"
+        "games.card.pong"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/circuit",
@@ -5739,9 +5744,10 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.circuit"
+        "games.card.racing",
+        "shell.screen.arcade"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/mini-golf",
@@ -5760,9 +5766,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.mini-golf"
+        "games.card.golf"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/bowling",
@@ -5781,9 +5787,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "games.asset.bowling"
+        "games.card.bowling"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/morpion",
@@ -5802,9 +5808,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.morpion"
+        "games.card.morpion"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/puissance-4",
@@ -5823,9 +5829,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.puissance-4"
+        "games.card.connect4"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/memory",
@@ -5844,9 +5850,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.memory"
+        "games.card.memory"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/petits-chevaux",
@@ -5865,9 +5871,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.petits-chevaux"
+        "games.card.horses"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/jeu-oie",
@@ -5886,9 +5892,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.jeu-oie"
+        "games.card.goose"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/dominos",
@@ -5907,9 +5913,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.dominos"
+        "games.card.domino"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/cochons",
@@ -5928,9 +5934,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.cochons"
+        "games.card.pigs"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/observation",
@@ -5949,9 +5955,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.observation"
+        "games.card.observe"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/dames",
@@ -5970,9 +5976,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.dames"
+        "games.card.draughts"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/bataille-navale",
@@ -5991,9 +5997,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.bataille-navale"
+        "games.card.naval"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/cartes",
@@ -6012,9 +6018,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.cartes"
+        "games.card.cards"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/devine-personnage",
@@ -6033,9 +6039,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.devine-personnage"
+        "games.card.guess"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/petits-carres",
@@ -6054,9 +6060,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.petits-carres"
+        "games.card.dots"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/echecs",
@@ -6075,9 +6081,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.echecs"
+        "games.card.chess"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/yams",
@@ -6096,9 +6102,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "games.asset.yams"
+        "games.card.yams"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "12-jeux/palet",
@@ -6286,9 +6292,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "shell.home.asset.carte-aventures"
+        "shell.screen.collection"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/ecran-chargement",
@@ -6374,9 +6380,9 @@
       ],
       "priority": "P2",
       "slots": [
-        "shell.home.asset.ecran-jumelage"
+        "shell.screen.coop"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/icone-mode-solo",
@@ -6528,9 +6534,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "shell.home.asset.icone-import"
+        "shell.screen.graphics"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "00-commun/icone-export",
@@ -7697,9 +7703,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ligne-brisee"
+        "school.skill.patterns"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/jeton-compter",
@@ -7715,9 +7721,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.jeton-compter"
+        "school.skill.subtraction"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/groupe-objets",
@@ -7733,9 +7739,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.groupe-objets"
+        "school.skill.addition",
+        "school.skill.problems"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/bande-mesure",
@@ -7931,9 +7938,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.sequence-images"
+        "school.skill.comprehension"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/lettre-mobile",
@@ -7949,9 +7956,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.lettre-mobile"
+        "school.skill.letters"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/syllabe-mobile",
@@ -7967,9 +7974,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.syllabe-mobile"
+        "school.skill.syllables",
+        "school.skill.blend"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/carte-vocabulaire",
@@ -7985,9 +7993,10 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.carte-vocabulaire"
+        "school.skill.sounds",
+        "school.skill.vocabulary"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/ardoise-dictee",
@@ -8003,9 +8012,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.ardoise-dictee"
+        "school.skill.dictation"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/fleche-direction",
@@ -8021,9 +8030,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.fleche-direction"
+        "school.skill.space"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/tableau-revision",
@@ -8057,9 +8066,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "school.asset.tableau-lecture"
+        "school.skill.grammar"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "02-ecole/anglais-chat",
@@ -11481,9 +11490,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "media.stories.asset.livre-ouvert"
+        "media.reader"
       ],
-      "integration": "planned"
+      "integration": "screen-binding"
     },
     {
       "id": "11-histoires/page-tournee",
@@ -12796,6 +12805,99 @@
     "village.avatar.younger": "01-famille/enfant-cadet",
     "village.avatar.adult1": "01-famille/adulte-1",
     "village.avatar.adult2": "01-famille/adulte-2",
-    "village.avatar.dog": "01-famille/chien-braque"
+    "village.avatar.dog": "01-famille/chien-braque",
+    "collection.card.tri": "03-dinos/triceratops",
+    "collection.card.fossil": "03-dinos/fossile-os",
+    "collection.card.diplo": "03-dinos/diplodocus",
+    "collection.card.trex": "03-dinos/tyrannosaure",
+    "collection.card.egg": "03-dinos/oeuf",
+    "collection.card.fire": "04-vehicules/camion-pompier",
+    "collection.card.train": "04-vehicules/train",
+    "collection.card.dig": "04-vehicules/tracteur",
+    "collection.card.ambulance": "04-vehicules/ambulance",
+    "collection.card.excavator": "04-vehicules/pelle-mecanique",
+    "collection.card.oct": "05-mer/poulpe",
+    "collection.card.boat": "05-mer/bateau-petit-metier",
+    "collection.card.fish": "05-mer/poisson-generique",
+    "collection.card.lighthouse": "05-mer/phare",
+    "collection.card.dog": "06-animaux/chien",
+    "collection.card.frog": "06-animaux/grenouille",
+    "collection.card.bee": "06-animaux/abeille",
+    "collection.card.turtle": "06-animaux/tortue",
+    "collection.card.ice": "07-sciences/glacon",
+    "collection.card.magnet": "07-sciences/aimant",
+    "collection.card.seed": "07-sciences/graine",
+    "collection.card.rainbow": "07-sciences/arc-en-ciel",
+    "games.card.morpion": "12-jeux/morpion",
+    "games.card.connect4": "12-jeux/puissance-4",
+    "games.card.memory": "12-jeux/memory",
+    "games.card.air": "12-jeux/air-palet",
+    "games.card.horses": "12-jeux/petits-chevaux",
+    "games.card.goose": "12-jeux/jeu-oie",
+    "games.card.domino": "12-jeux/dominos",
+    "games.card.pigs": "12-jeux/cochons",
+    "games.card.naval": "12-jeux/bataille-navale",
+    "games.card.cards": "12-jeux/cartes",
+    "games.card.observe": "12-jeux/observation",
+    "games.card.guess": "12-jeux/devine-personnage",
+    "games.card.draughts": "12-jeux/dames",
+    "games.card.bowling": "12-jeux/bowling",
+    "games.card.foosball": "12-jeux/baby-foot",
+    "games.card.pong": "12-jeux/ping-pong",
+    "games.card.racing": "12-jeux/circuit",
+    "games.card.golf": "12-jeux/mini-golf",
+    "games.card.dots": "12-jeux/petits-carres",
+    "games.card.chess": "12-jeux/echecs",
+    "games.card.yams": "12-jeux/yams",
+    "school.skill.number": "02-ecole/bande-numerique",
+    "school.skill.addition": "02-ecole/groupe-objets",
+    "school.skill.subtraction": "02-ecole/jeton-compter",
+    "school.skill.patterns": "02-ecole/ligne-brisee",
+    "school.skill.letters": "02-ecole/lettre-mobile",
+    "school.skill.syllables": "02-ecole/syllabe-mobile",
+    "school.skill.sounds": "02-ecole/carte-vocabulaire",
+    "school.skill.reading": "02-ecole/livre",
+    "school.skill.trace": "02-ecole/ardoise",
+    "school.skill.phonemes": "02-ecole/crayon",
+    "school.skill.blend": "02-ecole/syllabe-mobile",
+    "school.skill.dictation": "02-ecole/ardoise-dictee",
+    "school.skill.vocabulary": "02-ecole/carte-vocabulaire",
+    "school.skill.comprehension": "02-ecole/sequence-images",
+    "school.skill.tens": "02-ecole/barre-dizaine",
+    "school.skill.problems": "02-ecole/groupe-objets",
+    "school.skill.geometry": "02-ecole/triangle",
+    "school.skill.money": "02-ecole/piece-1-euro",
+    "school.skill.time": "02-ecole/horloge-cadran",
+    "school.skill.space": "02-ecole/fleche-direction",
+    "school.skill.english": "02-ecole/coin-anglais",
+    "school.skill.maps": "02-ecole/carte-geographie",
+    "school.skill.measures": "02-ecole/regle",
+    "school.skill.multiplication": "02-ecole/plaque-centaine",
+    "school.skill.grammar": "02-ecole/tableau-lecture",
+    "school.visual.unit": "02-ecole/cube-unite",
+    "school.visual.ten": "02-ecole/barre-dizaine",
+    "school.visual.coin1": "02-ecole/piece-1-euro",
+    "school.visual.coin2": "02-ecole/piece-2-euros",
+    "school.visual.coin5": "02-ecole/billet-5-euros",
+    "shell.screen.profiles": "00-commun/choix-profil",
+    "shell.screen.home": "00-commun/accueil-famille",
+    "shell.screen.school": "00-commun/menu-arthur",
+    "shell.screen.rex": "00-commun/rex-neutre",
+    "shell.screen.collection": "00-commun/carte-aventures",
+    "shell.screen.coop": "00-commun/ecran-jumelage",
+    "shell.screen.backup": "00-commun/icone-sauvegarde",
+    "shell.screen.graphics": "00-commun/icone-import",
+    "shell.screen.settings": "00-commun/bouton-parametres",
+    "shell.screen.media": "11-histoires/bibliotheque",
+    "shell.screen.games": "12-jeux/salle-jeux",
+    "shell.screen.arcade": "12-jeux/circuit",
+    "shell.screen.tournaments": "12-jeux/tournoi",
+    "shell.screen.connected": "12-jeux/air-palet",
+    "media.cover": "11-histoires/couverture-vierge",
+    "media.studio": "11-histoires/microphone",
+    "media.reader": "11-histoires/livre-ouvert",
+    "rex.neutral": "00-commun/rex-neutre",
+    "rex.answer": "00-commun/rex-explique",
+    "rex.adult": "00-commun/rex-reflechit"
   }
 }
