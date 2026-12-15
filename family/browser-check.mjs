@@ -111,9 +111,9 @@ try{
   let stop=mountMedia(root,{profile:'younger',valid:()=>true});await until(()=>root.textContent.includes('Aucune histoire importée'));n++;stop();root.replaceChildren();
   stop=mountMedia(root,{profile:'older',valid:()=>true});await until(()=>root.textContent.includes('Livre privé de test'));click('Écouter ou feuilleter');if(!root.textContent.includes('Page 1 / 2')||!root.querySelector('img')||!root.querySelector('select[aria-label="Minuteur de sommeil"]'))throw Error('Lecteur absent');click('Page suivante');if(!root.textContent.includes('Page 2 / 2'))throw Error('Pagination absente');n++;stop();root.replaceChildren();
   stop=mountMedia(root,{profile:'adult1',valid:()=>true,authorized:()=>true,mode:'studio'});await until(()=>root.textContent.includes('Studio vocal familial'));if(root.querySelectorAll('button').length<14)throw Error('Studio incomplet');n++;stop();root.replaceChildren();
-  let school=newSchool();stop=mountSchool(root,{mode:'work',load:()=>school,save:x=>school=x,onGames:()=>{}});click('Mes missions dans la vraie vie');click('J’ai essayé avec un adulte');if(!school.missions?.letter)throw Error('Mission non persistée');click('Retour');click('Additionner');click('Voir la démonstration');if(!root.textContent.includes('Étape 1 /'))throw Error('Leçon absente');n++;stop();root.remove();
+  let school=newSchool();stop=mountSchool(root,{mode:'work',load:()=>school,save:x=>school=x,onGames:()=>{}});click('Mes missions dans la vraie vie');click('J’ai essayé avec un adulte');if(!school.missions?.letter)throw Error('Mission non persistée');click('Retour');click('Additionner');click('Voir la démonstration');if(!root.textContent.includes('Étape 1 /'))throw Error('Leçon absente');n++;click('Manipuler les objets');click('Ajouter un élément');if(!root.textContent.includes('Nombre actuel :'))throw Error('Manipulation absente');n++;stop();root.remove();
   return n;
  })()`,true);
- if(media!==10)throw Error('Tests médias incomplets : '+media);
+ if(media!==11)throw Error('Tests médias incomplets : '+media);
  console.log(media+' tests médias, stockage et interfaces hors connexion réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
