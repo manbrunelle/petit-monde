@@ -34,7 +34,19 @@ export const ENCYCLOPEDIA={
  train:['Transport','Rails','Un train peut transporter des voyageurs ou des marchandises.'],
  dig:['Agriculture','Champs','Un tracteur peut tirer différents outils agricoles.'],
  ambulance:['Secours','Route','Des professionnels accompagnent les patients.'],
- excavator:['Travaux','Chantier','Un bras articulé déplace le godet.']
+ excavator:['Travaux','Chantier','Un bras articulé déplace le godet.'],
+ oct:['Mollusque','Milieu marin','Le poulpe peut changer de couleur et se cacher.'],
+ boat:['Navigation','Flottabilité','Un bateau déplace de l’eau et reçoit une poussée vers le haut.'],
+ fish:['Vertébré','Milieu aquatique','Les nageoires aident de nombreux poissons à se déplacer.'],
+ lighthouse:['Navigation','Lumière','Les signaux lumineux aident les marins à reconnaître les lieux.'],
+ dog:['Mammifère','Animal domestique','Le chien a besoin de soins adaptés et de promenades.'],
+ frog:['Amphibien','Mare et zones humides','Les têtards vivent généralement dans l’eau.'],
+ bee:['Insecte','Pollinisation','Les abeilles transportent du pollen entre les fleurs.'],
+ turtle:['Reptile','Milieux variés','Sa carapace est reliée à son squelette.'],
+ ice:['Physique','Changement d’état','La glace fond lorsqu’elle reçoit suffisamment de chaleur.'],
+ magnet:['Physique','Magnétisme','Le fer peut être attiré par un aimant.'],
+ seed:['Botanique','Germination','Une graine contient une jeune plante en développement.'],
+ rainbow:['Optique','Lumière','Les gouttes d’eau séparent les couleurs de la lumière.']
 };
 export const newCollection=()=>({schema:1,solo:[],shared:[]});
 export function validateCollection(s){if(s?.schema!==1||Object.keys(s).length!==3||!['solo','shared'].every(k=>Array.isArray(s[k])&&new Set(s[k]).size===s[k].length&&s[k].every(id=>CARDS.some(c=>c.id===id))))throw Error('Collection invalide');return s}
