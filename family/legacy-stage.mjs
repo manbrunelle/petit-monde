@@ -1,0 +1,32 @@
+import {legacyCodec} from './legacy-codec.mjs';
+import {GiuliaCraft} from './legacy-craft.mjs';
+const DB='notre-univers-legacy-v1';
+async function open(){
+ return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('archives');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Base occupée'))});
+}
+async function tx(mode,fn){
+ const db=await open();
+ try{return await new Promise((ok,no)=>{const t=db.transaction('archives',mode),r=fn(t.objectStore('archives'));t.oncomplete=()=>ok(r.result);t.onabort=t.onerror=()=>no(t.error||Error('Transaction interrompue'))})}finally{db.close()}
+}
+export async function inspectLegacy(file,progress){
+ // Load historical validators, never the historical UI.
+ if(!globalThis.GraphicLibrary)await import('../graphic-library.js');
+ const codec=legacyCodec({GraphicLibrary:globalThis.GraphicLibrary,GiuliaCraft});
+ const {state,at,app,blobs}=await codec.inspect(file,progress);
+ const rows=state.dbs.reduce((n,d)=>n+d.stores.reduce((m,s)=>m+s.rows.length,0),0);
+ const graphic=state.dbs.find(d=>d.name==='giulia-graphic-library-v1');
+ return {at,app,blobs,rows,settings:Object.keys(state.settings).length,packs:graphic.stores.find(s=>s.name==='packs').rows.map(([id])=>id)};
+}
+export async function stageLegacy(file,authorize,progress){
+ const report=await inspectLegacy(file,progress);
+ if(!authorize())throw Error('Accès parent verrouillé');
+ // Keep the entire original binary, not a converted subset. Never overwrite.
+ await tx('readwrite',s=>s.add({file,report},'giulia-source'));
+ return report;
+}
+export async function getStagedLegacy(authorize){
+ if(!authorize())throw Error('Accès parent verrouillé');
+ const result=await tx('readonly',s=>s.get('giulia-source'));
+ if(!authorize())throw Error('Accès parent verrouillé');
+ return result;
+}
