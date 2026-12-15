@@ -1,7 +1,7 @@
 /* Notre Univers experimental offline shell; separate from Giulia. */
 const VERSION='1.0.0-exp.3',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
 const scope=new URL(self.registration.scope);
-const assets=['index.html','manifest.webmanifest','shell.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','extra-games.mjs','extra-ui.mjs','qr.mjs','qr-ui.mjs','more-games.mjs','private-view.mjs','solo.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
+const assets=['index.html','manifest.webmanifest','shell.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','extra-games.mjs','extra-ui.mjs','qr.mjs','qr-ui.mjs','more-games.mjs','private-view.mjs','solo.mjs','tournaments.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
 const allowed=new Set(assets);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
