@@ -1,0 +1,39 @@
+// Notre Univers assets: no writes to the historical GraphicLibrary.
+export const DB_NAME='notre-univers-graphics-v1';
+export const MAX_PACK=96*1024*1024,MAX_IMAGE=4*1024*1024;
+const fail=m=>{throw Error(m)};
+export function catalogIndex(c){
+ if(c?.schema!==1||!Array.isArray(c.assets)||c.assets.length>3000)fail('Catalogue invalide');
+ const index=new Map(),paths=new Set();
+ for(const a of c.assets){if(!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(a.id)||a.id!==a.pack+'/'+a.file.replace(/\.webp$/,'')||!a.file.endsWith('.webp')||index.has(a.id)||paths.has(a.pack+'/'+a.file)||!Number.isInteger(a.width)||!Number.isInteger(a.height)||a.width<1||a.height<1||a.width*a.height>4000000||typeof a.alpha!=='boolean'||!Array.isArray(a.activities)||!a.activities.length)fail('Ressource invalide');if(a.animation){const {columns,rows,frames,fps}=a.animation;if(![columns,rows,frames,fps].every(x=>Number.isInteger(x)&&x>0)||frames>columns*rows||a.width%columns||a.height%rows||fps>30)fail('Animation invalide')}index.set(a.id,a);paths.add(a.pack+'/'+a.file)}return index
+}
+export async function loadCatalog(){const r=await fetch(new URL('./graphics-inventory.json',import.meta.url),{credentials:'same-origin'});if(!r.ok)fail('Catalogue inaccessible');const c=await r.json();catalogIndex(c);return c}
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+export async function inspectImage(bytes,a){
+ if(bytes.length<20||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP'||new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(4,true)+8!==bytes.length)fail('WebP invalide : '+a.id);
+ // No native animated WebP: declared spritesheets are static.
+ const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let offset=12;
+ while(offset+8<=bytes.length){const tag=String.fromCharCode(...bytes.slice(offset,offset+4)),len=v.getUint32(offset+4,true);if(tag==='ANIM'||tag==='ANMF'||offset+8+len+(len%2)>bytes.length)fail('WebP animé ou tronqué');offset+=8+len+(len%2)}
+ if(offset!==bytes.length)fail('WebP tronqué');
+ const blob=new Blob([bytes],{type:'image/webp'}),bitmap=await createImageBitmap(blob);
+ try{if(bitmap.width!==a.width||bitmap.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const data=ctx.getImageData(0,0,c.width,c.height).data;let transparent=false,visible=false;for(let i=3;i<data.length;i+=4){if(data[i]<255)transparent=true;if(data[i]>0)visible=true;if(transparent&&visible)break}if(!visible||transparent!==a.alpha)fail('Transparence incompatible : '+a.id);return blob}finally{bitmap.close()}
+}
+export async function inspectPack(file,catalog,{entries,decode=inspectImage}={}){
+ if(!(file instanceof Blob)||file.size<22||file.size>MAX_PACK)fail('Taille de ZIP invalide');const index=catalogIndex(catalog);
+ if(!entries){await import('../graphic-library.js');entries=globalThis.GraphicLibrary.zipEntries}
+ const files=await entries(file);if(files.length>800||new Set(files.map(e=>e.path)).size!==files.length||files.reduce((s,e)=>s+e.size,0)>MAX_PACK)fail('ZIP trop grand ou doublon');
+ const manifest=files.find(e=>e.path==='manifest.json');if(!manifest||manifest.size>300000)fail('Manifest absent ou trop grand');
+ const m=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await manifest.read()));
+ if(m?.format!=='notre-univers-graphics'||m.schema!==1||typeof m.pack!=='string'||!Array.isArray(m.assets)||!m.assets.length||m.assets.length!==files.length-1)fail('Manifest invalide');
+ const records=[],seen=new Set();for(const item of m.assets){const a=index.get(item?.id);if(!a||a.pack!==m.pack||item.file!==a.file||seen.has(a.id)||!(/^[a-f0-9]{64}$/.test(item.sha256)))fail('Association invalide');seen.add(a.id);const entry=files.find(e=>e.path===a.file);if(!entry||entry.size<20||entry.size>MAX_IMAGE)fail('Illustration absente ou trop volumineuse');const bytes=await entry.read();if(await sha(bytes)!==item.sha256)fail('Empreinte invalide : '+a.id);const blob=await decode(bytes,a);records.push({id:a.id,sha256:item.sha256,blob})}
+ return {pack:m.pack,records,missing:[...index.values()].filter(a=>a.pack===m.pack&&!seen.has(a.id)).map(a=>a.id)}
+}
+export function mergePack(old,verified){const byId=new Map((old?.records||[]).map(r=>[r.id,r]));for(const r of verified.records)byId.set(r.id,r);return {pack:verified.pack,records:[...byId.values()]}}
+export async function graphicsStore(factory=globalThis.indexedDB){
+ const db=await new Promise((ok,no)=>{const r=factory.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('packs');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Fermez les autres onglets'))});
+ db.onversionchange=()=>db.close();
+ const read=key=>new Promise((ok,no)=>{const t=db.transaction('packs','readonly'),r=t.objectStore('packs').get(key);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)});
+ function change(pack,auth,fn){return new Promise((ok,no)=>{if(!auth())return no(Error('Accès parent requis'));const t=db.transaction('packs','readwrite'),os=t.objectStore('packs'),r=os.get(pack);let err; r.onsuccess=()=>{try{if(!auth())fail('Accès parent verrouillé');const next=fn(r.result||{current:null,previous:null});os.put(next,pack)}catch(e){err=e;t.abort()}};t.oncomplete=()=>ok();t.onabort=()=>no(err||t.error||Error('Import annulé'))})}
+ return {read,install:(v,auth)=>change(v.pack,auth,old=>({current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {current:old.previous,previous:old.current}}),close:()=>db.close()}
+}
+export async function resolveAsset(id){const pack=id.split('/')[0],db=await graphicsStore();try{return (await db.read(pack))?.current?.records.find(r=>r.id===id)?.blob||null}finally{db.close()}}
