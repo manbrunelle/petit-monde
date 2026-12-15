@@ -14,7 +14,7 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
  const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n};
  const btn=(p,label,fn)=>{const b=el('button',label,p);b.type='button';b.onclick=async()=>{try{await fn()}catch(e){if(!disposed)notice.textContent=e.message}};return b};
  const notice=el('p','Un adulte doit autoriser le jumelage sur chaque appareil. Aucune découverte publique.');
- const setup=el('div'),panels=el('div'),board=el('div'),info=el('p','');
+ const setup=el('div'),panels=el('div'),board=el('div'),info=el('p',''),retrySaveButton=btn(root,'Réessayer la sauvegarde',()=>guest?.retrySave());retrySaveButton.hidden=true;
  function save(s){store.save(owner,s)}
  function pairing(parent,kind,id){
   const box=el('section',undefined,parent);box.className='game-tile';el('h3',kind==='host'?'Appareil '+id.slice(-1):'Rejoindre un salon',box);
@@ -30,13 +30,13 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
    if(s.ready&&!attached){attached=true;if(kind==='host'){if(everAttached)room.reconnect(id,m=>link.send(m));else room.attach(id,m=>link.send(m))}else {guestLink=link;if(everAttached&&guest.report().invitation)try{guest.request()}catch{}}everAttached=true}
    if(!s.ready&&attached){attached=false;if(kind==='host')room.disconnect(id);else guest.disconnect()}
   }
-  function fresh(){if(link)link.close();attached=false;approved=false;everAttached=false;
+  function fresh(){const old=link;link=null;if(old)old.close();if(attached){if(kind==='host')room.disconnect(id);else guest.disconnect()}attached=false;approved=false;everAttached=false;
    const freshLink=createDirectLink({onState:s=>{if(link===freshLink)onState(s)},onMessage:m=>{if(disposed||link!==freshLink)return;if(kind==='host')room.receive(id,m);else guest.receive(m)}});link=freshLink;
    if(kind==='host')links.set(id,link);else guestLink=link;
   }
-  btn(box,kind==='host'?'Créer / recréer invitation':'Lire invitation et créer réponse',async()=>{if(!await authorize()||disposed)return;fresh();output.value=kind==='host'?await link.makeOffer():await link.acceptOffer(input.value);if(!disposed)notice.textContent='Transmettre le code complet en privé à l’autre appareil.'});
+  btn(box,kind==='host'?'Créer / recréer invitation':'Lire invitation et créer réponse',async()=>{if(!await authorize()||disposed)return;fresh();const l=link;const value=kind==='host'?await l.makeOffer():await l.acceptOffer(input.value);if(disposed||link!==l)return;output.value=value;notice.textContent='Transmettre le code complet en privé à l’autre appareil.'});
   if(kind==='host')btn(box,'Lire la réponse',async()=>{if(!link)throw Error('Créer une invitation d’abord');await link.acceptAnswer(input.value)});
-  const confirmButton=btn(box,'Les codes sont identiques',async()=>{if(!link||!link.state().code)throw Error('Code indisponible');if(!await authorize()||disposed)return;approved=true;link.approve()});confirmButton.disabled=true;
+  const confirmButton=btn(box,'Les codes sont identiques',async()=>{const l=link;if(!l||!l.state().code)throw Error('Code indisponible');if(!await authorize()||disposed||link!==l)return;approved=true;l.approve()});confirmButton.disabled=true;
   btn(box,'Télécharger le code',()=>{if(!output.value)throw Error('Aucun code');const u=URL.createObjectURL(new Blob([output.value],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='invitation-notre-univers.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
   qrCleanups.push(mountQR(box,{output,input,notice}));
   const file=el('input',undefined,box);file.type='file';file.accept='.txt,text/plain';file.setAttribute('aria-label','Importer un code');file.onchange=async()=>{try{const f=file.files[0];if(f&&f.size<=64000)input.value=await f.text();else throw Error('Code invalide')}catch(e){notice.textContent=e.message}};
@@ -47,7 +47,7 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
   const paused=r.paused||isHost&&!r.started||!isHost&&(!r.accepted||!!r.saveError);
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
   if(r.invitation?.private)info.textContent+=' · Sauvegarde complète sur l’appareil hôte';
-  if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;if(!isHost&&r.saveError){const retry=btn(info,'Réessayer la sauvegarde',()=>guest.retrySave());retry.type='button'}
+  if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;retrySaveButton.hidden=isHost||!r.saveError;retrySaveButton.style.display=retrySaveButton.hidden?'none':'';
   if(!s||!isHost&&!r.accepted){lastBoardKey='';board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? Pour les jeux secrets, seul l’hôte enregistre la partie complète. Pour les autres, la sauvegarde locale peut être remplacée.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
   if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
   const boardKey=[s.game,s.revision,paused,isHost?r.started:r.accepted,r.manualPause,role].join(':');if(boardKey===lastBoardKey)return;lastBoardKey=boardKey;

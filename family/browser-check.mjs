@@ -25,7 +25,7 @@ try{
  console.log(result.log);if(result.state!=='success')throw Error('Échec WebRTC navigateur');
  const url='http://127.0.0.1:'+server.address().port+'/family/index.html';
  await cdp('Page.navigate',{url});
- const evaluate=async(expression,awaitPromise=false)=>(await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise})).result?.value;
+ const evaluate=async(expression,awaitPromise=false)=>{const response=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise});if(response.exceptionDetails)throw Error(response.exceptionDetails.exception?.description||response.exceptionDetails.text||'Erreur Chromium');return response.result?.value};
  await wait(async()=>await evaluate('location.pathname.endsWith("/family/index.html") && !!navigator.serviceWorker?.controller && !!document.querySelector("#main h1")'));
  const scope=await evaluate('navigator.serviceWorker.getRegistration().then(r=>r.scope)',true);
  if(!scope.endsWith('/family/'))throw Error('Scope familial incorrect');
@@ -208,7 +208,7 @@ try{
  const portable=await evaluate(`(async()=>{
  const {legacyKeepsakeBook}=await import('./legacy-stage.mjs'),{makeCreationCopy,mountCreationEditor}=await import('./creation-editor.mjs'),{addBookWithoutReplace,newMedia,packMedia,inspectMedia}=await import('./media.mjs');await import('../graphic-library.js');
  const c=document.createElement('canvas');c.width=32;c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,32,32);const blob=await new Promise(r=>c.toBlob(r,'image/png'));const items={},assets=[];for(const slot of ['plume','gommette_soleil','personnage_base','tenue_jour']){items[slot]={key:slot};assets.push([slot,{blob}])}
- const svg=new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect id="zone_1" x="10" y="10" width="80" height="80" fill="#ffffff"/></svg>'],{type:'image/svg+xml'});
+ const svg=new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect id="zone_1" x="10" y="10" width="80" height="80" fill="#ffffff"/></svg>'],{type:'image/svg+xml'});
  const records=[{type:'craft-v1',mode:'collage',values:['plume',null,null,null,null,null]},{type:'craft-free-v1',mode:'stickers',values:[{id:'gommette_soleil',x:200,y:200,size:112}]},{type:'craft-v1',mode:'dress',values:['tenue_jour',null,null]},{type:'imported-coloring-v1',id:'atelier_coloriage_test',values:['#e43649'],blob:svg}];
  const state={dbs:[{name:'giulia-atelier-v1',stores:[{name:'pictures',rows:records.map((r,i)=>[i,r])}]},{name:'giulia-graphic-library-v1',stores:[{name:'packs',rows:[['atelier',{items}],['histoires',{items}]]},{name:'assets',rows:assets}]}]};let n=0,library=newMedia();
  for(let i=0;i<records.length;i++){const b=await legacyKeepsakeBook(state,'c'.repeat(64),'giulia-atelier-v1',i);if(!b.creation?.resources?.length)throw Error('Ressources portables absentes '+i);library=addBookWithoutReplace(library,b);n++}
