@@ -1,3 +1,4 @@
+import {graphicsSession} from './graphics-binding.mjs';
 import {CARDS,WORLDS,earn} from './collection.mjs';
 export const newHome=()=>({schema:1,theme:'forest',rooms:{dinos:[],vehicles:[]}});
 export const THEMES={forest:'Forêt',sea:'Bord de mer',space:'Espace'};
@@ -13,16 +14,16 @@ export function place(h,world,index,collection){
  const old=h.rooms[world];return validateHome({...h,rooms:{...h.rooms,[world]:old.includes(index)?old.filter(x=>x!==index):[...old,index]}})
 }
 export function mountHome(root,{load,save,collection,valid=()=>true}){
- let dead=false,h=load()||newHome();
+ const graphics=graphicsSession();let dead=false,h=load()||newHome();
  const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};
  function button(p,t,fn){const b=el('button',t,p);b.onclick=()=>{if(dead||!valid())return;try{fn()}catch(e){el('p',e.message)}};return b}
  function render(){root.replaceChildren();el('h2','Mon village explorateur');el('p','Personnalise ton décor et expose les découvertes. Aucun achat ni hasard.');
  const themes=el('div');for(const [k,v] of Object.entries(THEMES))button(themes,v,()=>{const n=validateHome({...h,theme:k});save(n);h=n;render()});
- const scene=el('div',({forest:'🌳 🏠 🌲',sea:'🌊 🏠 ⛵',space:'🌙 🏠 ⭐'})[h.theme]);scene.className='school-visual';
+ const scene=el('div',({forest:'🌳 🏠 🌲',sea:'🌊 🏠 ⛵',space:'🌙 🏠 ⭐'})[h.theme]);scene.className='school-visual';graphics.attach(scene,'explorer.theme.'+h.theme);
  for(const world of ['dinos','vehicles']){const box=el('section');box.className='game-tile';el('h3',WORLDS[world],box);const c=collection();const cards=CARDS.filter(x=>x.world===world&&c.solo.includes(x.id));el('p',cards.length+' découvertes exposables',box);el('p',cards.map(x=>x.icon).join(' '),box);
- FURNITURE[world].forEach((item,i)=>{const b=button(box,(h.rooms[world].includes(i)?'✓ Retirer : ':'Installer : ')+item,()=>{const n=place(h,world,i,collection());save(n);h=n;render()});b.disabled=i>=cards.length})}
+ FURNITURE[world].forEach((item,i)=>{const b=button(box,(h.rooms[world].includes(i)?'✓ Retirer : ':'Installer : ')+item,()=>{const n=place(h,world,i,collection());save(n);h=n;render()});b.disabled=i>=cards.length;graphics.attach(b,'explorer.furniture.'+world+'.'+i)})}
  }
- render();return ()=>{dead=true}
+ render();return ()=>{dead=true;graphics.close()}
 }
 export const ROUTES={dinos:['tri','fossil','diplo','trex','egg'],vehicles:['fire','train','dig','ambulance','excavator'],fishing:['oct','boat','fish','lighthouse'],animals:['dog','frog','bee','turtle'],science:['ice','magnet','seed','rainbow']};
 export function startAdventure(world){if(!Object.hasOwn(ROUTES,world))throw Error('Aventure inconnue');return {schema:1,world,index:0,turn:0,revision:0,done:false}}
