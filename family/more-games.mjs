@@ -1,6 +1,6 @@
 // New games use deterministic, turn-based rules for reliable local play.
 export const MORE=Object.freeze({
- foosball:{label:'Baby-foot',max:2,rule:'Choisis une direction de tir ou une parade. Premier à 5 buts (3 en junior).'},
+ foosball:{label:'Baby-foot',max:2,hidden:true,rule:'Choisis une direction de tir ou une parade. Premier à 5 buts (3 en junior).'},
  pong:{label:'Ping-pong',max:2,rule:'Renvoie la balle dans une direction et choisis sa puissance. Gagne 11 points avec deux points d’écart.'},
  racing:{label:'Course automobile',max:4,rule:'Choisis ta vitesse et ta trajectoire à chaque étape. Évite les obstacles et franchis la ligne.'},
  golf:{label:'Mini-golf',max:4,rule:'Oriente le tir et règle sa force. Atteins les trous avec le moins de coups.'},
