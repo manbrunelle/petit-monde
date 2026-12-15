@@ -20,18 +20,18 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   if(typeof id!=='string'||!/^peer[1-3]$/.test(id)||typeof sendMessage!=='function')throw Error('Pair invalide');
   let p=peers.get(id);
   if(!p){if(started||peers.size>=roles.length-1)throw Error('Salon complet');const role=roles[peers.size+1];assignments[id]=role;p={role,accepted:false};peers.set(id,p)}
-  p.connected=true;p.send=sendMessage;p.accepted=false;p.probe=createProbe({send:m=>send(p,m)});
+  engine?.resetPeerSequence(id);p.connected=true;p.send=sendMessage;p.accepted=false;p.probe=createProbe({send:m=>send(p,m)});
   send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length});sync();
  }
  function reconnect(id,sendMessage){const p=peers.get(id);if(!p||typeof sendMessage!=='function')throw Error('Pair absent');p.connected=true;p.send=sendMessage;p.probe=createProbe({send:m=>send(p,m)});if(!p.accepted)send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length});sync()}
  function disconnect(id){const p=peers.get(id);if(p){p.connected=false;if(started)checkpoint();sync()}}
  function receive(id,m){const p=peers.get(id);if(!p?.connected||!m||m.roomId!==roomId)return false;
   if(m.type==='ping'||m.type==='pong'){p.probe.receive(m);return true}
-  if(m.type==='accept'){p.accepted=true;sync();return true}
+  if(m.type==='accept'){if(p.accepted)return true;p.accepted=true;sync();return true}
   if(m.type==='decline'){p.accepted=false;disconnect(id);return true}
   if(!p.accepted)return false;
   if(m.type==='request-state'){sync();return true}
-  if(m.type==='action'&&canPlay()&&engine){const result=engine.receive(id,m);if(result.ok){if(base.game!=='air')checkpoint();sync()}else send(p,{type:'snapshot',session:state(),paused:!canPlay(),role:p.role,started});return result.ok}
+  if(m.type==='action'&&canPlay()&&engine){if(!m.action||typeof m.action!=='object'||Array.isArray(m.action))return false;const result=engine.receive(id,m);if(result.ok){if(base.game!=='air')checkpoint();sync()}else send(p,{type:'snapshot',session:state(),paused:!canPlay(),role:p.role,started});return result.ok}
   return false;
  }
  function start(){if(started||peers.size!==roles.length-1||![...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality)[base.game]))throw Error('Joueurs ou liaison non prêts');engine=createHost(base,assignments);started=true;checkpoint();sync()}
