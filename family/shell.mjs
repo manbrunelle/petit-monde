@@ -150,8 +150,8 @@ function playSession(initial,tournament=null){
  const back=tournament?tournamentsScreen:games;const save=s=>{if(!tournament)return gameStore.save(owner,s);const all=snapshot(localStorage).tournaments||[],t=all[tournament.index],m=t?.matches[tournament.match];if(!m||m.a!==tournament.a||m.b!==tournament.b||t.game!==tournament.game)throw Error('Rencontre modifiée');all[tournament.index]=saveTournamentMatch(t,tournament.match,s);writeData(localStorage,'tournaments',all)};
  if(Object.hasOwn(EXTRA,initial.game)){clear('play');button(nav,'Retour',back);title(labels[initial.game]);const root=node('div');cleanup=mountExtra(root,{initial,save,ownerValid:()=>model.current()===owner});return}
  clear('play');button(nav,'Retour',back);title(labels[session.game]);if(tournament)node('p','Rencontre familiale : joueur 1 / joueur 2');
- const out=status(),area=node('div');node('p',SOLO_RULES[session.game]||'');let botTimer;const persist=()=>{try{save(session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
- function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;session=next;persist();render()}
+ const out=status(),area=node('div');node('p',SOLO_RULES[session.game]||'');let botTimer;const persist=(next=session)=>{try{save(next);if(out.textContent.startsWith('Sauvegarde impossible'))out.textContent='';return true}catch(e){out.textContent='Sauvegarde impossible : '+e.message;return false}};
+ function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;if(!persist(next)){clearTimeout(botTimer);return}session=next;render()}
  function render(){
   clearTimeout(botTimer);const s=session.state;area.replaceChildren();let msg='';
   const bot=session.options.solo&&s.turn===(session.game==='morpion'?'O':session.game==='connect4'?2:1)&&!s.finished&&!s.winner&&!s.draw;
@@ -161,7 +161,7 @@ function playSession(initial,tournament=null){
   else if(session.game==='memory'){msg=s.finished?'Partie terminée':'Au tour du joueur '+(s.turn+1);node('p',s.scores.map((n,i)=>'J'+(i+1)+' : '+n).join(' · '),area);const grid=node('div',undefined,area);grid.className='memory-grid';for(let i=0;i<s.deck.length;i++){const seen=s.open.includes(i)||s.matched.includes(i);const b=button(grid,seen?icons[s.deck[i]]:'?',()=>act({type:'flip',index:i,player:s.turn}));b.disabled=seen||s.open.length===2||s.finished;b.setAttribute('aria-label',seen?icons[s.deck[i]]:'Carte '+(i+1))}if(s.open.length===2)button(area,'Passer au joueur suivant',()=>act({type:'close',player:s.turn}),'primary')}
   if(out.textContent.startsWith('Sauvegarde impossible'))return;out.textContent=msg;
  }
- if(session.game!=='air'){cleanup=()=>clearTimeout(botTimer);persist();render();return}
+ if(session.game!=='air'){button(nav,'Réessayer la sauvegarde',()=>{if(model.current()===owner&&persist())render()});cleanup=()=>clearTimeout(botTimer);persist();render();return}
  const canvas=node('canvas',undefined,area);canvas.width=600;canvas.height=360;canvas.className='air-field';canvas.setAttribute('aria-label','Terrain de air palet');const ctx=canvas.getContext('2d');
  let running=false,frame=0,last=0,acc=0,lastSave=0;const pointers=new Map();
  function draw(){const s=session.state;ctx.fillStyle='#e2f1e9';ctx.fillRect(0,0,600,360);ctx.strokeStyle='#417d79';ctx.lineWidth=3;ctx.strokeRect(2,2,596,356);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,360);ctx.stroke();ctx.beginPath();ctx.arc(300,180,48,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#264b4d';ctx.fillRect(0,125,8,110);ctx.fillRect(592,125,8,110);
