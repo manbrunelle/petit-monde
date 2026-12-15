@@ -1,22 +1,25 @@
+import {GAMES,shuffledDeck} from './games.mjs';
+import {createSession,advance,createGameStore} from './game-session.mjs';
 import {createBackup,sha256} from './backup.mjs';
 import {inspectLegacy,stageLegacy,getStagedLegacy} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
 import {newBoard,playMove} from './core.mjs';
 const main=document.querySelector('#main'),nav=document.querySelector('#nav');
-let model,board,view='profiles',generation=0;
+let model,view='profiles',generation=0,cleanup=()=>{};
+const gameStore=createGameStore(localStorage);
 function node(tag,text,parent=main){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el}
 function button(parent,label,fn,cls){const b=node('button',label,parent);b.type='button';if(cls)b.className=cls;b.onclick=()=>{try{fn()}catch(e){showError(e)}};return b}
 function showError(e){const status=document.querySelector('#status')||node('p',undefined);status.id='status';status.setAttribute('role','alert');status.textContent=e.message||'Action impossible';}
 function status(){const p=node('p','');p.id='status';p.setAttribute('aria-live','polite');return p}
 function title(t){node('h1',t)}
-function clear(next){generation++;view=next;main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){button(nav,'Profils',()=>{model.lock();choose()});button(nav,'Verrouiller',()=>{model.lock();choose()})}}
+function clear(next){cleanup();cleanup=()=>{};generation++;view=next;main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){button(nav,'Profils',()=>{model.lock();choose()});button(nav,'Verrouiller',()=>{model.lock();choose()})}}
 function input(form,id,labelText,secret=false){const l=node('label',labelText,form);l.htmlFor=id;const x=node('input',undefined,form);x.id=id;x.type=secret?'password':'text';x.required=true;x.maxLength=secret?6:40;if(secret){x.inputMode='numeric';x.pattern='[0-9]{6}';x.autocomplete='off'}return x}
 function formSubmit(form,label,handler){const b=node('button',label,form);b.type='submit';b.className='primary';form.onsubmit=async e=>{e.preventDefault();b.disabled=true;const g=generation;try{await handler(g)}catch(err){if(g===generation)showError(err)}finally{b.disabled=false}}}
 function setup(){clear('setup');title('Configuration par un adulte');node('p','Avant de confier cet appareil à un enfant, choisissez un code parental à six chiffres. Ce verrou local ne remplace pas un compte sécurisé.');const f=node('form');const a=input(f,'pin','Code parental',true),b=input(f,'confirmation','Confirmer le code',true);formSubmit(f,'Créer le verrou',async g=>{await model.setupPin(a.value,b.value);if(g===generation)choose()});status()}
 function choose(){clear('profiles');if(!model.hasPin())return setup();title('Qui part à l’aventure ?');node('p','Choisissez votre profil. Les progrès restent séparés.');const grid=node('div');grid.className='grid';for(const p of model.profiles()){const b=button(grid,'',()=>{if(p.role==='adult')auth(p.id);else {model.select(p.id);home()}},'tile');node('span',({older:'🧭',younger:'🌈',adult1:'🔑',adult2:'🔑'})[p.id],b);node('div',p.name,b);if(p.role==='adult')node('small','Code requis',b)}status()}
 function auth(id){clear('auth');title('Espace adulte');const f=node('form');const p=input(f,'pin','Code parental à six chiffres',true);formSubmit(f,'Déverrouiller',async g=>{const ok=await model.unlock(p.value);p.value='';if(g!==generation){model.lock();return}if(!ok)throw Error('Code incorrect ou accès temporairement bloqué.');model.select(id);home()});status()}
-function home(){const id=model.current();if(!id)return choose();clear('home');const p=model.profiles().find(x=>x.id===id);title('Bonjour '+p.name+' !');const grid=node('div');grid.className='grid';if(p.role==='adult'){button(grid,'Gérer les noms des profils',settings,'tile');button(grid,'Sauvegardes et migration',backupScreen,'tile');button(grid,'Salle de jeux',games,'tile')}else{node('p','Activités de démonstration terminées : '+model.read().completed);button(grid,id==='older'?'Mon école · aperçu':'Mon petit monde · aperçu',exercise,'tile');button(grid,'Salle de jeux',games,'tile')}status()}
+function home(){const id=model.current();if(!id)return choose();clear('home');const p=model.profiles().find(x=>x.id===id);title('Bonjour '+p.name+' !');const grid=node('div');grid.className='grid';if(p.role==='adult'){button(grid,'Gérer les noms des profils',settings,'tile');button(grid,'Sauvegardes et migration',backupScreen,'tile');button(grid,'Salle de jeux',games,'tile')}else{node('p','Activités de démonstration terminées : '+model.read().completed);if(id==='younger'){button(grid,'Ouvrir mon univers existant',legacyHome,'tile');button(grid,'Nouvelle activité · aperçu',exercise,'tile')}else button(grid,'Mon école · aperçu',exercise,'tile');button(grid,'Salle de jeux',games,'tile')}status()}
 function settings(){if(!model.authorized()||!['adult1','adult2'].includes(model.current()))return choose();clear('settings');button(nav,'Retour',home);title('Personnaliser les profils');for(const p of model.profiles()){const f=node('form');const x=input(f,'name-'+p.id,p.name);x.value=p.name;formSubmit(f,'Enregistrer',async()=>{model.rename(p.id,x.value);settings()})}status()}
 function backupScreen(){
  if(!model.authorized()||!['adult1','adult2'].includes(model.current()))return choose();
@@ -44,10 +47,58 @@ function backupScreen(){
  action('Exporter la copie originale',async()=>{const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});
 }
 function exercise(){const id=model.current();if(!['older','younger'].includes(id))return choose();clear('exercise');button(nav,'Retour',home);title('Première activité de démonstration');node('p',id==='older'?'Combien font 2 + 1 ?':'Combien vois-tu de poissons ? 🐟🐟');const row=node('div');row.className='row';const correct=id==='older'?3:2;let done=false;const out=status();for(const n of [1,2,3])button(row,String(n),()=>{if(done)return;if(n!==correct){out.textContent='Essaie encore !';return}model.complete();done=true;out.textContent='Bravo ! Activité enregistrée.';for(const b of row.querySelectorAll('button'))b.disabled=true})}
-function games(){if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux · même appareil');node('p','Premier jeu disponible : le morpion à deux, à tour de rôle. Les connexions entre appareils ne sont pas encore intégrées.');button(main,'Jouer au morpion',()=>{board=newBoard();morpion()},'primary');status()}
-function morpion(){if(!model.current())return choose();clear('morpion');button(nav,'Retour',games);title('Morpion');node('p',board.winner?'Victoire de '+board.winner:board.draw?'Match nul':'Au tour de '+board.turn);const grid=node('div');grid.className='board';for(let i=0;i<9;i++){const b=button(grid,board.cells[i]||'·',()=>{board=playMove(board,i,board.turn);morpion()});b.setAttribute('aria-label','Case '+(i+1)+(board.cells[i]?' : '+board.cells[i]:' vide'));b.disabled=!!board.cells[i]||!!board.winner||board.draw}button(main,'Nouvelle partie',()=>{board=newBoard();morpion()});status()}
+function legacyHome(){
+ if(model.current()!=='younger')return choose();
+ clear('legacy');button(nav,'Retour',home);title('Mon petit monde');
+ node('p','Accès à l’application historique conservée intégralement. Elle conserve ses propres profils et réglages; pour revenir ici, utilise le bouton retour du navigateur. Sur un autre site, les données historiques ne sont pas automatiquement accessibles.');
+ const a=node('a','Ouvrir le Petit Monde');a.href='../index.html';a.className='legacy-link';status();
+}
+const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet'};
+const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
+function games(){
+ if(!model.current())return choose();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Jeux sur le même appareil. Le jumelage entre appareils reste à développer.');
+ const grid=node('div');grid.className='grid';const id=model.current();
+ for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';node('h2',labels[game],tile);
+  let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
+  if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
+  button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(game==='memory')memorySetup();else playSession(createSession(game))});
+ }
+ status();
+}
+function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
+function playSession(initial){
+ const owner=model.current();if(!owner)return choose();let session=initial;
+ clear('play');button(nav,'Retour',games);title(labels[session.game]);
+ const out=status(),area=node('div');const persist=()=>{try{gameStore.save(owner,session)}catch(e){out.textContent='Sauvegarde impossible : '+e.message}};
+ function act(action){if(model.current()!==owner)return;const next=advance(session,action);if(next===session)return;session=next;persist();render()}
+ function render(){
+  const s=session.state;area.replaceChildren();let msg='';
+  if(session.game==='morpion'){msg=s.winner?'Victoire de '+s.winner:s.draw?'Match nul':'Au tour de '+s.turn;const grid=node('div',undefined,area);grid.className='board';for(let i=0;i<9;i++){const b=button(grid,s.cells[i]||'·',()=>act({type:'move',index:i,player:s.turn}));b.disabled=!!s.cells[i]||!!s.winner||s.draw;b.setAttribute('aria-label','Case '+(i+1)+', '+(s.cells[i]||'vide'))}}
+  else if(session.game==='connect4'){msg=s.winner?'Victoire du joueur '+s.winner:s.draw?'Match nul':'Au tour du joueur '+s.turn;const grid=node('div',undefined,area);grid.className='connect-grid';for(let c=0;c<7;c++){const b=button(grid,'↓',()=>act({type:'drop',col:c,player:s.turn}));b.disabled=!!s.winner||s.draw||s.cells[c]!==null;b.setAttribute('aria-label','Jouer colonne '+(c+1))}for(const cell of s.cells){const el=node('div',cell===1?'●':cell===2?'◆':'·',grid);el.className='disc p'+(cell||0)}}
+  else if(session.game==='memory'){msg=s.finished?'Partie terminée':'Au tour du joueur '+(s.turn+1);node('p',s.scores.map((n,i)=>'J'+(i+1)+' : '+n).join(' · '),area);const grid=node('div',undefined,area);grid.className='memory-grid';for(let i=0;i<s.deck.length;i++){const seen=s.open.includes(i)||s.matched.includes(i);const b=button(grid,seen?icons[s.deck[i]]:'?',()=>act({type:'flip',index:i,player:s.turn}));b.disabled=seen||s.open.length===2||s.finished;b.setAttribute('aria-label',seen?icons[s.deck[i]]:'Carte '+(i+1))}if(s.open.length===2)button(area,'Passer au joueur suivant',()=>act({type:'close',player:s.turn}),'primary')}
+  if(out.textContent.startsWith('Sauvegarde impossible'))return;out.textContent=msg;
+ }
+ if(session.game!=='air'){persist();render();return}
+ const canvas=node('canvas',undefined,area);canvas.width=600;canvas.height=360;canvas.className='air-field';canvas.setAttribute('aria-label','Terrain de air palet');const ctx=canvas.getContext('2d');
+ let running=false,frame=0,last=0,acc=0,lastSave=0;const pointers=new Map();
+ function draw(){const s=session.state;ctx.fillStyle='#e2f1e9';ctx.fillRect(0,0,600,360);ctx.strokeStyle='#417d79';ctx.lineWidth=3;ctx.strokeRect(2,2,596,356);ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(300,360);ctx.stroke();ctx.beginPath();ctx.arc(300,180,48,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#264b4d';ctx.fillRect(0,125,8,110);ctx.fillRect(592,125,8,110);
+  s.paddles.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fillStyle=i?'#b84f41':'#286eaa';ctx.fill()});ctx.beginPath();ctx.arc(s.puck.x,s.puck.y,10,0,Math.PI*2);ctx.fillStyle='#1b2527';ctx.fill();
+  if(!out.textContent.startsWith('Sauvegarde impossible'))out.textContent=s.finished?'Victoire du joueur '+(s.scores[0]===5?1:2):s.scores.join(' – ')+(running?'':' · En pause');
+ }
+ const control=button(area,'Démarrer',()=>{if(running)pause();else start()},'primary');
+ function pause(){running=false;cancelAnimationFrame(frame);pointers.clear();control.textContent='Reprendre';persist();draw()}
+ function start(){if(session.state.finished||model.current()!==owner)return;running=true;last=0;acc=0;lastSave=performance.now();control.textContent='Pause';frame=requestAnimationFrame(loop)}
+ function loop(t){if(!running)return;if(model.current()!==owner){pause();return}if(last)acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){session=advance(session,{type:'tick'});acc-=1000/60}draw();if(t-lastSave>=1000){persist();lastSave=t}if(session.state.finished){pause();return}frame=requestAnimationFrame(loop)}
+ function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*360/r.height]}
+ function move(e){if(!running||!pointers.has(e.pointerId))return;const [x,y]=point(e);session=advance(session,{type:'paddle',player:pointers.get(e.pointerId),x:Math.max(0,Math.min(600,x)),y:Math.max(0,Math.min(360,y))});draw()}
+ canvas.onpointerdown=e=>{if(!running)return;const [x]=point(e);const player=x<300?0:1;if([...pointers.values()].includes(player))return;pointers.set(e.pointerId,player);canvas.setPointerCapture(e.pointerId);move(e)};
+ canvas.onpointermove=move;canvas.onpointerup=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+ const hide=()=>{if(document.hidden&&running)pause()};document.addEventListener('visibilitychange',hide);
+ cleanup=()=>{if(running)pause();else persist();document.removeEventListener('visibilitychange',hide);cancelAnimationFrame(frame)};
+ node('p','Chaque joueur déplace son palet sur sa moitié. Premier à 5. Pause et sauvegarde automatiques en quittant le jeu.',area);persist();draw();
+}
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
- setInterval(()=>{if(['settings','home','games','morpion','backup'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(['settings','home','games','play','memory-setup','legacy','backup'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
