@@ -12,13 +12,14 @@ import {rexAnswer} from './rex.mjs';
 import {GUIDED} from './handwriting.mjs';
 import {checkpointArcade} from './arcade-ui.mjs';
 import {newArcade} from './arcade.mjs';
-import {OBJECTS,build,newVillage} from './village.mjs';
+import {VISITS} from './visits.mjs';
+import {ACCESSORIES,FLOORS,setAccessory,setFloor,avatar,OBJECTS,build,newVillage} from './village.mjs';
 import {LABS} from './discovery-labs.mjs';
 import {ANIMATIONS} from './animation-studio.mjs';
 import {ATLAS,atlasQuestion} from './atlas.mjs';
 import {auditCatalog} from './graphics-production.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
-const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===604);check(audit.boundAssets===568);
+const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===686);check(audit.boundAssets===649);
 for(const card of CARDS)check(!!c.slots['collection.card.'+card.id]);
 for(const game of GAMES)check(!!c.slots['games.card.'+game]);
 for(const k of Object.keys(SKILLS))check(!!c.slots['school.skill.'+k]);
@@ -38,6 +39,7 @@ for(const k of Object.keys(OBJECTS)){check(!!c.slots['village.object.'+k]);check
 for(const k of Object.keys(LABS))check(!!c.slots['lab.heading.'+k]);
 for(const key of Object.keys(c.slots).filter(k=>k.startsWith('lab.option.'))){const [, ,id,step,opt]=key.split('.');check(!!LABS[id]?.steps[Number(step)]?.[1][Number(opt)])}
 let writes=0;const ar=newArcade('racing');check(!checkpointArcade(ar,()=>writes++,()=>false).ok&&writes===0);check(!checkpointArcade(ar,()=>{throw Error('quota')}).ok);check(checkpointArcade(ar,s=>{assert.equal(s.game,'racing');writes++}).ok&&writes===1);check(!checkpointArcade({...ar,frame:-1},()=>writes++).ok&&writes===1);
-check(ATLAS.length===139);check(new Set(ATLAS.map(x=>x.id)).size===ATLAS.length);for(const card of ATLAS){check(c.slots[card.slot]===card.id);for(let seed=0;seed<6;seed++){const q=atlasQuestion(card.id,seed);check(q.options.length===3&&new Set(q.options.map(x=>x.id)).size===3&&q.options[q.answer].id===card.id)}}throws(()=>atlasQuestion('unknown'));throws(()=>atlasQuestion(ATLAS[0].id,-1));
+check(ATLAS.length===162);check(new Set(ATLAS.map(x=>x.id)).size===ATLAS.length);for(const card of ATLAS){check(c.slots[card.slot]===card.id);for(let seed=0;seed<6;seed++){const q=atlasQuestion(card.id,seed);check(q.options.length===3&&new Set(q.options.map(x=>x.id)).size===3&&q.options[q.answer].id===card.id)}}throws(()=>atlasQuestion('unknown'));throws(()=>atlasQuestion(ATLAS[0].id,-1));
 const animationList=Object.values(ANIMATIONS).flat();check(animationList.length===41);check(new Set(animationList.map(a=>a.id)).size===animationList.length);for(const a of animationList){check(c.slots[a.slot]===a.id);check(!!c.assets.find(x=>x.id===a.id)?.animation)}
+check(VISITS.length===31);for(const v of VISITS)check(c.slots[v.slot]===v.id&&!!v.answer);let design=newVillage();for(const [kind,options] of Object.entries(ACCESSORIES)){for(const [id] of options){design=setAccessory(design,'older',kind,id,true);check(design.avatars.older.accessories[kind]===id);check(!!c.slots['village.accessory.'+id])}design=setAccessory(design,'older',kind,null,true);check(!design.avatars.older.accessories[kind])}throws(()=>setAccessory(design,'adult1','hair','cheveux-longs',false));throws(()=>setAccessory(design,'older','hair','lunettes',true));for(const [id] of FLOORS){design=setFloor(design,'house',id);check(design.floors.house===id)}design=setAccessory(design,'older','hair','cheveux-longs',true);design=avatar(design,'older','👦','green',true);check(design.avatars.older.accessories.hair==='cheveux-longs');check((await backup.inspect(await backup.pack({village:design}))).village.floors.house==='sol-bois');
 console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes réussis');

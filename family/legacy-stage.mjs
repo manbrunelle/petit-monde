@@ -29,7 +29,7 @@ export async function stageLegacy(file,authorize,progress){
 export async function verifyStagedLegacy(authorize,progress){const entry=await getStagedLegacy(authorize);if(!entry)throw Error('Aucune copie importée');const report=await inspectLegacy(entry.file,progress);if(!authorize())throw Error('Accès parent verrouillé');const keys=['app','at','rows','blobs','packs','settings',...(entry.report.inventory?['inventory']:[])];if(keys.some(k=>JSON.stringify(report[k])!==JSON.stringify(entry.report[k])))throw Error('Inventaire de la copie incohérent');return report}
 export async function getStagedLegacy(authorize){
  if(!authorize())throw Error('Accès parent verrouillé');
- const result=await tx('readonly',s=>s.get('giulia-source'));
+ const result=await tx('readonly',s=>{if(!authorize())throw Error('Accès parent verrouillé');return s.get('giulia-source')});
  if(!authorize())throw Error('Accès parent verrouillé');
  return result;
 }

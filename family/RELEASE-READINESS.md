@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 79 %.
-- Production ET intégration graphique : 28 % / 15 % / 28 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 81 %.
+- Production ET intégration graphique : 28 % / 15 % / 30 %.
 - Intégration de Giulia et préparation des appareils : 15 % / 35 % / 37 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -20,7 +20,7 @@ Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape
 - Une version finale est explicitement autorisée, publiée et effectivement essayée par la famille.
 
 ## État graphique mesurable
-649 ressources prévues, 106 lots, 604 emplacements explicites correspondant à 568 ressources; 81 ressources sans raccordement explicite. Aucune illustration de production générée. Les associations aux menus, fiches, pièces, supports scolaires et lecteur sont progressives; ne pas confondre destination planifiée et affichage réel. Les tests utilisent uniquement des médias synthétiques.
+649 ressources prévues, 106 lots, 686 emplacements explicites correspondant à 649 ressources; 0 ressources sans raccordement explicite. Aucune illustration de production générée. Les associations aux menus, fiches, pièces, supports scolaires et lecteur sont progressives; ne pas confondre destination planifiée et affichage réel. Les tests utilisent uniquement des médias synthétiques.
 
 La coopération enregistre ensemble les découvertes et le point de reprise. Les restaurations détectent une modification concurrente du snapshot durant le calcul de l’empreinte (ce n’est pas un verrou multi-onglet complet). Les jeux au tour par tour locaux n’acceptent plus un coup si sa sauvegarde échoue; les arcades locales s'arrêtent en cas d'échec de sauvegarde et permettent de réessayer; le palet connecté et la validation physique restent à fiabiliser. Les raccordements graphiques supplémentaires comprennent les modèles cursifs, les meubles, les tenues, les décors et les thèmes des histoires.
 
@@ -31,3 +31,5 @@ Les commandes scolaires et familiales, les histoires, Rex et les jeux classiques
 Atlas local de 77 fiches et quiz, sans modifier la collection historique. Raccordements des silhouettes d'assemblage et des expériences libres. Les images restent à produire, importer et valider sur appareils.
 
 Atlas étendu à 139 fiches, observatoire des 41 animations raccordées (lecture locale à la demande), pièces et accessoires des jeux, retours de Rex et précontrôle parental des archives. Aucune planche produite. Les animations du nouvel observatoire ne sont pas encore intégrées aux mouvements de tous les jeux.
+
+Catalogue intégralement raccordé, dont 31 visites interactives avec question et réponse, atlas de 162 fiches, préférences de sols et accessoires sauvegardées sans changer les anciennes données. Les accessoires sont encore des aperçus séparés et non un avatar composé. Les visites ne constituent pas une navigation immersive 3D. Le palet local suspend la partie en cas de stockage indisponible et le jumelage vérifie le profil après les opérations asynchrones. Aucune illustration de production, aucun transfert réel de Giulia, pas de publication.
