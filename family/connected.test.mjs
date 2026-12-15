@@ -20,6 +20,7 @@ guest.accept();check(guest.report().accepted);for(let i=0;i<5;i++)room.pulse();c
 check(room.local({type:'move',index:0}));check(guest.report().session.state.cells[0]==='X');check(guest.action({type:'move',index:4}));check(room.report().session.state.cells[4]==='O');check(saved.revision===2);
 room.disconnect('peer1');guest.disconnect();check(room.report().paused);check(guest.report().paused);check(!room.local({type:'move',index:1}));
 room.attach('peer1',m=>guest.receive(m));check(!guest.report().accepted);guest.accept();for(let i=0;i<5;i++)room.pulse();check(!room.report().paused);check(guest.report().session.revision===2);check(room.local({type:'move',index:1}));check(guest.report().session.revision===3);
+room.disconnect('peer1');guest.disconnect();room.reconnect('peer1',m=>guest.receive(m));check(guest.report().accepted);check(guest.report().paused);for(let i=0;i<5;i++)room.pulse();check(!guest.report().paused);check(guest.report().session.revision===3);
 room.pause();check(guest.report().paused);room.pause(false);check(!guest.report().paused);check(!room.receive('peer1',{type:'action',roomId:'b'.repeat(32),revision:3,action:{type:'move',index:2,player:'O'}}));
 throws(()=>room.attach('peer2',()=>{}));throws(()=>createRoom({session:createSession('morpion'),roomId:'bad'}));
 const four=createRoom({session:createSession('memory',{deck:[0,1,0,1],players:4}),roomId:'b'.repeat(32)});const guests=[];
