@@ -9,6 +9,9 @@ export const TOPICS=[
  {id:'science',label:'Les sciences',keys:['glace','ombre','aimant','science','plante'],answer:'On peut apprendre en observant. La glace fond quand elle se réchauffe. Une ombre apparaît quand un objet bloque la lumière.',task:'Observe un glaçon qui fond avec un adulte.'},
  {id:'geometry',label:'Les formes',keys:['triangle','cercle','carre','rectangle','geometrie'],answer:'Un triangle a trois côtés. Un carré a quatre côtés de même longueur. Un cercle n’a pas de coin.',task:'Cherche avec un adulte des objets qui ressemblent à ces formes.'},
  {id:'time',label:'Lire l’heure',keys:['horloge','heure','aiguille','minute'],answer:'Sur une horloge, la petite aiguille indique les heures et la grande les minutes. Quand la grande est sur le 12, il est une heure pile.',task:'Regarde une horloge avec un adulte.'},
+ {id:'space',label:'L’espace',keys:['planete','soleil','lune','etoile','espace'],answer:'La Terre tourne autour du Soleil. La Lune tourne autour de la Terre. Le Soleil est une étoile.',task:'Dessine les trois astres avec un adulte.'},
+ {id:'body',label:'Le corps humain',keys:['coeur','oreille','squelette','muscle'],answer:'Le cœur pompe le sang. Les oreilles servent à entendre. Les os soutiennent notre corps et les muscles aident à bouger.',task:'Observe comment ton bras se plie.'},
+ {id:'geography',label:'Les paysages',keys:['montagne','paysage','continent','geographie'],answer:'La Terre présente des paysages variés : montagnes, plaines, forêts et océans. Une carte aide à se repérer.',task:'Observe une carte avec un adulte.'},
  {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
