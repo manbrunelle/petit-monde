@@ -11,7 +11,7 @@ export function mountSchool(root,{load,save,mode='home',onGames,valid=()=>true,c
  const btn=(p,t,f)=>{const b=el('button',t,p);b.type='button';if(controlSlots[t])graphics.attach(b,controlSlots[t]);b.onclick=()=>{if(disposed||!valid())return;try{f()}catch(e){el('p',e.message)}};return b};
  const store=s=>{if(!valid())throw Error('Profil indisponible');save(s);state=s};
  const graphics=graphicsSession();const clear=()=>{stopCue();root.replaceChildren();globalThis.speechSynthesis?.cancel()};
- function parentCue(p,key){if(!cue)return;for(const id of ['adult1','adult2'])graphics.attach(btn(p,'🔊 '+(parentNames[id]||id),()=>{const token=round;Promise.resolve(cue(id,key)).then(ok=>{if(!ok&&!disposed&&valid()&&round===token)el('p','Pas encore de message enregistré.',p)}).catch(()=>{})}),'school.cue')}
+ function parentCue(p,key){if(!cue)return;for(const id of ['adult1','adult2'])graphics.attach(btn(p,'🔊 '+(parentNames[id]||id),()=>{const token=round;Promise.resolve(cue(id,key)).then(ok=>{if(!ok&&!disposed&&valid()&&round===token&&p.isConnected)el('p','Pas encore de message enregistré.',p)}).catch(()=>{})}),'school.cue')}
  function home(){clear();el('h2','Mission explorateur');parentCue(root,'welcome');if(!unlocked(state,day())){el('p','Une petite mission avant les jeux. Tu peux demander de l’aide à tout moment.');btn(root,'Commencer la mission',()=>question(nextSkill(state,day(),true),true));btn(root,'Mon école',work);return}
   el('p','Ta mission du jour est prête !');btn(root,'📚 Mode travail',work);btn(root,'🎮 Mode détente',onGames);
  }

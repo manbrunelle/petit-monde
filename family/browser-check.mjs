@@ -186,4 +186,13 @@ try{
  })()`,true);
  if(resilience!==4)throw Error('Tests robustesse incomplets : '+resilience);
  console.log(resilience+' tests ciblés sauvegarde des coups et affichage graphique réel réussis');
+ const memories=await evaluate(`(async()=>{
+ const {renderLegacyCreation,legacyCreationSupport}=await import('./legacy-render.mjs'),{legacyKeepsakeBook}=await import('./legacy-stage.mjs'),{addBookWithoutReplace,newMedia,packMedia,inspectMedia}=await import('./media.mjs');let n=0;
+ const records=[{type:'craft-v1',mode:'mosaic',values:Array(36).fill('rouge')},{type:'craft-v1',mode:'beads',values:Array(8).fill('vert')},{type:'craft-free-v1',mode:'sand',values:[{color:'bleu',width:20,points:[[100,100],[400,400]]}]},{type:'trace-v1',group:3,index:0,step:150},{type:'coloring-v1',id:'poisson',values:Array(6).fill('#e43649')}];const state={dbs:[{name:'giulia-atelier-v1',stores:[{name:'pictures',rows:records.map((r,i)=>[i,r])}]}]};let library=newMedia();
+ for(let i=0;i<records.length;i++){const b=await legacyKeepsakeBook(state,'a'.repeat(64),'giulia-atelier-v1',i);const im=await createImageBitmap(b.pages[0].image);if(im.width!==900||im.height!==(i===3?900:600))throw Error('Dimensions de restitution incorrectes');if(i===0){const c=document.createElement('canvas');c.width=900;c.height=600;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);const p=ctx.getImageData(70,70,1,1).data;if(p[0]!==233||p[1]!==77||p[2]!==89)throw Error('Couleur historique altérée')}im.close();library=addBookWithoutReplace(library,b);n++}
+ if((await inspectMedia(await packMedia(library))).books.length!==5)throw Error('Souvenirs non sauvegardés');n++;
+ if(legacyCreationSupport(state,{type:'craft-free-v1',mode:'stickers',values:[{id:'gommette_soleil',x:100,y:100,size:100}]}))throw Error('Ressource manquante acceptée');n++;return n
+ })()`,true);
+ if(memories!==7)throw Error('Tests restitution incomplets : '+memories);
+ console.log(memories+' tests restitution historique PNG et sauvegardes réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}

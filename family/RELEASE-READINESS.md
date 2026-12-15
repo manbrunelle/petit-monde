@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 90 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 91 %.
 - Production ET intégration graphique : 28 % / 15 % / 30 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 49 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 54 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % à l'étape précédente, 59 % à l'étape précédente, 60 % à l'étape précédente, 61 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -43,3 +43,5 @@ Carnets de visites séparés et sauvegardés, choix de réponses et écoute loca
 Parcours coopératifs complets sur écran partagé avec checkpoint indépendant et sauvegarde atomique, récupération locale des snapshots d’aventure invités, plan de révision de trois compétences, copie sélective de voix historiques compatibles avec écoute et destination choisie par un parent (sans remplacement). Aucune migration réelle exécutée; les créations, autres médias et illustrations historiques restent dans l’archive, l’application historique est intacte.
 
 Copie sélective des dessins raster et comptines compatibles vers le profil Giulia, identifiant stable par empreinte/source/clé, prévention des doublons, filtre souvenirs et sauvegarde des médias existante. Les créations structurées ne sont pas converties; elles restent intégralement dans l’archive. Corrections ciblées du jumelage, des collisions de course et de la reconnaissance des mots-clés composés de Rex. Aucun transfert réel, aucune publication ni illustration générée.
+
+Restitution en PNG des mosaïques, perles, sable, modèles de tracé et coloriages historiques; collages, gommettes et habillages uniquement si les ressources exactes sont présentes dans les packs de l'archive. Les originaux structurés ne sont ni édités ni remplacés; les copies sont consultables, pas des activités rééditables. Les mappings personnalisés et la comparaison visuelle sur tablette restent à vérifier. Aucun transfert réel ni production graphique.
