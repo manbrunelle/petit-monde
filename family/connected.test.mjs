@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {webcrypto,createHash} from 'node:crypto';
+import {parseSignal,encodeSignal,verificationCode,createDirectLink} from './direct-link.mjs';
+import {createRoom,createGuest} from './room.mjs';
+import {createSession,advance,createGameStore} from './game-session.mjs';
+import {createBackup,snapshot,DATA_KEY,RESCUE_KEY} from './backup.mjs';
+let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};const rejects=async f=>{await assert.rejects(f);n++};
+const sdp='v=0\r\na=fingerprint:sha-256 '+Array(32).fill('AA').join(':')+'\r\n';
+const offer={type:'offer',sdp},answer={type:'answer',sdp:sdp.replace('AA','BB')};
+check(parseSignal(encodeSignal(offer),'offer').sdp===sdp);throws(()=>parseSignal(encodeSignal(offer),'answer'));throws(()=>parseSignal('x','offer'));throws(()=>parseSignal(encodeSignal({...offer,sdp:'v=0\r\n'}),'offer'));throws(()=>parseSignal('x'.repeat(65000),'offer'));
+const code=await verificationCode(offer,answer,webcrypto);check(/^[A-F0-9]{4}( [A-F0-9]{4}){3}$/.test(code));check(code===await verificationCode(offer,answer,webcrypto));check(code!==await verificationCode(offer,{...answer,sdp},webcrypto));
+class FakeRTC{constructor(config){this.config=config;this.connectionState='new';this.iceGatheringState='complete'}close(){this.connectionState='closed'}}
+const direct=createDirectLink({RTC:FakeRTC});check(!direct.state().ready);throws(()=>direct.send({}));throws(()=>direct.approve());direct.close();check(!direct.state().ready);
+const roomId='a'.repeat(32);
+let saved=null,room,guest;
+room=createRoom({session:createSession('morpion'),roomId,save:s=>saved=s});
+guest=createGuest({send:m=>room.receive('peer1',m)});
+room.attach('peer1',m=>guest.receive(m));check(guest.report().invitation.game==='morpion');check(!guest.report().accepted);throws(()=>room.start());check(!guest.action({type:'move',index:0}));
+guest.accept();check(guest.report().accepted);for(let i=0;i<5;i++)room.pulse();check(room.report().players[1].quality==='excellent');room.start();check(!guest.report().paused);check(saved.revision===0);
+check(room.local({type:'move',index:0}));check(guest.report().session.state.cells[0]==='X');check(guest.action({type:'move',index:4}));check(room.report().session.state.cells[4]==='O');check(saved.revision===2);
+room.disconnect('peer1');guest.disconnect();check(room.report().paused);check(guest.report().paused);check(!room.local({type:'move',index:1}));
+room.attach('peer1',m=>guest.receive(m));check(!guest.report().accepted);guest.accept();for(let i=0;i<5;i++)room.pulse();check(!room.report().paused);check(guest.report().session.revision===2);check(room.local({type:'move',index:1}));check(guest.report().session.revision===3);
+room.pause();check(guest.report().paused);room.pause(false);check(!guest.report().paused);check(!room.receive('peer1',{type:'action',roomId:'b'.repeat(32),revision:3,action:{type:'move',index:2,player:'O'}}));
+throws(()=>room.attach('peer2',()=>{}));throws(()=>createRoom({session:createSession('morpion'),roomId:'bad'}));
+const four=createRoom({session:createSession('memory',{deck:[0,1,0,1],players:4}),roomId:'b'.repeat(32)});const guests=[];
+for(let i=1;i<=3;i++){const id='peer'+i,g=createGuest({send:m=>four.receive(id,m)});guests.push(g);four.attach(id,m=>g.receive(m));g.accept()}
+for(let i=0;i<5;i++)four.pulse();check(four.report().players.length===4);four.start();check(guests.every(g=>!g.report().paused));check(four.local({type:'flip',index:0}));check(guests.every(g=>g.report().session.revision===1));check(four.local({type:'flip',index:1}));check(four.local({type:'close'}));check(guests[0].action({type:'flip',index:0}));check(four.report().session.state.turn===1);
+let time=1000;const watch=createGuest({send:()=>{},clock:()=>time});watch.receive({type:'invite',roomId,game:'morpion',role:'O',capacity:2});watch.accept();watch.receive({type:'snapshot',roomId,role:'O',session:createSession('morpion'),paused:false,started:true});time+=6000;watch.watchdog();check(watch.report().paused);
+const hash=async s=>createHash('sha256').update(s).digest('hex');
+const original=advance(createSession('morpion'),{type:'move',index:0,player:'X'}),map=new Map([['notre-univers:games:v1:older:morpion',JSON.stringify(original)],['drawing','legacy']]);const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+const store=createGameStore(storage),backup=createBackup(storage,hash);check(store.load('older','morpion').revision===1);check(snapshot(storage).games['older:morpion'].revision===1);
+const archive=await backup.pack();check((await backup.inspect(archive)).games['older:morpion'].revision===1);
+store.save('younger',createSession('connect4'));check(store.load('younger','connect4')!==null);await backup.restore(archive,()=>true);check(store.load('younger','connect4')===null);check(store.load('older','morpion').revision===1);await backup.recover(()=>true);check(store.load('younger','connect4')!==null);backup.release(()=>true);
+const old=await backup.pack({'name:older':'Synthetic'});await backup.restore(old,()=>true);check(store.load('younger','connect4')!==null);check(map.get('drawing')==='legacy');check(map.has('notre-univers:games:v1:older:morpion'));await rejects(()=>backup.pack({games:{'older:air':original}}));check(map.has(RESCUE_KEY));check(map.has(DATA_KEY));
+console.log(n+' tests transport, salons et sauvegarde des parties réussis');
