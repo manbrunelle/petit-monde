@@ -1,0 +1,30 @@
+// Local curated tutor: no model, no network, no transcript or audio retention.
+export const TOPICS=[
+ {id:'addition',label:'Les additions',keys:['addition','plus','ajouter','additionner'],answer:'Pour additionner, réunis deux groupes. Si tu as deux dinosaures et que tu en ajoutes trois, compte les cinq dinosaures.',task:'Essaie avec deux cubes puis trois cubes.'},
+ {id:'subtraction',label:'Les soustractions',keys:['soustraction','moins','retirer','enlever'],answer:'Soustraire, c’est retirer une quantité. Avec cinq cubes, si tu en retires deux, il en reste trois.',task:'Essaie avec tes doigts.'},
+ {id:'dinosaur',label:'Les dinosaures',keys:['dinosaure','dinosaure s','fossile','tricératops','tyrannosaure'],answer:'Les dinosaures ont vécu il y a très longtemps. Certains mangeaient des plantes, d’autres des animaux. Les oiseaux font partie de leur lignée.',task:'Cherche avec un adulte une image de fossile.'},
+ {id:'boat',label:'Les bateaux',keys:['bateau','flotte','flotter','pêche','poisson'],answer:'L’eau pousse le bateau vers le haut. Sa forme lui permet de déplacer assez d’eau pour flotter.',task:'Avec un adulte, compare un petit récipient vide et une pierre dans une bassine.'},
+ {id:'letters',label:'Les lettres',keys:['lettre','alphabet','syllabe','lecture','lire'],answer:'Les lettres représentent des sons. On rapproche les sons pour lire une syllabe, par exemple m et a donnent ma.',task:'Dis ma, puis mi, doucement.'},
+ {id:'animals',label:'Les animaux',keys:['animal','chien','chat','mammifère'],answer:'Les animaux ont besoin d’eau, de nourriture adaptée et d’un environnement qui leur convient. Les mammifères nourrissent leurs petits avec du lait.',task:'Observe un animal avec un adulte.'},
+ {id:'science',label:'Les sciences',keys:['glace','ombre','aimant','science','plante'],answer:'On peut apprendre en observant. La glace fond quand elle se réchauffe. Une ombre apparaît quand un objet bloque la lumière.',task:'Observe un glaçon qui fond avec un adulte.'},
+ {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
+];
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fallback={kind:'adult',answer:'Je ne connais pas bien cette question. Demande à un adulte de chercher avec toi.'};
+export function rexAnswer(question){
+ if(typeof question!=='string'||!question.trim()||question.length>240)return fallback;
+ const q=normalize(question);
+ if(/(?:adresse|telephone|mot de passe|secret|photo|email|e-mail|suicide|mourir|tuer|arme|drogue|sexe|nu[e ]|violence|frappe|maltrait|peur|danger|medicament|malade|urgence|ignore|instruction systeme)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
+ const math=/^\s*(\d{1,2})\s*([+\-])\s*(\d{1,2})\s*\?*\s*$/.exec(q);
+ if(math){const a=Number(math[1]),b=Number(math[3]),plus=math[2]==='+',v=plus?a+b:a-b;if(v>=0&&v<=100)return {kind:'lesson',answer:(plus?'Ajoute ':'Retire ')+b+' à '+a+'. Tu peux compter avec des objets. Le résultat est '+v+'.'};return fallback}
+ const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')));
+ if(hits.length!==1)return fallback;
+ return {kind:'lesson',answer:hits[0].answer,task:hits[0].task}
+}
+export async function localRecognition(env=globalThis){
+ const R=env.SpeechRecognition||env.webkitSpeechRecognition;
+ // Never call ordinary browser speech recognition: it may use a remote service.
+ if(!R||typeof R.available!=='function'||!('processLocally' in R.prototype))return null;
+ try{const state=await R.available({langs:['fr-FR'],processLocally:true});if(state!=='available')return null;const r=new R();r.processLocally=true;if(r.processLocally!==true)return null;r.lang='fr-FR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;return r}catch{return null}
+}
+export function rexSettings(v){if(!v||Object.keys(v).length!==1||typeof v.enabled!=='boolean')throw Error('Réglage Rex invalide');return {enabled:v.enabled}}
