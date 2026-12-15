@@ -1,3 +1,4 @@
+import {newBowlingClassic,bowlClassic} from './bowling-classic.mjs';
 import {MORE,newMore,legalMore,applyMore,botMore} from './more-games.mjs';
 // Original family variants. Deterministic state for validated replay; no real-money mechanics.
 export const ORIGINAL_EXTRA=Object.freeze({
@@ -27,7 +28,8 @@ export function extraOptions(game,o={}){
  if(!Object.hasOwn(EXTRA,game))throw Error('Jeu inconnu');
  const players=o.players??2,variant=o.variant??'classic',seed=o.seed??1,solo=o.solo??false;
  if(!int(players,2,EXTRA[game].max)||!['junior','classic'].includes(variant)||!int(seed,0,4294967295)||typeof solo!=='boolean'||solo&&players!==2)throw Error('Options invalides');
- return {players,variant,seed,solo};
+ if(o.rulesVersion!==undefined&&(game!=='bowling'||variant!=='classic'||o.rulesVersion!==2))throw Error('Version de règles invalide');
+ return {players,variant,seed,solo,...(o.rulesVersion===2?{rulesVersion:2}:{})};
 }
 const junior=s=>s.variant==='junior';
 const people=range(16).map(i=>({id:i,hat:!!(i&1),glasses:!!(i&2),smile:!!(i&4),animal:!!(i&8)}));
@@ -46,7 +48,7 @@ export function newExtra(game,o){
  case 'observe':return newPair({...s,target:j?3:7});
  case 'guess':return {...s,targets:range(2).map(()=>random(s,j?8:16)),candidates:range(2).map(()=>range(j?8:16)),asked:[[],[]],answers:[[],[]]};
  case 'draughts':{const size=j?6:8,board=range(size*size).map(i=>{const r=Math.floor(i/size),c=i%size;return (r+c)%2===0?0:r<(j?2:3)?-1:r>=size-(j?2:3)?1:0});return {...s,size,board,forced:null,quiet:0}}
- case 'bowling':return {...s,round:0,rounds:j?3:5,pins:10,ball:0};
+ case 'bowling':if(s.rulesVersion===2)return newBowlingClassic(s);return {...s,round:0,rounds:j?3:5,pins:10,ball:0};
  default:throw Error('Jeu inconnu');
  }
 }
@@ -101,7 +103,7 @@ export function applyExtra(old,a){
  case 'observe':if(s.b.includes(move.index)){s.scores[p]++;s.message='Bien vu !';if(s.scores[p]>=s.target)return end(s,[p]);const nextPair=newPair(s);s.a=nextPair.a;s.b=nextPair.b}else s.message='Essaie au prochain tour';return turn(s);
  case 'guess':if(move.type==='ask'){const yes=people[s.targets[1-p]][move.key];s.asked[p].push(move.key);s.answers[p].push({key:move.key,yes});s.candidates[p]=s.candidates[p].filter(i=>people[i][move.key]===yes);s.message=yes?'Oui':'Non';return turn(s)}if(move.index===s.targets[1-p])return end(s,[p]);s.candidates[p]=s.candidates[p].filter(i=>i!==move.index);s.message='Ce n’est pas ce personnage';return turn(s);
  case 'draughts':{const v=s.board[move.from],z=s.size,cap=Math.abs(Math.floor(move.from/z)-Math.floor(move.to/z))===2;s.board[move.from]=0;s.board[move.to]=v;if(cap)s.board[(move.from+move.to)/2]=0;const r=Math.floor(move.to/z),promote=Math.abs(v)===1&&(v>0?r===0:r===z-1);if(promote)s.board[move.to]=v*2;s.quiet=cap||promote?0:s.quiet+1;if(cap){s.forced=move.to;if(movesD(s).length)return s}s.forced=null;turn(s);if(!movesD(s).length)return end(s,[p]);if(s.quiet>=80)return end(s,[0,1]);return s}
- case 'bowling':{const target=move.aim===0?move.power===2?10:7:move.power===2?6:4,hit=Math.min(s.pins,Math.max(0,target-(j?0:random(s,3))));s.scores[p]+=hit;s.pins-=hit;s.ball++;s.message=hit+' quilles !';if(!s.pins||s.ball===2){s.pins=10;s.ball=0;turn(s);if(s.turn===0)s.round++;if(s.round===s.rounds)return end(s,highest(s.scores))}return s}
+ case 'bowling':{const target=move.aim===0?move.power===2?10:7:move.power===2?6:4,hit=Math.min(s.pins,Math.max(0,target-(j?0:random(s,3))));if(s.rulesVersion===2)return bowlClassic(s,hit);s.scores[p]+=hit;s.pins-=hit;s.ball++;s.message=hit+' quilles !';if(!s.pins||s.ball===2){s.pins=10;s.ball=0;turn(s);if(s.turn===0)s.round++;if(s.round===s.rounds)return end(s,highest(s.scores))}return s}
  }
  return old;
 }
