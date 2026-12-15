@@ -1,0 +1,13 @@
+# Rex et collections — prototype expérimental
+
+## Rex
+Assistant à règles locales, huit thèmes de réponses préparées, petits calculs, aucune API distante, aucune clé ni historique. Activation désactivée par défaut, réservée à l'espace adulte déverrouillé; supervision physique par un adulte requise. Le verrou local ne constitue pas un compte sécurisé. Questions écrites ou reconnaissance vocale uniquement via un moteur local explicitement disponible (processLocally=true), sans fallback distant; validation du texte avant traitement. Réponses audio seulement avec voix française locale. Les questions inconnues ou sensibles sont dirigées vers un adulte. Le filtrage lexical n'est pas une garantie de sécurité complète. Les tests de reconnaissance utilisent des doublures, aucun micro réel testé. Un futur assistant connecté exigerait un backend séparé, étude de l'admissibilité des services pour les enfants de moins de 13 ans, consentement et contrôles vérifiés, minimisation des données et audit spécifique. Ne pas exposer une clé dans le navigateur ou connecter directement un compte ChatGPT enfant.
+
+## Livres et voix
+Recherche titre/auteur, import groupé atomique des pages dans l'ordre fourni par le navigateur (réordonnable), cinq thèmes d'histoires originales locales à modèles avec choix du héros et compagnon. Pas de génération IA. Adaptateur OCR expérimental TextDetector si le navigateur le fournit; résultat à relire et enregistrer par l'adulte, aucune intégration cloud ni moteur OCR autonome embarqué. Tests avec détecteur simulé, disponibilité et exactitude sur tablette non établies; saisie manuelle reste disponible. Studio : 13 catégories par parent, 26 enregistrements possibles, anciennes archives lisibles. Consignes par domaine accessibles dans l'école, pas de clonage vocal ni doublage exhaustif. Quotas médias existants inchangés.
+
+## Collections
+Douze fiches de découverte réparties en cinq mondes. Collection personnelle d'Arthur et collection commune distinctes, activités en deux tours sur un même appareil avec question pour le grand et reconnaissance de symbole pour la petite. Pas de points scolaires, achats, récompenses aléatoires ni classement. Les collections sont dans la sauvegarde familiale; ancien export sans collection la préserve. Pas encore de coopération réseau pour ces aventures, ni décors 3D. Le consentement local Rex ne fait pas partie des exports. Les activités historiques de Giulia restent distinctes.
+
+## Vérification
+Les tests de non-régression et nouveaux essais Chromium hors connexion sont réussis sur le commit cf6f6cc5a977f730c24f32953c944a01d26de5d1. Pas de publication ni fusion. Vérifier les fonctionnalités audio et OCR, l'ergonomie et la migration des données sur appareils physiques avant publication.
