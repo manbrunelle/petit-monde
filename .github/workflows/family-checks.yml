@@ -22,3 +22,4 @@ jobs:
           node family/profiles.test.mjs
           node family/pin-crypto.test.mjs
           node family/backup.test.mjs
+          node family/games.test.mjs
