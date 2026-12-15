@@ -22,6 +22,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   p.connected=true;p.send=sendMessage;p.accepted=false;p.probe=createProbe({send:m=>send(p,m)});
   send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length});sync();
  }
+ function reconnect(id,sendMessage){const p=peers.get(id);if(!p||typeof sendMessage!=='function')throw Error('Pair absent');p.connected=true;p.send=sendMessage;p.probe=createProbe({send:m=>send(p,m)});if(!p.accepted)send(p,{type:'invite',game:base.game,role:p.role,capacity:roles.length});sync()}
  function disconnect(id){const p=peers.get(id);if(p){p.connected=false;checkpoint();sync()}}
  function receive(id,m){const p=peers.get(id);if(!p?.connected||!m||m.roomId!==roomId)return false;
   if(m.type==='ping'||m.type==='pong'){p.probe.receive(m);return true}
@@ -37,10 +38,10 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;checkpoint();sync()}
  function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000)checkpoint()}}
- return {attach,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
+ return {attach,reconnect,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
 }
 export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now()}){
- let invitation=null,session=null,paused=true,accepted=false,seq=0,saveError=null,lastSeen=0,lastSave=0;
+ let invitation=null,session=null,paused=true,accepted=false,seq=0,saveError=null,lastSeen=0,lastSave=0,lastRevision=-1,started=false;
  const report=()=>({invitation,session,paused,accepted,saveError});
  const probe=createProbe({send:m=>{if(invitation)send({...m,roomId:invitation.roomId})}});
  const transmit=m=>{if(!invitation)throw Error('Invitation absente');send({...m,roomId:invitation.roomId})};
@@ -53,13 +54,13 @@ export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(
   }
   if(!invitation||m.roomId!==invitation.roomId)return false;lastSeen=clock();
   if(m.type==='ping'||m.type==='pong')return probe.receive(m);
-  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){const s=validateSession(m.session);if(s.game!==invitation.game||session&&s.revision<session.revision)return false;session=s;paused=!!m.paused||!m.started;if(s.game!=='air'||paused||clock()-lastSave>=1000)try{save(s);lastSave=clock();saveError=null}catch(e){saveError=e.message}changed(report());return true}
+  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){const s=validateSession(m.session);if(s.game!==invitation.game||session&&s.revision<session.revision)return false;session=s;started=!!m.started;paused=!!m.paused||!started;if(started&&lastRevision!==s.revision&&(s.game!=='air'||paused||clock()-lastSave>=1000))try{save(s);lastRevision=s.revision;lastSave=clock();saveError=null}catch(e){saveError=e.message}changed(report());return true}
   return false;
  }
  function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;transmit({type:'accept'});changed(report())}
  function decline(){transmit({type:'decline'});accepted=false;paused=true;changed(report())}
  function action(a){if(!accepted||paused||!session)return false;transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}
- function disconnect(){paused=true;if(session)try{save(session);saveError=null}catch(e){saveError=e.message}changed(report())}
+ function disconnect(){paused=true;if(session&&started)try{save(session);lastRevision=session.revision;saveError=null}catch(e){saveError=e.message}changed(report())}
  function watchdog(){if(!paused&&clock()-lastSeen>5000)disconnect()}
  return {receive,accept,decline,action,disconnect,watchdog,report,request:()=>transmit({type:'request-state'})};
 }
