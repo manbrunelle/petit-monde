@@ -50,7 +50,7 @@ export function createHost(session,assignments){
  if(peers.size!==valid.length||new Set(peers.values()).size!==valid.length||[...peers.values()].some(p=>!valid.includes(p)))fail('Joueurs invalides');
  return {
   snapshot:()=>copy(current),resetPeerSequence:id=>lastSeq.delete(id),pause:()=>{paused=true},resume:()=>{paused=false},
-  receive(peerId,message){
+  receive(peerId,message,beforeCommit=null){
    if(paused)return {ok:false,reason:'paused',revision:current.revision};
    if(!peers.has(peerId)||!message||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
    if(current.game==='air'){
@@ -60,7 +60,7 @@ export function createHost(session,assignments){
    if(message.action.player!==player)return {ok:false,reason:'wrong-player',revision:current.revision};
    const next=advance(current,message.action);
    if(next===current)return {ok:false,reason:'illegal-move',revision:current.revision};
-   if(current.game==='air')lastSeq.set(peerId,message.seq);current=next;return {ok:true,snapshot:copy(current)};
+   if(beforeCommit){try{beforeCommit(copy(next))}catch(e){return {ok:false,reason:'save-failed',error:e?.message||'Sauvegarde impossible',revision:current.revision}}}if(current.game==='air')lastSeq.set(peerId,message.seq);current=next;return {ok:true,snapshot:copy(current)};
   },
   tick(){if(!paused&&current.game==='air')current=advance(current,{type:'tick'});return copy(current)}
  };

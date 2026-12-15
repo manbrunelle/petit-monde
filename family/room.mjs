@@ -9,10 +9,12 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  const peers=new Map(),assignments={[hostId]:roles[0]};let engine=null,started=false,manualPause=false,saveError=null,lastCheckpoint=0;
  const state=()=>engine?engine.snapshot():copy(base);
  const report=()=>({roomId,game:base.game,capacity:roles.length,started,paused:!canPlay(),manualPause,players:[{id:hostId,role:roles[0],connected:true,accepted:true},...[...peers].map(([id,p])=>({id,role:p.role,connected:p.connected,accepted:p.accepted,quality:p.probe.report().quality}))],session:state(),saveError});
- function canPlay(){return started&&!manualPause&&peers.size===roles.length-1&&[...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game])}
+ function canPlay(){return started&&!manualPause&&!saveError&&peers.size===roles.length-1&&[...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game])}
  function emit(){changed(report())}
  function send(p,m){if(!p.connected)return;try{p.send({...m,roomId})}catch{p.connected=false}}
- function checkpoint(){if(!started)return;try{save(state());lastCheckpoint=clock();saveError=null}catch(e){saveError=e.message||'Sauvegarde impossible'}}
+ function checkpoint(){if(!started)return;try{save(state());lastCheckpoint=clock();saveError=null}catch(e){saveError=e.message||'Sauvegarde impossible';manualPause=true}}
+ function beforeMove(next){save(next);lastCheckpoint=clock();saveError=null}
+ function outcome(result){if(result.reason==='save-failed'){saveError=result.error;manualPause=true;sync();return false}if(result.ok){sync();return true}return false}
  function sync(){const s=state(),paused=!canPlay();if(engine){if(paused)engine.pause();else engine.resume()}
   for(const p of peers.values())if(p.accepted)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused,role:p.role,started});
   emit();
@@ -32,11 +34,11 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   if(m.type==='decline'){p.accepted=false;disconnect(id);return true}
   if(!p.accepted)return false;
   if(m.type==='request-state'){sync();return true}
-  if(m.type==='action'&&canPlay()&&engine){if(!m.action||typeof m.action!=='object'||Array.isArray(m.action))return false;const result=engine.receive(id,m);if(result.ok){if(base.game!=='air')checkpoint();sync()}else send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(state(),p.role):state(),paused:!canPlay(),role:p.role,started});return result.ok}
+  if(m.type==='action'&&canPlay()&&engine){if(!m.action||typeof m.action!=='object'||Array.isArray(m.action))return false;const result=engine.receive(id,m,base.game==='air'?null:beforeMove);if(result.ok||result.reason==='save-failed')return outcome(result);else send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(state(),p.role):state(),paused:!canPlay(),role:p.role,started});return result.ok}
   return false;
  }
  function start(){if(started||peers.size!==roles.length-1||![...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game]))throw Error('Joueurs ou liaison non prêts');engine=createHost(base,assignments);started=true;checkpoint();sync()}
- function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq});if(result.ok){if(base.game!=='air')checkpoint();sync()}return result.ok}
+ function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq},base.game==='air'?null:beforeMove);return outcome(result)}
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;if(started)checkpoint();sync()}
  function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000)checkpoint()}}

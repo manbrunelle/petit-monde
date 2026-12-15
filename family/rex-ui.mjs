@@ -5,7 +5,8 @@ export function mountRex(root,{authorized,enabled}){
  const graphics=graphicsSession();let dead=false,recognition=null,epoch=0,timer=null;
  const valid=()=>!dead&&authorized()&&enabled();
  const el=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;root.append(n);return n};
- const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=()=>{if(valid())fn()};return b};
+ const slots={'Poser ma question':'rex.control.ask','Écouter la réponse':'rex.control.speak','🎙️ Question vocale locale':'rex.control.listen','Arrêter le microphone':'rex.control.stop'};
+ const btn=(t,fn)=>{const b=el('button',t);b.type='button';if(slots[t])graphics.attach(b,slots[t]);b.onclick=()=>{if(valid())fn()};return b};
  const mascot=el('h2','🦖 Dis, Rex !');graphics.attach(mascot,'rex.neutral');el('p','Un adulte reste avec toi. Je connais quelques sujets et je fonctionne sans Internet. Je ne suis pas un adulte ni une IA conversationnelle.');
  const input=el('textarea');input.maxLength=240;input.placeholder='Pose une question ou choisis un sujet';input.setAttribute('aria-label','Question à Rex');input.autocomplete='off';const output=el('p','');output.setAttribute('aria-live','polite');let answer='';
  function ask(q){if(!valid())return;stop();globalThis.speechSynthesis?.cancel();const r=rexAnswer(q);graphics.attach(mascot,r.kind==='adult'?'rex.adult':'rex.answer');answer=r.answer+(r.task?' '+r.task:'');output.textContent=answer;input.value=''}

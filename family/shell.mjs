@@ -30,7 +30,8 @@ const main=document.querySelector('#main'),nav=document.querySelector('#nav');
 let model,view='profiles',generation=0,cleanup=()=>{},screenGraphics=graphicsSession();
 const gameStore=createGameStore(localStorage);
 function node(tag,text,parent=main){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el}
-function button(parent,label,fn,cls){const b=node('button',label,parent);b.type='button';if(cls)b.className=cls;b.onclick=()=>{try{fn()}catch(e){showError(e)}};return b}
+const shellControlSlots={"Verrouiller":"shell.control.0","Jouer sur plusieurs appareils":"shell.control.1","Tournois et statistiques":"shell.control.2","Suivi pédagogique du grand frère":"shell.control.3","Studio vocal familial":"shell.control.4","📚 Ma boîte à histoires":"shell.control.5","Jouer seul":"shell.control.6","Jouer à deux":"shell.control.7","🤝 Aventure sur deux appareils":"shell.control.8","Sauvegardes et migration":"shell.control.9"};
+function button(parent,label,fn,cls){const b=node('button',label,parent);b.type='button';if(shellControlSlots[label])screenGraphics.attach(b,shellControlSlots[label]);if(cls)b.className=cls;b.onclick=()=>{try{fn()}catch(e){showError(e)}};return b}
 function showError(e){const status=document.querySelector('#status')||node('p',undefined);status.id='status';status.setAttribute('role','alert');status.textContent=e.message||'Action impossible';}
 function status(){const p=node('p','');p.id='status';p.setAttribute('aria-live','polite');return p}
 function title(t){const h=node('h1',t);screenGraphics.attach(h,'shell.screen.'+view)}

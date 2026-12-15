@@ -16,7 +16,7 @@ import {OBJECTS,build,newVillage} from './village.mjs';
 import {LABS} from './discovery-labs.mjs';
 import {auditCatalog} from './graphics-production.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
-const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===312);check(audit.boundAssets===280);
+const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===373);check(audit.boundAssets===341);
 for(const card of CARDS)check(!!c.slots['collection.card.'+card.id]);
 for(const game of GAMES)check(!!c.slots['games.card.'+game]);
 for(const k of Object.keys(SKILLS))check(!!c.slots['school.skill.'+k]);

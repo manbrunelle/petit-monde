@@ -1,4 +1,5 @@
 import {EXTRA} from './extra-games.mjs';
+import {graphicsSession} from './graphics-binding.mjs';
 import {renderExtra,sayRule} from './extra-ui.mjs';
 import {mountQR} from './qr-ui.mjs';
 import {createDirectLink} from './direct-link.mjs';
@@ -7,7 +8,7 @@ import {createSession} from './game-session.mjs';
 import {shuffledDeck} from './games.mjs';
 const names={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
-export function mountConnected(root,{owner,store,authorize}){
+export function mountConnected(root,{owner,store,authorize}){const graphics=graphicsSession();
  let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0,lastBoardKey='';
  const links=new Map(),timers=[],qrCleanups=[];
  const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n};
@@ -54,7 +55,7 @@ export function mountConnected(root,{owner,store,authorize}){
   if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!room.report().manualPause)).className='host-pause'}
   if(paused)el('p','Partie en pause : attente des joueurs ou liaison insuffisante.',board);
   const state=s.state,act=a=>{if(paused)return;if(isHost)room.local(a,++seq);else guest.action(a)};
-  if(Object.hasOwn(EXTRA,s.game)){btn(board,'🔊 Écouter les règles',()=>sayRule(s.game));renderExtra(board,state,{player:role,paused,action:act});return}
+  if(Object.hasOwn(EXTRA,s.game)){btn(board,'🔊 Écouter les règles',()=>sayRule(s.game));renderExtra(board,state,{player:role,paused,action:act,graphics});return}
   if(s.game==='morpion'||s.game==='connect4'){
    el('p',state.winner?'Victoire : '+state.winner:state.draw?'Match nul':'Au tour de '+state.turn,board);
    const grid=el('div',undefined,board);grid.className=s.game==='morpion'?'board':'connect-grid';
@@ -81,5 +82,5 @@ export function mountConnected(root,{owner,store,authorize}){
  btn(setup,'Reprendre une partie enregistrée',()=>{const s=store.load(owner,select.value);if(!s)throw Error('Aucune partie');if(s.options.solo)throw Error('Cette partie est solo : crée un nouveau salon');hostStart(s.game,s.state.players||2,s)});
  btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save,privateViews:true});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});
  const visibility=()=>{if(document.hidden){room?.pause();guest?.disconnect()}};document.addEventListener('visibilitychange',visibility);
- return ()=>{disposed=true;document.removeEventListener('visibilitychange',visibility);timers.forEach(clearInterval);qrCleanups.forEach(fn=>fn());cancelAnimationFrame(frame);room?.checkpoint();guest?.disconnect();for(const l of links.values())l.close();guestLink?.close()};
+ return ()=>{disposed=true;graphics.close();document.removeEventListener('visibilitychange',visibility);timers.forEach(clearInterval);qrCleanups.forEach(fn=>fn());cancelAnimationFrame(frame);room?.checkpoint();guest?.disconnect();for(const l of links.values())l.close();guestLink?.close()};
 }
