@@ -73,6 +73,7 @@ function backupScreen(){
  const progress=t=>{if(authorize())out.textContent=t};
  const report=r=>{if(authorize())out.textContent=r.packs.length+' packs · '+r.rows+' enregistrements · '+r.blobs+' médias vérifiés.'};
  action('Vérifier la sauvegarde Giulia',async()=>report(await inspectLegacy(file(),progress)));
+ action('Exporter le rapport de préparation à la migration',async()=>{const r=await inspectLegacy(file(),progress);download(JSON.stringify({format:'notre-univers-migration-inventory',schema:1,...r,applied:false},null,2),'giulia-inventaire.json')});
  action('Conserver la copie originale',async()=>{if(confirm('Conserver une copie privée sans modifier Giulia ?'))report(await stageLegacy(file(),authorize,progress))});
  action('Exporter la copie originale',async()=>{const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});
 }
