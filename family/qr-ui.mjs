@@ -16,5 +16,6 @@ export function mountQR(root,{output,input,notice}){
  btn('Arrêter la caméra',stop);
  const photo=el('input');photo.type='file';photo.accept='image/*';photo.setAttribute('aria-label','Lire une photo de QR');photo.onchange=async()=>{try{const f=photo.files[0];if(!f||f.size>10000000)throw Error('Image invalide');const d=await detector(),im=await createImageBitmap(f);try{const hits=await d.detect(im);if(!hits.length)throw Error('Aucun QR trouvé');for(const r of hits)await receive(r.rawValue)}finally{im.close()}}catch(e){if(!dead)notice.textContent=e.message}};
  btn('Recommencer la lecture des QR',()=>{collector.reset();notice.textContent='Lecture réinitialisée'});
- return ()=>{dead=true;stop()}
+ const hide=()=>{if(document.hidden)stop()};document.addEventListener('visibilitychange',hide);
+ return ()=>{dead=true;document.removeEventListener('visibilitychange',hide);stop()}
 }
