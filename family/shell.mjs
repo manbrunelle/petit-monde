@@ -21,7 +21,7 @@ import {mountExtra} from './extra-ui.mjs';
 import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
-import {createBackup,sha256} from './backup.mjs';
+import {describeBackup,createBackup,sha256} from './backup.mjs';
 import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
@@ -66,8 +66,8 @@ function backupScreen(){
  action('Exporter les profils et les parties',async()=>download(await backup.pack(),'notre-univers.json'));
  const family=node('input');family.type='file';family.accept='.json';family.setAttribute('aria-label','Sauvegarde familiale');
  async function familyText(){const file=family.files[0];if(!file||file.size>2000000)throw Error('Choisissez une sauvegarde familiale valide');return file.text()}
- action('Vérifier la sauvegarde familiale',async()=>{const data=await backup.inspect(await familyText());if(authorize())out.textContent='Sauvegarde vérifiée : '+Object.keys(data).length+' réglages.'});
- action('Restaurer les profils et les parties',async()=>{const text=await familyText();await backup.inspect(text);if(!authorize()||!confirm('Remplacer les données familiales ? Une copie de secours sera conservée.'))return;await backup.restore(text,authorize);model.lock();choose()});
+ action('Vérifier la sauvegarde familiale',async()=>{const data=await backup.inspect(await familyText()),r=describeBackup(data,snapshot(localStorage));if(authorize())out.textContent='Sauvegarde vérifiée : '+r.profiles+' profils nommés, '+r.games+' parties, '+r.skills+' compétences, '+r.bookmarks+' marque-pages ; '+r.changed+' rubriques différentes.'});
+ action('Restaurer les profils et les parties',async()=>{const text=await familyText(),data=await backup.inspect(text),r=describeBackup(data,snapshot(localStorage));if(!authorize()||!confirm('Restaurer cette archive ? '+r.changed+' rubriques différentes, '+r.absent.length+' rubriques absentes de l’archive. Une copie de secours sera conservée.'))return;await backup.restore(text,authorize);model.lock();choose()});
  action('Exporter la copie de secours',async()=>{const a=backup.rescue();if(a===null)throw Error('Aucune copie de secours');download(a,'notre-univers-secours.json')});
  action('Récupérer la copie de secours',async()=>{if(!confirm('Revenir aux données précédentes ?'))return;await backup.recover(authorize);model.lock();choose()});
  action('Libérer la copie de secours',async()=>{if(confirm('Avez-vous vérifié votre copie téléchargée ?'))backup.release(authorize)});
@@ -80,7 +80,7 @@ function backupScreen(){
  action('Exporter le rapport de préparation à la migration',async()=>{const r=await inspectLegacy(file(),progress);download(JSON.stringify({format:'notre-univers-migration-inventory',schema:1,...r,applied:false},null,2),'giulia-inventaire.json')});
  action('Conserver la copie originale',async()=>{if(confirm('Conserver une copie privée sans modifier Giulia ?'))report(await stageLegacy(file(),authorize,progress))});
  action('Revérifier la copie originale conservée',async()=>report(await verifyStagedLegacy(authorize,progress)));
- action('Exporter la copie originale',async()=>{const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});
+ action('Exporter la copie originale',async()=>{await verifyStagedLegacy(authorize,progress);const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});
 }
 function exercise(){const id=model.current();if(!['older','younger'].includes(id))return choose();clear('exercise');button(nav,'Retour',home);title('Première activité de démonstration');node('p',id==='older'?'Combien font 2 + 1 ?':'Combien vois-tu de poissons ? 🐟🐟');const row=node('div');row.className='row';const correct=id==='older'?3:2;let done=false;const out=status();for(const n of [1,2,3])button(row,String(n),()=>{if(done)return;if(n!==correct){out.textContent='Essaie encore !';return}model.complete();done=true;out.textContent='Bravo ! Activité enregistrée.';for(const b of row.querySelectorAll('button'))b.disabled=true})}
 function legacyHome(){

@@ -54,6 +54,7 @@ export function writeData(storage,key,value){
 export function writeDataMany(storage,changes){
  const data=validateData({...snapshot(storage),...validateData(changes)});storage.setItem(DATA_KEY,JSON.stringify(data));return data;
 }
+export function describeBackup(data,current={}){validateData(data);validateData(current);const incoming=Object.keys(data),changed=incoming.filter(k=>JSON.stringify(data[k])!==JSON.stringify(current[k]));return {keys:incoming.length,profiles:ids.filter(id=>Object.hasOwn(data,'name:'+id)).length,games:Object.keys(data.games||{}).length,skills:Object.keys(data['school:older']?.skills||{}).length,bookmarks:Object.values(data['reading-bookmarks']||{}).reduce((n,x)=>n+Object.keys(x).length,0),changed:changed.length,absent:Object.keys(current).filter(k=>!Object.hasOwn(data,k))}}
 export function createBackup(storage,digest){
  async function pack(data=snapshot(storage)){
   const payload=JSON.stringify(validateData(data));return JSON.stringify({format:'notre-univers-family',schema:1,payload,sha256:await digest(payload)});

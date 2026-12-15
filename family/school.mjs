@@ -31,6 +31,10 @@ export function validateSchool(s){
 const empty=()=>({level:0,total:0,correct:0,helped:0,autonomous:0,recent:[],last:''});
 export function progress(s,k){if(!own(SKILLS,k)||k==='trace')fail();return s.skills[k]||empty()}
 export function levelFor(s,k){return Math.min(progress(s,k).level,[2,3,4,5][STAGES.indexOf(s.settings.stage)])}
+// The long-term mastery score is unchanged; recent responses quietly adjust the next practice.
+export function practiceLevel(s,k){const p=progress(s,k),level=levelFor(s,k),cap=[2,3,4,5][STAGES.indexOf(s.settings.stage)],recent=p.recent;if(recent.length>=2&&recent.slice(-2).every(v=>v!==2))return Math.max(0,level-1);if(recent.length>=4&&recent.slice(-4).every(v=>v===2))return Math.min(cap,level+1);return level}
+export function questionSignature(e){return JSON.stringify([e.prompt,e.listen??null,e.answer,e.visual??null])}
+export function freshExercise(s,k,seed,previous=''){const level=practiceLevel(s,k);let e=exerciseFor(k,level,seed>>>0);for(let n=1;n<=12&&questionSignature(e)===previous;n++)e=exerciseFor(k,level,(seed+Math.imul(n,2654435761))>>>0);return e}
 export function normalizeDay(s,day){if(!dayOK(day))fail();return s.daily.day===day?s:{...s,daily:{day,done:0,override:false}}}
 export function unlocked(s,day){const d=normalizeDay(s,day).daily;return d.override||d.done>=s.settings.gate}
 export function configure(s,settings,authorized){if(!authorized)throw Error('Accès parent requis');return validateSchool({...s,settings:{...s.settings,...settings}})}

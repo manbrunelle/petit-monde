@@ -41,7 +41,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq},base.game==='air'?null:beforeMove);return outcome(result)}
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;if(started)checkpoint();sync()}
- function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000)checkpoint()}}
+ function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000){checkpoint();if(saveError)sync()}}}
  return {attach,reconnect,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
 }
 export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(),privateViews=false}){
