@@ -44,10 +44,10 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
  function render(r){
   if(disposed)return;
   const isHost=mode==='host',s=isHost?r.session:r.session,role=isHost?(s.game==='morpion'?'X':s.game==='connect4'?1:0):r.invitation?.role;
-  const paused=r.paused||isHost&&!r.started||!isHost&&!r.accepted;
+  const paused=r.paused||isHost&&!r.started||!isHost&&(!r.accepted||!!r.saveError);
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
   if(r.invitation?.private)info.textContent+=' · Sauvegarde complète sur l’appareil hôte';
-  if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
+  if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;if(!isHost&&r.saveError){const retry=btn(info,'Réessayer la sauvegarde',()=>guest.retrySave());retry.type='button'}
   if(!s||!isHost&&!r.accepted){lastBoardKey='';board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? Pour les jeux secrets, seul l’hôte enregistre la partie complète. Pour les autres, la sauvegarde locale peut être remplacée.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
   if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
   const boardKey=[s.game,s.revision,paused,isHost?r.started:r.accepted,r.manualPause,role].join(':');if(boardKey===lastBoardKey)return;lastBoardKey=boardKey;

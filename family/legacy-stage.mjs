@@ -19,6 +19,7 @@ export async function inspectLegacy(file,progress){
  const plan=inventory.map(d=>({source:d.database,records:d.stores.reduce((sum,s)=>sum+s.records,0),status:'preserve-original',applied:false}));
  return {at,app,blobs,rows,inventory,plan,settings:Object.keys(state.settings).length,packs:graphic.stores.find(s=>s.name==='packs').rows.map(([id])=>id)};
 }
+export function migrationSummary(report){if(!Array.isArray(report?.inventory))throw Error('Inventaire absent');const categories={media:0,creations:0,graphics:0,other:0};for(const db of report.inventory){const k=db.database==='private-music'||db.database==='giulia-voice-v1'?'media':db.database.startsWith('giulia-atelier-v1')?'creations':db.database==='giulia-graphic-library-v1'||/pack\d+$/.test(db.database)?'graphics':'other';for(const s of db.stores){if(!Number.isSafeInteger(s.records)||s.records<0)throw Error('Inventaire invalide');categories[k]+=s.records}}return {categories,total:Object.values(categories).reduce((a,b)=>a+b,0),applied:false}}
 export async function stageLegacy(file,authorize,progress){
  if(!authorize())throw Error('Accès parent verrouillé');const report=await inspectLegacy(file,progress);
  if(!authorize())throw Error('Accès parent verrouillé');

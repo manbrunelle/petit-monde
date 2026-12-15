@@ -2,7 +2,7 @@
 export const MEDIA_DB='notre-univers-family-media-v1';
 export const MAX_BYTES=48*1024*1024,MAX_ITEM=8*1024*1024;
 export const VOICE_KEYS=['welcome','instruction','lesson','success','retry','break','bedtime'];
-export const ALL_VOICE_KEYS=[...VOICE_KEYS,'math','reading','writing','adventure','team','story'];
+export const ALL_VOICE_KEYS=[...VOICE_KEYS,'math','reading','writing','adventure','team','story','counting','addition','subtraction','sounds','dictation','revision'];
 const fail=m=>{throw Error(m)};
 const text=(v,n)=>typeof v==='string'&&v.length<=n;
 const id=v=>typeof v==='string'&&/^[a-f0-9]{32}$/.test(v);
@@ -35,6 +35,7 @@ export function putBook(s,b){const books=s.books.filter(x=>x.id!==b.id);books.pu
 export function putVoice(s,v){return validateMedia({...s,voices:[...s.voices.filter(x=>x.person!==v.person||x.key!==v.key),v]})}
 export function visibleBooks(s,profile){return s.books.filter(b=>b.audience.includes(profile))}
 export function selectVoice(s,person,key){return s.voices.find(v=>v.person===person&&v.key===key)?.audio||null}
+export function selectVoiceWithFallback(s,person,key){const fallback={counting:'math',addition:'math',subtraction:'math',sounds:'reading',dictation:'writing',revision:'lesson'};return selectVoice(s,person,key)||(fallback[key]?selectVoice(s,person,fallback[key]):null)}
 export function openMediaDB(factory=globalThis.indexedDB){return new Promise((ok,no)=>{const r=factory.open(MEDIA_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('library');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Fermez les autres onglets'))})}
 export async function mediaStore(factory=globalThis.indexedDB){
  const db=await openMediaDB(factory);db.onversionchange=()=>db.close();

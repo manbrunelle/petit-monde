@@ -11,13 +11,13 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  const report=()=>({roomId,game:base.game,capacity:roles.length,started,paused:!canPlay(),manualPause,players:[{id:hostId,role:roles[0],connected:true,accepted:true},...[...peers].map(([id,p])=>({id,role:p.role,connected:p.connected,accepted:p.accepted,quality:p.probe.report().quality}))],session:state(),saveError});
  function canPlay(){return started&&!manualPause&&!saveError&&peers.size===roles.length-1&&[...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game])}
  function emit(){changed(report())}
- function send(p,m){if(!p.connected)return;try{p.send({...m,roomId})}catch{p.connected=false}}
+ function send(p,m){if(!p.connected)return false;try{p.send({...m,roomId});return true}catch{p.connected=false;return false}}
  function checkpoint(){if(!started)return;try{save(state());lastCheckpoint=clock();saveError=null}catch(e){saveError=e.message||'Sauvegarde impossible';manualPause=true}}
  function beforeMove(next){save(next);lastCheckpoint=clock();saveError=null}
  function outcome(result){if(result.reason==='save-failed'){saveError=result.error;manualPause=true;sync();return false}if(result.ok){sync();return true}return false}
  function sync(){const s=state(),paused=!canPlay();if(engine){if(paused)engine.pause();else engine.resume()}
   for(const p of peers.values())if(p.accepted)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused,role:p.role,started});
-  emit();
+  if(!paused&&!canPlay()){engine?.pause();for(const p of peers.values())if(p.accepted&&p.connected)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused:true,role:p.role,started})}emit();
  }
  function attach(id,sendMessage){
   if(typeof id!=='string'||!/^peer[1-3]$/.test(id)||typeof sendMessage!=='function')throw Error('Pair invalide');
@@ -56,15 +56,17 @@ export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(
    if(invitation&&(invitation.roomId!==m.roomId||invitation.game!==m.game||invitation.role!==m.role))return false;
    lastSeen=clock();invitation={roomId:m.roomId,game:m.game,role:m.role,capacity:m.capacity,private:!!m.private};accepted=false;paused=true;changed(report());return true;
   }
-  if(!invitation||m.roomId!==invitation.roomId)return false;lastSeen=clock();
-  if(m.type==='ping'||m.type==='pong')return probe.receive(m);
-  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){const s=invitation.private?readPrivateView(m.session,invitation):validateSession(m.session);if(s.game!==invitation.game||session&&s.revision<session.revision)return false;session=s;started=!!m.started;paused=!!m.paused||!started;if(!invitation.private&&started&&lastRevision!==s.revision&&(s.game!=='air'||paused||clock()-lastSave>=1000))try{save(s);lastRevision=s.revision;lastSave=clock();saveError=null}catch(e){saveError=e.message}changed(report());return true}
+  if(!invitation||m.roomId!==invitation.roomId)return false;
+  if(m.type==='ping'||m.type==='pong'){const ok=probe.receive(m);if(ok)lastSeen=clock();return ok}
+  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){let s;try{s=invitation.private?readPrivateView(m.session,invitation):validateSession(m.session)}catch{return false}if(s.game!==invitation.game||session&&s.revision<session.revision||typeof m.started!=='boolean'||typeof m.paused!=='boolean')return false;if(session&&s.revision===session.revision&&!invitation.private&&JSON.stringify(s)!==JSON.stringify(session))return false;lastSeen=clock();session=s;started=m.started;paused=m.paused||!started;if(!invitation.private&&started&&(lastRevision!==s.revision||saveError)&&(s.game!=='air'||paused||clock()-lastSave>=1000))persistGuest();changed(report());return true}
   return false;
  }
  function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;transmit({type:'accept'});changed(report())}
  function decline(){transmit({type:'decline'});accepted=false;paused=true;changed(report())}
- function action(a){if(!accepted||paused||!session)return false;transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}
- function disconnect(){paused=true;if(session&&started&&!invitation.private)try{save(session);lastRevision=session.revision;saveError=null}catch(e){saveError=e.message}changed(report())}
+ function persistGuest(){if(!session||!started||invitation?.private)return false;try{save(session);lastRevision=session.revision;lastSave=clock();saveError=null;return true}catch(e){saveError=e?.message||'Sauvegarde impossible';return false}}
+ function retrySave(){const ok=persistGuest();changed(report());return ok}
+ function action(a){if(!accepted||paused||!session||saveError)return false;transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}
+ function disconnect(){paused=true;if(session&&started&&!invitation.private)persistGuest();changed(report())}
  function watchdog(){if(!paused&&clock()-lastSeen>5000)disconnect()}
- return {receive,accept,decline,action,disconnect,watchdog,report,request:()=>transmit({type:'request-state'})};
+ return {receive,accept,decline,action,disconnect,watchdog,report,retrySave,request:()=>transmit({type:'request-state'})};
 }

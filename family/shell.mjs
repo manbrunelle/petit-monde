@@ -8,7 +8,7 @@ import {mountCollection,newCollection} from './collection.mjs';
 import {mountRex} from './rex-ui.mjs';
 import {rexSettings} from './rex.mjs';
 import {mountMedia,audioController} from './media-ui.mjs';
-import {mediaStore,selectVoice} from './media.mjs';
+import {mediaStore,selectVoiceWithFallback} from './media.mjs';
 import {ARCADES,newArcade} from './arcade.mjs';
 import {mountArcade} from './arcade-ui.mjs';
 import {mountSchool,mountSchoolParents} from './school-ui.mjs';
@@ -22,7 +22,7 @@ import {mountConnected} from './connected-ui.mjs';
 import {GAMES,shuffledDeck} from './games.mjs';
 import {createSession,advance,createGameStore} from './game-session.mjs';
 import {describeBackup,createBackup,sha256} from './backup.mjs';
-import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy} from './legacy-stage.mjs';
+import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy,migrationSummary} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
 import {newBoard,playMove} from './core.mjs';
@@ -52,7 +52,7 @@ function rexScreen(){const id=model.current(),authorized=()=>model.authorized()&
 function mediaScreen(mode){const id=model.current(),parent=()=>model.authorized()&&['adult1','adult2'].includes(model.current());if(!id||mode!=='stories'&&!parent()||mode==='stories'&&!['older','younger'].includes(id))return choose();clear('media');button(nav,'Retour',home);title(mode==='stories'?'Boîte à histoires':'Médias familiaux');cleanup=mountMedia(node('div'),{profile:id,mode,authorized:parent,valid:()=>model.current()===id,loadBookmarks:()=>snapshot(localStorage)['reading-bookmarks']||{},saveBookmarks:s=>writeData(localStorage,'reading-bookmarks',s),names:Object.fromEntries(model.profiles().map(p=>[p.id,p.name]))})}
 function schoolLoad(){return snapshot(localStorage)['school:older']||newSchool()}
 function schoolSave(s){writeData(localStorage,'school:older',s)}
-function schoolHome(){if(model.current()!=='older')return choose();clear('school');button(nav,'Retour',home);title('Mission explorateur');const player=audioController(),g=generation;let disposed=false,cueEpoch=0;const cue=async(person,key)=>{const epoch=++cueEpoch;const db=await mediaStore();try{const a=selectVoice(await db.load(),person,key);if(!a)return false;if(!disposed&&epoch===cueEpoch&&g===generation&&model.current()==='older'){player.play(a);return true}return false}finally{db.close()}};const stop=mountSchool(node('div'),{load:schoolLoad,save:schoolSave,onGames:games,valid:()=>model.current()==='older',cue,stopCue:()=>{cueEpoch++;player.stop()},parentNames:Object.fromEntries(model.profiles().filter(p=>p.role==='adult').map(p=>[p.id,p.name]))});cleanup=()=>{disposed=true;player.close();stop()}}
+function schoolHome(){if(model.current()!=='older')return choose();clear('school');button(nav,'Retour',home);title('Mission explorateur');const player=audioController(),g=generation;let disposed=false,cueEpoch=0;const cue=async(person,key)=>{const epoch=++cueEpoch;const db=await mediaStore();try{const a=selectVoiceWithFallback(await db.load(),person,key);if(!a)return false;if(!disposed&&epoch===cueEpoch&&g===generation&&model.current()==='older'){player.play(a);return true}return false}finally{db.close()}};const stop=mountSchool(node('div'),{load:schoolLoad,save:schoolSave,onGames:games,valid:()=>model.current()==='older',cue,stopCue:()=>{cueEpoch++;player.stop()},parentNames:Object.fromEntries(model.profiles().filter(p=>p.role==='adult').map(p=>[p.id,p.name]))});cleanup=()=>{disposed=true;player.close();stop()}}
 function schoolParents(){const authorized=()=>model.authorized()&&['adult1','adult2'].includes(model.current());if(!authorized())return choose();clear('school-parents');button(nav,'Retour',home);title('Espace parents · école');cleanup=mountSchoolParents(node('div'),{load:schoolLoad,save:schoolSave,authorized})}
 function settings(){if(!model.authorized()||!['adult1','adult2'].includes(model.current()))return choose();clear('settings');button(nav,'Retour',home);title('Personnaliser les profils');for(const p of model.profiles()){const f=node('form');const x=input(f,'name-'+p.id,p.name);x.value=p.name;formSubmit(f,'Enregistrer',async()=>{model.rename(p.id,x.value);settings()})}status()}
 function backupScreen(){
@@ -75,9 +75,9 @@ function backupScreen(){
  const legacy=node('input');legacy.type='file';legacy.accept='.giulia';legacy.setAttribute('aria-label','Sauvegarde Giulia');
  const file=()=>{if(!legacy.files[0])throw Error('Choisissez une sauvegarde .giulia');return legacy.files[0]};
  const progress=t=>{if(authorize()){out.textContent=t;screenGraphics.attach(out,'shell.loading')}};
- const report=r=>{if(authorize())out.textContent=r.packs.length+' packs · '+r.rows+' enregistrements · '+r.blobs+' médias vérifiés.'};
+ const report=r=>{if(authorize()){const a=migrationSummary(r);out.textContent=r.packs.length+' packs · '+r.rows+' enregistrements · '+r.blobs+' médias vérifiés. Inventaire : '+a.categories.creations+' créations, '+a.categories.media+' entrées voix/musique, '+a.categories.graphics+' entrées graphiques, '+a.categories.other+' autres. Aucun transfert effectué.'}};
  action('Vérifier la sauvegarde Giulia',async()=>report(await inspectLegacy(file(),progress)));
- action('Exporter le rapport de préparation à la migration',async()=>{const r=await inspectLegacy(file(),progress);download(JSON.stringify({format:'notre-univers-migration-inventory',schema:1,...r,applied:false},null,2),'giulia-inventaire.json')});
+ action('Exporter le rapport de préparation à la migration',async()=>{const r=await inspectLegacy(file(),progress);download(JSON.stringify({format:'notre-univers-migration-inventory',schema:1,...r,summary:migrationSummary(r),applied:false},null,2),'giulia-inventaire.json')});
  action('Conserver la copie originale',async()=>{if(confirm('Conserver une copie privée sans modifier Giulia ?'))report(await stageLegacy(file(),authorize,progress))});
  action('Revérifier la copie originale conservée',async()=>report(await verifyStagedLegacy(authorize,progress)));
  action('Exporter la copie originale',async()=>{await verifyStagedLegacy(authorize,progress);const r=await getStagedLegacy(authorize);if(!r)throw Error('Aucune copie importée');download(r.file,'giulia-original.giulia')});

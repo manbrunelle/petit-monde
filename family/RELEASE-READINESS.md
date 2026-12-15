@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 84 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 86 %.
 - Production ET intégration graphique : 28 % / 15 % / 30 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 38 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 40 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -35,3 +35,5 @@ Atlas étendu à 139 fiches, observatoire des 41 animations raccordées (lecture
 Catalogue intégralement raccordé, dont 31 visites interactives avec question et réponse, atlas de 162 fiches, préférences de sols et accessoires sauvegardées sans changer les anciennes données. Les accessoires sont encore des aperçus séparés et non un avatar composé. Les visites ne constituent pas une navigation immersive 3D. Le palet local suspend la partie en cas de stockage indisponible et le jumelage vérifie le profil après les opérations asynchrones. Aucune illustration de production, aucun transfert réel de Giulia, pas de publication.
 
 Adaptation de la difficulté à court terme sans modifier le score de maîtrise durable, recherche d'un exercice différent du précédent, deux variantes d'histoire par thème, contrôle des enregistrements vides, résumé de restauration, revérification de l'archive de Giulia avant export et notification immédiate d'un échec de sauvegarde du palet connecté. Les tests sur appareils et les illustrations restent à faire.
+
+Protection des salons contre les snapshots malformés et échecs de sauvegarde invités, six consignes vocales spécifiques avec repli générique, gestion d'erreur de narration, trois sujets Rex et résumé de migration en lecture seule. La reprise physique entre appareils et le transfert réel des données Giulia ne sont pas validés. Aucune production graphique.
