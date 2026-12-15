@@ -1,3 +1,4 @@
+import {bowlingScore,newBowlingClassic,bowlClassic} from './bowling-classic.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {MORE} from './more-games.mjs';
@@ -57,4 +58,13 @@ let t=newTournament(['older','younger','adult1','adult2'],'morpion');check(t.mat
 const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 writeData(storage,'tournaments',[t]);const store=createGameStore(storage);for(const game of Object.keys(MORE))store.save('older',createSession(game));
 const b=createBackup(storage,async s=>createHash('sha256').update(s).digest('hex')),archive=await b.pack();check((await b.inspect(archive)).tournaments[0].matches[0].result==='older');check(Object.keys((await b.inspect(archive)).games).length===7);await b.restore(await b.pack({}),()=>true);check((await b.inspect(await b.pack())).tournaments.length===1);
+check(bowlingScore([...Array.from({length:9},()=>[10]),[10,10,10]]).total===300);
+check(bowlingScore([...Array.from({length:9},()=>[5,5]),[5,5,5]]).total===150);
+check(bowlingScore(Array.from({length:10},()=>[3,4])).total===70);
+check(bowlingScore([[10],[],[],[],[],[],[],[],[],[]]).score[0]===null);
+let classic=newBowlingClassic({players:2,turn:0,scores:[0,0],finished:false,winners:[]});
+for(let i=0;i<20;i++){bowlClassic(classic,10);if(i>=18){bowlClassic(classic,10);bowlClassic(classic,10)}}
+check(classic.finished&&classic.scores.every(x=>x===300));
+let bowling=createSession('bowling',{variant:'classic',rulesVersion:2,seed:42});check(bowling.state.rounds===10);check(createSession('bowling',{variant:'classic'}).state.rounds===5);
+for(let i=0;i<15;i++)bowling=advance(bowling,{type:'bowl',aim:0,power:2,player:bowling.state.turn});check(validateSession(bowling).options.rulesVersion===2);
 console.log(n+' tests extension, confidentialité, solo et tournois réussis');
