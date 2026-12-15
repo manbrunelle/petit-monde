@@ -23,7 +23,7 @@ export async function stageLegacy(file,authorize,progress){
  const report=await inspectLegacy(file,progress);
  if(!authorize())throw Error('Accès parent verrouillé');
  // Keep the entire original binary, not a converted subset. Never overwrite.
- await tx('readwrite',s=>s.add({file,report},'giulia-source'));
+ await tx('readwrite',s=>{if(!authorize())throw Error('Accès parent verrouillé');return s.add({file,report},'giulia-source')});
  return report;
 }
 export async function verifyStagedLegacy(authorize,progress){const entry=await getStagedLegacy(authorize);if(!entry)throw Error('Aucune copie importée');const report=await inspectLegacy(entry.file,progress);if(!authorize())throw Error('Accès parent verrouillé');const keys=['app','at','rows','blobs','packs','settings',...(entry.report.inventory?['inventory']:[])];if(keys.some(k=>JSON.stringify(report[k])!==JSON.stringify(entry.report[k])))throw Error('Inventaire de la copie incohérent');return report}
