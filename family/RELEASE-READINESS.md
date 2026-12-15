@@ -2,12 +2,12 @@
 
 Le pourcentage global est une estimation de travail, pas une mesure automatique du code. Référentiel fixe proposé (poids / estimation initiale / estimation de cette étape):
 - Architecture, sécurité et socle familial : 12 % / 90 % / 92 %.
-- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 86 %.
+- Fonctionnalités, jeux et apprentissages : 35 % / 70 % / 88 %.
 - Production ET intégration graphique : 28 % / 15 % / 30 %.
-- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 40 %.
+- Intégration de Giulia et préparation des appareils : 15 % / 35 % / 42 %.
 - Validation finale et publication : 10 % / 15 % / 15 %.
 
-Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % après cette étape. Il ne s'agit pas d'une estimation de durée.
+Estimation pondérée arrondie : 46 % au référentiel initial, 48 % à l'étape précédente, 49 % à l'étape précédente, 50 % à l'étape précédente, 51 % à l'étape précédente, 52 % à l'étape précédente, 53 % à l'étape précédente, 55 % à l'étape précédente, 56 % à l'étape précédente, 57 % à l'étape précédente, 58 % après cette étape. Il ne s'agit pas d'une estimation de durée.
 
 ## Conditions du 100 %
 - Les quatre profils sont installés et utilisables sur les téléphones et tablettes retenus, avec accès parental et données séparées.
@@ -37,3 +37,5 @@ Catalogue intégralement raccordé, dont 31 visites interactives avec question e
 Adaptation de la difficulté à court terme sans modifier le score de maîtrise durable, recherche d'un exercice différent du précédent, deux variantes d'histoire par thème, contrôle des enregistrements vides, résumé de restauration, revérification de l'archive de Giulia avant export et notification immédiate d'un échec de sauvegarde du palet connecté. Les tests sur appareils et les illustrations restent à faire.
 
 Protection des salons contre les snapshots malformés et échecs de sauvegarde invités, six consignes vocales spécifiques avec repli générique, gestion d'erreur de narration, trois sujets Rex et résumé de migration en lecture seule. La reprise physique entre appareils et le transfert réel des données Giulia ne sont pas validés. Aucune production graphique.
+
+Carnets de visites séparés et sauvegardés, choix de réponses et écoute locale pour les 31 lieux, commandes clavier des arcades locales, reprise des histoires au début et minuteur proposé à cinq minutes. Empreinte du manifeste historique vérifiée et conservée pour les nouvelles copies de Giulia. Les anciennes copies restent compatibles; le transfert réel et les essais physiques ne sont pas effectués.
