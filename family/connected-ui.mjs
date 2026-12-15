@@ -17,16 +17,16 @@ export function mountConnected(root,{owner,store,authorize}){
   const input=el('textarea',undefined,box);input.rows=4;input.placeholder=kind==='host'?'Coller la réponse de l’autre appareil':'Coller l’invitation de l’hôte';input.setAttribute('aria-label','Code reçu');
   const output=el('textarea',undefined,box);output.readOnly=true;output.rows=4;output.setAttribute('aria-label','Code à transmettre');
   const code=el('p','',box),status=el('p','Non connecté',box);
-  let link,attached=false,approved=false;
+  let link,attached=false,approved=false,everAttached=false;
   function onState(s){
    if(disposed||!link)return;
    status.textContent=s.ready?'Jumelage confirmé':s.transport+' · '+s.channel;
    code.textContent=s.code?'Comparer sur les deux écrans : '+s.code:'';
    confirmButton.disabled=!s.code||approved;
-   if(s.ready&&!attached){attached=true;if(kind==='host')room.attach(id,m=>link.send(m));else {guestLink=link}}
+   if(s.ready&&!attached){attached=true;if(kind==='host'){if(everAttached)room.reconnect(id,m=>link.send(m));else room.attach(id,m=>link.send(m))}else {guestLink=link;if(everAttached&&guest.report().invitation)try{guest.request()}catch{}}everAttached=true}
    if(!s.ready&&attached){attached=false;if(kind==='host')room.disconnect(id);else guest.disconnect()}
   }
-  function fresh(){if(link)link.close();attached=false;approved=false;
+  function fresh(){if(link)link.close();attached=false;approved=false;everAttached=false;
    link=createDirectLink({onState,onMessage:m=>{if(disposed)return;if(kind==='host')room.receive(id,m);else guest.receive(m)}});
    if(kind==='host')links.set(id,link);else guestLink=link;
   }
@@ -42,7 +42,7 @@ export function mountConnected(root,{owner,store,authorize}){
   const paused=r.paused||isHost&&!r.started||!isHost&&!r.accepted;
   info.textContent=isHost?r.players.map(p=>p.id+' : '+(p.connected?(p.quality||'local'):'déconnecté')).join(' · '):r.invitation?'Invitation : '+names[r.invitation.game]:'En attente d’une invitation';
   if(r.saveError)info.textContent+=' · Sauvegarde : '+r.saveError;
-  if(!s||!isHost&&!r.accepted){board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ?'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
+  if(!s||!isHost&&!r.accepted){board.replaceChildren();if(!isHost&&r.invitation){btn(board,'Accepter la partie',()=>{if(!confirm('Rejoindre cette partie familiale ? La partie enregistrée pour ce jeu sera remplacée au lancement.'))return;guest.accept()});btn(board,'Refuser',()=>guest.decline())}return}
   if(s.game==='air'&&board.querySelector('canvas')){const p=board.querySelector('.host-pause');if(p)p.textContent=r.manualPause?'Reprendre':'Mettre en pause';paintAir(s,paused,role);return}
   board.replaceChildren();
   if(isHost){if(!r.started){btn(board,'Lancer la partie',()=>room.start());return}btn(board,r.manualPause?'Reprendre':'Mettre en pause',()=>room.pause(!room.report().manualPause)).className='host-pause'}
