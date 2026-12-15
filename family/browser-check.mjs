@@ -39,7 +39,7 @@ try{
  console.log('Interface familiale rechargée sans Internet');
  console.log('3 tests hors connexion navigateur réussis');
  const ui=await evaluate(`(async()=>{
-  const {createSession}=await import('./game-session.mjs'),{EXTRA}=await import('./extra-games.mjs'),{renderExtra,mountExtra}=await import('./extra-ui.mjs'),{qrMatrix,drawQR,makeFrames,frameCollector}=await import('./qr.mjs');
+  const {createSession}=await import('./game-session.mjs'),{ORIGINAL_EXTRA:EXTRA}=await import('./extra-games.mjs'),{renderExtra,mountExtra}=await import('./extra-ui.mjs'),{qrMatrix,drawQR,makeFrames,frameCollector}=await import('./qr.mjs');
   const root=document.createElement('div');document.body.append(root);let n=0;
   for(const game of Object.keys(EXTRA)){
    let s=createSession(game,{variant:'junior'}),action=null;root.replaceChildren();renderExtra(root,s.state,{action:a=>action=a});
