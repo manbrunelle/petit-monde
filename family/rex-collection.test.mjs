@@ -19,7 +19,7 @@ let c=newCollection();check(CARDS.length===22);for(const card of CARDS){check(ca
 const image=new Blob(['synthetic'],{type:'image/png'}),audio=new Blob(['synthetic'],{type:'audio/webm'});
 let b=bookTemplate('Été au port','Auteur fictif',['older'],'a'.repeat(32));b=appendPhotos(b,[image,image]);check(b.pages.length===2);check(b.pages[0].image===image);throws(()=>appendPhotos(b,[]));throws(()=>appendPhotos(b,[audio]));throws(()=>appendPhotos(b,Array(79).fill(image)));
 check(librarySearch([b],'ete').length===1);check(librarySearch([b],'fictif').length===1);check(librarySearch([b],'train').length===0);
-let m=putBook(newMedia(),b);for(const [i,theme] of GENRES.entries()){const story=originalStory({hero:'younger',companion:'dog',theme,audience:['younger']},String(i+1).repeat(32));check(story.pages.length===3&&story.pages.every(p=>p.text.length>10));m=putBook(m,story)}check(m.books.length===6);
+let m=putBook(newMedia(),b);for(const [i,theme] of GENRES.entries()){const story=originalStory({hero:'younger',companion:'dog',theme,audience:['younger']},String(i+1).repeat(32));check(story.pages.length===3&&story.pages.every(p=>p.text.length>10));m=putBook(m,story)}check(m.books.length===1+GENRES.length);check(GENRES.length===8);
 throws(()=>originalStory({hero:'bad',theme:'sea',companion:'dog',audience:['older']},'b'.repeat(32)));
 await rejects(()=>recognizePhotoLocal(image,{}));let closed=false;class Detector{async detect(){return [{rawValue:'Bonjour'},{rawValue:'la mer'}]}}
 check(await recognizePhotoLocal(image,{TextDetector:Detector,createImageBitmap:async()=>({width:10,height:10,close(){closed=true}})})==='Bonjour\nla mer');check(closed);
