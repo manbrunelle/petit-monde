@@ -1,0 +1,24 @@
+name: Notre Univers - tests isolés
+on:
+  push:
+    branches: [notre-univers-socle]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    if: github.ref == 'refs/heads/notre-univers-socle'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntaxe
+        run: for f in family/*.mjs; do node --check "$f"; done
+      - name: Tests historiques et familiaux
+        run: |
+          node family/core.test.mjs
+          node family/profiles.test.mjs
+          node family/pin-crypto.test.mjs
+          node family/backup.test.mjs
