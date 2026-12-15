@@ -2,7 +2,7 @@ import {mountLab} from './lesson-lab.mjs';
 import {ADVENTURES} from './school-content.mjs';
 import {GUIDED,traceGuide} from './handwriting.mjs';
 import {SKILLS,STAGES,newSchool,localDay,unlocked,nextSkill,progress,levelFor,exerciseFor,record,recordPractice,configure,overrideDay,TRACE_PATHS,dueSkills,REAL_MISSIONS,completeMission} from './school.mjs';
-function speech(t){if(!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance)return false;const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true}
+function speech(t){if(!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance)return false;const voice=speechSynthesis.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));if(!voice)return false;const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true}
 export function mountSchool(root,{load,save,mode='home',onGames,valid=()=>true,cue=null,stopCue=()=>{},parentNames={}}){
  let disposed=false,state=load()||newSchool(),round=0;const day=()=>localDay();
  const el=(tag,t,p=root)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;p.append(e);return e};
