@@ -121,3 +121,6 @@ try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasP
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
  setInterval(()=>{if(['settings','home','games','play','memory-setup','legacy','backup','connected'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
+
+// Scope limited to /family/; never replace the historical worker.
+if('serviceWorker'in navigator){const url=new URL('./sw.js',import.meta.url),scope=new URL('./',import.meta.url);navigator.serviceWorker.register(url,{scope:scope.href,updateViaCache:'none'}).catch(e=>console.warn('Cache familial indisponible',e))}
