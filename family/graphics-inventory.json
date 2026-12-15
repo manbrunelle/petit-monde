@@ -7501,10 +7501,10 @@
       "priority": "P2"
     },
     {
-      "id": "05-mer/criée",
+      "id": "05-mer/criee",
       "pack": "05-mer",
       "type": "background",
-      "file": "criée.webp",
+      "file": "criee.webp",
       "width": 1600,
       "height": 900,
       "alpha": false,
