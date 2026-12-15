@@ -788,9 +788,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.maison"
+        "village.object.house"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/arbre",
@@ -807,9 +807,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.arbre"
+        "village.object.tree"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/chemin",
@@ -826,9 +826,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.chemin"
+        "village.object.road"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/jardin",
@@ -845,9 +845,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.jardin"
+        "village.object.garden"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/musee",
@@ -864,9 +864,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.musee"
+        "village.object.museum"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/garage",
@@ -883,9 +883,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.garage"
+        "village.object.garage"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/mare",
@@ -902,9 +902,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.mare"
+        "village.object.pond"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/banc",
@@ -921,9 +921,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.banc"
+        "village.object.bench"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/lit",
@@ -940,9 +940,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.lit"
+        "village.object.bed"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/table",
@@ -959,9 +959,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.table"
+        "village.object.table"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/bibliotheque",
@@ -978,9 +978,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.bibliotheque"
+        "village.object.books"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/tapis",
@@ -997,9 +997,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.tapis"
+        "village.object.rug"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/fauteuil",
@@ -1111,9 +1111,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.adulte-1"
+        "village.avatar.adult1"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/adulte-2",
@@ -1130,9 +1130,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.adulte-2"
+        "village.avatar.adult2"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/enfant-aine",
@@ -1149,9 +1149,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.enfant-aine"
+        "village.avatar.older"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/enfant-cadet",
@@ -1168,9 +1168,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.enfant-cadet"
+        "village.avatar.younger"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/chien-braque",
@@ -1187,9 +1187,9 @@
       ],
       "priority": "P1",
       "slots": [
-        "village.asset.chien-braque"
+        "village.avatar.dog"
       ],
-      "integration": "planned"
+      "integration": "village-binding"
     },
     {
       "id": "01-famille/tenue-quotidien",
@@ -12779,6 +12779,23 @@
     "tactile.fossils.found": "03-dinos/os-decouvert",
     "tactile.geography.path": "10-geographie/case-chemin",
     "tactile.geography.forest": "10-geographie/case-foret",
-    "tactile.geography.school": "10-geographie/repere-ecole"
+    "tactile.geography.school": "10-geographie/repere-ecole",
+    "village.object.house": "01-famille/maison",
+    "village.object.tree": "01-famille/arbre",
+    "village.object.road": "01-famille/chemin",
+    "village.object.garden": "01-famille/jardin",
+    "village.object.museum": "01-famille/musee",
+    "village.object.garage": "01-famille/garage",
+    "village.object.pond": "01-famille/mare",
+    "village.object.bench": "01-famille/banc",
+    "village.object.bed": "01-famille/lit",
+    "village.object.table": "01-famille/table",
+    "village.object.books": "01-famille/bibliotheque",
+    "village.object.rug": "01-famille/tapis",
+    "village.avatar.older": "01-famille/enfant-aine",
+    "village.avatar.younger": "01-famille/enfant-cadet",
+    "village.avatar.adult1": "01-famille/adulte-1",
+    "village.avatar.adult2": "01-famille/adulte-2",
+    "village.avatar.dog": "01-famille/chien-braque"
   }
 }
