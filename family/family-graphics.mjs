@@ -15,7 +15,7 @@ export async function inspectImage(bytes,a){
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let offset=12;
  while(offset+8<=bytes.length){const tag=String.fromCharCode(...bytes.slice(offset,offset+4)),len=v.getUint32(offset+4,true);if(tag==='ANIM'||tag==='ANMF'||offset+8+len+(len%2)>bytes.length)fail('WebP animé ou tronqué');offset+=8+len+(len%2)}
  if(offset!==bytes.length)fail('WebP tronqué');
- const blob=new Blob([bytes],{type:'image/webp'}),bitmap=await createImageBitmap(blob);
+ if(!globalThis.GraphicLibrary)await import('../graphic-library.js');const [w,h]=globalThis.GraphicLibrary.imageDimensions(bytes,'image/webp');if(w!==a.width||h!==a.height)fail('Dimensions incompatibles : '+a.id);const blob=new Blob([bytes],{type:'image/webp'}),bitmap=await createImageBitmap(blob);
  try{if(bitmap.width!==a.width||bitmap.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(bitmap,0,0);const data=ctx.getImageData(0,0,c.width,c.height).data;let transparent=false,visible=false;for(let i=3;i<data.length;i+=4){if(data[i]<255)transparent=true;if(data[i]>0)visible=true;if(transparent&&visible)break}if(!visible||transparent!==a.alpha)fail('Transparence incompatible : '+a.id);return blob}finally{bitmap.close()}
 }
 export async function inspectPack(file,catalog,{entries,decode=inspectImage}={}){
