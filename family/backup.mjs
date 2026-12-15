@@ -1,6 +1,6 @@
 import {validateVillage,newVillage} from './village.mjs';
 import {validateLabProgress,newLabProgress} from './discovery-labs.mjs';
-import {validateHome,newHome} from './adventures.mjs';
+import {validateHome,newHome,validateAdventure} from './adventures.mjs';
 import {validateCollection,newCollection} from './collection.mjs';
 import {validateArcades} from './arcade.mjs';
 import {validateSchool,newSchool} from './school.mjs';
@@ -24,6 +24,7 @@ export function validateData(input){
   else if(k==='school:older'){validateSchool(v)}
   else if(k==='collection'){validateCollection(v)}
   else if(k==='explorer-home'){validateHome(v)}
+  else if(k==='coop-checkpoint'){if(v!==null)validateAdventure(v)}
   else if(k==='village'){validateVillage(v)}
   else if(k==='discovery-labs'){validateLabProgress(v)}
   else if(k==='arcades'){validateArcades(v)}
@@ -60,9 +61,9 @@ export function createBackup(storage,digest){
   return validateData(JSON.parse(a.payload));
  }
  async function restore(text,authorize){
-  const data=await inspect(text);for(const k of ['village','discovery-labs'])if(!Object.hasOwn(data,k)&&snapshot(storage)[k])data[k]=snapshot(storage)[k];if(!Object.hasOwn(data,'games'))data.games=snapshot(storage).games||{};if(!Object.hasOwn(data,'tournaments')&&snapshot(storage).tournaments)data.tournaments=snapshot(storage).tournaments;if(!Object.hasOwn(data,'arcades')&&snapshot(storage).arcades)data.arcades=snapshot(storage).arcades;if(!Object.hasOwn(data,'school:older')&&snapshot(storage)['school:older'])data['school:older']=snapshot(storage)['school:older'];if(!Object.hasOwn(data,'explorer-home')&&snapshot(storage)['explorer-home'])data['explorer-home']=snapshot(storage)['explorer-home'];if(!Object.hasOwn(data,'collection')&&snapshot(storage).collection)data.collection=snapshot(storage).collection;if(!authorize())fail('Accès parent verrouillé');
+  const data=await inspect(text);for(const k of ['village','discovery-labs','coop-checkpoint'])if(!Object.hasOwn(data,k)&&snapshot(storage)[k])data[k]=snapshot(storage)[k];if(!Object.hasOwn(data,'games'))data.games=snapshot(storage).games||{};if(!Object.hasOwn(data,'tournaments')&&snapshot(storage).tournaments)data.tournaments=snapshot(storage).tournaments;if(!Object.hasOwn(data,'arcades')&&snapshot(storage).arcades)data.arcades=snapshot(storage).arcades;if(!Object.hasOwn(data,'school:older')&&snapshot(storage)['school:older'])data['school:older']=snapshot(storage)['school:older'];if(!Object.hasOwn(data,'explorer-home')&&snapshot(storage)['explorer-home'])data['explorer-home']=snapshot(storage)['explorer-home'];if(!Object.hasOwn(data,'collection')&&snapshot(storage).collection)data.collection=snapshot(storage).collection;if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(RESCUE_KEY)!==null)fail('Une copie de secours existe déjà');
-  const before=snapshot(storage);const old=await pack({...before,...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
+  const before=snapshot(storage);const old=await pack({...before,...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
   storage.setItem(RESCUE_KEY,old);
   // One atomic setItem; if quota is exceeded the previous snapshot stays intact.
   storage.setItem(DATA_KEY,JSON.stringify(data));
