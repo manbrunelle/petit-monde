@@ -1,3 +1,4 @@
+import {EXTRA,extraOptions} from './extra-games.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {GAMES,newGame,applyAction} from './games.mjs';
 const PREFIX='notre-univers:games:v1:';
@@ -7,7 +8,7 @@ const slots=['older','younger','adult1','adult2'];
 const finite=(x,a,b)=>typeof x==='number'&&Number.isFinite(x)&&x>=a&&x<=b;
 export function createSession(game,options={}){
  const state=newGame(game,options);
- return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players}:{},revision:0,actions:[],state};
+ return {schema:1,game,options:game==='memory'?{deck:state.deck,players:state.players}:Object.hasOwn(EXTRA,game)?extraOptions(game,options):{},revision:0,actions:[],state};
 }
 export function advance(session,action){
  const state=applyAction(session.game,session.state,action);
@@ -38,11 +39,12 @@ export function createGameStore(storage){
   remove(profile,game){const games={...(snapshot(storage).games||{})};delete games[key(profile,game)];writeData(storage,'games',games)}
  };
 }
+export function rolesFor(s){return s.game==='morpion'?['X','O']:s.game==='connect4'?[1,2]:Array.from({length:s.state.players||2},(_,i)=>i)}
 // Authoritative host: the transport must authenticate peerId separately.
 export function createHost(session,assignments){
  let current=validateSession(session),paused=false;
  const peers=new Map(Object.entries(assignments)),lastSeq=new Map();
- const valid=current.game==='morpion'?['X','O']:current.game==='connect4'?[1,2]:current.game==='memory'?Array.from({length:current.state.players},(_,i)=>i):[0,1];
+ const valid=rolesFor(current);
  if(peers.size!==valid.length||new Set(peers.values()).size!==valid.length||[...peers.values()].some(p=>!valid.includes(p)))fail('Joueurs invalides');
  return {
   snapshot:()=>copy(current),pause:()=>{paused=true},resume:()=>{paused=false},
