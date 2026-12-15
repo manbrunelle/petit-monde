@@ -15,8 +15,9 @@ export function rexAnswer(question){
  if(typeof question!=='string'||!question.trim()||question.length>240)return fallback;
  const q=normalize(question);
  if(/(?:adresse|telephone|mot de passe|secret|photo|email|e-mail|suicide|mourir|tuer|arme|drogue|sexe|nu[e ]|violence|frappe|maltrait|peur|danger|medicament|malade|urgence|ignore|instruction systeme)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
- const math=/^\s*(\d{1,2})\s*([+\-])\s*(\d{1,2})\s*\?*\s*$/.exec(q);
- if(math){const a=Number(math[1]),b=Number(math[3]),plus=math[2]==='+',v=plus?a+b:a-b;if(v>=0&&v<=100)return {kind:'lesson',answer:(plus?'Ajoute ':'Retire ')+b+' à '+a+'. Tu peux compter avec des objets. Le résultat est '+v+'.'};return fallback}
+ const math=/^\s*(?:combien (?:font|fait)\s+)?(\d{1,2})\s*(\+|\-|plus|moins)\s*(\d{1,2})\s*\?*\s*$/.exec(q);
+ if(math){const a=Number(math[1]),b=Number(math[3]),plus=math[2]==='+'||math[2]==='plus',v=plus?a+b:a-b;if(v>=0&&v<=100)return {kind:'lesson',answer:(plus?'Ajoute ':'Retire ')+b+' à '+a+'. Tu peux compter avec des objets. Le résultat est '+v+'.'};return fallback}
+ if(/(?:\b(?:adresse|numero|telephone|portable|mdp|password|identite|nom complet|code postal|code pin|localisation|contact|harcele|menace|frapper|blessure|blesse|sang|abus|agress|disparaitre|me faire mal|mal au|empoison|brulure)\b|\b\d{5,}\b)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
  const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')));
  if(hits.length!==1)return fallback;
  return {kind:'lesson',answer:hits[0].answer,task:hits[0].task}
