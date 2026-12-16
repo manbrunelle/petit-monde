@@ -7,7 +7,7 @@ const profileStorageNext=(()=>{
 })();
 // Adaptive difficulty, stored locally for each activity and profile.
 const giuliaAdaptiveKeyNext='giulia-adaptive-v1';
-const adaptiveBoundsNext=Object.freeze(Object.fromEntries([...Array.from({length:8},(_,i)=>['school-'+i,[1,3]]),...['count','basket','order','compare','abacus','add','subtract'].map(k=>['numbers-'+k,[0,2]]),['farm-baby',[2,4]],['farm-rebuild',[2,4]],['farm-count',[1,10]],['farm-match',[2,4]]]));
+const adaptiveBoundsNext=Object.freeze(Object.fromEntries([...Array.from({length:8},(_,i)=>['school-'+i,[1,3]]),...['count','basket','order','compare','abacus','add','subtract'].map(k=>['numbers-'+k,[0,2]]),['farm-baby',[2,4]],['farm-rebuild',[2,4]],['farm-count',[1,10]],['farm-match',[2,4]],['park-memory',[2,8]],['park-puzzle',[0,6]],['park-maze',[0,2]]]));
 function adaptiveReadNext(key){const bounds=adaptiveBoundsNext[key];if(!Object.hasOwn(adaptiveBoundsNext,key))throw Error('Activité inconnue');const initial={level:bounds[0],good:0,bad:0};try{const data=JSON.parse(profileStorageNext.getItem(giuliaAdaptiveKeyNext)||'{}'),r=data?.[key];return r&&Number.isInteger(r.level)&&r.level>=bounds[0]&&r.level<=bounds[1]&&Number.isInteger(r.good)&&r.good>=0&&r.good<3&&Number.isInteger(r.bad)&&r.bad>=0&&r.bad<2?{level:r.level,good:r.good,bad:r.bad}:initial}catch{return initial}}
 function adaptiveStepNext(state,correct,min,max){let {level,good,bad}=state;if(correct){bad=0;good++;if(good===3){level=Math.min(max,level+1);good=0}}else{good=0;bad++;if(bad===2){level=Math.max(min,level-1);bad=0}}return {level,good,bad}}
 function adaptiveSaveNext(key,correct,profile){if(profileStorageNext.active()!==profile||locked||window.giuliaBackupBusyNext)return;try{const raw=profileStorageNext.getItem(giuliaAdaptiveKeyNext),data=raw===null?{}:JSON.parse(raw);if(!data||typeof data!=='object'||Array.isArray(data)||!Object.hasOwn(adaptiveBoundsNext,key))return;data[key]=adaptiveStepNext(adaptiveReadNext(key),correct,...adaptiveBoundsNext[key]);profileStorageNext.setItem(giuliaAdaptiveKeyNext,JSON.stringify(data))}catch{}}
@@ -55,7 +55,7 @@ const openParents26=parents;parents=function(){if(document.getElementById('pinOv
 async function renameClown26(){try{for(let t of await musicOp('readonly',o=>o.getAll())){if(/^clown[ _-]+sans[ _-]+annonce$/i.test(t.title)){t.title="J’ai un gros nez rouge";await musicOp('readwrite',o=>o.put(t))}}}catch(e){}}
 const list26=privateSongs;privateSongs=async function(){await renameClown26();return list26()};renameClown26();
 </script><style>.songCover{display:block;width:100%;height:22vh;object-fit:contain;border-radius:12px}.parentStatus{font-size:16px;white-space:pre-line}</style><script>
-const version28='4.3.0-rc.3', news28='Version candidate : huit univers enrichis, profils, studio vocal, calendrier familial, sauvegarde intégrale et audit des onze packs. Validation sur tablette avant la version stable.';
+const version28='4.3.0-rc.4', news28='Version candidate : huit univers enrichis, profils, studio vocal, calendrier familial, sauvegarde intégrale et audit des onze packs. Validation sur tablette avant la version stable.';
 const key28=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const stem28=s=>s.split('/').pop().replace(/\.[^.]+$/,'');
 const title28=s=>/^clown[ _-]+sans[ _-]+annonce$/i.test(s)?"J’ai un gros nez rouge":s;
@@ -505,12 +505,12 @@ schoolScreen42=function(html){
 };
 </script><script>
 const schoolNavBack56=new MutationObserver(()=>{const root=m.querySelector('#schoolRoot42'),nav=m.querySelector('.nav39');if(!root||!nav)return;nav.onclick=()=>{if(locked||!root.isConnected)return;const back=root.querySelector('#schoolReturnNext,#schoolTraceBackNext,#schoolBack42');if(back&&!back.disabled)back.click();else if(root.querySelector('.schoolMenu'))home();else learn()};});schoolNavBack56.observe(m,{childList:true,subtree:true});
-</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-rc.3"></script><script>
+</script><style>.graphic-library{font-size:16px;text-align:left;padding:10px}.graphic-library h2,.graphic-library h3{margin:8px 0}.graphic-library button{font-size:16px;margin:6px;min-height:44px}.graphic-pack{background:#fff;border-radius:16px;padding:12px;margin:12px 0;border:1px solid #b8d7dc}.graphic-pack small{overflow-wrap:anywhere}.graphic-pack p{margin:5px 0}</style><script src="graphic-library.js?v=4.3.0-rc.4"></script><script>
 const parentsGraphicBase=safeParents402;
 safeParents402=function(){parentsGraphicBase();m.classList.remove('graphic-library');const root=document.getElementById('safe402');if(!root)return;const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('button');s.textContent='Bibliothèque graphique';b.textContent='Ouvrir les onze packs';b.onclick=()=>{if(!window.GraphicLibrary){alert('Bibliothèque indisponible.');return}GraphicLibrary.render(m,()=>safeParents402())};d.append(s,b);root.prepend(d)};
 parentPanel28=safeParents402;
 new MutationObserver(()=>{if(!m.querySelector('.graphic-pack')&&!m.querySelector('input[accept=".zip,application/zip"]'))m.classList.remove('graphic-library')}).observe(m,{childList:true});
-</script><script src="graphic-bridge.js?v=4.3.0-rc.3"></script><script>
+</script><script src="graphic-bridge.js?v=4.3.0-rc.4"></script><script>
 if(window.GraphicLibrary&&window.GraphicBridge){
  const bridgeFarmPic=farmPic41;
  const animalFallbackNext=['🐄','🐂','🐄','🐖','🐗','🐑','🐑','🐐','🐐','🫏','🐎','🐎','🐔','🐓','🐤','🦆','🦆','🪿','🦃','🐇','🐈','🐕','🦃','🐈','🐕','🐎','🫏','🐗','🐖','🐇','🪿'];
@@ -3441,15 +3441,14 @@ function cleanup(root,fn){const o=new MutationObserver(()=>{if(!root.isConnected
 const puzzleLevels=[[2,1],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4]];
 function puzzleMenu(){
  const root=screen('puzzleLevelNext','Puzzles en images',parc3,'parc','decor_puzzles');if(!root)return;
- const levels=grid(root),pictures=grid(root);let level=0;
- for(const [i,[cols,rows]] of puzzleLevels.entries()){const b=button(levels,cols*rows+' pièces',()=>{level=i;for(const x of levels.children)x.setAttribute('aria-pressed',String(x===b))});b.dataset.puzzleLevel=String(cols*rows);b.setAttribute('aria-pressed',String(i===0))}
+ const pictures=grid(root),level=adaptiveLevelNext('park-puzzle');
  for(const [id,title] of puzzleImages){const b=tile(pictures,title,()=>puzzleGame(level,id),'parc',id,'🖼️');b.dataset.puzzlePicture=id}
 }
 function fallbackPuzzle(){const svg='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#cfeafa"/><circle cx="480" cy="105" r="60" fill="#f3c45d"/><path d="M0 360 Q170 210 310 380 T600 340 V600 H0Z" fill="#79bd8b"/><path d="M0 470 Q180 300 360 480 T600 430 V600 H0Z" fill="#41946c"/><rect x="150" y="270" width="140" height="180" fill="#f7d0a5"/><path d="M125 280 L220 170 L315 280Z" fill="#c77b80"/><rect x="203" y="350" width="38" height="100" fill="#8d694f"/></svg>';return 'data:image/svg+xml,'+encodeURIComponent(svg)}
 async function puzzleGame(level,id){
  if(!puzzleLevels[level]||!puzzleImages.some(x=>x[0]===id))return puzzleMenu();
  const [cols,rows]=puzzleLevels[level],total=cols*rows,root=screen('puzzleProgressNext','Reconstitue le dessin',puzzleMenu,'parc','decor_puzzles');if(!root)return;
- const p=status(root);p.textContent='Préparation du puzzle…';
+ const adaptive=adaptiveRoundNext('park-puzzle',root);root.dataset.adaptiveLevel=String(level);const p=status(root);p.textContent='Préparation du puzzle…';
  let url=null,selected=null,placed=0;const hit=await GraphicLibrary.resolveSlot('parc',id,B.candidates('parc',id)).catch(()=>null);
  if(!root.isConnected)return;
  if(hit?.blob?.type.startsWith('image/'))url=URL.createObjectURL(hit.blob);
@@ -3459,20 +3458,20 @@ async function puzzleGame(level,id){
  for(const g of [board,pieces]){g.className='progressiveBoardNext';g.style.setProperty('--cols',cols);root.append(g)}
  board.id='puzzleTargetsNext';pieces.id='puzzlePiecesNext';root.dataset.puzzleTotal=String(total);
  function face(b,i){b.classList.add('progressivePieceNext');b.style.backgroundImage='url("'+source+'")';b.style.setProperty('--piece-width',cols*100+'%');b.style.setProperty('--piece-height',rows*100+'%');b.style.setProperty('--piece-x',cols===1?'0%':(i%cols)*100/(cols-1)+'%');b.style.setProperty('--piece-y',rows===1?'0%':Math.floor(i/cols)*100/(rows-1)+'%')}
- for(let i=0;i<total;i++){const b=button(board,'',()=>{if(!selected||b.disabled)return;if(+selected.dataset.piece!==i){p.textContent='Essaie une autre place.';say(p.textContent);return}face(b,i);b.disabled=true;selected.remove();selected=null;placed++;root.dataset.puzzlePlaced=String(placed);p.textContent=placed===total?'Bravo ! Le puzzle est terminé.':placed+' pièce'+(placed===1?'':'s')+' sur '+total;if(placed===total){say(p.textContent);button(root,'Un autre puzzle',puzzleMenu)}});b.dataset.target=String(i);b.setAttribute('aria-label','Emplacement '+(i+1))}
+ for(let i=0;i<total;i++){const b=button(board,'',()=>{if(!selected||b.disabled)return;if(+selected.dataset.piece!==i){adaptive.wrong();p.textContent='Essaie une autre place.';say(p.textContent);return}face(b,i);b.disabled=true;selected.remove();selected=null;placed++;root.dataset.puzzlePlaced=String(placed);p.textContent=placed===total?'Bravo ! Le puzzle est terminé.':placed+' pièce'+(placed===1?'':'s')+' sur '+total;if(placed===total){adaptive.right();say(p.textContent);button(root,'Un autre puzzle',puzzleMenu)}});b.dataset.target=String(i);b.setAttribute('aria-label','Emplacement '+(i+1))}
  for(const i of shuffle(Array.from({length:total},(_,i)=>i))){const b=button(pieces,'',()=>{for(const x of pieces.children)x.dataset.selected='false';selected=b;b.dataset.selected='true'});b.dataset.piece=String(i);b.setAttribute('aria-label','Pièce '+(i+1));face(b,i)}
  root.dataset.puzzlePlaced='0';p.textContent='Choisis une pièce, puis sa place.'
 }
-function memoryMenu(){const root=screen('memoryLevelsNext','Memory évolutif',parc3,'parc','decor_principal');if(!root)return;root.append(art('parc','boite_cartes','🃏'));const g=grid(root);for(let n=2;n<=8;n++){const b=button(g,n+' paires',()=>memoryGame(n));b.dataset.memoryLevel=String(n)}}
+function memoryMenu(){if(!locked)memoryGame(adaptiveLevelNext('park-memory'))}
 function memoryGame(n){if(!Number.isInteger(n)||n<2||n>8)return memoryMenu();
- const root=screen('memoryProgressNext','Retrouve les paires',memoryMenu,'parc','decor_aire_jeux');if(!root)return;
+ const root=screen('memoryProgressNext','Retrouve les paires',parc3,'parc','decor_aire_jeux');if(!root)return;const adaptive=adaptiveRoundNext('park-memory',root);root.dataset.adaptiveLevel=String(n);
  const g=document.createElement('div');g.className='progressiveBoardNext progressiveMemoryNext';g.style.setProperty('--cols',n<=3?3:4);root.append(g);const p=status(root);p.textContent='Retourne deux cartes.';
  let first=null,busy=false,pairs=0,timer=null;root.dataset.memoryPairs='0';cleanup(root,()=>{if(timer!==null)clearTimeout(timer)});
  function hide(b){b.replaceChildren(art('parc','dos_carte','❓'));b.setAttribute('aria-label','Carte cachée');b.dataset.revealed='false'}
  function reveal(b,item){b.replaceChildren(art('parc',item[0],item[2]));b.setAttribute('aria-label',item[1]);b.dataset.revealed='true';say(item[1])}
  const items=shuffle([...memoryItems.slice(0,n),...memoryItems.slice(0,n)]);
  for(const item of items){const b=button(g,'',()=>{if(busy||b.disabled||first?.b===b||!root.isConnected)return;reveal(b,item);if(!first){first={b,item};return}
- const old=first;first=null;if(old.item[0]===item[0]){old.b.disabled=b.disabled=true;pairs++;root.dataset.memoryPairs=String(pairs);p.textContent=pairs===n?'Bravo ! Tu as retrouvé toutes les paires.':pairs+' paire'+(pairs===1?'':'s')+' sur '+n;if(pairs===n){say(p.textContent);button(root,'Choisir un niveau',memoryMenu)}}else{busy=true;timer=setTimeout(()=>{if(root.isConnected){hide(old.b);hide(b);busy=false}timer=null},900)}});hide(b)}
+ const old=first;first=null;if(old.item[0]===item[0]){old.b.disabled=b.disabled=true;pairs++;root.dataset.memoryPairs=String(pairs);p.textContent=pairs===n?'Bravo ! Tu as retrouvé toutes les paires.':pairs+' paire'+(pairs===1?'':'s')+' sur '+n;if(pairs===n){adaptive.right();say(p.textContent);button(root,'Rejouer',memoryMenu)}}else{adaptive.wrong();busy=true;timer=setTimeout(()=>{if(root.isConnected){hide(old.b);hide(b);busy=false}timer=null},900)}});hide(b)}
 }
 const mazes=[
  ["S..",".#.","..G"],
@@ -3480,13 +3479,13 @@ const mazes=[
  ["S......","######.",".......",".######",".......","######.","......G"]
 ];
 function mazeSolvable(rows){const w=rows[0].length,h=rows.length;if(!rows.every(x=>x.length===w))return false;let start=-1,goal=-1;for(let i=0;i<w*h;i++){const c=rows[Math.floor(i/w)][i%w];if(c==='S')start=i;if(c==='G')goal=i}if(start<0||goal<0)return false;const seen=new Set([start]),q=[start];while(q.length){const i=q.shift();if(i===goal)return true;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i%w+dx,y=Math.floor(i/w)+dy,j=y*w+x;if(x>=0&&x<w&&y>=0&&y<h&&rows[y][x]!=='#'&&!seen.has(j)){seen.add(j);q.push(j)}}}return false}
-function mazeMenu(){const root=screen('mazeLevelsNext','Les labyrinthes',parc3,'parc','decor_jardin_magique');if(!root)return;const g=grid(root);for(const [i,label] of ['Découverte','Je progresse','Petit défi'].entries())button(g,label,()=>mazeGame(i))}
-function mazeGame(level){const rows=mazes[level];if(!rows||!mazeSolvable(rows))return mazeMenu();const root=screen('mazeGameNext','Trouve le chemin',mazeMenu,'parc','decor_jardin_magique');if(!root)return;
+function mazeMenu(){if(!locked)mazeGame(adaptiveLevelNext('park-maze'))}
+function mazeGame(level){const rows=mazes[level];if(!rows||!mazeSolvable(rows))return mazeMenu();const root=screen('mazeGameNext','Trouve le chemin',parc3,'parc','decor_jardin_magique');if(!root)return;const adaptive=adaptiveRoundNext('park-maze',root);root.dataset.adaptiveLevel=String(level);
  const w=rows[0].length,h=rows.length;let x=0,y=0,done=false;for(let j=0;j<h;j++){const i=rows[j].indexOf('S');if(i>=0){x=i;y=j}}const start=[x,y];
  const board=document.createElement('div');board.className='mazeBoardNext';board.style.setProperty('--cols',w);root.append(board);
  const p=status(root),g=grid(root);p.textContent='Suis les flèches jusqu’à l’arrivée.';
  function draw(){board.replaceChildren();for(let j=0;j<h;j++)for(let i=0;i<w;i++){const s=document.createElement('span');s.dataset.mazeCell=i+','+j;s.dataset.wall=String(rows[j][i]==='#');if(i===x&&j===y){s.dataset.mazeHere='true';s.append(art('parc','depart','🟢'))}else if(rows[j][i]==='G')s.append(art('parc','arrivee','🏁'));else if(rows[j][i]==='#')s.append(art('parc',(i+j)%2?'rocher':'buisson','🌿'));board.append(s)}root.dataset.mazePosition=x+','+y}
- for(const [dx,dy,label,arrow] of [[0,-1,'En haut','↑'],[0,1,'En bas','↓'],[-1,0,'À gauche','←'],[1,0,'À droite','→']]){const b=button(g,arrow+' '+label,()=>{if(done)return;const a=x+dx,c=y+dy;if(a<0||a>=w||c<0||c>=h||rows[c][a]==='#'){p.textContent='Ce chemin est fermé. Essaie une autre direction.';say(p.textContent);return}x=a;y=c;draw();if(rows[y][x]==='G'){done=true;p.textContent='Bravo ! Tu as trouvé l’arrivée.';say(p.textContent);for(const z of g.children)z.disabled=true;button(root,'Un autre labyrinthe',mazeMenu)}});b.dataset.mazeMove=dx+','+dy}
+ for(const [dx,dy,label,arrow] of [[0,-1,'En haut','↑'],[0,1,'En bas','↓'],[-1,0,'À gauche','←'],[1,0,'À droite','→']]){const b=button(g,arrow+' '+label,()=>{if(done)return;const a=x+dx,c=y+dy;if(a<0||a>=w||c<0||c>=h||rows[c][a]==='#'){adaptive.wrong();p.textContent='Ce chemin est fermé. Essaie une autre direction.';say(p.textContent);return}x=a;y=c;draw();if(rows[y][x]==='G'){done=true;adaptive.right();p.textContent='Bravo ! Tu as trouvé l’arrivée.';say(p.textContent);for(const z of g.children)z.disabled=true;button(root,'Un autre labyrinthe',mazeMenu)}});b.dataset.mazeMove=dx+','+dy}
  button(root,'Recommencer',()=>mazeGame(level));draw()
 }
 const oldPark=parc3;parc3=function(){oldPark();if(locked)return;const g=m.querySelector('.grid')||m;
