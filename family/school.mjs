@@ -55,6 +55,16 @@ export const DAILY_SKILLS=Object.freeze({
  CE1:['reading','comprehension','dictation','addition','subtraction','tens','problems','measures','grammar'],
  CE2:['comprehension','dictation','grammar','problems','multiplication','measures','tens','reading']
 });
+// Three short activities at the configured school stage, with diversity of skills and no new gate.
+export function personalizedPlan(s,day,limit=3){
+ validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>5)fail();
+ const due=k=>{const p=progress(s,k);return !!p.due&&p.due<=day};
+ const ranked=DAILY_SKILLS[s.settings.stage].slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return Number(due(b))-Number(due(a))||Number(x.last===day)-Number(y.last===day)||(due(a)&&due(b)?x.due.localeCompare(y.due):0)||x.total-y.total||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)});
+ const chosen=[],areas=new Set();
+ while(chosen.length<limit&&ranked.length){const fresh=ranked.findIndex(k=>!areas.has(SKILLS[k].area));const k=ranked.splice(fresh<0?0:fresh,1)[0];chosen.push(k);areas.add(SKILLS[k].area)}
+ return chosen;
+}
+
 export function schoolSummary(s,day){validateSchool(s);if(!dayOK(day))fail();const areas={};for(const [k,v] of Object.entries(SKILLS)){if(k==='trace')continue;const a=areas[v.area]||(areas[v.area]={skills:0,practiced:0,total:0,autonomous:0,helped:0,due:0});const p=progress(s,k);a.skills++;a.practiced+=Number(p.total>0);a.total+=p.total;a.autonomous+=p.autonomous;a.helped+=p.helped;a.due+=Number(!!p.due&&p.due<=day)}return {areas,stage:s.settings.stage,review:reviewPlan(s,day),trace:s.practice}}
 export function nextSkill(s,day,gate=false){
  if(!dayOK(day))fail();const keys=gate?DAILY_SKILLS[s.settings.stage]:Object.keys(SKILLS).filter(k=>k!=='trace');

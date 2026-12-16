@@ -93,3 +93,11 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
  const partial=await bk.pack({'name:older':'Copie'});await bk.restore(partial,()=>true);assert.deepEqual(progress(snapshot(st)['school:older'],'number').questionHistory,['q1']);assert.equal(m.get('drawing'),'legacy');await bk.recover(()=>true);assert.deepEqual(snapshot(st)['school:older'],school);bk.release(()=>true);
  console.log('7 contrôles de sauvegarde adaptative et réimport non destructif de Giulia réussis');
 }
+
+{
+ const {newSchool,record}=await import('./school.mjs'),{setBookmark}=await import('./bookmarks.mjs'),{newVillage,setAccessory}=await import('./village.mjs');let n=0;
+ let marks=setBookmark({},'older','a'.repeat(32),{page:2,favorite:true});marks=setBookmark(marks,'younger','a'.repeat(32),{page:1});
+ const full={'name:adult1':'Parent 1','name:adult2':'Parent 2','name:older':'Enfant A','name:younger':'Enfant B','data:older':{completed:8},'data:younger':{completed:3},'school:older':record(newSchool(),'number',{correct:true,assisted:false,day:'2026-12-16',signature:'q1'}),'reading-bookmarks':marks,village:setAccessory(newVillage(),'older','bag','sac-dos',true),games:{}};
+ const live=new Map([[DATA_KEY,JSON.stringify(full)],['historic-drawing','ne pas changer'],[PREFIX+'pin','private']]);const st={getItem:k=>live.get(k)??null,setItem:(k,v)=>live.set(k,v),removeItem:k=>live.delete(k)},bk=createBackup(st,hash),initial=JSON.stringify([...live]);
+ const text=await bk.pack();assert.ok(!text.includes('private')&&!text.includes('historic-drawing'));n++;assert.deepEqual(await bk.inspect(text),full);n++;const complete=await rehearseFamilyRestore(text,st,()=>true);assert.equal(complete.restored,Object.keys(full).length);n++;assert.equal(complete.writesToLiveStorage,0);n++;const partial=await rehearseFamilyRestore(await bk.pack({'name:older':'Enfant test'}),st,()=>true);assert.equal(partial.preserved,Object.keys(full).length-1);n++;assert.equal(partial.recovered,Object.keys(full).length);n++;assert.equal(JSON.stringify([...live]),initial);n++;assert.notDeepEqual(marks.older,marks.younger);n++;console.log(n+' contrôles de restauration des quatre profils sans écriture historique réussis');
+}

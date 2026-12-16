@@ -43,3 +43,5 @@ check(rexTopic('geometry').answer.includes('quatre angles droits'));check(rexTop
  assert.deepEqual(librarySearch(books,'MAMAN foret'),[books[0]]);n++;assert.deepEqual(librarySearch(books,'mer papa'),[books[1]]);n++;assert.deepEqual(librarySearch(books,'   '),books);n++;assert.deepEqual(librarySearch(books,'foret papa'),[]);n++;
  assert.equal(rexAnswer('12 ÷ 3').kind,'lesson');n++;assert.ok(rexAnswer('12 divisé par 3').answer.includes('4 objets'));n++;assert.equal(rexAnswer('12 / 0').kind,'adult');n++;assert.equal(rexAnswer('7 / 3').kind,'adult');n++;assert.equal(rexAnswer('12 / 3 mot de passe').kind,'adult');n++;console.log(n+' contrôles recherche des histoires et calculs guidés Rex réussis');
 }
+
+{let n=0;for(const [q,id] of [['Une dizaine ?','tens'],['Un phonème ?','phonemes'],['Le personnage principal ?','comprehension']]){assert.deepEqual(rexAnswer(q),rexTopic(id));n++}assert.equal(rexAnswer('Mon adresse et une dizaine').kind,'adult');n++;assert.equal(rexAnswer('Une question inconnue xyz').kind,'adult');n++;console.log(n+' contrôles des leçons CP supplémentaires de Rex réussis')}

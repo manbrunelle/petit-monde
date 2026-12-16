@@ -44,3 +44,9 @@ console.log(n+' tests compétences étendues, révisions et Memory réussis');
  for(let i=0;i<8;i++){const e=freshExercise(s,k,17),sig=questionSignature(e);if(i){assert.notEqual(sig,progress(s,k).lastQuestion);n++}s=record(s,k,{correct:true,assisted:false,day,signature:sig});assert.ok(progress(s,k).questionHistory.length<=4);n++}
  const p=progress(s,k);assert.equal(new Set(p.questionHistory).size,p.questionHistory.length);n++;assert.deepEqual(validateSchool(s),s);n++;assert.throws(()=>validateSchool({...s,skills:{...s.skills,[k]:{...p,questionHistory:['a','a']}}}));n++;const next=record(s,'letters',{correct:false,assisted:true,day,signature:'letters-test'});assert.deepEqual(progress(next,k),p);n++;assert.equal(progress(next,'letters').questionHistory[0],'letters-test');n++;console.log(n+' contrôles de mémoire adaptative des exercices réussis');
 }
+
+{
+ const {personalizedPlan,configure,DAILY_SKILLS}=await import('./school.mjs');let n=0;const day='2026-12-16';
+ for(const stage of ['GS','CP','CE1','CE2']){const state=configure(newSchool(),{stage},true),before=JSON.stringify(state),p=personalizedPlan(state,day);assert.equal(p.length,3);n++;assert.equal(new Set(p).size,3);n++;assert.ok(p.every(k=>DAILY_SKILLS[stage].includes(k)));n++;assert.ok(new Set(p.map(k=>SKILLS[k].area)).size>=2);n++;assert.equal(JSON.stringify(state),before);n++}
+ let state=configure(newSchool(),{stage:'CP'},true);state=record(state,'tens',{correct:false,assisted:true,day:'2026-12-14'});assert.equal(personalizedPlan(state,day)[0],'tens');n++;assert.equal(personalizedPlan(state,day,1).length,1);n++;assert.throws(()=>personalizedPlan(state,day,0));n++;assert.throws(()=>personalizedPlan(state,'2026-02-30'));n++;assert.equal(state.daily.done,0);n++;console.log(n+' contrôles des séances personnalisées par niveau scolaire réussis');
+}
