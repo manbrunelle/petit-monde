@@ -103,4 +103,18 @@ main:has(.family-house){max-width:1120px}.family-house{display:flex;flex-directi
 .house-palette{background:#fffdf4;border:2px solid #b8cfbd;border-radius:20px;padding:12px;min-width:0}.house-furniture{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;max-height:430px;overflow:auto;padding:3px}.house-furniture button{min-width:0;font-size:13px;padding:6px;min-height:58px}.house-furniture .family-graphic{height:44px;width:44px}.house-furniture .house-erase{grid-column:1/-1}.house-members{display:flex;flex-wrap:wrap;gap:8px}.house-members button{flex:1;min-width:100px}.house-members .family-graphic{width:70px;height:70px}
 .house-avatar-panel{padding:16px;border:2px solid #b8cfbd;border-radius:20px;background:#fffdf4}.house-avatar-panel button{margin:3px}.house-life-panel{background:#e8f4e4;border:2px solid #b4ceb2;border-radius:20px;padding:14px}
 @media(max-width:650px){.house-workspace{grid-template-columns:1fr}.house-furniture{max-height:240px;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.house-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.house-rooms button{font-size:13px;padding:6px}.house-board{padding:5px}}
+
+/* Junior: picture-first navigation, spacious targets, no reading required for the activity. */
+.junior-world{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.junior-world .portal-card{min-height:180px;border-radius:26px;padding:12px;background:#fff2da;border:2px solid #d5bd85}
+.junior-world .portal-card[data-target=legacy]{background:#e2f0de;border-color:#94b697}
+.junior-world .portal-art{width:clamp(100px,18vw,164px);height:clamp(100px,18vw,164px);font-size:clamp(56px,9vw,92px)!important}
+.junior-world .portal-label{font-size:clamp(19px,3vw,26px)}.junior-world .portal-card small{display:none}
+.junior-stage{padding:clamp(12px,3vw,24px);background:#fff8e9;border:2px solid #c9d5af;border-radius:26px}
+.junior-animals{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;min-height:180px;align-items:center;padding:18px;border-radius:20px;background:#e1f1f3}
+.junior-animal{display:grid;place-items:center;min-width:90px;min-height:100px;border-radius:20px;font-size:clamp(48px,10vw,90px);background:#fffdf4}
+.junior-animal[aria-pressed=true]{background:#d6edca;border:3px solid #4d8a43}.junior-animal .portal-art{background:transparent;width:clamp(70px,13vw,130px);height:clamp(70px,13vw,130px)}
+.junior-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.junior-answers button{font-size:clamp(34px,7vw,58px);min-height:88px;border-radius:20px;font-weight:750;background:#fff;color:#194e43;border:2px solid #abc8b0}
+.junior-answers button[data-correct=true]{background:#d6edca;border-color:#4d8a43}.junior-listen{font-weight:700;min-height:56px;margin:10px 0}.junior-feedback{font-size:clamp(18px,3vw,25px);font-weight:650;min-height:32px}.junior-next{width:100%;min-height:62px;font-size:22px}
+@media(max-width:480px){.junior-world{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.junior-world .portal-card{min-height:155px}.junior-world .portal-art{width:90px;height:90px}.junior-animals{gap:7px;padding:8px}.junior-animal{min-width:70px;min-height:85px}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
