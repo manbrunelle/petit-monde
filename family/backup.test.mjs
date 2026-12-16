@@ -111,3 +111,7 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
  authorized=true;await bk.restore(archive,()=>authorized);assert.equal(snapshot(st)['name:older'],'Import');n++;assert.ok(m.has(RESCUE_KEY));n++;await bk.recover(()=>true);assert.equal(snapshot(st)['name:older'],'Nouveau');n++;
  console.log(n+' contrôles de sauvegarde concurrente et verrouillage en cours de restauration réussis');
 }
+
+{
+ const {newJuniorCounting,juniorCountingResult}=await import('./core.mjs');let n=0;let state=newJuniorCounting();for(let i=0;i<3;i++)state=juniorCountingResult(state,false);const m=new Map([['drawing','historical']]),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash);const archive=await bk.pack({'junior-counting':state});assert.deepEqual((await bk.inspect(archive))['junior-counting'],state);n++;await bk.restore(archive,()=>true);assert.deepEqual(snapshot(st)['junior-counting'],state);n++;await bk.recover(()=>true);assert.deepEqual(snapshot(st)['junior-counting'],newJuniorCounting());n++;bk.release(()=>true);await bk.restore(archive,()=>true);bk.release(()=>true);await bk.restore(await bk.pack({'name:older':'Copie'}),()=>true);assert.deepEqual(snapshot(st)['junior-counting'],state);n++;assert.equal(m.get('drawing'),'historical');n++;await assert.rejects(()=>bk.pack({'junior-counting':{level:5,successes:0,helped:0}}));n++;console.log(n+' contrôles de sauvegarde et récupération du comptage junior réussis')
+}

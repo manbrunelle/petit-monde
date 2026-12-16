@@ -165,3 +165,6 @@ rc-prep.10 : arrêt des anciens callbacks de minuteur et sauvegarde des arcades 
 rc-prep.11 : les formulations pédagogiques spécifiques de Rex sont reconnues sans élargir les sujets sensibles ni autoriser le réseau ; les révisions échues précèdent les nouvelles compétences dans la mission personnalisée. Une arcade coopérative est sauvegardée au passage d'une liaison jouable à une liaison insuffisante, sans attendre la prochaine seconde de jeu. Aucun changement de V3 ou de données historiques. Les essais physiques restent indispensables.
 
 Le premier passage rc-prep.11 a révélé une formulation pédagogique ambiguë qui retombait sur une fiche générique. Cette voie est désormais bloquée : si une formulation précise est détectée mais incompatible avec les autres sujets, Rex renvoie vers un adulte.
+
+
+rc-prep.12 : comptage junior adaptatif limité à trois niveaux (1 à 5 animaux), augmentation après trois réussites sans aide, simplification après deux exercices avec erreur. Progrès stockés uniquement dans Notre Univers, sauvegardés avec le profil junior et conservés lors d'un import partiel. Trois nouvelles routines fictives : vaisselle, linge et poupée. Aucun fichier historique modifié. Les essais physiques et la validation des tenues restent nécessaires.
