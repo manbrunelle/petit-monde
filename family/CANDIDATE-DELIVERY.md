@@ -1,4 +1,4 @@
-# Notre Univers — procédure de recette privée (rc-prep.5)
+# Notre Univers — procédure de recette privée (rc-prep.6)
 
 **Aucune publication autorisée.** Le dossier exemple utilise des domaines fictifs et refuse de démarrer ailleurs. Ne jamais le déployer tel quel.
 
@@ -23,3 +23,7 @@
 
 
 La version rc-prep.5 conserve la progression des animations pendant une pause et empêche la répétition automatique d'une animation ponctuelle terminée. Les 41 planches V3 restent inchangées.
+
+
+### Contrôle de l'hébergement avant recette
+L'hôte doit servir les modules avec un MIME JavaScript, le catalogue en application/json, le manifeste en application/manifest+json et les SVG en image/svg+xml. Les redirections d'authentification, les réponses partielles ou une page HTML renvoyée pour un module annulent l'installation du cache sans supprimer l'ancien cache actif. Le module principal du dossier isolé vérifie aussi l'origine avant d'accéder au stockage. Ces gardes ne remplacent pas une authentification côté hébergeur. Pour Cloudflare Access : protéger toutes les routes et désactiver les éventuelles URLs alternatives non protégées, tester la connexion de chacun des adultes puis le mode avion après installation complète. Une révocation distante ne supprime pas les copies locales hors connexion. Aucun compte, domaine ou déploiement créé.

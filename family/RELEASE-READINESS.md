@@ -143,3 +143,6 @@ rc-prep.4 : inventaire d'intégrité des fichiers livrés, procédure V3 et Giul
 
 
 rc-prep.5 : pause/reprise des animations selon visibilité, respect du mouvement réduit, animation ponctuelle terminée non relancée. Contrôles de l'horloge de lecture et nouvelle régression navigateur. Aucun changement de fichier V3 ni publication.
+
+
+rc-prep.6 : contrôle du type, du statut et de l'adresse des ressources du cache hors connexion ; refus des pages d'authentification redirigées ; garde d'origine au début du module principal de la livraison isolée. Test simulé du cache et régression navigateur. Aucun changement de V3 ou de données historiques.

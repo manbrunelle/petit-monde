@@ -1,12 +1,23 @@
 /* Notre Univers experimental offline shell; separate from Giulia. */
-const VERSION='1.0.0-rc-prep.5',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
+const VERSION='1.0.0-rc-prep.6',PREFIX='notre-univers-family-offline-',CACHE=PREFIX+VERSION;
 const scope=new URL(self.registration.scope);
 const assets=['index.html','manifest.webmanifest','shell.mjs','candidate.mjs','core.mjs','profiles.mjs','pin-crypto.mjs','backup.mjs','recovery-bundle.mjs','legacy-stage.mjs','legacy-codec.mjs','legacy-craft.mjs','legacy-render.mjs','creation-editor.mjs','games.mjs','game-session.mjs','network.mjs','direct-link.mjs','room.mjs','connected-ui.mjs','extra-games.mjs','extra-ui.mjs','qr.mjs','qr-ui.mjs','more-games.mjs','private-view.mjs','solo.mjs','tournaments.mjs','bowling-classic.mjs','school.mjs','school-ui.mjs','explorer-journal.mjs','school-content.mjs','cycle-content.mjs','handwriting.mjs','media.mjs','media-ui.mjs','lesson-lab.mjs','media-enrich.mjs','bookmarks.mjs','ocr-offline.mjs','rex.mjs','rex-ui.mjs','collection.mjs','atlas.mjs','animation-studio.mjs','visits.mjs','adventures.mjs','village.mjs','home-life.mjs','discovery-labs.mjs','tactile-labs.mjs','sand-dig.mjs','route-trace.mjs','science-lab.mjs','family-graphics.mjs','family-graphics-ui.mjs','graphics-binding.mjs','graphics-production.mjs','sprite-player.mjs','graphics-inventory.json','adventure-coop.mjs','arcade.mjs','arcade-ui.mjs','../graphic-library.js','../icon.svg'].map(p=>new URL(p,scope).href);
 const allowed=new Set(assets);
 const ocr=new Set(['tesseract.min.js','worker.min.js','tesseract-core-lstm.wasm.js','tesseract-core-lstm.wasm','fra.traineddata.gz'].map(p=>new URL('ocr-assets/'+p,scope).href));
+// Reject login redirects, HTML masquerading as JS, and partial/error responses.
+function validShellResponse(url,response){
+ if(!response||response.status!==200||response.redirected||response.url!==url)return false;
+ const mime=(response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase(),path=new URL(url).pathname;
+ if(path.endsWith('.html'))return mime==='text/html';
+ if(path.endsWith('.mjs')||path.endsWith('.js'))return ['text/javascript','application/javascript','application/ecmascript','text/ecmascript'].includes(mime);
+ if(path.endsWith('.json'))return mime==='application/json';
+ if(path.endsWith('.webmanifest'))return ['application/manifest+json','application/json'].includes(mime);
+ if(path.endsWith('.svg'))return mime==='image/svg+xml';
+ return false;
+}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- try{await cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))}catch(e){await caches.delete(CACHE);throw e}
+ try{for(const url of assets){const request=new Request(url,{cache:'reload',credentials:'same-origin',redirect:'error'}),response=await fetch(request);if(!validShellResponse(url,response))throw Error('Ressource hors connexion invalide : '+new URL(url).pathname);await cache.put(request,response)}}catch(e){await caches.delete(CACHE);throw e}
  // No skipWaiting: an active game must not be disrupted by a shell upgrade.
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

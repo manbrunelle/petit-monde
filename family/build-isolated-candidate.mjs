@@ -26,7 +26,10 @@ await writeFile(html,source.replace('src="./shell.mjs"','src="./candidate-bootst
 const shell=join(out,'family/shell.mjs'),s=await readFile(shell,'utf8');
 if(!s.includes("a.href='../index.html';"))throw Error('Lien historique inattendu');
 // No historical application bundled or opened implicitly from the isolated origin.
-await writeFile(shell,s.replace("a.href='../index.html';","a.href="+JSON.stringify(legacy.href)+";a.target='_blank';a.rel='noopener noreferrer';"));
+const guard="import config from './candidate-config.mjs';import {candidateLaunch} from './candidate-isolation.mjs';\n";
+const entry="const main=document.querySelector('#main'),nav=document.querySelector('#nav');";
+if(!s.includes(entry))throw Error('Entrée du module principal inattendue');
+await writeFile(shell,guard+s.replace(entry,"candidateLaunch(config,location);\n"+entry).replace("a.href='../index.html';","a.href="+JSON.stringify(legacy.href)+";a.target='_blank';a.rel='noopener noreferrer';"));
 const manifestPath=join(out,'family/manifest.webmanifest'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 await writeFile(manifestPath,JSON.stringify({...manifest,id:'/family/recette-notre-univers',name:'Notre Univers — recette isolée',short_name:'NU Recette'},null,2));
 await writeFile(join(out,'family/sw.js'),sw.replace("'shell.mjs',","'candidate-bootstrap.mjs','candidate-config.mjs','candidate-isolation.mjs','shell.mjs',").replace("const scope=new URL(self.registration.scope);","const scope=new URL(self.registration.scope);\nif(scope.origin!=="+JSON.stringify(config.origin)+"||scope.pathname!=='/family/')throw Error('Scope de recette refusé');"),{flag:'wx'});

@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve,extname} from 'node:path';
 import {spawn} from 'node:child_process';
 const base=resolve('.');
-const server=createServer(async(req,res)=>{try{const p=resolve(base,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(base+'/'))throw Error('Invalid path');const data=await readFile(p);res.writeHead(200,{'Content-Type':['.mjs','.js'].includes(extname(p))?'text/javascript':extname(p)==='.webmanifest'?'application/manifest+json':extname(p)==='.svg'?'image/svg+xml':'text/html'});res.end(data)}catch{res.writeHead(404);res.end()}});
+const server=createServer(async(req,res)=>{try{const p=resolve(base,'.'+new URL(req.url,'http://localhost').pathname);if(!p.startsWith(base+'/'))throw Error('Invalid path');const data=await readFile(p);res.writeHead(200,{'Content-Type':['.mjs','.js'].includes(extname(p))?'text/javascript':extname(p)==='.webmanifest'?'application/manifest+json':extname(p)==='.svg'?'image/svg+xml':extname(p)==='.json'?'application/json':'text/html'});res.end(data)}catch{res.writeHead(404);res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const temp=await mkdtemp(join(tmpdir(),'nu-browser-'));
 let browser,ws;
