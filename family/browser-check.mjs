@@ -299,10 +299,13 @@ try{
  const title=()=>document.querySelector('#main h1')?.textContent||'';
  document.querySelector('#pin').value='246810';document.querySelector('#confirmation').value='246810';submit();await wait(()=>document.querySelectorAll('.profile-grid [data-profile]').length===4);n++;
  if([...document.querySelectorAll('.profile-grid button')].some(b=>!b.querySelector('.portal-label')||b.getBoundingClientRect().height<100))throw Error('Cartes profils incomplètes');n++;
- click('[data-profile=older]');await wait(()=>document.querySelector('.world-grid [data-target=school]'));if(!document.querySelector('[data-target=collection]'))throw Error('Accueil explorateur incomplet');n++;
+ click('[data-profile=older]');await wait(()=>document.querySelector('.world-grid [data-target=school]'));if(!document.querySelector('[data-target=collection]')||!document.querySelector('[data-target=map]'))throw Error('Accueil explorateur incomplet');n++;
+ click('[data-target=map]');await wait(()=>document.querySelectorAll('.adventure-map [data-target]').length===13);click('.adventure-map [data-target=dinos]');await wait(()=>[...document.querySelectorAll('#main h2')].some(h=>h.textContent==='Musée des dinosaures'));n++;
+ click('#nav button:last-child');await wait(()=>document.querySelector('.adventure-map'));click('.adventure-map [data-target=fossils]');await wait(()=>document.querySelector('#main canvas'));n++;
+ click('#nav button:last-child');await wait(()=>document.querySelector('.adventure-map'));click('#nav button:last-child');await wait(()=>document.querySelector('.world-grid'));n++;
  click('#nav button');await wait(()=>document.querySelector('[data-profile=younger]'));click('[data-profile=younger]');await wait(()=>document.querySelector('.world-grid [data-target=legacy]'));if(document.querySelector('[data-target=school]')||!document.querySelector('[data-target=preview]'))throw Error('Accueil cadet incorrect');n++;
  for(const id of ['adult1','adult2']){click('#nav button');await wait(()=>document.querySelector('[data-profile='+id+']'));click('[data-profile='+id+']');await wait(()=>document.querySelector('#pin'));if(document.querySelector('.parent-grid'))throw Error('Accès parent sans code');document.querySelector('#pin').value='246810';submit();await wait(()=>document.querySelectorAll('.parent-grid [data-target]').length===10);n++}
  click('#nav button');await wait(()=>document.querySelectorAll('.profile-grid button').length===4);if(document.querySelector('.parent-grid'))throw Error('Verrouillage incomplet');n++;return n})()`,true);
- if(portals!==7)throw Error('Tests des portails familiaux incomplets : '+portals);
- console.log(portals+' contrôles navigateur des quatre accueils et du verrou parental réussis');
+ if(portals!==10)throw Error('Tests des portails familiaux incomplets : '+portals);
+ console.log(portals+' contrôles navigateur des quatre accueils, de la carte et du verrou parental réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
