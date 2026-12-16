@@ -1,4 +1,4 @@
-/* GIULIA_MODULE_VERSION:4.3.0-rc.1 */
+/* GIULIA_MODULE_VERSION:4.3.0-rc.2 */
 /* Correspondances initiales, uniquement pour les identifiants existants vérifiés. */
 (function(G){'use strict';
 const aliases={
