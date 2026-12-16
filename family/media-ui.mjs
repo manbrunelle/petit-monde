@@ -11,13 +11,13 @@ export function localSpeech(text,done=()=>{},error=()=>{}){
  const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.85;u.onend=done;u.onerror=error;speechSynthesis.cancel();speechSynthesis.speak(u);return true
 }
 export function audioController({now=()=>Date.now(),schedule=setTimeout,cancel=clearTimeout}={}){
- let audio=null,url=null,epoch=0,timer=null,deadline=null,onSleep=null,active=true;
+ let audio=null,url=null,epoch=0,timer=null,deadline=null,onSleep=null,active=true,sleepEpoch=0;
  function stopPlayback(){epoch++;if(audio){audio.pause();audio.src='';audio=null}if(url)URL.revokeObjectURL(url);url=null;globalThis.speechSynthesis?.cancel()}
- function stop(){if(timer!==null)cancel(timer);timer=null;deadline=null;onSleep=null;stopPlayback()}
+ function stop(){sleepEpoch++;if(timer!==null)cancel(timer);timer=null;deadline=null;onSleep=null;stopPlayback()}
  function expire(){if(deadline===null||now()<deadline)return false;const fn=onSleep;stop();fn?.();return true}
  function play(blob,done=()=>{},error=()=>{}){if(!active)return;const e=++epoch;if(audio){audio.pause();audio.src=''}if(url)URL.revokeObjectURL(url);globalThis.speechSynthesis?.cancel();url=URL.createObjectURL(blob);audio=new Audio(url);const finish=fn=>{if(e!==epoch||!active||expire())return;stopPlayback();fn()};audio.onended=()=>finish(done);audio.onerror=()=>finish(error);audio.play().catch(()=>finish(error))}
  function speak(t,done=()=>{},error=()=>{}){if(!active)return false;const e=++epoch;if(audio){audio.pause();audio.src='';audio=null}if(url)URL.revokeObjectURL(url);url=null;globalThis.speechSynthesis?.cancel();const finish=fn=>{if(e!==epoch||!active||expire())return;epoch++;fn()};return localSpeech(t,()=>finish(done),()=>finish(error))}
- function sleep(minutes,onStop){if(!active)return;const next=sleepDeadline(minutes,now());if(timer!==null)cancel(timer);timer=null;deadline=next;onSleep=next===null?null:onStop;const tick=()=>{timer=null;if(!active||deadline===null||expire())return;timer=schedule(tick,Math.max(0,deadline-now()))};if(deadline!==null)timer=schedule(tick,Math.max(0,deadline-now()))}
+ function sleep(minutes,onStop){if(!active)return;const next=sleepDeadline(minutes,now()),token=++sleepEpoch;if(timer!==null)cancel(timer);timer=null;deadline=next;onSleep=next===null?null:onStop;const tick=()=>{if(token!==sleepEpoch)return;timer=null;if(!active||deadline===null||expire())return;timer=schedule(tick,Math.max(0,deadline-now()))};if(deadline!==null)timer=schedule(tick,Math.max(0,deadline-now()))}
  return {play,speak,stop,stopPlayback,pause(){if(audio)audio.pause();else globalThis.speechSynthesis?.pause()},resume(){if(!this.check())return;if(audio)audio.play().catch(()=>{});else globalThis.speechSynthesis?.resume()},sleep,check(){return active&&!expire()},close(){active=false;stop()}}
 }
 function dom(root){const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};return el}

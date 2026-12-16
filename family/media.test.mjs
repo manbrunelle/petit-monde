@@ -33,3 +33,8 @@ console.log(n+' tests médias, cursive et missions réelles réussis');
  p.sleep(5,()=>fired++);const stale=[...tasks.values()][0].fn;p.sleep(0,()=>fired++);stale();assert.equal(fired,1);n++;assert.equal(tasks.size,0);n++;
  p.sleep(5,()=>fired++);const [key,task]=[...tasks.entries()][0];tasks.delete(key);clock+=1000;task.fn();assert.equal(fired,1);n++;assert.equal([...tasks.values()][0].ms,299000);n++;const [k,t]=[...tasks.entries()][0];tasks.delete(k);clock+=299000;t.fn();assert.equal(fired,2);n++;assert.equal(tasks.size,0);n++;p.close();p.sleep(5,()=>fired++);assert.equal(tasks.size,0);n++;assert.equal(p.check(),false);n++;console.log(n+' contrôles du minuteur après veille et arrêt de lecture réussis');
 }
+
+{
+ const assert=(await import('node:assert/strict')).default;const {audioController}=await import('./media-ui.mjs');let clock=0,fired=0,id=0,n=0;const tasks=new Map(),p=audioController({now:()=>clock,schedule:(fn,ms)=>{tasks.set(++id,{fn,ms});return id},cancel:k=>tasks.delete(k)});
+ p.sleep(5,()=>fired++);const stale=[...tasks.values()][0].fn;p.sleep(10,()=>fired++);stale();assert.equal(tasks.size,1);n++;assert.equal([...tasks.values()][0].ms,600000);n++;clock=300000;stale();assert.equal(p.check(),true);n++;assert.equal(fired,0);n++;clock=600000;assert.equal(p.check(),false);n++;assert.equal(fired,1);n++;p.close();console.log(n+' contrôles des anciens minuteurs annulés réussis');
+}

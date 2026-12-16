@@ -157,3 +157,6 @@ rc-prep.8 : tests de concurrence du verrou parental et de modification des ancie
 
 
 rc-prep.9 : optimisation du cycle de vie des images et de la lecture des packs ; minuteur de sommeil déclenché même après retard d'exécution ou veille, avec tests. Aucun changement de V3 ou de l'application historique.
+
+
+rc-prep.10 : arrêt des anciens callbacks de minuteur et sauvegarde des arcades lors de pagehide ; mise en pause du salon coopératif au départ de la page. Les scénarios Chromium simulent pagehide sur les trois arcades. La coopération physique et les performances réelles restent à vérifier. Aucun déploiement.
