@@ -17,7 +17,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
  function outcome(result){if(result.reason==='save-failed'){saveError=result.error;manualPause=true;sync();return false}if(result.ok){sync();return true}return false}
  function sync(){const s=state(),paused=!canPlay();if(engine){if(paused)engine.pause();else engine.resume()}
   for(const p of peers.values())if(p.accepted)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused,role:p.role,started});
-  if(!paused&&!canPlay()){engine?.pause();for(const p of peers.values())if(p.accepted&&p.connected)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused:true,role:p.role,started})}emit();
+  if(!paused&&!canPlay()){engine?.pause();if(started)checkpoint();for(const p of peers.values())if(p.accepted&&p.connected)send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(s,p.role):s,paused:true,role:p.role,started})}emit();
  }
  function attach(id,sendMessage){
   if(typeof id!=='string'||!/^peer[1-3]$/.test(id)||typeof sendMessage!=='function')throw Error('Pair invalide');
@@ -38,7 +38,7 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   return false;
  }
  function start(){if(started||peers.size!==roles.length-1||![...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game]))throw Error('Joueurs ou liaison non prêts');engine=createHost(base,assignments);started=true;checkpoint();sync()}
- function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq},base.game==='air'?null:beforeMove);return outcome(result)}
+ function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq},realtime(base.game)?null:beforeMove);return outcome(result)}
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;if(started)checkpoint();sync()}
  function tick(){if(engine&&realtime(base.game)&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000){checkpoint();if(saveError)sync()}}}

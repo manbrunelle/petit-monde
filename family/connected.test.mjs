@@ -44,3 +44,13 @@ for(const game of ['pong-arcade','racing-arcade','foosball-arcade']){let host,cl
 check(createSession('foosball',{variant:'junior'}).state.game!==createSession('foosball-arcade').state.game||createSession('foosball-arcade').state.frame===0);check(createSession('foosball-arcade').game==='foosball-arcade');check(!Object.hasOwn(createSession('foosball',{variant:'junior'}).state,'frame'));console.log('3 contrôles de séparation du baby-foot historique et arcade réussis');
 
 for(const game of ['pong','racing','foosball']){const legacy=createSession(game,{variant:'junior',players:2}),arcade=createSession(game+'-arcade');check(legacy.state.players===2);check(arcade.state.game===game&&arcade.state.frame===0);store.save('younger',legacy);store.save('younger',arcade);check(store.load('younger',game).state.players===2&&store.load('younger',game+'-arcade').state.frame===0)}console.log('9 contrôles de coexistence des trois jeux historiques et des arcades réussis');
+
+{
+ let writes=0,now=1000,broken=false;
+ const h=createRoom({session:createSession('racing-arcade'),roomId,clock:()=>now,save:()=>{writes++}});
+ const g=createGuest({send:m=>h.receive('peer1',m),clock:()=>now});h.attach('peer1',m=>{if(broken)throw Error('coupure');g.receive(m)});g.accept();for(let i=0;i<5;i++)h.pulse();h.start();const initial=writes;
+ assert.ok(h.local({type:'control',lane:1,speed:5},1));assert.equal(writes,initial);
+ now+=1100;h.tick();assert.equal(writes,initial+1);
+ broken=true;h.sync();assert.equal(h.report().paused,true);assert.equal(writes,initial+2);
+ console.log('5 contrôles des sauvegardes arcade et coupures de liaison réussis');
+}

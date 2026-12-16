@@ -82,3 +82,14 @@ const prepared=await prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[draw.id]);che
 
 const liveBefore=JSON.stringify([...map]),rehearsal=await rehearseFamilyRestore(await b.pack({'name:older':'Copie test'}),storage,()=>true);
 check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.writesToLiveStorage===0);check(JSON.stringify([...map])===liveBefore);await rejects(()=>rehearseFamilyRestore('invalide',storage,()=>true));await rejects(async()=>rehearseFamilyRestore(await b.pack(),storage,()=>false));console.log('6 contrôles ciblés simulation sans écriture réelle réussis');
+
+{
+ const {legacyStageDecision}=await import('./legacy-stage.mjs');
+ assert.equal(legacyStageDecision(null,fullReport),'add');assert.equal(legacyStageDecision({report:fullReport},fullReport),'same');
+ assert.throws(()=>legacyStageDecision({report:fullReport},{...fullReport,fingerprint:'0'.repeat(64)}));
+ assert.throws(()=>legacyStageDecision({report:fullReport},{...fullReport,rows:fullReport.rows+1}));
+ const {newSchool,record,progress}=await import('./school.mjs');const {writeData}=await import('./backup.mjs');const m=new Map([['drawing','legacy']]);const st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};const bk=createBackup(st,async t=>createHash('sha256').update(t).digest('hex'));
+ let school=record(newSchool(),'number',{correct:true,assisted:false,day:'2026-12-16',signature:'q1'});writeData(st,'school:older',school);
+ const partial=await bk.pack({'name:older':'Copie'});await bk.restore(partial,()=>true);assert.deepEqual(progress(snapshot(st)['school:older'],'number').questionHistory,['q1']);assert.equal(m.get('drawing'),'legacy');await bk.recover(()=>true);assert.deepEqual(snapshot(st)['school:older'],school);bk.release(()=>true);
+ console.log('7 contrôles de sauvegarde adaptative et réimport non destructif de Giulia réussis');
+}
