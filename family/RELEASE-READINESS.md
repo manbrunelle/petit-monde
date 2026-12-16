@@ -89,3 +89,27 @@ Exp.45 : contrôle du poids des composants avant décodage, simulation de restau
 Exp.46 : glisser-déposer tactile des pièces, annulation et refus des mauvais emplacements, accessibilité des boutons avatar et réinitialisation individuelle non destructive. Aucun changement de catalogue, aucun média personnel et aucune publication. CI à relever.
 
 Exp.47 : carte de trajet continue sans grille, repères ordonnés et suivi du doigt avec interpolation, commande alternative de progression et repères accessibles. Les fichiers graphiques existants restent conservés ; la carte est dessinée par l'interface et les repères forêt/école utilisent les ressources disponibles. CI à relever ; aucun essai physique ni publication.
+
+
+## Jalon de préparation d'une candidate — 16 décembre 2026
+
+Ne pas confondre existence du code, test synthétique, essai avec les archives réelles et validation familiale. Aucun déploiement autorisé. Le dossier livré V2 contient les 13 packs et les 649 WebP (41 planches de six poses). Les anciennes affirmations de non-production dans ce journal sont historiques.
+
+Critères bloquants avant une candidate utilisable :
+
+| Contrôle | Preuve exigée | État au départ |
+|---|---|---|
+| Régression | Workflows isolés et OCR verts sur le commit candidat | 4909 contrôles verts sur exp.73 |
+| Archives | Import V2 des 13 ZIP dans une base de test, réouverture et réimport sans doublon | test navigateur optionnel préparé ; exécution réelle à confirmer |
+| Graphismes | Revue des 166 références prioritaires, toutes corrections bloquantes approuvées par empreinte | revue partielle |
+| Avatars | Les quatre bases gardent visage et vêtements lisibles ; chaque calque incompatible reste aperçu distinct | calibrations partielles, tenues non assemblées |
+| Animations | 41 planches lisibles, six poses, pas de fuite après navigation, mode mouvement réduit | tests synthétiques et contrôle fichiers ; rendu réel à confirmer |
+| Profils | Les deux enfants restent séparés ; les deux adultes passent le verrou parental ; essai complet sur téléphone et tablette | tests simulés, appareils à vérifier |
+| Arthur et Rex | Exercice CP, reprise, adaptation, voix et fonctionnement hors ligne ; Rex local avec repli adulte | tests de code, essai utilisateur nécessaire |
+| Histoires | Import autorisé de photos et audio, lecture et minuteur, favoris et reprise indépendants | tests de code, essai utilisateur nécessaire |
+| Coopération | Appairage, partie, perte de réseau, reprise sur au moins deux appareils physiques avec Internet coupé | WebRTC synthétique, essai physique nécessaire |
+| Giulia | Export original, empreinte vérifiée, restauration en copie, contrôle des dessins et voix sans suppression | aucune migration réelle |
+| Récupération | Sauvegarde familiale exportée et testée en stockage jetable, originaux inchangés | simulation partielle |
+| Publication | Autorisation explicite, candidate identifiée, plan de retour arrière | bloqué volontairement |
+
+Interdiction de publier automatiquement. Aucune donnée familiale privée ne doit être ajoutée au dépôt ou aux journaux CI.
