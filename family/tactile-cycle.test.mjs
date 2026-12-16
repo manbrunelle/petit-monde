@@ -1,3 +1,4 @@
+import {brushSegment,FOSSIL_POSITIONS} from './sand-dig.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {TASKS,newTask,actTask,taskDone} from './tactile-labs.mjs';
@@ -24,3 +25,5 @@ for(const q of ['anglais','longueur','multiplication'])check(rexAnswer(q).kind==
 const map=new Map([['drawing','legacy']]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};writeData(storage,'village',village);writeData(storage,'discovery-labs',p);writeData(storage,'school:older',school);const backup=createBackup(storage,async t=>createHash('sha256').update(t).digest('hex'));const data=await backup.inspect(await backup.pack());check(data.village.avatars.older.outfit==='explorer');check(data['discovery-labs'].tactile[0]==='fossils');check(data['school:older'].skills.english.level===5);await backup.restore(await backup.pack({}),()=>true);check(snapshot(storage)['discovery-labs'].tactile[0]==='fossils');check(map.get('drawing')==='legacy');
 const inv=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8'));check(inv.assets.length>=329);check(new Set(inv.assets.map(a=>a.id)).size===inv.assets.length);check(new Set(inv.assets.map(a=>a.pack)).size===13);check(inv.assets.every(a=>a.status==='planned'&&a.file.endsWith('.webp')));check(inv.assets.every(a=>a.type==='background'?a.width===1600&&a.height===900&&!a.alpha:a.type==='sprite'?a.width===1536&&a.height===1024&&a.alpha:a.width===512&&a.height===512&&a.alpha));
 console.log(n+' tests ciblés manipulations, cycle scolaire, avatars et inventaire réussis');
+
+const stamps=[];brushSegment({x:0,y:0},{x:100,y:0},(x,y)=>stamps.push([x,y]));check(stamps[0][0]===0&&stamps.at(-1)[0]===100);check(stamps.slice(1).every((p,i)=>p[0]-stamps[i][0]<=12));check(FOSSIL_POSITIONS.length===TASKS.fossils.parts.length);console.log('3 contrôles supplémentaires du pinceau continu réussis');
