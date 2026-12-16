@@ -48,7 +48,7 @@ export function rexAnswer(question){
  const matches=specific.filter(([,phrases])=>phrases.some(p=>phrase.includes(' '+p+' ')));
  const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')||normalize(k).includes(' ')&&(' '+tokens.join(' ')+' ').includes(' '+normalize(k)+' ')));
  if(matches.length===1){const id=matches[0][0];const compatible={phonemes:['letters','phonemes'],comprehension:['letters','comprehension'],syllable:['letters','syllable'],tens:['tens'],watercycle:['watercycle','science'],fossils:['fossils','dinosaur'],light:['light','science']}[id];if(hits.every(t=>compatible.includes(t.id)))return rexTopic(id)}
- if(hits.length!==1)return fallback;
+ if(matches.length||hits.length!==1)return fallback;
  return rexTopic(hits[0].id)
 }
 export async function localRecognition(env=globalThis){
