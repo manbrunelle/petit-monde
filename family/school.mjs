@@ -14,13 +14,13 @@ export const ORIGINAL_SKILLS=Object.freeze({
 });
 export const SKILLS=Object.freeze({...ORIGINAL_SKILLS,...EXTENDED,...CYCLE_SKILLS});
 export const STAGES=['GS','CP','CE1','CE2'];
-const own=(o,k)=>Object.hasOwn(o,k),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,dayOK=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+const own=(o,k)=>Object.hasOwn(o,k),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,dayOK=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x};
 export const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 export const REAL_MISSIONS=Object.freeze([{id:'letter',title:'Chasseur de lettres',task:'Avec un adulte, trouve trois objets dont le nom commence par le son m.'},{id:'measure',title:'Petit architecte',task:'Compare la longueur de deux objets avec des cubes ou une règle.'},{id:'sort',title:'Explorateur des formes',task:'Trie des objets sans danger selon leur forme.'},{id:'story',title:'Grand frère conteur',task:'Invente une courte histoire et raconte-la à quelqu’un de ta famille.'},{id:'nature',title:'Naturaliste',task:'Observe un animal ou une plante avec un adulte et décris ce que tu vois.'},{id:'paper',title:'Atelier papier',task:'Trace des boucles puis une lettre sur du papier avec un adulte.'},{id:'shop',title:'Marchand',task:'Joue à acheter deux objets avec de fausses pièces.'},{id:'boat',title:'Capitaine',task:'Dessine un bateau et explique comment il flotte, avec un adulte.'}]);
 export function completeMission(s,id,day){if(!REAL_MISSIONS.some(m=>m.id===id)||!dayOK(day))fail();const missions={...(s.missions||{}),[id]:day};return validateSchool({...s,missions})}
 export function newSchool(){return {schema:1,settings:{gate:2,stage:'GS'},skills:{},daily:{day:'',done:0,override:false},practice:0}}
 export function addDays(day,n){if(!dayOK(day)||!Number.isInteger(n)||n<0||n>365)fail();const d=new Date(day+'T12:00:00Z');if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==day)fail();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
-export function dueSkills(s,day){return Object.keys(s.skills).filter(k=>s.skills[k].due&&s.skills[k].due<=day).sort((a,b)=>s.skills[a].due.localeCompare(s.skills[b].due))}
+export function dueSkills(s,day){if(!dayOK(day))fail();return Object.keys(s.skills).filter(k=>s.skills[k].due&&s.skills[k].due<=day).sort((a,b)=>s.skills[a].due.localeCompare(s.skills[b].due))}
 function fail(){throw Error('Données pédagogiques invalides')}
 export function validateSchool(s){
  if(s?.schema!==1||!int(s.settings?.gate,0,2)||!STAGES.includes(s.settings?.stage)||!s.skills||typeof s.skills!=='object'||Array.isArray(s.skills)||!int(s.practice,0,10000000)||!s.daily||!(s.daily.day===''||dayOK(s.daily.day))||!int(s.daily.done,0,2)||typeof s.daily.override!=='boolean')fail();
@@ -50,7 +50,7 @@ export function record(s,k,{correct,assisted,day,gate=false,signature}){
 }
 export function reviewPlan(s,day,limit=3){validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>10)fail();return dueSkills(s,day).slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return x.due.localeCompare(y.due)||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)}).slice(0,limit)}
 export function nextSkill(s,day,gate=false){
- const keys=gate?['number','letters','addition','patterns','sounds']:Object.keys(SKILLS).filter(k=>k!=='trace');
+ if(!dayOK(day))fail();const keys=gate?['number','letters','addition','patterns','sounds']:Object.keys(SKILLS).filter(k=>k!=='trace');
  return keys.slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return (x.last===day?1:0)-(y.last===day?1:0)||Number(!!y.due&&y.due<=day)-Number(!!x.due&&x.due<=day)||x.total-y.total})[0]
 }
 const words=[['chat','cha'],['lapin','la'],['vélo','vé'],['moto','mo'],['bateau','ba'],['papa','pa'],['tortue','tor'],['dino','di']];

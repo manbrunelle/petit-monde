@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {ORIGINAL_SKILLS as SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay} from './school.mjs';
+import {ORIGINAL_SKILLS as SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay,addDays,dueSkills,completeMission} from './school.mjs';
 import {createBackup,writeData,snapshot} from './backup.mjs';
 import {createSession,advance} from './game-session.mjs';
 import {newTournament,saveTournamentMatch,validateTournament,standings,recordResult} from './tournaments.mjs';
@@ -30,3 +30,11 @@ let pong=newArcade('pong',false,true);pong.scores=[2,0];pong.ball={x:599,y:10,vx
 const map=new Map([['drawing','legacy']]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 writeData(storage,'school:older',s);writeData(storage,'arcades',{'older:pong':pong});writeData(storage,'tournaments',[t]);const b=createBackup(storage,async text=>createHash('sha256').update(text).digest('hex')),archive=await b.pack();const restored=await b.inspect(archive);check(restored['school:older'].practice===1);check(restored.arcades['older:pong'].finished);check(restored.tournaments[0].matches[0].result==='older');await b.restore(await b.pack({}),()=>true);check(snapshot(storage)['school:older'].practice===1);check(snapshot(storage).arcades['older:pong'].finished);check(map.get('drawing')==='legacy');
 console.log(n+' tests école, arcades et tournois automatiques réussis');
+
+for(const invalid of ['2026-02-29','2026-04-31','2026-13-01','2026-00-01','2026-12-00']){
+ throws(()=>validateSchool({...newSchool(),daily:{day:invalid,done:0,override:false}}));
+ throws(()=>record(newSchool(),'number',{correct:true,assisted:false,day:invalid}));
+ throws(()=>completeMission(newSchool(),'letter',invalid));
+ throws(()=>dueSkills(newSchool(),invalid));throws(()=>nextSkill(newSchool(),invalid));
+}
+check(addDays('2028-02-28',1)==='2028-02-29');check(addDays('2026-12-31',1)==='2027-01-01');let midnight=record(newSchool(),'number',{correct:true,assisted:false,gate:true,day});midnight=record(midnight,'letters',{correct:true,assisted:false,gate:true,day:tomorrow});check(midnight.daily.day===tomorrow&&midnight.daily.done===1);console.log('28 contrôles ciblés du calendrier pédagogique réussis');
