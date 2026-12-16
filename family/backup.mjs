@@ -86,7 +86,7 @@ export function createBackup(storage,digest){
  }
  async function recover(authorize){
   const raw=storage.getItem(RESCUE_KEY);if(raw===null)fail('Aucune copie de secours');
-  const original=storage.getItem(DATA_KEY);const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
+  const original=storage.getItem(DATA_KEY),before=JSON.stringify(snapshot(storage));const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==before||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
   storage.setItem(DATA_KEY,JSON.stringify({...old,games:old.games||snapshot(storage).games||{}}));return old;
  }
  function release(authorize){if(!authorize())fail('Accès parent verrouillé');storage.removeItem(RESCUE_KEY)}

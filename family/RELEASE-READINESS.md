@@ -168,3 +168,6 @@ Le premier passage rc-prep.11 a révélé une formulation pédagogique ambiguë 
 
 
 rc-prep.12 : comptage junior adaptatif limité à trois niveaux (1 à 5 animaux), augmentation après trois réussites sans aide, simplification après deux exercices avec erreur. Progrès stockés uniquement dans Notre Univers, sauvegardés avec le profil junior et conservés lors d'un import partiel. Trois nouvelles routines fictives : vaisselle, linge et poupée. Aucun fichier historique modifié. Les essais physiques et la validation des tenues restent nécessaires.
+
+
+rc-prep.13 : le comptage junior conserve le prochain animal entre les sessions ; une erreur est enregistrée une seule fois dès la première mauvaise réponse, sans compter une activité terminée. L'enfant peut changer d'animal après une erreur. La réussite ultérieure ne compte pas une seconde fois pour la difficulté. Compatibilité des anciens enregistrements à trois champs et refus d'une progression devenue obsolète dans un autre onglet. La récupération contrôle également les données issues d'anciennes clés durant la vérification asynchrone. Aucun accès aux données historiques.

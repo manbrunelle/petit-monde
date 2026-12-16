@@ -23,6 +23,9 @@ export function playMove(state,index,player){
 
 // Notre Univers junior only: no reads or writes to the historical application.
 export function newJuniorCounting(){return {level:0,successes:0,helped:0}}
-export function validateJuniorCounting(s){if(!s||typeof s!=='object'||Array.isArray(s)||Object.keys(s).length!==3||!Number.isInteger(s.level)||s.level<0||s.level>2||!Number.isInteger(s.successes)||s.successes<0||s.successes>2||!Number.isInteger(s.helped)||s.helped<0||s.helped>1||s.successes&&s.helped)throw Error('Progression junior invalide');return s}
+export function validateJuniorCounting(s){if(!s||typeof s!=='object'||Array.isArray(s)||Object.keys(s).some(k=>!['level','successes','helped','round'].includes(k))||Object.hasOwn(s,'round')&&(!Number.isInteger(s.round)||s.round<0||s.round>3)||!Number.isInteger(s.level)||s.level<0||s.level>2||!Number.isInteger(s.successes)||s.successes<0||s.successes>2||!Number.isInteger(s.helped)||s.helped<0||s.helped>1||s.successes&&s.helped)throw Error('Progression junior invalide');return s}
 export function juniorCountingQuestion(s,round){validateJuniorCounting(s);if(!Number.isSafeInteger(round)||round<0)throw Error('Tour invalide');const counts=[[2,1,3,2],[3,4,2,4],[4,5,3,5]][s.level];return {count:counts[round%4],options:Array.from({length:3+s.level},(_,i)=>i+1)}}
 export function juniorCountingResult(s,helped){validateJuniorCounting(s);if(typeof helped!=='boolean')throw Error('Réponse junior invalide');if(helped){const n=s.helped+1;return n===2?{level:Math.max(0,s.level-1),successes:0,helped:0}:{level:s.level,successes:0,helped:n}}const n=s.successes+1;return n===3?{level:Math.min(2,s.level+1),successes:0,helped:0}:{level:s.level,successes:n,helped:0}}
+
+// A counted round advances even when the child chooses to leave after a mistake.
+export function juniorCountingAdvance(s,helped){const next=juniorCountingResult(s,helped);return {...next,round:((s.round??0)+1)%4}}
