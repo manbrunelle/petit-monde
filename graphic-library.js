@@ -1,4 +1,4 @@
-/* GIULIA_MODULE_VERSION:4.3.0-rc.2 */
+/* GIULIA_MODULE_VERSION:4.3.0-rc.3 */
 /* Bibliothèque graphique : stockage local indépendant, format v1. */
 (function(G){
 'use strict';
