@@ -1,6 +1,6 @@
 // Portable recovery bundle; read-only assembly and inspection. Components retain their native formats.
-import {createBackup,sha256} from './backup.mjs';
-import {mediaStore,packMedia,inspectMedia} from './media.mjs';
+import {createBackup,sha256,snapshot,DATA_KEY,RESCUE_KEY} from './backup.mjs';
+import {mediaStore,packMedia,inspectMedia,MAX_ARCHIVE} from './media.mjs';
 import {graphicsStore,loadCatalog,inspectPack} from './family-graphics.mjs';
 import {exportInstalled} from './graphics-production.mjs';
 import {getStagedLegacy,inspectLegacy,verifyLegacyReport} from './legacy-stage.mjs';
@@ -32,6 +32,21 @@ export async function collectRecovery(storage,authorize,progress=()=>{}){
 }
 export async function verifyRecovery(file,storage,authorize,progress=()=>{}){
  const parts=await inspectRecoveryBundle(file,authorize),c=await loadCatalog(),backup=createBackup(storage,sha256);let graphics=0,books=0,voices=0,legacy=false,keys=0;
- for(const p of parts){guard(authorize);progress('Vérification '+p.name+'…');if(p.name==='notre-univers.json')keys=Object.keys(await backup.inspect(await p.blob.text())).length;else if(p.name==='notre-univers-medias.json'){const m=await inspectMedia(await p.blob.text());books=m.books.length;voices=m.voices.length}else if(p.name==='giulia-original.giulia'){await inspectLegacy(p.blob,progress);legacy=true}else{const v=await inspectPack(p.blob,c);if(v.pack+'.zip'!==p.name)fail('Nom du pack incompatible');graphics+=v.records.length}}
+ for(const p of parts){guard(authorize);progress('Vérification '+p.name+'…');if(p.name==='notre-univers.json'){if(p.size>2000000)fail('Sauvegarde familiale trop volumineuse');keys=Object.keys(await backup.inspect(await p.blob.text())).length}else if(p.name==='notre-univers-medias.json'){if(p.size>MAX_ARCHIVE)fail('Archive média trop volumineuse');const m=await inspectMedia(await p.blob.text());books=m.books.length;voices=m.voices.length}else if(p.name==='giulia-original.giulia'){await inspectLegacy(p.blob,progress);legacy=true}else{const v=await inspectPack(p.blob,c);if(v.pack+'.zip'!==p.name)fail('Nom du pack incompatible');graphics+=v.records.length}}
  guard(authorize);return {parts,summary:{keys,books,voices,graphics,legacy,packs:parts.filter(p=>p.name.endsWith('.zip')).length}}
+}
+
+/** Exercise the real family restore/recover code on an in-memory copy, never on live storage. */
+export async function rehearseFamilyRestore(text,storage,authorize){
+ guard(authorize);const before=snapshot(storage),map=new Map([[DATA_KEY,JSON.stringify(before)]]);
+ const scratch={getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(![DATA_KEY,RESCUE_KEY].includes(k))fail('Écriture hors simulation');map.set(k,v)},removeItem:k=>map.delete(k)};
+ const backup=createBackup(scratch,sha256),incoming=await backup.inspect(text);
+ await backup.restore(text,authorize);const restored=snapshot(scratch);
+ for(const [k,v] of Object.entries(incoming))if(JSON.stringify(restored[k])!==JSON.stringify(v))fail('Simulation incohérente : '+k);
+ const absent=Object.keys(before).filter(k=>!Object.hasOwn(incoming,k));
+ for(const k of absent)if(JSON.stringify(restored[k])!==JSON.stringify(before[k]))fail('Rubrique absente non préservée : '+k);
+ await backup.recover(authorize);const recovered=snapshot(scratch);
+ for(const [k,v] of Object.entries(before))if(JSON.stringify(recovered[k])!==JSON.stringify(v))fail('Retour de secours incohérent : '+k);
+ backup.release(authorize);guard(authorize);
+ return {format:'notre-univers-restore-rehearsal',schema:1,restored:Object.keys(incoming).length,preserved:absent.length,recovered:Object.keys(before).length,writesToLiveStorage:0}
 }

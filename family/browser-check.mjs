@@ -266,4 +266,21 @@ try{
  if(batchUITests!==5)throw Error('Tests UI ZIP incomplets : '+batchUITests);
  console.log(batchUITests+' tests interface avec véritables ZIP WebP synthétiques réussis');
 
+ const recoveryTests=await evaluate(`(async()=>{
+ const {makeRecoveryBundle,verifyRecovery,rehearseFamilyRestore}=await import('./recovery-bundle.mjs'),{createBackup,sha256,snapshot,writeData}=await import('./backup.mjs'),{mediaStore,packMedia,inspectMedia,bookTemplate,putBook,putVoice,newMedia}=await import('./media.mjs'),{loadCatalog,inspectPack,graphicsStore}=await import('./family-graphics.mjs'),{exportInstalled}=await import('./graphics-production.mjs');
+ const c=await loadCatalog(),a=c.assets.find(x=>x.pack==='09-corps'&&x.type==='object'),map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},backup=createBackup(storage,sha256);
+ writeData(storage,'name:older','Avant');writeData(storage,'data:younger',{completed:3});const before=JSON.stringify([...map]),family=await backup.pack({'name:older':'Copie'});
+ let media=putBook(newMedia(),{...bookTemplate('Histoire test','',['younger'],'c'.repeat(32)),pages:[{text:'Une histoire',image:null,audio:null}]});media=putVoice(media,{person:'adult1',key:'welcome',audio:new Blob(['voix de test'],{type:'audio/webm'})});
+ const canvas=document.createElement('canvas');canvas.width=a.width;canvas.height=a.height;canvas.getContext('2d').fillRect(5,5,50,50);const blob=await new Promise(r=>canvas.toBlob(r,'image/webp')),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');const zip=await exportInstalled({pack:a.pack,records:[{id:a.id,sha256:hash,blob}]},c);
+ const bundle=await makeRecoveryBundle([{name:'notre-univers.json',blob:new Blob([family])},{name:'notre-univers-medias.json',blob:new Blob([await packMedia(media)])},{name:a.pack+'.zip',blob:zip}]),verified=await verifyRecovery(bundle,storage,()=>true);let n=0;if(verified.summary.keys!==1||verified.summary.books!==1||verified.summary.voices!==1||verified.summary.graphics!==1)throw Error('Inventaire de récupération incohérent');n++;
+ const rehearsal=await rehearseFamilyRestore(family,storage,()=>true);if(rehearsal.restored!==1||rehearsal.preserved!==1||JSON.stringify([...map])!==before)throw Error('Simulation destructive');n++;
+ const prefix='nu-test-recovery-'+crypto.randomUUID()+'-',names=[],factory={open:(name,version)=>{const actual=prefix+name;if(!names.includes(actual))names.push(actual);return indexedDB.open(actual,version)}};
+ let md,gd;try{md=await mediaStore(factory);gd=await graphicsStore(factory);await md.restore(await inspectMedia(await verified.parts[1].blob.text()),()=>true);if((await md.load()).books.length!==1||await (await md.load()).voices[0].audio.text()!=='voix de test')throw Error('Restauration média incomplète');n++;
+ const g=await inspectPack(verified.parts[2].blob,c);await gd.installMany([g],()=>true);const saved=(await gd.read(a.pack)).current.records[0];if(saved.sha256!==hash||saved.blob.size!==blob.size)throw Error('Restauration graphique incomplète');n++;
+ await md.recover(()=>true);if((await md.load()).books.length!==0)throw Error('Secours média impossible');n++;
+ }finally{md?.close();gd?.close();for(const name of names)await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=ok;r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Base de test occupée'))})}return n
+ })()`,true);
+ if(recoveryTests!==5)throw Error('Tests restauration isolée incomplets : '+recoveryTests);
+ console.log(recoveryTests+' tests navigateur de récupération avec bases isolées réussis');
+
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}

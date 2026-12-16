@@ -1,4 +1,4 @@
-import {makeRecoveryBundle,inspectRecoveryBundle} from './recovery-bundle.mjs';
+import {makeRecoveryBundle,inspectRecoveryBundle,rehearseFamilyRestore} from './recovery-bundle.mjs';
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {createBackup,snapshot,writeData,DATA_KEY,RESCUE_KEY,PREFIX} from './backup.mjs';
@@ -79,3 +79,6 @@ await rejects(()=>inspectRecoveryBundle(recoveryBundle.slice(0,recoveryBundle.si
 
 const onlyAudioAndRaster={...memoryState,dbs:memoryState.dbs.map(d=>d.name==='giulia-atelier-v1'?{...d,stores:d.stores.map(s=>({...s,rows:s.rows.filter(([k,v])=>typeof v==='string')}))}:d)};
 const prepared=await prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[draw.id]);check(prepared.books.length===1&&prepared.books[0].id===tune.id);check(prepared.skipped.existing===1);const mergedMemories=mergeLegacyBooks(addBookWithoutReplace(newMedia(),draw),prepared.books);check(mergedMemories.added===1&&mergedMemories.state.books.length===2);check(mergeLegacyBooks(mergedMemories.state,prepared.books).skipped===1);await rejects(async()=>mergeLegacyBooks(newMedia(),[{...tune,audience:['older']}]));await rejects(()=>prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[],()=>false));const isolated=await prepareLegacyKeepsakes({...onlyAudioAndRaster,dbs:[...onlyAudioAndRaster.dbs,{name:'giulia-atelier-v1-p-test',stores:[{name:'pictures',rows:[[1,originalRecord]]}]}]},fp,[]);check(isolated.skipped.profile===1&&isolated.books.length===2);console.log('7 contrôles ciblés migration groupée sans remplacement réussis');
+
+const liveBefore=JSON.stringify([...map]),rehearsal=await rehearseFamilyRestore(await b.pack({'name:older':'Copie test'}),storage,()=>true);
+check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.writesToLiveStorage===0);check(JSON.stringify([...map])===liveBefore);await rejects(()=>rehearseFamilyRestore('invalide',storage,()=>true));await rejects(async()=>rehearseFamilyRestore(await b.pack(),storage,()=>false));console.log('6 contrôles ciblés simulation sans écriture réelle réussis');
