@@ -49,8 +49,15 @@ export function record(s,k,{correct,assisted,day,gate=false,signature}){
  return validateSchool({...s,skills:{...s.skills,[k]:v},daily:{...s.daily,done:gate?Math.min(s.settings.gate,s.daily.done+1):s.daily.done}})
 }
 export function reviewPlan(s,day,limit=3){validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>10)fail();return dueSkills(s,day).slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return x.due.localeCompare(y.due)||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)}).slice(0,limit)}
+export const DAILY_SKILLS=Object.freeze({
+ GS:['number','letters','addition','patterns','sounds'],
+ CP:['number','letters','addition','subtraction','phonemes','blend','reading','dictation','tens','problems'],
+ CE1:['reading','comprehension','dictation','addition','subtraction','tens','problems','measures','grammar'],
+ CE2:['comprehension','dictation','grammar','problems','multiplication','measures','tens','reading']
+});
+export function schoolSummary(s,day){validateSchool(s);if(!dayOK(day))fail();const areas={};for(const [k,v] of Object.entries(SKILLS)){if(k==='trace')continue;const a=areas[v.area]||(areas[v.area]={skills:0,practiced:0,total:0,autonomous:0,helped:0,due:0});const p=progress(s,k);a.skills++;a.practiced+=Number(p.total>0);a.total+=p.total;a.autonomous+=p.autonomous;a.helped+=p.helped;a.due+=Number(!!p.due&&p.due<=day)}return {areas,stage:s.settings.stage,review:reviewPlan(s,day),trace:s.practice}}
 export function nextSkill(s,day,gate=false){
- if(!dayOK(day))fail();const keys=gate?['number','letters','addition','patterns','sounds']:Object.keys(SKILLS).filter(k=>k!=='trace');
+ if(!dayOK(day))fail();const keys=gate?DAILY_SKILLS[s.settings.stage]:Object.keys(SKILLS).filter(k=>k!=='trace');
  return keys.slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return (x.last===day?1:0)-(y.last===day?1:0)||Number(!!y.due&&y.due<=day)-Number(!!x.due&&x.due<=day)||x.total-y.total})[0]
 }
 const words=[['chat','cha'],['lapin','la'],['vélo','vé'],['moto','mo'],['bateau','ba'],['papa','pa'],['tortue','tor'],['dino','di']];

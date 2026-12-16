@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {ORIGINAL_SKILLS as SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay,addDays,dueSkills,completeMission} from './school.mjs';
+import {ORIGINAL_SKILLS as SKILLS,newSchool,validateSchool,configure,overrideDay,record,recordPractice,progress,levelFor,nextSkill,unlocked,exerciseFor,localDay,addDays,dueSkills,completeMission,DAILY_SKILLS,schoolSummary} from './school.mjs';
 import {createBackup,writeData,snapshot} from './backup.mjs';
 import {createSession,advance} from './game-session.mjs';
 import {newTournament,saveTournamentMatch,validateTournament,standings,recordResult} from './tournaments.mjs';
@@ -38,3 +38,5 @@ for(const invalid of ['2026-02-29','2026-04-31','2026-13-01','2026-00-01','2026-
  throws(()=>dueSkills(newSchool(),invalid));throws(()=>nextSkill(newSchool(),invalid));
 }
 check(addDays('2028-02-28',1)==='2028-02-29');check(addDays('2026-12-31',1)==='2027-01-01');let midnight=record(newSchool(),'number',{correct:true,assisted:false,gate:true,day});midnight=record(midnight,'letters',{correct:true,assisted:false,gate:true,day:tomorrow});check(midnight.daily.day===tomorrow&&midnight.daily.done===1);console.log('28 contrôles ciblés du calendrier pédagogique réussis');
+
+let cp=configure(newSchool(),{stage:'CP'},true);check(DAILY_SKILLS.CP.includes('blend')&&DAILY_SKILLS.CP.includes('dictation'));for(let i=0;i<DAILY_SKILLS.CP.length;i++){const k=nextSkill(cp,day,true);cp=record(cp,k,{correct:true,assisted:false,day,gate:true})}check(DAILY_SKILLS.CP.every(k=>progress(cp,k).total===1));const overview=schoolSummary(cp,tomorrow);check(Object.values(overview.areas).reduce((n,a)=>n+a.total,0)===DAILY_SKILLS.CP.length);check(Object.values(overview.areas).reduce((n,a)=>n+a.autonomous,0)===DAILY_SKILLS.CP.length);check(overview.review.length===3&&overview.stage==='CP');throws(()=>schoolSummary(cp,'2026-02-31'));console.log('6 contrôles ciblés du parcours quotidien et bilan pédagogique réussis');
