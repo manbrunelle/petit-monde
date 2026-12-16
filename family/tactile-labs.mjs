@@ -24,10 +24,10 @@ export function actTask(s,a){
 const experiments=['La glace se réchauffe et fond.','L’eau liquide prend la forme du récipient.','Le liège flotte.','La pierre coule généralement.','La vitre laisse passer la lumière.','Le carton opaque bloque la lumière.'];
 const glyph={fossils:['💀','🦴','🦴','🦴','🦴'],mechanic:['🚙','⚫','⚫','💡','⭕'],space:['🟤','🟡','🌍','🔴','🟠','🪐','🔵','🔵'],body:['🧠','🫁','❤️','◒','➰']};
 export function mountTask(root,{id,finish,back,valid=()=>true}){
- let s=newTask(id),selected=null,dead=false;const t=TASKS[id],graphics=graphicsSession();
+ let s=newTask(id),selected=null,dead=false;const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
- const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);if(['fossils','mechanic','body','space'].includes(id))graphics.attach(heading,'tactile.scene.'+id);el('p',t.hint);const msg=el('p','');msg.setAttribute('aria-live','polite');const stage=el('div');let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null; const stopScience=id==='experiments'?mountScience(el('section',undefined,root)):()=>{};
+ const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);const scene=el('section');scene.className='activity-scene';scene.dataset.world=id;scene.setAttribute('aria-hidden','true');el('span',({fossils:'🦴',mechanic:'🔧',space:'🚀',body:'🫀',geography:'🌍',experiments:'🧪'})[id],scene).className='scene-fallback';graphics.attach(scene,'lab.heading.'+id);if(['fossils','mechanic','body','space'].includes(id))graphics.attach(heading,'tactile.scene.'+id);el('p',t.hint);const msg=el('p','');msg.setAttribute('aria-live','polite');const stage=el('div');let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null; const stopScience=id==='experiments'?mountScience(el('section',undefined,root)):()=>{};
  function update(a){if(dead||!valid()||done)return;const next=actTask(s,a);if(next===s){msg.textContent='Essaie un autre emplacement.';return}s=next;msg.textContent=a.type==='dig'?'Un fossile découvert !':'Bien joué !';if(taskDone(s)){try{finish(id);done=true;msg.textContent='Atelier terminé !'}catch(e){s={...s,...(a.type==='place'?{placed:s.placed.filter(i=>i!==a.part)}:a.type==='walk'?{path:s.path.slice(0,-1)}:{observed:s.observed.filter(i=>i!==a.index)})};msg.textContent=e.message;render();return}}render()}
  function cancelDrag(){if(!drag)return;const d=drag;drag=null;d.ghost?.remove();try{if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer)}catch{}}
  function bindPiece(b,i){
@@ -44,5 +44,5 @@ export function mountTask(root,{id,finish,back,valid=()=>true}){
  if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:t.path,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
  if(t.kind==='experiment'){const box=el('div',undefined,stage);box.className='assembly-grid';t.parts.forEach((name,i)=>{const b=btn(box,name,()=>update({type:'observe',index:i}));b.disabled=s.observed.includes(i);graphics.attach(b,'tactile.experiments.part.'+i);if(s.observed.includes(i)){const result=el('div',undefined,box);result.className='lesson-demo';el('p',['🧊 → 💧','💧 → 🥛','🟫〰️','〰️\n🪨','☀️ → ▫️ → 💡','☀️ → ▪️ → 🌑'][i],result);el('p',experiments[i],result)}})}
  }
- render();return ()=>{dead=true;cancelDrag();routeUI?.close();dig?.close();stopScience();graphics.close()}
+ render();return ()=>{dead=true;root.classList.remove('tactile-experience');cancelDrag();routeUI?.close();dig?.close();stopScience();graphics.close()}
 }
