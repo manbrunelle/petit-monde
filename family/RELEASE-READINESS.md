@@ -125,3 +125,6 @@ Les quatre aperçus du sac à dos ont été composés à partir des fichiers V3 
 
 
 La mission personnalisée de travail propose maintenant trois compétences différentes au niveau scolaire configuré, privilégie les révisions échues et varie les domaines sans modifier la porte d'accès quotidienne. Rex ajoute trois fiches locales (dizaines, phonèmes, compréhension). Les tests de restauration complète et partielle couvrent simultanément quatre profils fictifs, les marque-pages distincts, l'école et le sac à dos, sans écrire sur le stockage source. Aucune donnée familiale réelle utilisée.
+
+
+Le suivi parental des 649 validations distingue les fichiers absents, installés en attente, à corriger, approuvés pour leur empreinte et modifiés depuis la dernière décision. Il fournit les totaux des 166 priorités, 41 animations et 15 calques et exporte un rapport local. Aucune approbation automatique. La séance scolaire de trois activités dispose aussi d'un scénario navigateur complet.

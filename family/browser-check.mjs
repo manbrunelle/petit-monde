@@ -336,6 +336,11 @@ try{
  await cdp('Emulation.clearDeviceMetricsOverride');
  console.log(responsive+' contrôles de largeur et de cibles tactiles sur trois écrans simulés réussis');
 
+
+ const missionCheck=await evaluate(`(async()=>{const {mountSchool}=await import('./school-ui.mjs'),{newSchool,configure}=await import('./school.mjs');const root=document.createElement('div');document.body.append(root);let s=configure(newSchool(),{stage:'CP'},true),n=0;const stop=mountSchool(root,{mode:'work',load:()=>s,save:x=>s=x,onGames:()=>{}});const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent.trim()===t);if(!b)throw Error('Commande absente '+t);b.click()};try{click('Ma mission personnalisée');if(!root.textContent.includes('Encore 2 activité(s)'))throw Error('Séance non initialisée');n++;for(let i=0;i<3;i++){click('Passer avec de l’aide');click('Continuer');if(i===0&&!root.textContent.includes('Encore 1 activité(s)'))throw Error('Deuxième activité absente');if(i===1&&!root.textContent.includes('Dernière activité'))throw Error('Dernière activité absente');n++}if(!root.textContent.includes('Mon école')||Object.keys(s.skills).length!==3||Object.values(s.skills).some(v=>v.total!==1)||s.daily.done!==0)throw Error('Séance ou compteurs incohérents');n++;return n}finally{stop();root.remove()}})()`,true);
+ if(missionCheck!==5)throw Error('Séance personnalisée incomplète');
+ console.log(missionCheck+' contrôles navigateur de la séance personnalisée complète réussis');
+
  // Exercise a full nested delivery on every CI run, using synthetic WebP only.
  const fullPackCheck=await evaluate(`(async()=>{
   const {loadCatalog,inspectGraphicsSelection,graphicsStore,inspectSpriteQuality}=await import('./family-graphics.mjs'),{exportInstalled}=await import('./graphics-production.mjs'),{mountSprite}=await import('./sprite-player.mjs');
