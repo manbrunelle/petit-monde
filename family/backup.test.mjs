@@ -101,3 +101,13 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
  const live=new Map([[DATA_KEY,JSON.stringify(full)],['historic-drawing','ne pas changer'],[PREFIX+'pin','private']]);const st={getItem:k=>live.get(k)??null,setItem:(k,v)=>live.set(k,v),removeItem:k=>live.delete(k)},bk=createBackup(st,hash),initial=JSON.stringify([...live]);
  const text=await bk.pack();assert.ok(!text.includes('private')&&!text.includes('historic-drawing'));n++;assert.deepEqual(await bk.inspect(text),full);n++;const complete=await rehearseFamilyRestore(text,st,()=>true);assert.equal(complete.restored,Object.keys(full).length);n++;assert.equal(complete.writesToLiveStorage,0);n++;const partial=await rehearseFamilyRestore(await bk.pack({'name:older':'Enfant test'}),st,()=>true);assert.equal(partial.preserved,Object.keys(full).length-1);n++;assert.equal(partial.recovered,Object.keys(full).length);n++;assert.equal(JSON.stringify([...live]),initial);n++;assert.notDeepEqual(marks.older,marks.younger);n++;console.log(n+' contrôles de restauration des quatre profils sans écriture historique réussis');
 }
+
+{
+ const assert=(await import('node:assert/strict')).default;const {createBackup,DATA_KEY,RESCUE_KEY,PREFIX,snapshot}=await import('./backup.mjs');let n=0;
+ const m=new Map([[PREFIX+'name:older',JSON.stringify('Avant')],['historical','keep']]);const st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ let mutate=false,lock=false;const digest=async text=>{if(mutate&&text.includes('Avant')){mutate=false;m.set(PREFIX+'name:older',JSON.stringify('Nouveau'));}if(lock&&text.includes('Nouveau')){lock=false;authorized=false}return hash(text)};let authorized=true;const bk=createBackup(st,digest),archive=await bk.pack({'name:older':'Import'});
+ mutate=true;await assert.rejects(()=>bk.restore(archive,()=>authorized),/changé/);n++;assert.equal(snapshot(st)['name:older'],'Nouveau');n++;assert.equal(m.has(DATA_KEY),false);n++;assert.equal(m.has(RESCUE_KEY),false);n++;
+ lock=true;await assert.rejects(()=>bk.restore(archive,()=>authorized),/verrouillé/);n++;assert.equal(m.has(RESCUE_KEY),false);n++;assert.equal(m.get('historical'),'keep');n++;
+ authorized=true;await bk.restore(archive,()=>authorized);assert.equal(snapshot(st)['name:older'],'Import');n++;assert.ok(m.has(RESCUE_KEY));n++;await bk.recover(()=>true);assert.equal(snapshot(st)['name:older'],'Nouveau');n++;
+ console.log(n+' contrôles de sauvegarde concurrente et verrouillage en cours de restauration réussis');
+}

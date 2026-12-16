@@ -1,4 +1,4 @@
-# Notre Univers — procédure de recette privée (rc-prep.7)
+# Notre Univers — procédure de recette privée (rc-prep.8)
 
 **Aucune publication autorisée.** Le dossier exemple utilise des domaines fictifs et refuse de démarrer ailleurs. Ne jamais le déployer tel quel.
 
@@ -31,3 +31,6 @@ L'hôte doit servir les modules avec un MIME JavaScript, le catalogue en applica
 
 ### Précontrôle du stockage et installation privée
 Dans Sauvegardes et migration, le diagnostic local vérifie le contexte sécurisé, le contrôle du service worker, l'estimation de quota et la persistance. Il ne demande aucune autorisation et n'écrit aucune donnée. Prévoir une marge indicative de 256 Mio avant V3 (83 Mo), davantage pour les voix, livres et copies de récupération. Une estimation favorable ne garantit ni l'import ni la conservation. Exporter les sauvegardes hors navigateur. Pour Cloudflare Pages, choisir un projet dédié avec adresse stable, protéger explicitement l'adresse principale, les URL de prévisualisation et tout domaine personnalisé avec Access ; limiter l'accès aux adresses e-mail des deux adultes, vérifier le refus depuis une fenêtre privée avant de charger le dossier familial. Ne pas connecter le dépôt historique aux déploiements automatiques. Utiliser uniquement le dossier construit pour l'origine exacte. Aucune création de compte, DNS ou déploiement sans accord. L'authentification initiale et le téléchargement nécessitent Internet, pas les activités déjà disponibles en cache.
+
+
+La rc-prep.8 relit les tentatives de code parental après le calcul asynchrone du hash, refuse une validation si un autre onglet a déclenché le délai ou changé le code, et contrôle le contenu des anciennes clés familiales avant une restauration. Le PIN local reste une protection enfant, pas une authentification réseau ; deux écritures véritablement simultanées entre processus ne sont pas garanties atomiques par localStorage. Utiliser un seul onglet pendant les imports et restaurations.

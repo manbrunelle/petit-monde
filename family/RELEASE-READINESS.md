@@ -151,3 +151,6 @@ Le premier passage OCR rc-prep.6 a révélé un MIME JSON erroné dans son serve
 
 
 rc-prep.7 : deux calibrations supplémentaires (cheveux courts sur l'aîné, boucles sur adulte-2), liées aux mêmes empreintes V3 ; quatre combinaisons restantes et tenues complètes en aperçu. Diagnostic de stockage en lecture seule et procédure d'accès privé. Le ZIP V3 reste identique ; essai d'installation locale interrompu par le démarrage du navigateur. Les tests physiques restent obligatoires.
+
+
+rc-prep.8 : tests de concurrence du verrou parental et de modification des anciennes clés pendant une restauration ; refus d'exporter une sauvegarde familiale dépassant la taille acceptée par son propre lecteur. Aucune donnée privée utilisée ; aucune publication.
