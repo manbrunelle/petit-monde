@@ -130,4 +130,19 @@ main:has(.family-house){max-width:1120px}.family-house{display:flex;flex-directi
 @keyframes activity-enter{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .activity-scene,.school-choices,.junior-stage{animation:activity-enter .18s ease-out}
 @media(prefers-reduced-motion:reduce){.activity-scene,.school-choices,.junior-stage{animation:none!important}}
+
+/* Accessible visual feedback for play; never relies on colour alone. */
+.school-choices button[data-response=retry]{border-color:#b48743;background:#fff0d6;color:#633f12}
+.school-choices button[data-response=correct]{border-color:#397545;background:#d9efd2;color:#194e43;opacity:1}
+.school-rex[data-mood=encourage]{border-color:#c3a265;background:#fff6e1}.school-rex[data-mood=success]{border-color:#7bb17b;background:#e6f4df}
+.school-rex .rex-voice{min-height:44px;font-size:15px;margin-top:6px;padding:8px 12px}
+.activity-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f4f8ed;border:1px solid #b9cbb5;border-radius:16px;padding:12px;color:#194e43;font-weight:650}
+.activity-progress progress{flex:1;min-width:100px;height:16px;accent-color:#347464}.activity-progress span{white-space:normal}
+.tactile-experience [data-slot][data-hover=true]{outline:3px solid #347464;outline-offset:2px;background:#dceee0}.tactile-experience [data-slot][data-placed=true]{border-style:solid;background:#e0efda}
+.game-play-status{padding:10px 14px;border:1px solid #b9cbb5;border-radius:16px;background:#f4f8ed;font-weight:650;color:#194e43}
+.game-play-board>p:first-child{background:#e4efdf;border-radius:16px;padding:12px;font-size:clamp(18px,3vw,26px);font-weight:750;color:#193b3c}
+.game-play-board button{min-height:48px;border-radius:12px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.game-play-board>div{max-width:100%}.game-play-board>div[style*="grid"] button{padding:5px}
+.arcade-experience .air-field{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;touch-action:none;border-radius:20px;border:2px solid #a7c7b1;background:#e4efdf}.arcade-experience>button{min-height:56px;font-weight:750}.arcade-experience .game-play-status{font-size:clamp(18px,3vw,26px)}
+@media(max-width:480px){.school-rex{gap:8px;padding:8px}.school-rex-figure{width:64px;height:64px}.school-choices button{min-height:64px;white-space:normal;overflow-wrap:anywhere}.tactile-experience .assembly-grid{gap:6px;padding:6px}.tactile-experience [data-piece],.tactile-experience [data-slot]{min-height:60px;font-size:14px}.tactile-experience [data-piece] .family-graphic,.tactile-experience [data-slot] .family-graphic{width:48px;height:48px}.game-play-board>div[style*="grid"] button{font-size:12px;padding:2px;min-height:36px}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
