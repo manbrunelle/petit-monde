@@ -1,4 +1,4 @@
-# Notre Univers — procédure de recette privée (rc-prep.6)
+# Notre Univers — procédure de recette privée (rc-prep.7)
 
 **Aucune publication autorisée.** Le dossier exemple utilise des domaines fictifs et refuse de démarrer ailleurs. Ne jamais le déployer tel quel.
 
@@ -27,3 +27,7 @@ La version rc-prep.5 conserve la progression des animations pendant une pause et
 
 ### Contrôle de l'hébergement avant recette
 L'hôte doit servir les modules avec un MIME JavaScript, le catalogue en application/json, le manifeste en application/manifest+json et les SVG en image/svg+xml. Les redirections d'authentification, les réponses partielles ou une page HTML renvoyée pour un module annulent l'installation du cache sans supprimer l'ancien cache actif. Le module principal du dossier isolé vérifie aussi l'origine avant d'accéder au stockage. Ces gardes ne remplacent pas une authentification côté hébergeur. Pour Cloudflare Access : protéger toutes les routes et désactiver les éventuelles URLs alternatives non protégées, tester la connexion de chacun des adultes puis le mode avion après installation complète. Une révocation distante ne supprime pas les copies locales hors connexion. Aucun compte, domaine ou déploiement créé.
+
+
+### Précontrôle du stockage et installation privée
+Dans Sauvegardes et migration, le diagnostic local vérifie le contexte sécurisé, le contrôle du service worker, l'estimation de quota et la persistance. Il ne demande aucune autorisation et n'écrit aucune donnée. Prévoir une marge indicative de 256 Mio avant V3 (83 Mo), davantage pour les voix, livres et copies de récupération. Une estimation favorable ne garantit ni l'import ni la conservation. Exporter les sauvegardes hors navigateur. Pour Cloudflare Pages, choisir un projet dédié avec adresse stable, protéger explicitement l'adresse principale, les URL de prévisualisation et tout domaine personnalisé avec Access ; limiter l'accès aux adresses e-mail des deux adultes, vérifier le refus depuis une fenêtre privée avant de charger le dossier familial. Ne pas connecter le dépôt historique aux déploiements automatiques. Utiliser uniquement le dossier construit pour l'origine exacte. Aucune création de compte, DNS ou déploiement sans accord. L'authentification initiale et le téléchargement nécessitent Internet, pas les activités déjà disponibles en cache.

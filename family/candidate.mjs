@@ -1,5 +1,5 @@
 // Candidate preparation: this register never changes family saves or authorizes release.
-export const CANDIDATE='1.0.0-rc-prep.6';
+export const CANDIDATE='1.0.0-rc-prep.7';
 export const DEVICE_CHECKS=Object.freeze([
  ['profiles','Quatre profils, verrou parental et séparation des progrès'],
  ['graphics','13 packs V3 réels : 649 illustrations, 686 associations'],
@@ -39,9 +39,22 @@ export function consolidateCandidate(reports,authorized){
  return {format:'notre-univers-device-summary',schema:1,candidate:CANDIDATE,devices:devices.map(id=>({id,report:seen.get(id)||null})),missing:devices.filter(id=>!seen.has(id)),failed:[...seen.values()].reduce((s,r)=>s+r.failed,0),pending:devices.reduce((s,id)=>s+(seen.get(id)?.pending??DEVICE_CHECKS.length),0),allMarked:devices.every(id=>seen.get(id)?.allMarked===true),publicationAuthorized:false};
 }
 
+// Read-only storage diagnostic: quota is an estimate, never a promise of durable storage.
+export const GRAPHICS_V3_BYTES=83001728;
+export const GRAPHICS_HEADROOM=256*1024*1024;
+export function storagePreflight({secure=false,controlled=false,estimate=null,persisted=null}={}){
+ const valid=estimate&&Number.isFinite(estimate.quota)&&Number.isFinite(estimate.usage)&&estimate.quota>=0&&estimate.usage>=0;
+ const available=valid?Math.max(0,Math.floor(estimate.quota-estimate.usage)):null;
+ return {secure:secure===true,controlled:controlled===true,available,persisted:typeof persisted==='boolean'?persisted:null,headroom:GRAPHICS_HEADROOM,storage:available===null?'unknown':available<GRAPHICS_HEADROOM?'low':'estimated-enough',readyToTry:secure===true&&controlled===true&&available!==null&&available>=GRAPHICS_HEADROOM,publicationAuthorized:false};
+}
+export async function inspectDeviceStorage({storage=globalThis.navigator?.storage,secure=globalThis.isSecureContext,controlled=!!globalThis.navigator?.serviceWorker?.controller}={}){
+ let estimate=null,persisted=null;try{estimate=await storage?.estimate?.()}catch{}try{persisted=await storage?.persisted?.()}catch{}return storagePreflight({secure,controlled,estimate,persisted});
+}
+
 export function mountCandidate(root,{authorized,download}){
  if(!authorized())return;const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};
  el('h2','Recette de la candidate '+CANDIDATE);el('p','Essais manuels sur appareils réels. Aucun résultat précoché. Exporte chaque rapport avant de quitter ; aucune sauvegarde familiale n’est modifiée. Ne saisis aucune donnée personnelle.');
+ const diagnostic=el('p','Contrôle préalable conseillé avant l’import V3.');diagnostic.setAttribute('role','status');const check=el('button','Vérifier le stockage de cet appareil');check.type='button';check.onclick=async()=>{if(!authorized())return;check.disabled=true;try{const r=await inspectDeviceStorage();if(!authorized()||!root.isConnected)return;const m=r.available===null?'Espace non estimable':Math.floor(r.available/1048576)+' Mio disponibles selon le navigateur';diagnostic.textContent=[r.secure?'Contexte sécurisé':'Contexte non sécurisé',r.controlled?'Cache applicatif actif':'Cache non actif',m,r.storage==='low'?'Marge conseillée insuffisante':r.storage==='unknown'?'Vérifier manuellement l’espace':'Marge estimée suffisante',r.persisted===true?'Stockage persistant accordé':r.persisted===false?'Stockage susceptible d’être évincé':'Persistance non vérifiable','Ce diagnostic ne remplace pas une sauvegarde.'].join(' · ')}finally{if(authorized())check.disabled=false}};
  const device=el('select');device.setAttribute('aria-label','Type d’appareil de recette');for(const [id,label] of [['phone','Téléphone'],['tablet','Tablette'],['two-devices','Deux appareils ensemble']]){const o=el('option',label,device);o.value=id}
  const status=el('p','');status.setAttribute('role','status');const fields={};function refresh(){if(!authorized())return;const r=report();status.textContent=r.passed+' réussis · '+r.failed+' en échec · '+r.pending+' à faire. Aucune publication autorisée.'}
  function report(){return candidateReport(device.value,Object.fromEntries(Object.entries(fields).map(([id,f])=>[id,f.value])),authorized())}
