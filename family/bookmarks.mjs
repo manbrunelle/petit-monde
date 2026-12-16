@@ -4,3 +4,6 @@ export function validateBookmarks(s){if(!s||typeof s!=='object'||Array.isArray(s
 export function bookmark(s,profile,id){validateBookmarks(s);return s[profile]?.[id]||{page:0,favorite:false}}
 export function setBookmark(s,profile,id,patch){const old=bookmark(s,profile,id);const next={...s,[profile]:{...(s[profile]||{}),[id]:{...old,...patch}}};return validateBookmarks(next)}
 export function readingPage(s,profile,book){return Math.min(Math.max(0,book.pages.length-1),bookmark(s,profile,book.id).page)}
+
+// A bookmark on a later page is resumable, including the final page. It does not imply completion.
+export function hasReadingBookmark(s,profile,book){return book.pages.length>1&&readingPage(s,profile,book)>0}
