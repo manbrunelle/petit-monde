@@ -283,4 +283,14 @@ try{
  if(recoveryTests!==5)throw Error('Tests restauration isolée incomplets : '+recoveryTests);
  console.log(recoveryTests+' tests navigateur de récupération avec bases isolées réussis');
 
+ const touchAssembly=await evaluate(`(async()=>{const {mountTask}=await import('./tactile-labs.mjs');const root=document.createElement('div');document.body.append(root);let complete=0,n=0;const stop=mountTask(root,{id:'mechanic',finish:()=>complete++,back:()=>{}});try{
+ const drag=(part,slot,cancel=false)=>{const b=root.querySelector('[data-piece="'+part+'"]'),target=root.querySelector('[data-slot="'+slot+'"]'),a=b.getBoundingClientRect(),z=target.getBoundingClientRect(),event=(type,x,y)=>b.dispatchEvent(new PointerEvent(type,{pointerId:5,pointerType:'touch',button:0,buttons:type==='pointerup'?0:1,clientX:x,clientY:y,bubbles:true,cancelable:true}));event('pointerdown',a.left+a.width/2,a.top+a.height/2);event('pointermove',z.left+z.width/2,z.top+z.height/2);event(cancel?'pointercancel':'pointerup',z.left+z.width/2,z.top+z.height/2)};
+ drag(0,1);if(root.querySelector('[data-piece="0"]').disabled)throw Error('Mauvais emplacement accepté');n++;
+ drag(0,0,true);if(root.querySelector('[data-piece="0"]').disabled)throw Error('Geste annulé enregistré');n++;
+ drag(0,0);if(!root.querySelector('[data-piece="0"]').disabled)throw Error('Glisser tactile non enregistré');n++;
+ for(let i=1;i<5;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}if(complete!==1)throw Error('Assemblage tactile et toucher non compatibles');n++;return n
+ }finally{stop();root.remove()}})()`,true);
+ if(touchAssembly!==4)throw Error('Tests glisser tactile incomplets : '+touchAssembly);
+ console.log(touchAssembly+' tests glisser-déposer tactile et annulation réussis');
+
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}

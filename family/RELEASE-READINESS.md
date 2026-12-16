@@ -85,3 +85,5 @@ Version exp.43 : dates calendaires pédagogiques strictement valides, refus des 
 Version exp.44 : la fouille de dinosaures utilise un terrain continu texturé et un masque de sable effaçable au doigt ou à la souris. Les os sont progressivement révélés, avec les illustrations importées si disponibles, et restent à assembler. Balayage accessible par bouton, aucune grille visible, aucun changement de catalogue ni création d'illustrations. Tests de pinceau et du parcours Chromium adaptés ; essais physiques et rendu des véritables ressources encore nécessaires.
 
 Exp.45 : contrôle du poids des composants avant décodage, simulation de restauration des profils et retour de secours sans toucher au stockage réel, tests navigateur de récupération de médias et graphiques dans des bases isolées. Aucun transfert familial réel, aucune modification du catalogue ni publication.
+
+Exp.46 : glisser-déposer tactile des pièces, annulation et refus des mauvais emplacements, accessibilité des boutons avatar et réinitialisation individuelle non destructive. Aucun changement de catalogue, aucun média personnel et aucune publication. CI à relever.
