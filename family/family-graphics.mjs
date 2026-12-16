@@ -32,11 +32,38 @@ export async function inspectPack(file,catalog,{entries,decode=inspectImage}={})
 export function mergePack(old,verified){const byId=new Map((old?.records||[]).map(r=>[r.id,r]));for(const r of verified.records)byId.set(r.id,r);return {pack:verified.pack,records:[...byId.values()]}}
 // Approval is tied to the exact bytes reviewed, never to the filename alone.
 export function setGraphicReview(old,id,sha256,decision,authorized){if(!authorized)fail('Accès parent requis');if(!old?.current?.records?.some(r=>r.id===id&&r.sha256===sha256)||!/^[a-f0-9]{64}$/.test(sha256)||!['approved','revise'].includes(decision))fail('Référence absente ou remplacée');return {...old,reviews:{...old.reviews,[id]:{sha256,decision}}}}
+// Select only explicitly previewed new records; existing records are never overwritten.
+export function groupNewRecords(archives,expected,catalog){
+ const index=catalogIndex(catalog),wanted=new Map(),groups=new Map(),found=new Set();
+ for(const e of expected){if(!index.has(e.id)||wanted.has(e.id)||!/^[a-f0-9]{64}$/.test(e.sha256))fail('Sélection invalide');wanted.set(e.id,e.sha256)}
+ for(const archive of archives)for(const r of archive.records){
+  if(!wanted.has(r.id))continue;
+  if(index.get(r.id)?.pack!==archive.pack||wanted.get(r.id)!==r.sha256||!(r.blob instanceof Blob))fail('Archive modifiée depuis le contrôle : '+r.id);
+  if(found.has(r.id))continue;found.add(r.id);
+  if(!groups.has(archive.pack))groups.set(archive.pack,{pack:archive.pack,records:[]});groups.get(archive.pack).records.push(r)
+ }
+ if(found.size!==wanted.size)fail('Une illustration sélectionnée est absente');
+ return [...groups.values()];
+}
+export function mergeNewPack(old,verified){
+ const current=old?.current,existing=new Map((current?.records||[]).map(r=>[r.id,r]));
+ const records=[];for(const r of verified.records){const e=existing.get(r.id);if(e&&e.sha256!==r.sha256)fail('Bibliothèque modifiée : '+r.id);if(!e){records.push(r);existing.set(r.id,r)}}
+ if(!records.length)return {state:old,added:0};
+ return {state:{...old,current:mergePack(current,{pack:verified.pack,records}),previous:current||null},added:records.length}
+}
 export async function graphicsStore(factory=globalThis.indexedDB){
  const db=await new Promise((ok,no)=>{const r=factory.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('packs');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Fermez les autres onglets'))});
  db.onversionchange=()=>db.close();
  const read=key=>new Promise((ok,no)=>{const t=db.transaction('packs','readonly'),r=t.objectStore('packs').get(key);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error)});
  function change(pack,auth,fn){return new Promise((ok,no)=>{if(!auth())return no(Error('Accès parent requis'));const t=db.transaction('packs','readwrite'),os=t.objectStore('packs'),r=os.get(pack);let err; r.onsuccess=()=>{try{if(!auth())fail('Accès parent verrouillé');const next=fn(r.result||{current:null,previous:null});os.put(next,pack)}catch(e){err=e;t.abort()}};t.oncomplete=()=>ok();t.onabort=()=>no(err||t.error||Error('Import annulé'))})}
- return {read,install:(v,auth)=>change(v.pack,auth,old=>({...old,current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {...old,current:old.previous,previous:old.current}}),review:(pack,id,sha256,decision,auth)=>change(pack,auth,old=>setGraphicReview(old,id,sha256,decision,auth())),close:()=>db.close()}
+ function installMany(groups,auth){
+  if(!auth())return Promise.reject(Error('Accès parent requis'));
+  if(!Array.isArray(groups)||!groups.length||groups.length>13||new Set(groups.map(g=>g.pack)).size!==groups.length)return Promise.reject(Error('Sélection de packs invalide'));
+  return new Promise((ok,no)=>{const t=db.transaction('packs','readwrite'),os=t.objectStore('packs');let err,added=0,changed=0;
+   t.oncomplete=()=>ok({added,packs:changed});t.onabort=()=>no(err||t.error||Error('Import groupé annulé'));
+   for(const g of groups){const r=os.get(g.pack);r.onsuccess=()=>{try{if(!auth())fail('Accès parent verrouillé');const old=r.result||{current:null,previous:null};const next=mergeNewPack(old,g);if(next.added){os.put(next.state,g.pack);added+=next.added;changed++}}catch(e){err=e;t.abort()}}}
+  })
+ }
+ return {read,installMany,install:(v,auth)=>change(v.pack,auth,old=>({...old,current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {...old,current:old.previous,previous:old.current}}),review:(pack,id,sha256,decision,auth)=>change(pack,auth,old=>setGraphicReview(old,id,sha256,decision,auth())),close:()=>db.close()}
 }
 export async function resolveAsset(id){const pack=id.split('/')[0],db=await graphicsStore();try{return (await db.read(pack))?.current?.records.find(r=>r.id===id)?.blob||null}finally{db.close()}}
