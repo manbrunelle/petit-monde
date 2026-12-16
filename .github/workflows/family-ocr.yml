@@ -18,3 +18,10 @@ jobs:
           node-version: '22'
       - run: node family/prepare-ocr.mjs
       - run: node family/ocr-smoke.mjs
+      - name: Conserver le pack OCR testé (sans déploiement)
+        uses: actions/upload-artifact@v4
+        with:
+          name: notre-univers-ocr-fr
+          path: family/ocr-assets/
+          if-no-files-found: error
+          retention-days: 7
