@@ -141,20 +141,26 @@ function legacyHome(){
 const labels={morpion:'Morpion',connect4:'Puissance 4',memory:'Memory',air:'Air palet',...Object.fromEntries(Object.entries(EXTRA).map(([k,v])=>[k,v.label]))};
 const icons=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];
 function games(){
- if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');node('p','Choisis un jeu sur cet écran ou crée un salon privé entre appareils.');
- button(main,'Jouer sur plusieurs appareils',connectedGames,'primary');button(main,'Tournois et statistiques',tournamentsScreen);button(main,'Arcades en temps réel',arcadeScreen);
- const search=node('input');search.placeholder='Rechercher un jeu';search.setAttribute('aria-label','Rechercher un jeu');const savedOnly=node('button','Afficher les parties enregistrées');savedOnly.type='button';savedOnly.setAttribute('aria-pressed','false');let only=false;const grid=node('div');grid.className='grid';const id=model.current();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const filter=()=>{for(const t of grid.children)t.hidden=(only&&t.dataset.saved!=='true')||!norm(t.dataset.label).includes(norm(search.value))};search.oninput=filter;savedOnly.onclick=()=>{only=!only;savedOnly.setAttribute('aria-pressed',String(only));filter()};
- for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';tile.dataset.label=labels[game];const heading=node('h2',labels[game],tile);screenGraphics.attach(heading,'games.card.'+game);
-  let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile)}
-  tile.dataset.saved=String(!!saved);if(saved)button(tile,'Reprendre',()=>playSession(saved),'primary');
-  if(!Object.hasOwn(EXTRA,game))button(tile,'Jouer seul',()=>{if(saved&&!confirm('Remplacer la partie enregistrée ?'))return;playSession(createSession(game,{solo:true,junior:id==='younger',...(game==='memory'?{deck:shuffledDeck(id==='younger'?3:6),players:2}:{})}))});
-  button(tile,'Nouvelle partie',()=>{if((saved||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))&&!confirm('Remplacer la partie enregistrée ?'))return;if(Object.hasOwn(EXTRA,game))extraSetup(game);else if(game==='memory')memorySetup();else playSession(createSession(game))});
- }
- status();
+ if(!model.current())return choose();if(model.current()==='older'&&!unlocked(schoolLoad(),localDay()))return schoolHome();clear('games');button(nav,'Retour',home);title('Salle de jeux familiale');portalIntro('Choisis comment tu veux jouer. Seul, ensemble sur la tablette ou avec un autre appareil.','🎮','shell.screen.games');
+ const modes=node('div');modes.className='game-room-modes';let mode='all';const modeButtons=new Map();
+ for(const [key,label,icon,slot,description] of [['all','Tous les jeux','🎲','shell.screen.games','Choisir librement'],['solo','Jouer seul','👤','shell.control.6','Contre l’ordinateur'],['duo','Jouer ensemble','🤝','shell.control.7','Sur le même écran']]){
+ const b=portalCard(modes,{label,icon,slot,description,target:'mode-'+key},()=>{mode=key;filter()});modeButtons.set(key,b);b.setAttribute('aria-pressed',String(key===mode))}
+ portalCard(modes,{label:'Plusieurs appareils',icon:'📱',slot:'shell.control.1',description:'Salon privé avec jumelage',target:'mode-network'},connectedGames);
+ const extras=node('div');extras.className='row';button(extras,'Arcades en temps réel',arcadeScreen);button(extras,'Tournois et statistiques',tournamentsScreen);
+ const tools=node('div');tools.className='game-room-search';const search=node('input',undefined,tools);search.placeholder='Rechercher un jeu';search.setAttribute('aria-label','Rechercher un jeu');const savedOnly=node('button','Afficher les parties enregistrées',tools);savedOnly.type='button';savedOnly.setAttribute('aria-pressed','false');let only=false;const grid=node('div');grid.className='game-room-grid';const empty=node('p','Aucun jeu ne correspond à ta recherche.');empty.hidden=true;const id=model.current();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const filter=()=>{for(const [key,b] of modeButtons)b.setAttribute('aria-pressed',String(key===mode));for(const t of grid.children){t.hidden=(only&&t.dataset.saved!=='true')||!norm(t.dataset.label).includes(norm(search.value));for(const b of t.querySelectorAll('[data-play-mode]'))b.hidden=mode!=='all'&&b.dataset.playMode!==mode}empty.hidden=[...grid.children].some(t=>!t.hidden)};search.oninput=filter;savedOnly.onclick=()=>{only=!only;savedOnly.setAttribute('aria-pressed',String(only));filter()};
+ const icons={morpion:'❎',connect4:'🔴',memory:'🃏',air:'🏒',horses:'🐎',goose:'🪿',domino:'🁫',pigs:'🐷',naval:'🚢',cards:'🃏',observe:'🔎',guess:'❓',draughts:'⚫',bowling:'🎳',foosball:'⚽',pong:'🏓',racing:'🏎️',golf:'⛳',dots:'🔲',chess:'♟️',yams:'🎲'};
+ for(const game of GAMES){const tile=node('section',undefined,grid);tile.className='game-tile';tile.dataset.label=labels[game];tile.dataset.game=game;portalArt(tile,icons[game]||'🎲','games.card.'+game);node('h2',labels[game],tile);
+ let saved=null;try{saved=gameStore.load(id,game)}catch(e){node('p','Sauvegarde illisible, conservée.',tile).className='game-status'}
+ tile.dataset.saved=String(!!saved);if(saved){node('p','Une partie enregistrée',tile).className='game-status';button(tile,'Reprendre',()=>playSession(saved),'game-resume')}
+ const confirmNew=()=>{try{return !(gameStore.load(id,game)||localStorage.getItem('notre-univers:games:v1:'+id+':'+game))||confirm('Remplacer la partie enregistrée ?')}catch{return confirm('Une sauvegarde illisible est conservée. Commencer une nouvelle partie ?')}};
+ const solo=button(tile,'Jouer seul',()=>{if(!confirmNew())return;if(Object.hasOwn(EXTRA,game))extraSetup(game,'solo');else playSession(createSession(game,{solo:true,junior:id==='younger',...(game==='memory'?{deck:shuffledDeck(id==='younger'?3:6),players:2}:{})}))});solo.dataset.playMode='solo';
+ const duo=button(tile,'Jouer ensemble',()=>{if(!confirmNew())return;if(Object.hasOwn(EXTRA,game))extraSetup(game,'duo');else if(game==='memory')memorySetup();else playSession(createSession(game))});duo.dataset.playMode='duo';
+ }filter();status();
 }
 function arcadeScreen(){
- const owner=model.current();if(!owner)return choose();clear('arcade-menu');button(nav,'Retour',games);title('Arcades en temps réel');node('p','Deux joueurs sur un même écran ou contre l’ordinateur. La connexion entre appareils reste à développer pour ces variantes.');
- for(const game of ARCADES){const box=node('section');box.className='game-tile';node('h2',labels[game],box);const key=owner+':'+game,old=snapshot(localStorage).arcades?.[key];const launch=initial=>{clear('arcade');button(nav,'Retour',arcadeScreen);title(labels[game]);cleanup=mountArcade(node('div'),{initial,valid:()=>model.current()===owner,save:s=>writeData(localStorage,'arcades',{...(snapshot(localStorage).arcades||{}),[key]:s})})};if(old)button(box,'Reprendre',()=>launch(old));for(const solo of [false,true])button(box,solo?'Jouer seul':'Jouer à deux',()=>{if(!old||confirm('Remplacer la partie arcade ?'))launch(newArcade(game,solo,owner==='younger'))})}
+ const owner=model.current();if(!owner)return choose();clear('arcade-menu');button(nav,'Retour',games);title('Arcades en temps réel');node('p','Deux joueurs sur un même écran ou contre l’ordinateur. Pour les variantes connectées, ouvre un salon privé depuis la salle de jeux.');
+ const arcadeGrid=node('div');arcadeGrid.className='game-room-grid';for(const game of ARCADES){const box=node('section',undefined,arcadeGrid);box.className='game-tile';portalArt(box,({pong:'🏓',racing:'🏎️',foosball:'⚽'})[game]||'🎮','games.card.'+game);node('h2',labels[game],box);const key=owner+':'+game,old=snapshot(localStorage).arcades?.[key];const launch=initial=>{clear('arcade');button(nav,'Retour',arcadeScreen);title(labels[game]);cleanup=mountArcade(node('div'),{initial,valid:()=>model.current()===owner,save:s=>writeData(localStorage,'arcades',{...(snapshot(localStorage).arcades||{}),[key]:s})})};if(old)button(box,'Reprendre',()=>launch(old));for(const solo of [false,true])button(box,solo?'Jouer seul':'Jouer à deux',()=>{if(!old||confirm('Remplacer la partie arcade ?'))launch(newArcade(game,solo,owner==='younger'))})}
 }
 function tournamentsScreen(){
  if(!model.current())return choose();clear('tournaments');button(nav,'Retour',games);title('Tournois familiaux');
@@ -186,13 +192,13 @@ function connectedGames(){
  const root=node('div');const authorize=pairAuthorization(owner);
  cleanup=mountConnected(root,{owner,store:gameStore,authorize});status();
 }
-function extraSetup(game){
+function extraSetup(game,preferred=null){
  const owner=model.current();if(!owner)return choose();clear('extra-setup');button(nav,'Retour',games);title(labels[game]);
  node('p',EXTRA[game].rule);
  const select=node('select');select.setAttribute('aria-label','Variante');for(const [v,t] of [['classic','Classique'],['junior','Junior · simplifiée']]){const o=node('option',t,select);o.value=v}select.value=owner==='younger'?'junior':'classic';
  const players=node('select');players.setAttribute('aria-label','Nombre de joueurs');for(let i=2;i<=EXTRA[game].max;i++){const o=node('option',i+' joueurs',players);o.value=i}
  const start=solo=>playSession(createSession(game,{players:solo?2:Number(players.value),variant:select.value,solo,...(game==='bowling'&&select.value==='classic'?{rulesVersion:2}:{}),seed:crypto.getRandomValues(new Uint32Array(1))[0]}));
- button(main,'Jouer ensemble',()=>start(false),'primary');button(main,'Jouer contre l’ordinateur',()=>start(true));status();
+ button(main,'Jouer ensemble',()=>start(false),preferred==='solo'?undefined:'primary');button(main,'Jouer contre l’ordinateur',()=>start(true),preferred==='solo'?'primary':undefined);status();
 }
 function memorySetup(){clear('memory-setup');button(nav,'Retour',games);title('Combien de joueurs ?');for(const n of [2,3,4])button(main,n+' joueurs',()=>playSession(createSession('memory',{deck:shuffledDeck(6),players:n})));status()}
 function playSession(initial,tournament=null){

@@ -72,4 +72,22 @@ main:has(.adventure-map){max-width:1120px}
  
 .journal-counts,.journal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
 .journal-counts section,.journal-badge{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px;border:2px solid #bfd4c0;background:#fffdf4;border-radius:20px;gap:8px}.journal-counts strong{font-size:36px;color:#194e43}.journal-counts span{font-weight:650}.journal-badge h3,.journal-badge p{margin:0}.journal-badge[data-earned="true"]{background:#e2f4d0;border-color:#548a49}.journal-badge progress{width:100%;height:14px;accent-color:#347464}.journal-badge .portal-art{width:76px;height:76px;font-size:42px!important}
+
+/* Family game room: visual game covers and explicit modes, including without imported packs. */
+main:has(.game-room-grid){max-width:1120px}
+.game-room-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:16px 0}
+.game-room-modes .portal-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px;background:#fffdf4;color:#193b3c;border:2px solid #aac5b2;border-radius:20px;text-align:center;padding:12px}
+.game-room-modes .portal-card[aria-pressed=true]{background:#e2f0de;border-color:#397545;outline:2px solid #397545}
+.game-room-modes .portal-art{width:64px;height:64px;font-size:36px!important}
+.game-room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:18px 0}
+.game-room-grid .game-tile{background:#fffdf4;border:2px solid #bdcebe;border-radius:22px;padding:14px;box-shadow:0 4px 0 #c4d5c1;min-width:0}
+.game-room-grid .game-tile h2{margin:8px 0;font-size:clamp(20px,3vw,26px);text-align:center}
+.game-room-grid .portal-art{width:100%;height:115px;background:linear-gradient(145deg,#e1efdc,#fbefd0);font-size:60px!important}
+.game-room-grid .portal-art img{object-fit:contain}
+.game-room-grid button{min-height:52px;font-weight:650}
+.game-room-grid .game-resume{background:#e2f4d0;color:#194e43;border:1px solid #8aaf7d}
+.game-room-grid .game-status{font-size:14px;text-align:center;color:#36594e}
+.game-room-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.game-room-search input{flex:1;min-width:140px}
+@media(max-width:480px){.game-room-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-room-grid .game-tile{padding:9px}.game-room-grid .portal-art{height:80px;font-size:42px!important}.game-room-grid button{font-size:15px}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
