@@ -12,15 +12,15 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
  let disposed=false,mode=null,room=null,guest=null,guestLink=null,seq=0,frame=0,lastPaint=0,lastTick=0,acc=0,lastBoardKey='';
  const links=new Map(),timers=[],qrCleanups=[];
  const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n};
- const btn=(p,label,fn)=>{const b=el('button',label,p);b.type='button';b.onclick=async()=>{try{await fn()}catch(e){if(!disposed)notice.textContent=e.message}};return b};
- const notice=el('p','Un adulte doit autoriser le jumelage sur chaque appareil. Aucune découverte publique.');
+ const btn=(p,label,fn)=>{const b=el('button',label,p);b.type='button';b.onclick=async()=>{if(disposed||!b.isConnected)return;try{await fn()}catch(e){if(!disposed)notice.textContent=e.message}};return b};
+ const notice=el('p','Un adulte doit autoriser le jumelage sur chaque appareil. Aucune découverte publique.');notice.setAttribute('role','status');
  const setup=el('div'),panels=el('div'),board=el('div'),info=el('p',''),retrySaveButton=btn(root,'Réessayer la sauvegarde',()=>guest?.retrySave());retrySaveButton.hidden=true;
  function save(s){store.save(owner,s)}
  function pairing(parent,kind,id){
   const box=el('section',undefined,parent);box.className='game-tile';el('h3',kind==='host'?'Appareil '+id.slice(-1):'Rejoindre un salon',box);
   const input=el('textarea',undefined,box);input.rows=4;input.placeholder=kind==='host'?'Coller la réponse de l’autre appareil':'Coller l’invitation de l’hôte';input.setAttribute('aria-label','Code reçu');
   const output=el('textarea',undefined,box);output.readOnly=true;output.rows=4;output.setAttribute('aria-label','Code à transmettre');
-  const code=el('p','',box),status=el('p','Non connecté',box);
+  const code=el('p','',box),status=el('p','Non connecté',box);status.setAttribute('aria-live','polite');
   let link,attached=false,approved=false,everAttached=false;
   function onState(s){
    if(disposed||!link)return;
@@ -59,11 +59,11 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
   if(s.game==='morpion'||s.game==='connect4'){
    el('p',state.winner?'Victoire : '+state.winner:state.draw?'Match nul':'Au tour de '+state.turn,board);
    const grid=el('div',undefined,board);grid.className=s.game==='morpion'?'board':'connect-grid';
-   if(s.game==='morpion'){graphics.attach(el('p','Morpion',board),'games.board.morpion');state.cells.forEach((v,i)=>{const b=btn(grid,v||'·',()=>act({type:'move',index:i}));b.disabled=paused||state.turn!==role||!!v||!!state.winner||state.draw})}
-   else{graphics.attach(el('p','Puissance 4',board),'games.board.connect4');for(let c=0;c<7;c++){const b=btn(grid,'↓',()=>act({type:'drop',col:c}));b.disabled=paused||state.turn!==role||state.cells[c]!==null||!!state.winner||state.draw}state.cells.forEach(v=>{const d=el('div',v===1?'●':v===2?'◆':'·',grid);d.className='disc p'+(v||0)})}
+   if(s.game==='morpion'){graphics.attach(el('p','Morpion',board),'games.board.morpion');state.cells.forEach((v,i)=>{const b=btn(grid,v||'·',()=>act({type:'move',index:i}));b.setAttribute('aria-label','Case '+(i+1)+' : '+(v||'vide'));b.disabled=paused||state.turn!==role||!!v||!!state.winner||state.draw})}
+   else{graphics.attach(el('p','Puissance 4',board),'games.board.connect4');for(let c=0;c<7;c++){const b=btn(grid,'↓',()=>act({type:'drop',col:c}));b.setAttribute('aria-label','Jouer dans la colonne '+(c+1));b.disabled=paused||state.turn!==role||state.cells[c]!==null||!!state.winner||state.draw}state.cells.forEach(v=>{const d=el('div',v===1?'●':v===2?'◆':'·',grid);d.className='disc p'+(v||0)})}
   }else if(s.game==='memory'){
    el('p',state.finished?'Partie terminée': 'Au tour du joueur '+(state.turn+1),board);el('p',state.scores.join(' · '),board);
-   const g=el('div',undefined,board);g.className='memory-grid';state.deck.forEach((v,i)=>{const seen=state.open.includes(i)||state.matched.includes(i);const b=btn(g,seen?icons[v]:'?',()=>act({type:'flip',index:i}));b.disabled=paused||state.turn!==role||seen||state.open.length===2||state.finished;graphics.attach(b,seen?'games.memory.face':'games.memory.back')});
+   const g=el('div',undefined,board);g.className='memory-grid';state.deck.forEach((v,i)=>{const seen=state.open.includes(i)||state.matched.includes(i);const b=btn(g,seen?icons[v]:'?',()=>act({type:'flip',index:i}));b.setAttribute('aria-label','Carte '+(i+1)+(seen?' : '+icons[v]:' cachée'));b.disabled=paused||state.turn!==role||seen||state.open.length===2||state.finished;graphics.attach(b,seen?'games.memory.face':'games.memory.back')});
    if(state.open.length===2){const b=btn(board,'Passer au suivant',()=>act({type:'close'}));b.disabled=paused||state.turn!==role}
   }else{
    const c=el('canvas',undefined,board);c.width=600;c.height=360;c.className='air-field';c.setAttribute('aria-label','Terrain de air palet');el('p','',board).className='air-status';let last=0;
@@ -76,8 +76,8 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
   timers.push(setInterval(()=>{if(!disposed)room.pulse()},1000));
   if(game==='air'){function loop(t){if(disposed)return;if(lastTick)acc+=Math.min(100,t-lastTick);lastTick=t;while(acc>=1000/60){room.tick();acc-=1000/60}if(t-lastPaint>=70){lastPaint=t;room.sync()}frame=requestAnimationFrame(loop)}frame=requestAnimationFrame(loop)}
  }
- el('h2','Créer un salon',setup);const select=el('select',undefined,setup);for(const [v,label] of Object.entries(names)){const o=el('option',label,select);o.value=v}
- const count=el('select',undefined,setup);for(const n of [2,3,4]){const o=el('option',n+' joueurs',count);o.value=n}count.disabled=true;const variant=el('select',undefined,setup);for(const [v,l] of [['classic','Classique'],['junior','Junior']]){const o=el('option',l,variant);o.value=v}variant.disabled=true;select.onchange=()=>{count.disabled=select.value!=='memory'&&!(EXTRA[select.value]?.max>2);if(count.disabled)count.value='2';variant.disabled=!Object.hasOwn(EXTRA,select.value)};
+ el('h2','Créer un salon',setup);const select=el('select',undefined,setup);select.setAttribute('aria-label','Jeu du salon');for(const [v,label] of Object.entries(names)){const o=el('option',label,select);o.value=v}
+ const count=el('select',undefined,setup);count.setAttribute('aria-label','Nombre de joueurs');for(const n of [2,3,4]){const o=el('option',n+' joueurs',count);o.value=n}count.disabled=true;const variant=el('select',undefined,setup);variant.setAttribute('aria-label','Règles du jeu');for(const [v,l] of [['classic','Classique'],['junior','Junior']]){const o=el('option',l,variant);o.value=v}variant.disabled=true;select.onchange=()=>{const max=select.value==='memory'?4:EXTRA[select.value]?.max||2;count.disabled=max===2;for(const option of count.options)option.disabled=Number(option.value)>max;if(Number(count.value)>max)count.value='2';variant.disabled=!Object.hasOwn(EXTRA,select.value)};
  btn(setup,'Créer',()=>hostStart(select.value,Number(count.value)));
  btn(setup,'Reprendre une partie enregistrée',()=>{const s=store.load(owner,select.value);if(!s)throw Error('Aucune partie');if(s.options.solo)throw Error('Cette partie est solo : crée un nouveau salon');hostStart(s.game,s.state.players||2,s)});
  btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save,privateViews:true});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});

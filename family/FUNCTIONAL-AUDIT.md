@@ -43,3 +43,5 @@ Exp.46 : assemblage tactile par déplacement continu des pièces pour fossiles, 
 Exp.47–48 : tracé continu de la maison à l'école, progression ordonnée sur sept repères, test navigateur du geste et refus d'un saut de repère. Les boutons désactivés ne capturent pas le doigt. Le mode alternatif par bouton reste accessible. Tests exp.46 confirmés verts ; CI exp.48 à relever. La relecture pédagogique, les essais d'accessibilité approfondis et les limites multijoueurs demeurent distincts des vérifications graphiques.
 
 Exp.49 : missions quotidiennes différenciées selon l'horizon scolaire, bilan agrégé par domaine et révisions proposées, dictée avec validation clavier et consigne adaptée. Tests ciblés ajoutés. Pas de certification pédagogique ; aucun essai physique ni import réel.
+
+Exp.50 : quatre fiches Rex locales et huit intrigues supplémentaires, libellés accessibles des champs de création et des commandes réseau, limite du nombre de joueurs selon le jeu. Les tests de cohérence ne constituent pas une certification pédagogique ni un audit d'accessibilité complet. Les modes réseau Pong/course/baby-foot ne sont pas ajoutés ; aucun essai physique ni import réel.

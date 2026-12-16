@@ -33,3 +33,5 @@ console.log(n+' tests Rex, collections et bibliothèque enrichie réussis');
 
 for(const t of TOPICS){const direct=rexTopic(t.id);check(direct.kind==='lesson'&&direct.answer===t.answer&&direct.task===t.task)}
 check(rexTopic('unknown').kind==='adult');check(rexAnswer('mon adresse et les trains').kind==='adult');console.log((TOPICS.length+2)+' contrôles ciblés des fiches de Rex réussis');
+
+for(const theme of GENRES){const opts={hero:'older',companion:'dog',theme,audience:['older'],length:'long'},first=originalStory({...opts,variant:0},'a'.repeat(32)),third=originalStory({...opts,variant:2},'a'.repeat(32));check(third.pages.length===7&&third.pages[2].text!==first.pages[2].text);check(third.pages.every(p=>p.text.length>10))}throws(()=>originalStory({hero:'older',companion:'dog',theme:'dinos',audience:['older'],variant:3},'a'.repeat(32)));for(const q of ['paleontologie','recyclage','evaporation','boussole'])check(rexAnswer(q).kind==='lesson');console.log('21 contrôles ciblés histoires et nouvelles fiches de Rex réussis');
