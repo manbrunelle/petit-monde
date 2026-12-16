@@ -2,8 +2,8 @@ import {ARCADES,newArcade,validateArcade,arcadeStep} from './arcade.mjs';
 import {EXTRA,extraOptions} from './extra-games.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {GAMES,newGame,applyAction} from './games.mjs';
-const networkArcades=['pong','racing','foosball-arcade'];
-const arcadeKind=game=>game==='foosball-arcade'?'foosball':game;
+const networkArcades=['pong-arcade','racing-arcade','foosball-arcade'];
+const arcadeKind=game=>game.slice(0,-7);
 export const SESSION_GAMES=[...GAMES,...networkArcades];
 export const realtime=game=>game==='air'||networkArcades.includes(game);
 const PREFIX='notre-univers:games:v1:';
@@ -60,7 +60,7 @@ export function createHost(session,assignments){
   receive(peerId,message,beforeCommit=null){
    if(paused)return {ok:false,reason:'paused',revision:current.revision};
    if(!peers.has(peerId)||!message||!message.action||message.action.type==='tick')return {ok:false,reason:'invalid-or-stale',revision:current.revision};
-   if(networkArcades.includes(current.game)){const a=message.action,i=peers.get(peerId);if(a.player!==i||a.type!=='control'||!Number.isSafeInteger(message.seq)||message.seq<1||message.seq<=(lastSeq.get(peerId)||0)||!Number.isSafeInteger(message.revision)||message.revision<Math.max(0,current.revision-180)||message.revision>current.revision||current.state.finished)return {ok:false,reason:'invalid-or-stale'};if(current.game==='racing'?(!finite(a.lane,0,2)||!Number.isInteger(a.lane)||!finite(a.speed,0,5)):!finite(a.y,0,360))return {ok:false,reason:'illegal-move'};controls[i]=current.game==='racing'?{lane:a.lane,speed:a.speed}:{y:a.y};ages[i]=current.state.frame;lastSeq.set(peerId,message.seq);return {ok:true,snapshot:copy(current)};}
+   if(networkArcades.includes(current.game)){const a=message.action,i=peers.get(peerId);if(a.player!==i||a.type!=='control'||!Number.isSafeInteger(message.seq)||message.seq<1||message.seq<=(lastSeq.get(peerId)||0)||!Number.isSafeInteger(message.revision)||message.revision<Math.max(0,current.revision-180)||message.revision>current.revision||current.state.finished)return {ok:false,reason:'invalid-or-stale'};if(current.game==='racing-arcade'?(!finite(a.lane,0,2)||!Number.isInteger(a.lane)||!finite(a.speed,0,5)):!finite(a.y,0,360))return {ok:false,reason:'illegal-move'};controls[i]=current.game==='racing-arcade'?{lane:a.lane,speed:a.speed}:{y:a.y};ages[i]=current.state.frame;lastSeq.set(peerId,message.seq);return {ok:true,snapshot:copy(current)};}
    if(current.game==='air'){
     if(message.action.type!=='paddle'||!Number.isSafeInteger(message.seq)||message.seq<1||message.seq<=(lastSeq.get(peerId)||0)||!Number.isSafeInteger(message.revision)||message.revision<Math.max(0,current.revision-180)||message.revision>current.revision)return {ok:false,reason:'invalid-or-stale',revision:current.revision};
    }else if(message.revision!==current.revision)return {ok:false,reason:'invalid-or-stale',revision:current.revision};
