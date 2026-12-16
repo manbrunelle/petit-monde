@@ -157,4 +157,12 @@ main:has(.family-house){max-width:1120px}.family-house{display:flex;flex-directi
 .story-advanced,.parent-tool-group{border:1px solid #b8cdbb;background:#f6faf1;border-radius:18px;padding:14px;margin:14px 0}.story-advanced summary{cursor:pointer;min-height:48px;font-weight:700;color:#194e43}.story-advanced button{margin:5px}.parent-tool-group h2{margin-top:0;font-size:clamp(21px,3vw,28px)}.parent-tool-group .parent-grid{margin-bottom:0}
 .media-parent-panel{border:1px solid #bacfc0;background:#f9fbf5;border-radius:18px;padding:16px;margin:16px 0}.media-parent-panel label{display:block;font-weight:650;margin-top:8px}.media-parent-panel button{margin:5px}.media-parent-panel input:not([type=checkbox]),.media-parent-panel select{max-width:100%}.media-parent-panel .game-tile{margin:10px 0}
 @media(max-width:480px){.story-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.story-library-grid .story-card{padding:9px}.story-card .story-image,.story-card>.family-graphic{height:110px}.story-card button{font-size:14px}.story-reader-controls button,.story-page-nav button{flex-basis:100px}.story-reader-page{padding:12px}}
+
+/* Final responsive and keyboard hardening. */
+main,header,nav,.school-experience,.school-rex>div,.parent-tool-group,.house-workspace,.house-board,.house-palette,.story-card,.portal-intro>p{min-width:0}
+main img,main canvas{max-width:100%}.portal-art{max-width:100%}.portal-card,.school-choices button,.junior-answers button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8a5018;outline-offset:3px}
+header nav button:focus-visible{outline-color:#ffce75}button.primary:disabled{color:#fff;background:#526b61;opacity:1}
+@media(max-width:360px){.profile-grid,.junior-world,.game-room-grid,.story-library-grid{gap:8px}.profile-grid .portal-card,.junior-world .portal-card{padding:8px}.portal-intro{padding:10px;gap:8px}.school-experience{padding:8px}.school-rex{padding:8px}.house-rooms button{min-width:0;overflow-wrap:anywhere}.game-room-grid .game-tile button{padding:6px}}
+@media(prefers-reduced-motion:reduce){.portal-card:active{transform:none}.adventure-map .portal-card:nth-child(3n+2){transform:none}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
