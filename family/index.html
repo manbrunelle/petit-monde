@@ -12,4 +12,32 @@ select,textarea{font:inherit;color:#213e3b;background:white;border:1px solid #9f
 .touch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:480px;margin:12px auto}.touch-grid button{aspect-ratio:1;min-width:0;padding:4px;font-size:clamp(18px,5vw,36px)}.assembly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.assembly-grid button{min-height:56px}
 .family-graphic{display:block;width:48px;height:48px;object-fit:contain;pointer-events:none;margin:0 auto 4px}.touch-grid .family-graphic{width:80%;height:auto;max-height:48px}
 .count-unit{display:inline-flex;align-items:center;justify-content:center;min-width:16px}.count-unit .family-graphic{width:24px;height:24px;margin:0}.count-unit:has(img)>span,.ten-bar:has(img)>span{display:none}.ten-bar:has(img){display:flex}.ten-bar .family-graphic{width:80px;height:32px;margin:0;object-fit:contain}.school-coin .family-graphic{width:32px;height:32px;margin:0}
+
+/* Tablet beta: readable navigation and an immersive, accessible school stage. */
+header nav button{color:#193b3c;background:#f4faf4;border:2px solid #a6c7b9;font-weight:700;min-height:48px}
+header nav button:focus-visible{outline:3px solid #ffce75;outline-offset:3px}
+main:has(.school-experience){max-width:1080px}
+.school-experience{--forest:#194e43;--sand:#fff4d8;--gold:#ffce75;display:flex;flex-direction:column;gap:12px;padding:clamp(14px,3vw,28px);border:1px solid #c0d8c6;border-radius:26px;background:linear-gradient(145deg,#e1f1df,#fdf5dc);box-shadow:0 6px 24px #193b3c12}
+.school-experience h2{margin:0;font-size:clamp(24px,4vw,36px);color:var(--forest)}
+.school-experience p{margin:4px 0;line-height:1.45}
+.school-experience button{color:#194e43;background:#fff;border:2px solid #c1d5c7;font-weight:650;min-height:52px}
+.school-experience button.primary{background:#194e43;color:#fff;border-color:#194e43;min-height:60px;font-size:clamp(18px,3vw,24px)}
+.school-rex{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid #b5d1b3;background:#fffdf1;border-radius:20px}
+.school-rex-figure{display:grid;place-items:center;flex:none;width:clamp(62px,13vw,100px);height:clamp(62px,13vw,100px);font-size:clamp(40px,8vw,66px)}
+.school-rex-figure .family-graphic{width:100%;height:100%;margin:0}.school-rex-figure:has(img)>span{display:none}
+.school-rex strong{font-size:18px;color:#194e43}.school-rex p{font-size:clamp(16px,2.6vw,22px)}
+.school-experience .school-prompt{font-size:clamp(21px,3.8vw,32px);font-weight:750;color:#183d35}
+.school-experience .school-visual{justify-content:center;min-height:110px;margin:0;padding:16px;background:#fffaf0;border:2px solid #d5dcc0;border-radius:20px;gap:10px}
+.school-experience .school-visual:empty{display:none}
+.school-experience .school-visual button{min-width:76px;min-height:82px;font-size:clamp(32px,6vw,48px)}
+.school-creature .family-graphic{width:clamp(48px,9vw,88px);height:clamp(48px,9vw,88px);margin:0 auto}
+.school-creature:has(img)>span{display:none}
+.school-experience .school-visual .counted{background:#c9e6b9;border-color:#397545;outline:2px solid #397545}
+.school-experience .school-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:12px;margin:0}
+.school-choices button{min-height:76px;font-size:clamp(23px,4vw,34px);background:#fff;box-shadow:0 4px 0 #afc8ad}
+.school-choices button .family-graphic{width:64px;height:64px}
+.school-feedback:not(:empty){border-radius:16px;padding:14px;background:#fff;border:2px solid #c0d6b8;color:#194e43;font-weight:650}
+.school-feedback[data-success="true"]{background:#e2f4d0;border-color:#4d8a43}
+.school-support{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.school-support-label{width:100%;font-size:14px;color:#36594e}
+@media(max-width:480px){.school-experience{padding:12px;gap:10px}.school-experience .school-visual button{min-width:60px;min-height:66px}.school-choices button{min-height:66px}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
