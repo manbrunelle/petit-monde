@@ -131,3 +131,6 @@ Le suivi parental des 649 validations distingue les fichiers absents, installés
 
 
 Candidate de préparation 1.0.0-rc-prep.1 : registre de recette manuelle à 14 contrôles, indépendant des données familiales, export par type d'appareil et affichage de l'identifiant sur le portail. Déplacement de mobilier entre zones avec vérification de l'objet source et de la destination libre ; interaction chien sans empilement de canevas. Toujours aucun déploiement, aucune migration réelle, aucune validation physique automatique. Les tenues incompatibles restent en aperçu.
+
+
+Préparation rc-prep.2 : outil de construction locale pour un hôte HTTPS distinct, bootstrap avec contrôle d'origine avant accès au stockage, scope service worker borné, manifeste PWA de recette. Aucune adresse de test choisie ni aucun hébergement effectué. Tests unitaires de rejet d'origine non conforme ; installation physique toujours à valider.
