@@ -457,7 +457,7 @@ test('familles : reconstituer une famille dans l’ordre sans compter les erreur
  await expect(root.locator('#familyPromptNext')).toContainText('La famille est réunie');await expect(root.locator('.familyCorrectNext')).toHaveCount(3);await expect(root).toHaveAttribute('data-family-id','cochons',{timeout:5000});await expect(root).toHaveAttribute('data-stage','0');await page.locator('.nav39').click();await expect(page.locator('[data-family-choice]')).toHaveCount(14);
 });
 test('familles : associations existantes conservées et accès au sous-menu',async({page})=>{
- await open(page);await page.evaluate(()=>familyMenuNext());await page.locator('#match48').click();await page.locator('[data-level48="2"]').click();
+ await open(page);await page.evaluate(()=>familyMenuNext());await page.locator('#match48').click();await expect(page.locator('[data-side48="0"]')).toHaveCount(2);
  const left=page.locator('[data-side48="0"]').first(),id=await left.getAttribute('data-pair48');
  await left.click();await page.locator('[data-side48="1"][data-pair48="'+id+'"]').click();await expect(left).toBeDisabled();await expect(page.locator('#lines48 line')).toHaveCount(1);
  await page.locator('#menu48').click();await expect(page.locator('#rebuildNext')).toBeVisible();
@@ -2492,7 +2492,7 @@ test('retours : menu école de secours et ferme contextuelle',async({page})=>{
  await open(page);await page.evaluate(()=>schoolScreen42('<h2>Activité sans retour spécifique</h2>'));
  await page.locator('.nav39').click();await expect(page.locator('#schoolRoot42 .schoolMenu')).toBeVisible();
  await page.locator('.nav39').click();await expect(page.locator('#schoolRoot42')).toHaveCount(0);
- await page.evaluate(()=>familyRebuildNext('bovins'));await page.locator('#farmBack41').click();
+ await page.evaluate(()=>familyRebuildNext('bovins'));await expect(page.locator('#farmBack41')).toBeHidden();await page.locator('.nav39').click();
  await expect(page.locator('[data-family-choice]')).toHaveCount(14);
  await page.locator('.nav39').click();await expect(page.locator('#rebuildNext')).toBeVisible();
 });
