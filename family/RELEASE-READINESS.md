@@ -115,3 +115,7 @@ Critères bloquants avant une candidate utilisable :
 Interdiction de publier automatiquement. Aucune donnée familiale privée ne doit être ajoutée au dépôt ou aux journaux CI.
 
 Contrôle indépendant Chromium de la livraison réelle : V2, 649 images décodées, quatre planches avec des poses identiques après compositing (coeur-bat, poumons-respirent, page-tourne, micro-actif). V3 : quatre WebP corrigés par programmation, 645 conservés octet pour octet ; 649 décodages et 246 poses distinctes réussis. L'outil de revue rapporte désormais les poses vides, répétées et touchant les bords. Ce contrôle a été effectué sur un document Chromium isolé, sans installation dans la base applicative. Le test optionnel d'import et la validation physique restent obligatoires. Les fichiers V3 restent externes au dépôt.
+
+
+### Renforcement avant candidate (exp.76)
+Le ZIP V3 local a été revérifié : 83 001 728 octets, 13 packs, répertoire et CRC intacts ; aucun pack interne ne dépasse la limite historique de 32 Mio. Le test Chromium CI prépare une livraison synthétique complète au format exact des 13 ZIP imbriqués, la valide, l’installe dans une base jetable, vérifie les 686 associations, réouvre la base, contrôle 41 animations et le réimport sans écrasement. Les archives privées V3 ne sont ni transmises à CI ni inscrites au dépôt. L'essai optionnel NU_REAL_PACKS avec le ZIP réel reste obligatoire avant validation sur appareil. Test supplémentaire de reprise d'histoire et d'isolation des marque-pages entre enfants.
