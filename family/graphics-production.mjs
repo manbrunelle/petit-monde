@@ -51,3 +51,22 @@ export async function exportInstalled(pack,c){
  for(const [path,data] of files){const name=enc.encode(path),sum=crc(data),local=new Uint8Array(30+name.length),l=new DataView(local.buffer);l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint32(14,sum,true);l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,name.length,true);local.set(name,30);const central=new Uint8Array(46+name.length),v=new DataView(central.buffer);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint32(16,sum,true);v.setUint32(20,data.length,true);v.setUint32(24,data.length,true);v.setUint16(28,name.length,true);v.setUint32(42,off,true);central.set(name,46);parts.push(local,data);dir.push(central);off+=local.length+data.length;ds+=central.length}
  const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,ds,true);e.setUint32(16,off,true);const zip=new Blob([...parts,...dir,end],{type:'application/zip'});await inspectPack(zip,c);return zip
 }
+
+/** Compare already technically verified ZIPs, without installing or retaining image bytes. */
+export function auditIncomingPacks(c,archives,states={}){
+ const idx=catalogIndex(c),installed=new Map(),incoming=new Map();
+ const valid=(r,pack)=>{if(idx.get(r.id)?.pack!==pack||!/^[a-f0-9]{64}$/.test(r.sha256))throw Error('Ressource non vérifiée : '+r.id)};
+ for(const p of c.packs)for(const r of states[p.id]?.current?.records||[]){valid(r,p.id);installed.set(r.id,r.sha256)}
+ for(const archive of archives){
+  if(!c.packs.some(p=>p.id===archive.pack)||!Array.isArray(archive.records))throw Error('Archive non vérifiée');
+  for(const r of archive.records){valid(r,archive.pack);if(!incoming.has(r.id))incoming.set(r.id,[]);incoming.get(r.id).push({sha256:r.sha256,source:String(archive.source||archive.pack)})}
+ }
+ const entries=c.assets.filter(a=>incoming.has(a.id)).map(a=>{
+  const copies=incoming.get(a.id),hashes=new Set(copies.map(r=>r.sha256)),old=installed.get(a.id)||null;
+  const status=hashes.size>1?'conflict':old===copies[0].sha256?'already-installed':old?'replacement':'new';
+  return {id:a.id,pack:a.pack,status,copies:copies.length,installedSha256:old,sources:copies}
+ });
+ const counts=entries=>Object.fromEntries(['new','already-installed','replacement','conflict'].map(s=>[s,entries.filter(e=>e.status===s).length]));
+ const packs=c.packs.map(p=>{const es=entries.filter(e=>e.pack===p.id),present=c.assets.filter(a=>a.pack===p.id&&installed.has(a.id)).length;return {id:p.id,total:p.count,installed:present,...counts(es),projected:present+es.filter(e=>e.status==='new').length}});
+ return {schema:1,format:'notre-univers-incoming-audit',total:idx.size,installed:installed.size,archives:archives.length,uniqueIncoming:entries.length,duplicateCopies:entries.reduce((n,e)=>n+e.copies-1,0),...counts(entries),projected:installed.size+entries.filter(e=>e.status==='new').length,packs,entries,missing:c.assets.filter(a=>!installed.has(a.id)&&(!incoming.has(a.id)||new Set(incoming.get(a.id).map(r=>r.sha256)).size!==1)).map(a=>a.id)};
+}
