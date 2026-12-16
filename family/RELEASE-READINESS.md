@@ -146,3 +146,5 @@ rc-prep.5 : pause/reprise des animations selon visibilité, respect du mouvement
 
 
 rc-prep.6 : contrôle du type, du statut et de l'adresse des ressources du cache hors connexion ; refus des pages d'authentification redirigées ; garde d'origine au début du module principal de la livraison isolée. Test simulé du cache et régression navigateur. Aucun changement de V3 ou de données historiques.
+
+Le premier passage OCR rc-prep.6 a révélé un MIME JSON erroné dans son serveur de test local (échec de l'installation du cache). Le serveur est aligné sur le test Chromium principal, sans relâcher la règle de validation des ressources. Le résultat doit être confirmé par le nouveau workflow.
