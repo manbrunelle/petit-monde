@@ -67,7 +67,7 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
    if(state.open.length===2){const b=btn(board,'Passer au suivant',()=>act({type:'close'}));b.disabled=paused||state.turn!==role}
   }else{
    const c=el('canvas',undefined,board);c.width=600;c.height=360;c.className='air-field';c.setAttribute('aria-label','Terrain de air palet');el('p','',board).className='air-status';let last=0;
-   const move=e=>{if(e.type==='pointerdown')c.setPointerCapture(e.pointerId);if(e.type==='pointermove'&&!c.hasPointerCapture(e.pointerId))return;const t=performance.now();if(t-last<35)return;last=t;const q=c.getBoundingClientRect(),a={type:'paddle',x:Math.max(0,Math.min(600,(e.clientX-q.left)*600/q.width)),y:Math.max(0,Math.min(360,(e.clientY-q.top)*360/q.height))};try{if(mode==='host')room.local(a,++seq);else guest.action(a)}catch(err){notice.textContent=err.message}};
+   const move=e=>{const current=mode==='host'?room?.report():guest?.report();if(!current||current.paused||current.saveError)return;if(e.type==='pointerdown')c.setPointerCapture(e.pointerId);if(e.type==='pointermove'&&!c.hasPointerCapture(e.pointerId))return;const t=performance.now();if(t-last<35)return;last=t;const q=c.getBoundingClientRect(),a={type:'paddle',x:Math.max(0,Math.min(600,(e.clientX-q.left)*600/q.width)),y:Math.max(0,Math.min(360,(e.clientY-q.top)*360/q.height))};try{if(mode==='host')room.local(a,++seq);else guest.action(a)}catch(err){notice.textContent=err.message}};
    c.onpointerdown=c.onpointermove=move;paintAir(s,paused,role);
   }
  }
@@ -81,6 +81,6 @@ export function mountConnected(root,{owner,store,authorize}){const graphics=grap
  btn(setup,'Créer',()=>hostStart(select.value,Number(count.value)));
  btn(setup,'Reprendre une partie enregistrée',()=>{const s=store.load(owner,select.value);if(!s)throw Error('Aucune partie');if(s.options.solo)throw Error('Cette partie est solo : crée un nouveau salon');hostStart(s.game,s.state.players||2,s)});
  btn(setup,'Rejoindre un salon',()=>{if(mode)return;mode='guest';setup.replaceChildren();guest=createGuest({send:m=>guestLink.send(m),changed:render,save,privateViews:true});pairing(panels,'guest','host');timers.push(setInterval(()=>guest.watchdog(),1000))});
- const visibility=()=>{if(document.hidden){room?.pause();guest?.disconnect()}};document.addEventListener('visibilitychange',visibility);
+ const visibility=()=>{if(document.hidden){room?.pause();guest?.disconnect()}else if(guest?.report().accepted){guest.request()}};document.addEventListener('visibilitychange',visibility);
  return ()=>{disposed=true;graphics.close();document.removeEventListener('visibilitychange',visibility);timers.forEach(clearInterval);qrCleanups.forEach(fn=>fn());cancelAnimationFrame(frame);room?.checkpoint();guest?.disconnect();for(const l of links.values())l.close();guestLink?.close()};
 }

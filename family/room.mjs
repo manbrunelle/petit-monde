@@ -61,12 +61,12 @@ export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(
   if(m.type==='snapshot'&&accepted&&m.role===invitation.role){let s;try{s=invitation.private?readPrivateView(m.session,invitation):validateSession(m.session)}catch{return false}if(s.game!==invitation.game||session&&s.revision<session.revision||typeof m.started!=='boolean'||typeof m.paused!=='boolean')return false;if(session&&s.revision===session.revision&&!invitation.private&&JSON.stringify(s)!==JSON.stringify(session))return false;lastSeen=clock();session=s;started=m.started;paused=m.paused||!started;if(!invitation.private&&started&&(lastRevision!==s.revision||saveError)&&(s.game!=='air'||paused||clock()-lastSave>=1000))persistGuest();changed(report());return true}
   return false;
  }
- function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;transmit({type:'accept'});changed(report())}
- function decline(){transmit({type:'decline'});accepted=false;paused=true;changed(report())}
+ function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;try{transmit({type:'accept'})}catch(e){accepted=false;paused=true;changed(report());throw e}changed(report())}
+ function decline(){accepted=false;paused=true;try{transmit({type:'decline'})}finally{changed(report())}}
  function persistGuest(){if(!session||!started||invitation?.private)return false;try{save(session);lastRevision=session.revision;lastSave=clock();saveError=null;return true}catch(e){saveError=e?.message||'Sauvegarde impossible';return false}}
  function retrySave(){const ok=persistGuest();changed(report());return ok}
- function action(a){if(!accepted||paused||!session||saveError)return false;transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}
+ function action(a){if(!accepted||paused||!session||saveError)return false;try{transmit({type:'action',revision:session.revision,seq:++seq,action:{...a,player:invitation.role}});return true}catch{disconnect();return false}}
  function disconnect(){paused=true;if(session&&started&&!invitation.private)persistGuest();changed(report())}
  function watchdog(){if(!paused&&clock()-lastSeen>5000)disconnect()}
- return {receive,accept,decline,action,disconnect,watchdog,report,retrySave,request:()=>transmit({type:'request-state'})};
+ return {receive,accept,decline,action,disconnect,watchdog,report,retrySave,request:()=>{try{transmit({type:'request-state'});return true}catch{disconnect();return false}}};
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {TOPICS,rexAnswer,rexSettings,localRecognition} from './rex.mjs';
+import {TOPICS,rexAnswer,rexTopic,rexSettings,localRecognition} from './rex.mjs';
 import {CARDS,newCollection,earn,validateCollection} from './collection.mjs';
 import {appendPhotos,librarySearch,originalStory,GENRES,recognizePhotoLocal} from './media-enrich.mjs';
 import {newMedia,bookTemplate,putBook,putVoice,packMedia,inspectMedia,ALL_VOICE_KEYS} from './media.mjs';
@@ -30,3 +30,6 @@ const named=originalStory({hero:'older',companion:'dog',theme:'dinos',audience:[
 check(rexAnswer('combien font 2 plus 3 ?').answer.endsWith('5.'));check(rexAnswer('combien fait 9 moins 2').answer.endsWith('7.'));check(rexAnswer('dinosaure 123456').kind==='adult');check(rexAnswer('code pin train').kind==='adult');
 check(new Set(CARDS.map(c=>c.id)).size===22);check(CARDS.filter(c=>c.world==='dinos').length===5);check(CARDS.filter(c=>c.world==='vehicles').length===5);
 console.log(n+' tests Rex, collections et bibliothèque enrichie réussis');
+
+for(const t of TOPICS){const direct=rexTopic(t.id);check(direct.kind==='lesson'&&direct.answer===t.answer&&direct.task===t.task)}
+check(rexTopic('unknown').kind==='adult');check(rexAnswer('mon adresse et les trains').kind==='adult');console.log((TOPICS.length+2)+' contrôles ciblés des fiches de Rex réussis');

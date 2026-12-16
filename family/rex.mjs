@@ -24,6 +24,7 @@ export const TOPICS=[
  {id:'vehicles',label:'Les véhicules',keys:['train','camion','voiture','véhicule'],answer:'Les véhicules servent à transporter des personnes ou des objets. Le train roule sur des rails; la voiture roule sur la route.',task:'Dessine deux moyens de transport.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+export function rexTopic(id){const t=TOPICS.find(t=>t.id===id);return t?{kind:'lesson',answer:t.answer,task:t.task}:fallback}
 const fallback={kind:'adult',answer:'Je ne connais pas bien cette question. Demande à un adulte de chercher avec toi.'};
 export function rexAnswer(question){
  if(typeof question!=='string'||!question.trim()||question.length>240)return fallback;
@@ -34,7 +35,7 @@ export function rexAnswer(question){
  if(/(?:\b(?:adresse|numero|telephone|portable|mdp|password|identite|nom complet|code postal|code pin|localisation|contact|harcele|menace|frapper|blessure|blesse|sang|abus|agress|disparaitre|me faire mal|mal au|empoison|brulure)\b|\b\d{5,}\b)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
  const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')||normalize(k).includes(' ')&&(' '+tokens.join(' ')+' ').includes(' '+normalize(k)+' ')));
  if(hits.length!==1)return fallback;
- return {kind:'lesson',answer:hits[0].answer,task:hits[0].task}
+ return rexTopic(hits[0].id)
 }
 export async function localRecognition(env=globalThis){
  const R=env.SpeechRecognition||env.webkitSpeechRecognition;
