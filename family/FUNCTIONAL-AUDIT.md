@@ -45,3 +45,5 @@ Exp.47–48 : tracé continu de la maison à l'école, progression ordonnée sur
 Exp.49 : missions quotidiennes différenciées selon l'horizon scolaire, bilan agrégé par domaine et révisions proposées, dictée avec validation clavier et consigne adaptée. Tests ciblés ajoutés. Pas de certification pédagogique ; aucun essai physique ni import réel.
 
 Exp.50 : quatre fiches Rex locales et huit intrigues supplémentaires, libellés accessibles des champs de création et des commandes réseau, limite du nombre de joueurs selon le jeu. Les tests de cohérence ne constituent pas une certification pédagogique ni un audit d'accessibilité complet. Les modes réseau Pong/course/baby-foot ne sont pas ajoutés ; aucun essai physique ni import réel.
+
+Exp.51 : correction du test historique qui rejetait encore la troisième variante d’histoire désormais autorisée ; le rejet de la quatrième variante est conservé. Précisions pédagogiques Rex sur les carrés, les graphèmes, la fusion et la flottabilité. Deux assertions ajoutées. CI à relever ; les limites réseau et la validation humaine restent ouvertes.
