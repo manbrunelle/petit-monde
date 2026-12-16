@@ -38,3 +38,17 @@ jobs:
           node family/family-finalization.test.mjs
       - name: Liaison WebRTC dans Chromium
         run: node family/browser-check.mjs
+      - name: Préparer le dossier exemple non déployable
+        run: |
+          node family/build-isolated-candidate.mjs https://recette.example https://live.example "${RUNNER_TEMP}/nu-example" https://live.example/giulia/index.html
+          node --input-type=module -e "import {verifyDeliveryInventory} from './family/delivery-integrity.mjs'; await verifyDeliveryInventory(process.env.RUNNER_TEMP+'/nu-example')"
+          mkdir -p "${RUNNER_TEMP}/nu-dossier"
+          cp -a "${RUNNER_TEMP}/nu-example" "${RUNNER_TEMP}/nu-dossier/exemple-non-deployable"
+          cp family/CANDIDATE-DELIVERY.md family/DEVICE-VALIDATION.md family/RELEASE-READINESS.md "${RUNNER_TEMP}/nu-dossier/"
+          git archive --format=zip --output="${RUNNER_TEMP}/nu-dossier/source-famille.zip" HEAD family graphic-library.js icon.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notre-Univers-rc-prep-4-dossier
+          path: ${{ runner.temp }}/nu-dossier/
+          retention-days: 7
+          if-no-files-found: error

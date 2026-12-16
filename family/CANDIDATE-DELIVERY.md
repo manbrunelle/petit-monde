@@ -1,0 +1,22 @@
+# Notre Univers — procédure de recette privée (rc-prep.4)
+
+**Aucune publication autorisée.** Le dossier exemple utilise des domaines fictifs et refuse de démarrer ailleurs. Ne jamais le déployer tel quel.
+
+## Hébergement
+- Choisir une origine HTTPS stable et distincte de celle de Giulia. Un chemin différent ne suffit pas. Ne pas utiliser une URL éphémère pour des progrès à conserver.
+- Choisir un projet statique séparé, protégé par authentification côté hébergeur (y compris les URL alternatives et les fichiers JS). Un PIN parental ou noindex ne protège pas un site public. Exemples : Cloudflare Access sur hôte dédié, Vercel avec protection de toutes les URLs, Netlify avec protection adaptée à l'abonnement. Contrôler dans un navigateur déconnecté. Ne jamais héberger le ZIP V3 ni les sauvegardes personnelles.
+- Après accord explicite seulement, construire pour les deux vraies origines et l'URL exacte de Giulia. Conserver l'inventaire SHA-256 en local et vérifier les fichiers. Le dossier contient le runtime, pas les données.
+- Sur Android Chrome : ouvrir l'URL protégée, se connecter, installer l'application ou ajouter à l'écran d'accueil. Sur iPhone/iPad Safari : partager puis ajouter à l'écran d'accueil (selon version). Tester la disponibilité du cache, puis relancer hors connexion. Ne pas désinstaller Giulia ni effacer ses données. Le cache local peut rester accessible hors ligne même si l'accès hébergeur est révoqué.
+
+## Import V3 (sur la candidate uniquement)
+1. D'abord utiliser les quatre profils de test et un code parental distinct. Exporter une sauvegarde initiale. Vérifier l'origine et la version.
+2. Télécharger le ZIP global V3 sur l'appareil (hors hébergement). Dans l'espace adulte : Packs graphiques Notre Univers > Comparer les ZIP sélectionnés. Choisir le ZIP global sans décompression. Attendre la comparaison : 13 packs, 649 références nouvelles si bibliothèque vide, zéro erreur/conflit. En cas d'écart, arrêter, exporter le rapport.
+3. Installer toutes les nouvelles illustrations ; ne pas remplacer de fichiers existants. Vérifier 649/649 présentes, 686 associations du catalogue. Fermer puis relancer, mode avion ; contrôler les activités et animations. Réimporter le même ZIP : zéro nouvelle ressource attendue.
+4. Si une correction est nécessaire, utiliser le ZIP correctif du pack concerné seulement après sauvegarde et vérification. Pas d'approbation automatique des 166 références prioritaires.
+
+## Giulia : récupération non destructive
+1. Sur le Petit Monde historique, exporter sa sauvegarde .giulia via son espace adulte. Conserver deux copies privées, hors dépôt/hébergement ; ne pas effacer l'original.
+2. Dans Notre Univers isolé : Sauvegardes et migration > vérifier la copie .giulia. Relever empreinte et compteurs. Conserver l'original vérifié en copie de travail ; ne pas restaurer sur Giulia.
+3. Copier uniquement les voix/dessins/comptines compatibles, avec accord adulte, sans remplacement. Contrôler le profil destinataire. Une seconde copie identique doit être idempotente ; une autre archive ne doit pas écraser la première.
+4. Exporter le dossier .nub et le vérifier ; simuler la restauration des profils sans écrire dans les données réelles. Comparer les créations et voix avec l'application historique. Les réglages/progrès non migrables restent dans Giulia. Ne jamais libérer une copie de secours pour tester.
+5. Pour chaque appareil, renseigner le rapport de recette. Pour jouer ensemble, garder le Wi-Fi local actif même si Internet est coupé. Les sauvegardes ne sont pas automatiquement synchronisées. Aucun feu vert automatique.

@@ -33,3 +33,7 @@ Ne jamais tester la candidate sur un autre chemin du domaine de Giulia : localSt
 
 ### Recette rc-prep.3
 Le constructeur exige en dernier argument l'URL exacte de Giulia sur l'origine de production déclarée (y compris son chemin, si nécessaire). La recette est construite et contrôlée en CI dans un dossier temporaire avec des adresses fictives, sans aucun déploiement. Dans le registre parental, les trois rapports (téléphone, tablette, deux appareils) peuvent être réunis ; les rapports d'une autre candidate ou les doublons de type sont refusés. Les totaux sont recalculés, jamais repris aveuglément. Aucun feu vert de publication automatique.
+
+
+## rc-prep.4
+Voir CANDIDATE-DELIVERY.md pour le protocole détaillé. La livraison exemple est construite en CI avec adresses fictives et inventaire SHA-256 ; elle n'est pas utilisable sur un hôte réel sans reconstruction.

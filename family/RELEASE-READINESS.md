@@ -137,3 +137,6 @@ Préparation rc-prep.2 : outil de construction locale pour un hôte HTTPS distin
 
 
 rc-prep.3 : construction locale testée avec un hôte fictif et un lien historique explicite, consolidation des rapports par appareil avec vérification de version. Les tests de recette ne prouvent ni l'hébergement réel ni l'isolation sur appareils physiques.
+
+
+rc-prep.4 : inventaire d'intégrité des fichiers livrés, procédure V3 et Giulia, dossier exemple CI sans données. Pas de déploiement. L'hôte et l'URL réelle restent à déterminer.

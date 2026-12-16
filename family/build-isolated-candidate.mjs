@@ -4,6 +4,7 @@ import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {candidateConfig} from './candidate-isolation.mjs';
 import {CANDIDATE} from './candidate.mjs';
+import {writeDeliveryInventory} from './delivery-integrity.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const [target,production,directory,legacyUrl]=process.argv.slice(2);
 if(!target||!production||!directory)throw Error('Usage: node family/build-isolated-candidate.mjs https://hote-recette https://hote-production /chemin/nouveau-dossier https://hote-production/chemin/index.html');
@@ -30,4 +31,5 @@ const manifestPath=join(out,'family/manifest.webmanifest'),manifest=JSON.parse(a
 await writeFile(manifestPath,JSON.stringify({...manifest,id:'/family/recette-notre-univers',name:'Notre Univers — recette isolée',short_name:'NU Recette'},null,2));
 await writeFile(join(out,'family/sw.js'),sw.replace("'shell.mjs',","'candidate-bootstrap.mjs','candidate-config.mjs','candidate-isolation.mjs','shell.mjs',").replace("const scope=new URL(self.registration.scope);","const scope=new URL(self.registration.scope);\nif(scope.origin!=="+JSON.stringify(config.origin)+"||scope.pathname!=='/family/')throw Error('Scope de recette refusé');"),{flag:'wx'});
 await writeFile(join(out,'RECETTE.txt'),'Préparation locale uniquement. Héberger uniquement après autorisation sur '+config.origin+' ; ouvrir /family/index.html. Aucun fichier Giulia, archive réelle, PIN ou donnée familiale inclus. Le pack OCR facultatif et le ZIP V3 sont à fournir séparément.\n',{flag:'wx'});
+await writeDeliveryInventory(out,CANDIDATE);
 console.log('Dossier local préparé, aucune publication : '+out);
