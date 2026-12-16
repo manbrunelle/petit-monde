@@ -27,3 +27,14 @@ const next=mergeNewPack(oldPack,groups[0]);check(next.added===1&&next.state.curr
 const {reviewCandidates,PRIORITY_GRAPHICS}=await import('./family-graphics-ui.mjs');
 check(PRIORITY_GRAPHICS.length===166&&new Set(PRIORITY_GRAPHICS).size===166&&PRIORITY_GRAPHICS.every(id=>idx.has(id)));
 check(reviewCandidates(c).length===166);check(reviewCandidates(c,'all').length===649);check(reviewCandidates(c,'animations').length===41);check(reviewCandidates(c,'layers').length===15);check(reviewCandidates(c,'priority','05-mer').length===30);check(reviewCandidates(c,'priority','00-commun').length===0);console.log('7 contrôles de la revue graphique réussis');
+
+const {inspectGraphicsSelection}=await import('./family-graphics.mjs');
+check((await inspectGraphicsSelection(file,c,{entries:entries(),decode})).length===1);
+const containers=c.packs.map((p,i)=>{const bytes=new Uint8Array(32).fill(i+1);return {p,bytes,entry:entry('Notre_Univers_'+p.id+'_'+p.count+'-ressources.zip',bytes)}});
+const globalEntries=async blob=>{if(blob===file)return containers.map(x=>x.entry);const index=(new Uint8Array(await blob.arrayBuffer()))[0]-1;const p=containers[index]?.p;if(!p)throw Error('wrong fixture');const aa=c.assets.filter(x=>x.pack===p.id);const mm={format:'notre-univers-graphics',schema:1,pack:p.id,assets:aa.map(a=>({id:a.id,file:a.file,sha256:digest}))};return [entry('manifest.json',enc.encode(JSON.stringify(mm))),...aa.map(a=>entry(a.file,data))]};
+const complete=await inspectGraphicsSelection(file,c,{entries:globalEntries,decode:async bytes=>new Blob([bytes])});check(complete.length===13&&complete.reduce((n,x)=>n+x.records.length,0)===649);
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>containers.slice(1).map(x=>x.entry)}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containers.map(x=>x.entry),entry('unrelated.zip',data)]}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async blob=>blob===file?containers.map(x=>x.entry):entries()(),decode:async bytes=>new Blob([bytes])}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containers.map(x=>x.entry),containers[0].entry]}));
+console.log('6 contrôles ciblés du ZIP global réussis');

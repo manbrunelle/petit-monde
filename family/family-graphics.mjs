@@ -29,6 +29,23 @@ export async function inspectPack(file,catalog,{entries,decode=inspectImage}={})
  const records=[],seen=new Set();for(const item of m.assets){const a=index.get(item?.id);if(!a||a.pack!==m.pack||item.file!==a.file||seen.has(a.id)||!(/^[a-f0-9]{64}$/.test(item.sha256)))fail('Association invalide');seen.add(a.id);const entry=files.find(e=>e.path===a.file);if(!entry||entry.size<20||entry.size>MAX_IMAGE)fail('Illustration absente ou trop volumineuse');const bytes=await entry.read();if(await sha(bytes)!==item.sha256)fail('Empreinte invalide : '+a.id);const blob=await decode(bytes,a);records.push({id:a.id,sha256:item.sha256,blob})}
  return {pack:m.pack,records,missing:[...index.values()].filter(a=>a.pack===m.pack&&!seen.has(a.id)).map(a=>a.id)}
 }
+
+ // A delivery bundle is only a container for the 13 independent packs. It has no write access.
+ export async function inspectGraphicsSelection(file,catalog,{entries,decode=inspectImage}={}){
+  if(!(file instanceof Blob)||file.size<22||file.size>MAX_PACK)fail('Taille de ZIP invalide');
+  if(!entries){await import('../graphic-library.js');entries=globalThis.GraphicLibrary.zipEntries}
+  const files=await entries(file);
+  if(files.some(e=>e.path==='manifest.json'))return [await inspectPack(file,catalog,{entries:async()=>files,decode})];
+  if(!Array.isArray(catalog.packs)||catalog.packs.length!==13)fail('Catalogue des packs invalide');
+  if(files.length<13||files.length>16||new Set(files.map(e=>e.path)).size!==files.length||files.reduce((s,e)=>s+e.size,0)>MAX_PACK)fail('Archive globale invalide');
+  const metadata=new Set(['LISEZ-MOI.txt','audit.json','audit_649.csv']),expected=new Map(catalog.packs.map(p=>['Notre_Univers_'+p.id+'_'+p.count+'-ressources.zip',p.id]));
+  if(files.some(e=>!expected.has(e.path)&&!metadata.has(e.path))||[...expected.keys()].some(n=>!files.some(e=>e.path===n)))fail('Le ZIP global doit contenir exactement les 13 packs officiels');
+  const checked=[];
+  for(const entry of files){if(!expected.has(entry.path))continue;const inner=new Blob([await entry.read()],{type:'application/zip'});const v=await inspectPack(inner,catalog,{entries,decode});
+   if(v.pack!==expected.get(entry.path)||v.missing.length)fail('Pack global incomplet ou mal nommé : '+entry.path);checked.push(v)}
+  return checked;
+ }
+
 export function mergePack(old,verified){const byId=new Map((old?.records||[]).map(r=>[r.id,r]));for(const r of verified.records)byId.set(r.id,r);return {pack:verified.pack,records:[...byId.values()]}}
 // Approval is tied to the exact bytes reviewed, never to the filename alone.
 export function setGraphicReview(old,id,sha256,decision,authorized){if(!authorized)fail('Accès parent requis');if(!old?.current?.records?.some(r=>r.id===id&&r.sha256===sha256)||!/^[a-f0-9]{64}$/.test(sha256)||!['approved','revise'].includes(decision))fail('Référence absente ou remplacée');return {...old,reviews:{...old.reviews,[id]:{sha256,decision}}}}

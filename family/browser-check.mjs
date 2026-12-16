@@ -310,6 +310,22 @@ try{
  click('#nav button');await wait(()=>document.querySelectorAll('.profile-grid button').length===4);if(document.querySelector('.parent-grid'))throw Error('Verrouillage incomplet');n++;return n})()`,true);
  if(portals!==18)throw Error('Tests des portails familiaux incomplets : '+portals);
  console.log(portals+' contrôles navigateur des quatre accueils, de la carte et du verrou parental réussis');
+
+ const graphicReviewUI=await evaluate(`(async()=>{
+  const {graphicsStore,loadCatalog}=await import('./family-graphics.mjs'),{mountGraphics}=await import('./family-graphics-ui.mjs'),{graphicsSession}=await import('./graphics-binding.mjs');
+  const c=await loadCatalog(),db=await graphicsStore(),a=c.assets.find(x=>x.id==='04-vehicules/parking'),slot=a.slots[0],root=document.createElement('div');document.body.append(root);let stop,g,n=0;
+  const wait=async f=>{for(let i=0;i<150;i++){if(f())return;await new Promise(r=>setTimeout(r,20))}throw Error('Revue graphique non prête')};
+  async function record(color){const canvas=document.createElement('canvas');canvas.width=a.width;canvas.height=a.height;const ctx=canvas.getContext('2d');ctx.fillStyle=color;ctx.fillRect(20,20,60,60);const blob=await new Promise(r=>canvas.toBlob(r,'image/webp'));const bytes=await blob.arrayBuffer();const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');return {id:a.id,blob,sha256}}
+  try{const first=await record('red'),second=await record('blue');await db.install({pack:a.pack,records:[first]},()=>true);g=graphicsSession();const b=document.createElement('button');root.append(b);if(!await g.attach(b,slot))throw Error('Première image absente');const old=b.querySelector('img').src;
+   await db.install({pack:a.pack,records:[second]},()=>true);if(!await g.attach(b,slot)||b.querySelector('img').src===old)throw Error('Cache obsolète');if(await g.attach(b,slot,first.sha256))throw Error('Ancienne empreinte acceptée');g.close();g=null;n++;
+   root.replaceChildren();stop=mountGraphics(root,{authorized:()=>true});await wait(()=>root.textContent.includes('Catalogue prêt.'));const filter=root.querySelector('select[aria-label="Filtre des illustrations"]'),select=root.querySelector('select[aria-label="Illustration à examiner"]');if(!filter||select.options.length!==166)throw Error('Priorités absentes');n++;
+   for(const [key,count] of [['animations',41],['layers',15],['all',649]]){filter.value=key;filter.dispatchEvent(new Event('change'));await wait(()=>select.options.length===count);n++}
+   filter.value='priority';filter.dispatchEvent(new Event('change'));await wait(()=>select.options.length===166);select.value=a.id;select.dispatchEvent(new Event('change'));await wait(()=>root.querySelector('img[alt="'+a.id+'"]'));const approve=[...root.querySelectorAll('button')].find(x=>x.textContent==='Approuver ce fichier');if(!approve)throw Error('Revue individuelle absente');approve.click();await wait(()=>root.textContent.includes('Tous les critères doivent être vérifiés'));n++;
+   return n;
+  }finally{stop?.();g?.close();db.close();root.remove()}
+ })()`,true);
+ if(graphicReviewUI!==6)throw Error('Contrôles de revue incomplets : '+graphicReviewUI);
+ console.log(graphicReviewUI+' contrôles navigateur de revue graphique et cache réussis');
  // Responsive audit on simulated portrait phone and tablet, and landscape tablet.
  let responsive=0;
  for(const [width,height] of [[360,800],[768,1024],[1024,768]]){
