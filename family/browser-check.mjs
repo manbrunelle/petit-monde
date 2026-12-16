@@ -247,4 +247,23 @@ try{
  if(batchTests!==5)throw Error('Tests import groupé incomplets : '+batchTests);
  console.log(batchTests+' tests navigateur de transaction groupée réussis');
 
+ const batchUITests=await evaluate(`(async()=>{
+  const {graphicsStore,loadCatalog}=await import('./family-graphics.mjs'),{exportInstalled}=await import('./graphics-production.mjs'),{mountGraphics}=await import('./family-graphics-ui.mjs');
+  const c=await loadCatalog(),db=await graphicsStore(),root=document.createElement('div');document.body.append(root);let stop,originalConfirm=window.confirm,n=0;window.confirm=()=>true;
+  const until=async fn=>{for(let i=0;i<200;i++){if(await fn())return;await new Promise(r=>setTimeout(r,25))}throw Error('Import groupé UI : '+root.querySelector('[role=status]')?.textContent)};
+  const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent===t);if(!b)throw Error('Commande absente '+t);b.click()};
+  const a=c.assets.find(x=>x.pack==='07-sciences'&&x.type==='object'),b=c.assets.find(x=>x.pack==='08-espace'&&x.type==='object');
+  const zip=async a=>{const cv=document.createElement('canvas');cv.width=a.width;cv.height=a.height;cv.getContext('2d').fillRect(20,20,50,50);const blob=await new Promise(r=>cv.toBlob(r,'image/webp'));const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');return new File([await exportInstalled({pack:a.pack,records:[{id:a.id,sha256,blob}]},c)],a.pack+'.zip',{type:'application/zip'})};
+  try{const files=await Promise.all([zip(a),zip(b)]);stop=mountGraphics(root,{authorized:()=>true});await until(()=>root.textContent.includes('Catalogue prêt.'));const setFiles=()=>{const transfer=new DataTransfer();files.forEach(f=>transfer.items.add(f));const input=root.querySelector('input[multiple]');input.files=transfer.files;input.dispatchEvent(new Event('change'))};
+   setFiles();click('Comparer les ZIP sélectionnés');await until(()=>root.textContent.includes('2 ZIP valides, 0 erreurs ; 2 nouvelles'));n++;
+   if((await db.read(a.pack))?.current?.records.some(x=>x.id===a.id))throw Error('Contrôle a installé un fichier');n++;
+   click('Installer toutes les nouvelles illustrations');await until(()=>root.textContent.includes('2 nouvelles illustrations installées dans 2 packs'));n++;
+   for(const asset of [a,b])if(!(await db.read(asset.pack))?.current?.records.some(x=>x.id===asset.id))throw Error('Image non installée '+asset.id);n++;
+   await until(()=>root.querySelector('input[multiple]'));setFiles();click('Comparer les ZIP sélectionnés');await until(()=>root.textContent.includes('0 nouvelles, 2 déjà installées'));n++;
+   return n
+  }finally{stop?.();window.confirm=originalConfirm;db.close();root.remove()}
+ })()`,true);
+ if(batchUITests!==5)throw Error('Tests UI ZIP incomplets : '+batchUITests);
+ console.log(batchUITests+' tests interface avec véritables ZIP WebP synthétiques réussis');
+
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
