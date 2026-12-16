@@ -61,7 +61,7 @@ export function personalizedPlan(s,day,limit=3){
  const due=k=>{const p=progress(s,k);return !!p.due&&p.due<=day};
  const ranked=DAILY_SKILLS[s.settings.stage].slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return Number(due(b))-Number(due(a))||Number(x.last===day)-Number(y.last===day)||(due(a)&&due(b)?x.due.localeCompare(y.due):0)||x.total-y.total||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)});
  const chosen=[],areas=new Set();
- while(chosen.length<limit&&ranked.length){const fresh=ranked.findIndex(k=>!areas.has(SKILLS[k].area));const k=ranked.splice(fresh<0?0:fresh,1)[0];chosen.push(k);areas.add(SKILLS[k].area)}
+ while(chosen.length<limit&&ranked.length){const eligibleDue=due(ranked[0]);const fresh=ranked.findIndex(k=>due(k)===eligibleDue&&!areas.has(SKILLS[k].area));const k=ranked.splice(fresh<0?0:fresh,1)[0];chosen.push(k);areas.add(SKILLS[k].area)}
  return chosen;
 }
 

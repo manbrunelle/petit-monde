@@ -45,3 +45,9 @@ check(rexTopic('geometry').answer.includes('quatre angles droits'));check(rexTop
 }
 
 {let n=0;for(const [q,id] of [['Une dizaine ?','tens'],['Un phonème ?','phonemes'],['Le personnage principal ?','comprehension']]){assert.deepEqual(rexAnswer(q),rexTopic(id));n++}assert.equal(rexAnswer('Mon adresse et une dizaine').kind,'adult');n++;assert.equal(rexAnswer('Une question inconnue xyz').kind,'adult');n++;console.log(n+' contrôles des leçons CP supplémentaires de Rex réussis')}
+
+{
+ let n=0;for(const [q,id] of [['Le premier son d’une lettre','phonemes'],['Lire et comprendre une histoire','comprehension'],['Découper un mot en syllabes','syllable'],['Les dizaines et unités','tens'],['Le cycle de l’eau','watercycle'],['Fouille de fossiles','fossils'],['Ombre et lumière','light']]){assert.deepEqual(rexAnswer(q),rexTopic(id));n++}
+ for(const q of ['Mon adresse et le premier son','danger ombre et lumière','Le premier son du dinosaure et les bateaux','Ombre et lumière et le personnage principal','mon code PIN et les dizaines et unités']){assert.equal(rexAnswer(q).kind,'adult');n++}
+ console.log(n+' contrôles des formulations pédagogiques précises de Rex réussis');
+}

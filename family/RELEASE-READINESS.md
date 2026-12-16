@@ -160,3 +160,6 @@ rc-prep.9 : optimisation du cycle de vie des images et de la lecture des packs ;
 
 
 rc-prep.10 : arrêt des anciens callbacks de minuteur et sauvegarde des arcades lors de pagehide ; mise en pause du salon coopératif au départ de la page. Les scénarios Chromium simulent pagehide sur les trois arcades. La coopération physique et les performances réelles restent à vérifier. Aucun déploiement.
+
+
+rc-prep.11 : les formulations pédagogiques spécifiques de Rex sont reconnues sans élargir les sujets sensibles ni autoriser le réseau ; les révisions échues précèdent les nouvelles compétences dans la mission personnalisée. Une arcade coopérative est sauvegardée au passage d'une liaison jouable à une liaison insuffisante, sans attendre la prochaine seconde de jeu. Aucun changement de V3 ou de données historiques. Les essais physiques restent indispensables.

@@ -54,3 +54,16 @@ for(const game of ['pong','racing','foosball']){const legacy=createSession(game,
  broken=true;h.sync();assert.equal(h.report().paused,true);assert.equal(writes,initial+2);
  console.log('5 contrôles des sauvegardes arcade et coupures de liaison réussis');
 }
+
+{
+ let quality='excellent',writes=0,stored=null,now=1000;
+ const host=createRoom({session:createSession('racing-arcade'),roomId,clock:()=>now,probeFactory:()=>({report:()=>({quality}),ping(){},receive(){return true}}),save:s=>{writes++;stored=s}});
+ const peer=createGuest({send:m=>host.receive('peer1',m),clock:()=>now});
+ host.attach('peer1',m=>peer.receive(m));peer.accept();host.start();const initial=writes;
+ assert.ok(host.local({type:'control',lane:1,speed:5},1));host.tick();assert.equal(host.report().session.revision,1);assert.equal(writes,initial);
+ quality='weak';host.sync();assert.equal(host.report().paused,true);assert.equal(writes,initial+1);assert.equal(stored.revision,1);assert.equal(peer.report().paused,true);
+ host.sync();assert.equal(writes,initial+1);host.tick();assert.equal(host.report().session.revision,1);
+ quality='excellent';host.sync();assert.equal(host.report().paused,false);host.tick();assert.equal(host.report().session.revision,2);
+ quality='weak';host.sync();assert.equal(stored.revision,2);assert.equal(writes,initial+2);
+ console.log('13 contrôles des sauvegardes lors de la dégradation réseau réussis');
+}

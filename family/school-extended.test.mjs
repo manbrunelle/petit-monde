@@ -50,3 +50,9 @@ console.log(n+' tests compétences étendues, révisions et Memory réussis');
  for(const stage of ['GS','CP','CE1','CE2']){const state=configure(newSchool(),{stage},true),before=JSON.stringify(state),p=personalizedPlan(state,day);assert.equal(p.length,3);n++;assert.equal(new Set(p).size,3);n++;assert.ok(p.every(k=>DAILY_SKILLS[stage].includes(k)));n++;assert.ok(new Set(p.map(k=>SKILLS[k].area)).size>=2);n++;assert.equal(JSON.stringify(state),before);n++}
  let state=configure(newSchool(),{stage:'CP'},true);state=record(state,'tens',{correct:false,assisted:true,day:'2026-12-14'});assert.equal(personalizedPlan(state,day)[0],'tens');n++;assert.equal(personalizedPlan(state,day,1).length,1);n++;assert.throws(()=>personalizedPlan(state,day,0));n++;assert.throws(()=>personalizedPlan(state,'2026-02-30'));n++;assert.equal(state.daily.done,0);n++;console.log(n+' contrôles des séances personnalisées par niveau scolaire réussis');
 }
+
+{
+ const {personalizedPlan,configure,DAILY_SKILLS}=await import('./school.mjs');let n=0;const day='2026-12-16',start='2026-12-12';
+ for(const stage of ['GS','CP','CE1','CE2']){let state=configure(newSchool(),{stage},true);const groups={};for(const k of DAILY_SKILLS[stage]){(groups[SKILLS[k].area]??=[]).push(k)}const keys=Object.values(groups).find(a=>a.length>=2);if(!keys)continue;for(const k of keys.slice(0,2))state=record(state,k,{correct:false,assisted:true,day:start});const before=JSON.stringify(state),plan=personalizedPlan(state,day);assert.ok(plan.slice(0,2).every(k=>keys.slice(0,2).includes(k)));n++;assert.equal(new Set(plan).size,plan.length);n++;assert.equal(JSON.stringify(state),before);n++;assert.equal(state.daily.done,0);n++}
+ console.log(n+' contrôles des révisions prioritaires dans les séances réussis');
+}
