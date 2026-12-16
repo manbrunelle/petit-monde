@@ -87,3 +87,5 @@ Version exp.44 : la fouille de dinosaures utilise un terrain continu texturé et
 Exp.45 : contrôle du poids des composants avant décodage, simulation de restauration des profils et retour de secours sans toucher au stockage réel, tests navigateur de récupération de médias et graphiques dans des bases isolées. Aucun transfert familial réel, aucune modification du catalogue ni publication.
 
 Exp.46 : glisser-déposer tactile des pièces, annulation et refus des mauvais emplacements, accessibilité des boutons avatar et réinitialisation individuelle non destructive. Aucun changement de catalogue, aucun média personnel et aucune publication. CI à relever.
+
+Exp.47 : carte de trajet continue sans grille, repères ordonnés et suivi du doigt avec interpolation, commande alternative de progression et repères accessibles. Les fichiers graphiques existants restent conservés ; la carte est dessinée par l'interface et les repères forêt/école utilisent les ressources disponibles. CI à relever ; aucun essai physique ni publication.
