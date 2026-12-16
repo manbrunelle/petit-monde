@@ -119,3 +119,6 @@ Contrôle indépendant Chromium de la livraison réelle : V2, 649 images décod�
 
 ### Renforcement avant candidate (exp.76)
 Le ZIP V3 local a été revérifié : 83 001 728 octets, 13 packs, répertoire et CRC intacts ; aucun pack interne ne dépasse la limite historique de 32 Mio. Le test Chromium CI prépare une livraison synthétique complète au format exact des 13 ZIP imbriqués, la valide, l’installe dans une base jetable, vérifie les 686 associations, réouvre la base, contrôle 41 animations et le réimport sans écrasement. Les archives privées V3 ne sont ni transmises à CI ni inscrites au dépôt. L'essai optionnel NU_REAL_PACKS avec le ZIP réel reste obligatoire avant validation sur appareil. Test supplémentaire de reprise d'histoire et d'isolation des marque-pages entre enfants.
+
+
+Les quatre aperçus du sac à dos ont été composés à partir des fichiers V3 existants. Le calque calibré est placé derrière le personnage et lié aux empreintes du sac et de la base. Il ne couvre ni le visage ni les vêtements. Il reste à valider sur appareil; les tenues complètes et les coiffures incompatibles restent des aperçus séparés. Aucune modification du ZIP V3.
