@@ -1,3 +1,4 @@
+import {collectRecovery,verifyRecovery} from './recovery-bundle.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
 import {mountGraphics} from './family-graphics-ui.mjs';
 import {mountVillage,newVillage} from './village.mjs';
@@ -64,6 +65,13 @@ function backupScreen(){
  function download(data,name){if(!authorize())throw Error('Accès parent verrouillé');const blob=data instanceof Blob?data:new Blob([data],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)}
  let busy=false;
  function action(label,fn){return button(main,label,()=>{if(busy)return;busy=true;const g=generation;Promise.resolve().then(()=>{if(!authorize())throw Error('Accès parent verrouillé');return fn()}).catch(e=>{if(g===generation)out.textContent=e.message}).finally(()=>{busy=false})})}
+ node('h2','Dossier de récupération complet');node('p','Contient les données familiales actuelles, les histoires, les voix, les packs graphiques installés et la copie historique de Giulia si elle est conservée. Le code parental familial et les copies de secours intermédiaires ne sont pas inclus ; la copie historique peut contenir des réglages privés. Conserve ce fichier hors du dépôt. Ferme les autres onglets et arrête les activités pendant la copie.');
+ action('Exporter le dossier de récupération',async()=>{const blob=await collectRecovery(localStorage,authorize,t=>{if(authorize())out.textContent=t});download(blob,'notre-univers-complet.nub');out.textContent='Dossier exporté. Vérifie le fichier téléchargé avant toute restauration.'});
+ const recovery=node('input');recovery.type='file';recovery.accept='.nub';recovery.setAttribute('aria-label','Dossier de récupération Notre Univers');const components=node('select');components.setAttribute('aria-label','Composant à extraire');components.disabled=true;let checkedRecovery=null;
+ recovery.onchange=()=>{checkedRecovery=null;components.replaceChildren();components.disabled=true};
+ action('Vérifier le dossier de récupération',async()=>{checkedRecovery=null;components.replaceChildren();components.disabled=true;const f=recovery.files[0];if(!f)throw Error('Choisissez un dossier .nub');const result=await verifyRecovery(f,localStorage,authorize,t=>{if(authorize())out.textContent=t});if(!authorize()||recovery.files[0]!==f)return;checkedRecovery={file:f,...result};for(const p of result.parts){const o=node('option',p.name,components);o.value=p.name}components.disabled=false;const r=result.summary;out.textContent='Dossier vérifié : '+r.keys+' rubriques, '+r.books+' histoires, '+r.voices+' voix, '+r.graphics+' illustrations dans '+r.packs+' packs, '+(r.legacy?'copie Giulia présente':'sans copie Giulia')+'. Aucune restauration effectuée.'});
+ action('Extraire le composant vérifié',async()=>{if(!checkedRecovery||checkedRecovery.file!==recovery.files[0])throw Error('Vérifiez d’abord le dossier');const p=checkedRecovery.parts.find(x=>x.name===components.value);if(!p)throw Error('Composant absent');download(p.blob,p.name)});
+ node('p','Pour restaurer, extrais les composants et utilise les contrôles de restauration dédiés. Les graphiques peuvent être installés ensemble dans Packs graphiques. Aucun écrasement automatique.');
  action('Exporter les profils et les parties',async()=>download(await backup.pack(),'notre-univers.json'));
  const family=node('input');family.type='file';family.accept='.json';family.setAttribute('aria-label','Sauvegarde familiale');
  async function familyText(){const file=family.files[0];if(!file||file.size>2000000)throw Error('Choisissez une sauvegarde familiale valide');return file.text()}
