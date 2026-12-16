@@ -36,6 +36,7 @@ export function bookTemplate(title,author='',audience=['older','younger'],bookId
 }
 export function putBook(s,b){const books=s.books.filter(x=>x.id!==b.id);books.push(b);return validateMedia({...s,books})}
 export function addBookWithoutReplace(s,b){validateMedia(s);if(s.books.some(x=>x.id===b.id))throw Error('Ce souvenir est déjà présent. Aucun remplacement effectué.');return putBook(s,b)}
+export function mergeLegacyBooks(s,books){validateMedia(s);if(!Array.isArray(books)||books.length>100)fail('Sélection de souvenirs trop importante');const known=new Set(s.books.map(b=>b.id)),added=[];let skipped=0;for(const b of books){if(b.author!==LEGACY_AUTHOR||b.audience?.length!==1||b.audience[0]!=='younger')fail('Souvenir non réservé à Giulia');if(known.has(b.id)){skipped++;continue}known.add(b.id);added.push(b)}const state=validateMedia({...s,books:[...s.books,...added]});return {state,added:added.length,skipped}}
 export function putVoice(s,v){return validateMedia({...s,voices:[...s.voices.filter(x=>x.person!==v.person||x.key!==v.key),v]})}
 export function visibleBooks(s,profile){return s.books.filter(b=>b.audience.includes(profile))}
 export function addVoiceWithoutReplace(s,v){validateMedia(s);if(selectVoice(s,v.person,v.key))throw Error('Cette consigne possède déjà un enregistrement. Aucun remplacement effectué.');return putVoice(s,v)}

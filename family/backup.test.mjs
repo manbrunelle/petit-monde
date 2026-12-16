@@ -2,8 +2,8 @@ import {makeRecoveryBundle,inspectRecoveryBundle} from './recovery-bundle.mjs';
 import assert from 'node:assert/strict';
 import {webcrypto,createHash} from 'node:crypto';
 import {createBackup,snapshot,writeData,DATA_KEY,RESCUE_KEY,PREFIX} from './backup.mjs';
-import {legacyVoiceChoices,legacyVoiceAudio,inspectLegacy,verifyLegacyReport,legacyKeepsakes,legacyKeepsakeBook} from './legacy-stage.mjs';
-import {newMedia,addVoiceWithoutReplace,addBookWithoutReplace,packMedia,inspectMedia,visibleBooks} from './media.mjs';
+import {legacyVoiceChoices,legacyVoiceAudio,inspectLegacy,verifyLegacyReport,legacyKeepsakes,legacyKeepsakeBook,prepareLegacyKeepsakes} from './legacy-stage.mjs';
+import {newMedia,addVoiceWithoutReplace,addBookWithoutReplace,mergeLegacyBooks,packMedia,inspectMedia,visibleBooks} from './media.mjs';
 import {legacyCodec} from './legacy-codec.mjs';
 import {legacyCreationSupport,legacyModelSVG,editableCreation,cleanEditableCreation} from './legacy-render.mjs';
 import {GiuliaCraft} from './legacy-craft.mjs';
@@ -76,3 +76,6 @@ const recoveryParts=[{name:'notre-univers.json',blob:new Blob([await b.pack()])}
 const recoveryBundle=await makeRecoveryBundle(recoveryParts),unpacked=await inspectRecoveryBundle(recoveryBundle);
 check(unpacked.length===3);check((await b.inspect(await unpacked[0].blob.text()))['data:older'].completed===snapshot(storage)['data:older'].completed);check((await inspectMedia(await unpacked[1].blob.text())).books.length===2);check((await inspectLegacy(unpacked[2].blob)).fingerprint===fp);
 await rejects(()=>inspectRecoveryBundle(recoveryBundle.slice(0,recoveryBundle.size-1)));await rejects(()=>inspectRecoveryBundle(new Blob([recoveryBundle,'x'])));await rejects(()=>inspectRecoveryBundle(new Blob([recoveryBundle.slice(0,recoveryBundle.size-1),'x'])));await rejects(()=>makeRecoveryBundle([...recoveryParts,recoveryParts[0]]));await rejects(()=>makeRecoveryBundle(recoveryParts.slice(0,1)));await rejects(()=>makeRecoveryBundle([...recoveryParts,{name:'../pin.json',blob:new Blob(['secret'])}]));await rejects(()=>inspectRecoveryBundle(recoveryBundle,()=>false));await rejects(()=>makeRecoveryBundle(recoveryParts,()=>false));console.log('12 contrôles ciblés du dossier de récupération réussis');
+
+const onlyAudioAndRaster={...memoryState,dbs:memoryState.dbs.map(d=>d.name==='giulia-atelier-v1'?{...d,stores:d.stores.map(s=>({...s,rows:s.rows.filter(([k,v])=>typeof v==='string')}))}:d)};
+const prepared=await prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[draw.id]);check(prepared.books.length===1&&prepared.books[0].id===tune.id);check(prepared.skipped.existing===1);const mergedMemories=mergeLegacyBooks(addBookWithoutReplace(newMedia(),draw),prepared.books);check(mergedMemories.added===1&&mergedMemories.state.books.length===2);check(mergeLegacyBooks(mergedMemories.state,prepared.books).skipped===1);await rejects(async()=>mergeLegacyBooks(newMedia(),[{...tune,audience:['older']}]));await rejects(()=>prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[],()=>false));const isolated=await prepareLegacyKeepsakes({...onlyAudioAndRaster,dbs:[...onlyAudioAndRaster.dbs,{name:'giulia-atelier-v1-p-test',stores:[{name:'pictures',rows:[[1,originalRecord]]}]}]},fp,[]);check(isolated.skipped.profile===1&&isolated.books.length===2);console.log('7 contrôles ciblés migration groupée sans remplacement réussis');
