@@ -113,3 +113,5 @@ Critères bloquants avant une candidate utilisable :
 | Publication | Autorisation explicite, candidate identifiée, plan de retour arrière | bloqué volontairement |
 
 Interdiction de publier automatiquement. Aucune donnée familiale privée ne doit être ajoutée au dépôt ou aux journaux CI.
+
+Contrôle indépendant Chromium de la livraison réelle : V2, 649 images décodées, quatre planches avec des poses identiques après compositing (coeur-bat, poumons-respirent, page-tourne, micro-actif). V3 : quatre WebP corrigés par programmation, 645 conservés octet pour octet ; 649 décodages et 246 poses distinctes réussis. L'outil de revue rapporte désormais les poses vides, répétées et touchant les bords. Ce contrôle a été effectué sur un document Chromium isolé, sans installation dans la base applicative. Le test optionnel d'import et la validation physique restent obligatoires. Les fichiers V3 restent externes au dépôt.

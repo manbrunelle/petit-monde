@@ -38,3 +38,7 @@ await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containe
 await rejects(()=>inspectGraphicsSelection(file,c,{entries:async blob=>blob===file?containers.map(x=>x.entry):entries()(),decode:async bytes=>new Blob([bytes])}));
 await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containers.map(x=>x.entry),containers[0].entry]}));
 console.log('6 contrôles ciblés du ZIP global réussis');
+
+{
+ const {spriteFrameAudit}=await import('./family-graphics.mjs');const a={width:9,height:6,animation:{columns:3,rows:2,frames:6}},d=new Uint8ClampedArray(216);for(let f=0;f<6;f++){const i=((Math.floor(f/3)*3+1)*9+(f%3*3+1))*4;d[i]=f*20;d[i+3]=255}let q=spriteFrameAudit(d,a);assert.equal(q.distinct,6);assert.deepEqual(q.empty,[]);assert.deepEqual(q.edges,[]);d[(4*9+7)*4]=0;d[0]=255;q=spriteFrameAudit(d,a);assert.equal(q.distinct,5);assert.deepEqual(q.duplicates,[[1,6]]);d[(4*9+7)*4+3]=0;assert.deepEqual(spriteFrameAudit(d,a).empty,[6]);d[3]=255;assert.deepEqual(spriteFrameAudit(d,a).edges,[1]);assert.throws(()=>spriteFrameAudit(new Uint8ClampedArray(1),a));console.log('8 contrôles des poses visibles, distinctes et des bords réussis');
+}

@@ -10,6 +10,17 @@ export function catalogIndex(c){
 export async function loadCatalog(){const r=await fetch(new URL('./graphics-inventory.json',import.meta.url),{credentials:'same-origin'});if(!r.ok)fail('Catalogue inaccessible');const c=await r.json();catalogIndex(c);return c}
 const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export function spriteVisibility(data,a){if(!a.animation)return true;const {columns,rows,frames}=a.animation,w=a.width/columns,h=a.height/rows;if(data.length!==a.width*a.height*4||!Number.isInteger(w)||!Number.isInteger(h))return false;for(let frame=0;frame<frames;frame++){let visible=false;const left=frame%columns*w,top=Math.floor(frame/columns)*h;for(let y=top;y<top+h&&!visible;y++)for(let x=left;x<left+w;x++)if(data[(y*a.width+x)*4+3]>0){visible=true;break}if(!visible)return false}return true}
+// Audit displayed pixels, ignoring invisible RGB; duplicate frames are review warnings, not a destructive import rejection.
+export function spriteFrameAudit(data,a){
+ const m=a?.animation;if(!m||![m.columns,m.rows,m.frames,a.width,a.height].every(v=>Number.isInteger(v)&&v>0)||m.frames>m.columns*m.rows||a.width%m.columns||a.height%m.rows||data.length!==a.width*a.height*4)fail('Planche invalide');
+ const w=a.width/m.columns,h=a.height/m.rows,hashes=new Map(),duplicates=[],empty=[],edges=[];
+ const offset=(f,x,y)=>((Math.floor(f/m.columns)*h+y)*a.width+f%m.columns*w+x)*4;
+ function same(a,b){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=offset(a,x,y),j=offset(b,x,y);if(data[i+3]!==data[j+3]||data[i+3]&&(data[i]!==data[j]||data[i+1]!==data[j+1]||data[i+2]!==data[j+2]))return false}return true}
+ for(let f=0;f<m.frames;f++){let visible=false,edge=false,hash=2166136261;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=offset(f,x,y),alpha=data[i+3];hash=Math.imul(hash^alpha,16777619);if(alpha){visible=true;if(!x||!y||x===w-1||y===h-1)edge=true;for(let k=0;k<3;k++)hash=Math.imul(hash^data[i+k],16777619)}}if(!visible)empty.push(f+1);if(edge)edges.push(f+1);const prior=hashes.get(hash)||[],d=prior.find(p=>same(p,f));if(d!==undefined)duplicates.push([d+1,f+1]);prior.push(f);hashes.set(hash,prior)}
+ return {frames:m.frames,distinct:m.frames-duplicates.length,duplicates,empty,edges};
+}
+export async function inspectSpriteQuality(blob,a){const im=await createImageBitmap(blob);try{if(im.width!==a.width||im.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);return spriteFrameAudit(ctx.getImageData(0,0,c.width,c.height).data,a)}finally{im.close()}}
+
 export async function inspectImage(bytes,a){
  if(bytes.length<20||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP'||new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(4,true)+8!==bytes.length)fail('WebP invalide : '+a.id);
  // No native animated WebP: declared spritesheets are static.

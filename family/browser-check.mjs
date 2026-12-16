@@ -342,12 +342,12 @@ try{
   const {root}=await cdp('DOM.getDocument');const {nodeId}=await cdp('DOM.querySelector',{nodeId:root.nodeId,selector:'#nuRealPackFixture'});
   await cdp('DOM.setFileInputFiles',{nodeId,files:[archivePath]});
   const result=await evaluate(`(async()=>{
-   const {inspectGraphicsSelection,loadCatalog,graphicsStore}=await import('./family-graphics.mjs'),{mountSprite}=await import('./sprite-player.mjs');
+   const {inspectGraphicsSelection,loadCatalog,graphicsStore,inspectSpriteQuality}=await import('./family-graphics.mjs'),{mountSprite}=await import('./sprite-player.mjs');
    const file=document.querySelector('#nuRealPackFixture').files[0],catalog=await loadCatalog();
    const groups=await inspectGraphicsSelection(file,catalog);if(groups.length!==13||groups.some(g=>g.missing.length)||groups.reduce((n,g)=>n+g.records.length,0)!==649)throw Error('Livraison réelle incomplète');
    const name='nu-real-packs-test-'+crypto.randomUUID(),factory={open:(_ignored,version)=>indexedDB.open(name,version)};let db;const canvas=document.createElement('canvas');document.body.append(canvas);
    try{db=await graphicsStore(factory);const installed=await db.installMany(groups,()=>true);if(installed.added!==649||installed.packs!==13)throw Error('Installation réelle incomplète');db.close();db=await graphicsStore(factory);let count=0,sprites=0;
-    for(const group of groups){const records=(await db.read(group.pack)).current.records;count+=records.length;for(const r of records){const a=catalog.assets.find(a=>a.id===r.id);if(!a.animation)continue;const stop=await mountSprite(canvas,a,r.blob,{once:true});try{if(canvas.width!==512||canvas.height!==512||!canvas.getContext('2d').getImageData(0,0,512,512).data.some((v,i)=>i%4===3&&v>0))throw Error('Sprite réel non affiché '+r.id);sprites++}finally{stop()}}}
+    for(const group of groups){const records=(await db.read(group.pack)).current.records;count+=records.length;for(const r of records){const a=catalog.assets.find(a=>a.id===r.id);if(!a.animation)continue;const quality=await inspectSpriteQuality(r.blob,a);if(quality.distinct!==a.animation.frames||quality.empty.length)throw Error('Poses réelles non distinctes '+r.id);const stop=await mountSprite(canvas,a,r.blob,{once:true});try{if(canvas.width!==512||canvas.height!==512||!canvas.getContext('2d').getImageData(0,0,512,512).data.some((v,i)=>i%4===3&&v>0))throw Error('Sprite réel non affiché '+r.id);sprites++}finally{stop()}}}
     if(count!==649||sprites!==41)throw Error('Réouverture réelle incomplète');const repeated=await db.installMany(groups,()=>true);if(repeated.added!==0)throw Error('Réimport non idempotent');return {count,sprites};
    }finally{db?.close();canvas.remove();await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=ok;r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Base de test bloquée'))})}
   })()`,true);
