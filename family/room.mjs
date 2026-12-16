@@ -1,6 +1,6 @@
 import {isPrivate,privateView,readPrivateView} from './private-view.mjs';
 import {EXTRA} from './extra-games.mjs';
-import {createHost,validateSession,rolesFor} from './game-session.mjs';
+import {createHost,validateSession,rolesFor,realtime} from './game-session.mjs';
 import {createProbe,gameAvailability} from './network.mjs';
 const copy=x=>JSON.parse(JSON.stringify(x));
 export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=>{},clock=()=>Date.now(),privateViews=false}){
@@ -34,14 +34,14 @@ export function createRoom({session,roomId,hostId='host',save=()=>{},changed=()=
   if(m.type==='decline'){p.accepted=false;disconnect(id);return true}
   if(!p.accepted)return false;
   if(m.type==='request-state'){sync();return true}
-  if(m.type==='action'&&canPlay()&&engine){if(!m.action||typeof m.action!=='object'||Array.isArray(m.action))return false;const result=engine.receive(id,m,base.game==='air'?null:beforeMove);if(result.ok||result.reason==='save-failed')return outcome(result);else send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(state(),p.role):state(),paused:!canPlay(),role:p.role,started});return result.ok}
+  if(m.type==='action'&&canPlay()&&engine){if(!m.action||typeof m.action!=='object'||Array.isArray(m.action))return false;const result=engine.receive(id,m,realtime(base.game)?null:beforeMove);if(result.ok||result.reason==='save-failed')return outcome(result);else send(p,{type:'snapshot',session:privateViews&&isPrivate(base.game)?privateView(state(),p.role):state(),paused:!canPlay(),role:p.role,started});return result.ok}
   return false;
  }
  function start(){if(started||peers.size!==roles.length-1||![...peers.values()].every(p=>p.connected&&p.accepted&&gameAvailability(p.probe.report().quality,privateViews)[base.game]))throw Error('Joueurs ou liaison non prêts');engine=createHost(base,assignments);started=true;checkpoint();sync()}
  function local(action,seq){if(!engine||!canPlay())return false;const result=engine.receive(hostId,{revision:state().revision,action:{...action,player:roles[0]},seq},base.game==='air'?null:beforeMove);return outcome(result)}
  function pulse(){for(const p of peers.values())if(p.connected)p.probe.ping();sync()}
  function pause(value=true){manualPause=value;if(started)checkpoint();sync()}
- function tick(){if(engine&&base.game==='air'&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000){checkpoint();if(saveError)sync()}}}
+ function tick(){if(engine&&realtime(base.game)&&canPlay()){engine.tick();if(clock()-lastCheckpoint>=1000){checkpoint();if(saveError)sync()}}}
  return {attach,reconnect,disconnect,receive,start,local,pulse,pause,tick,sync,checkpoint,report};
 }
 export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(),privateViews=false}){
@@ -52,13 +52,13 @@ export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(
  function receive(m){
   if(!m||typeof m.roomId!=='string'||!/^[a-f0-9]{32}$/.test(m.roomId))return false;
   if(m.type==='invite'){
-   const extra=Object.hasOwn(EXTRA,m.game)?EXTRA[m.game]:null;if(!['morpion','connect4','memory','air'].includes(m.game)&&(!extra||extra.hidden&&!privateViews))return false;if(!Number.isInteger(m.capacity)||m.capacity<2||m.capacity>(extra?.max||(m.game==='memory'?4:2)))return false;const roles=m.game==='morpion'?['X','O']:m.game==='connect4'?[1,2]:Array.from({length:m.capacity},(_,i)=>i);if(!roles.slice(1).includes(m.role)||!!m.private!==!!(privateViews&&isPrivate(m.game)))return false;
+   const extra=Object.hasOwn(EXTRA,m.game)?EXTRA[m.game]:null;if(!['morpion','connect4','memory','air','pong','racing','foosball'].includes(m.game)&&(!extra||extra.hidden&&!privateViews))return false;if(!Number.isInteger(m.capacity)||m.capacity<2||m.capacity>(extra?.max||(m.game==='memory'?4:2)))return false;const roles=m.game==='morpion'?['X','O']:m.game==='connect4'?[1,2]:Array.from({length:m.capacity},(_,i)=>i);if(!roles.slice(1).includes(m.role)||!!m.private!==!!(privateViews&&isPrivate(m.game)))return false;
    if(invitation&&(invitation.roomId!==m.roomId||invitation.game!==m.game||invitation.role!==m.role))return false;
    lastSeen=clock();invitation={roomId:m.roomId,game:m.game,role:m.role,capacity:m.capacity,private:!!m.private};accepted=false;paused=true;changed(report());return true;
   }
   if(!invitation||m.roomId!==invitation.roomId)return false;
   if(m.type==='ping'||m.type==='pong'){const ok=probe.receive(m);if(ok)lastSeen=clock();return ok}
-  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){let s;try{s=invitation.private?readPrivateView(m.session,invitation):validateSession(m.session)}catch{return false}if(s.game!==invitation.game||session&&s.revision<session.revision||typeof m.started!=='boolean'||typeof m.paused!=='boolean')return false;if(session&&s.revision===session.revision&&!invitation.private&&JSON.stringify(s)!==JSON.stringify(session))return false;lastSeen=clock();session=s;started=m.started;paused=m.paused||!started;if(!invitation.private&&started&&(lastRevision!==s.revision||saveError)&&(s.game!=='air'||paused||clock()-lastSave>=1000))persistGuest();changed(report());return true}
+  if(m.type==='snapshot'&&accepted&&m.role===invitation.role){let s;try{s=invitation.private?readPrivateView(m.session,invitation):validateSession(m.session)}catch{return false}if(s.game!==invitation.game||session&&s.revision<session.revision||typeof m.started!=='boolean'||typeof m.paused!=='boolean')return false;if(session&&s.revision===session.revision&&!invitation.private&&JSON.stringify(s)!==JSON.stringify(session))return false;lastSeen=clock();session=s;started=m.started;paused=m.paused||!started;if(!invitation.private&&started&&(lastRevision!==s.revision||saveError)&&(!realtime(s.game)||paused||clock()-lastSave>=1000))persistGuest();changed(report());return true}
   return false;
  }
  function accept(){if(!invitation)throw Error('Invitation absente');accepted=true;try{transmit({type:'accept'})}catch(e){accepted=false;paused=true;changed(report());throw e}changed(report())}

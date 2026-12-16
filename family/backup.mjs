@@ -7,7 +7,7 @@ import {validateCollection,newCollection} from './collection.mjs';
 import {validateArcades} from './arcade.mjs';
 import {validateSchool,newSchool} from './school.mjs';
 import {validateTournaments} from './tournaments.mjs';
-import {validateSession} from './game-session.mjs';
+import {validateSession,SESSION_GAMES} from './game-session.mjs';
 import {GAMES} from './games.mjs';
 // Family-only backup. No legacy storage writes, no PIN export.
 export const PREFIX='notre-univers:v1:';
@@ -38,7 +38,7 @@ export function validateData(input){
  }
  return out;
 }
-function vCheckGames(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>ids.length*GAMES.length)fail('Parties invalides');for(const [key,session] of Object.entries(v)){const [id,game,...rest]=key.split(':');if(rest.length||!ids.includes(id)||!GAMES.includes(game)||validateSession(session).game!==game)fail('Partie non autorisée')}}
+function vCheckGames(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>ids.length*SESSION_GAMES.length)fail('Parties invalides');for(const [key,session] of Object.entries(v)){const [id,game,...rest]=key.split(':');if(rest.length||!ids.includes(id)||!SESSION_GAMES.includes(game)||validateSession(session).game!==game)fail('Partie non autorisée')}}
 export function snapshot(storage){
  const raw=storage.getItem(DATA_KEY);
  const data=raw===null?{}:validateData(JSON.parse(raw));
@@ -47,7 +47,7 @@ export function snapshot(storage){
   const value=storage.getItem(PREFIX+key);if(value!==null)data[key]=JSON.parse(value);
  }
  }
- if(!Object.hasOwn(data,'games')){const games={};for(const id of ids)for(const game of GAMES){const key=id+':'+game,raw=storage.getItem('notre-univers:games:v1:'+key);if(raw!==null){if(raw.length>1000000)fail('Ancienne partie trop volumineuse');games[key]=validateSession(JSON.parse(raw));if(games[key].game!==game)fail('Ancienne partie incohérente')}}if(Object.keys(games).length)data.games=games}
+ if(!Object.hasOwn(data,'games')){const games={};for(const id of ids)for(const game of SESSION_GAMES){const key=id+':'+game,raw=storage.getItem('notre-univers:games:v1:'+key);if(raw!==null){if(raw.length>1000000)fail('Ancienne partie trop volumineuse');games[key]=validateSession(JSON.parse(raw));if(games[key].game!==game)fail('Ancienne partie incohérente')}}if(Object.keys(games).length)data.games=games}
  return validateData(data);
 }
 export function writeData(storage,key,value){

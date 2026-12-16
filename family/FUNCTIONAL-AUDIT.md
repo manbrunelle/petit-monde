@@ -47,3 +47,5 @@ Exp.49 : missions quotidiennes différenciées selon l'horizon scolaire, bilan a
 Exp.50 : quatre fiches Rex locales et huit intrigues supplémentaires, libellés accessibles des champs de création et des commandes réseau, limite du nombre de joueurs selon le jeu. Les tests de cohérence ne constituent pas une certification pédagogique ni un audit d'accessibilité complet. Les modes réseau Pong/course/baby-foot ne sont pas ajoutés ; aucun essai physique ni import réel.
 
 Exp.51 : correction du test historique qui rejetait encore la troisième variante d’histoire désormais autorisée ; le rejet de la quatrième variante est conservé. Précisions pédagogiques Rex sur les carrés, les graphèmes, la fusion et la flottabilité. Deux assertions ajoutées. CI à relever ; les limites réseau et la validation humaine restent ouvertes.
+
+Exp.52 : première intégration des trois arcades dans le salon direct, simulation autoritaire hôte, commandes bornées et séquencées, expiration des commandes, pause sur coupure, sauvegardes distinctes des arcades locales. Tests simulés ajoutés ; validation CI et essais sur appareils distincts encore nécessaires.
