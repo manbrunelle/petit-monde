@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {productionLots,auditCatalog,promptLot,productionBrief,ART_DIRECTION,referenceProtocol,productionQueue,BASE_PILOTS,auditIncomingPacks} from './graphics-production.mjs';
+import {productionLots,auditCatalog,promptLot,productionBrief,ART_DIRECTION,referenceProtocol,productionQueue,BASE_PILOTS,auditIncomingPacks,planMissingBatches} from './graphics-production.mjs';
 import {spriteFrame} from './sprite-player.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
 const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),saved=JSON.parse(await readFile(new URL('./graphics-lots.json',import.meta.url),'utf8'));
@@ -16,3 +16,6 @@ console.log(n+' tests ciblés lots, diagnostic et planches animées réussis');
 const ids=c.assets.filter(a=>a.pack==='00-commun').slice(0,5).map(a=>a.id),d1='a'.repeat(64),d2='b'.repeat(64),rec=(id,sha256=d1)=>({id,sha256});
 const incomingAudit=auditIncomingPacks(c,[{source:'a.zip',pack:'00-commun',records:[rec(ids[0]),rec(ids[1]),rec(ids[2]),rec(ids[3])]},{source:'b.zip',pack:'00-commun',records:[rec(ids[0]),rec(ids[3],d2)]}],{'00-commun':{current:{records:[rec(ids[1]),rec(ids[2],d2),rec(ids[4])]}}});
 check(incomingAudit.installed===3);check(incomingAudit.new===1);check(incomingAudit['already-installed']===1);check(incomingAudit.replacement===1);check(incomingAudit.conflict===1);check(incomingAudit.duplicateCopies===2);check(incomingAudit.projected===4);check(incomingAudit.missing.length===645);check(incomingAudit.missing.includes(ids[3]));check(incomingAudit.packs[0].projected===4);check(auditIncomingPacks(c,[]).missing.length===649);throws(()=>auditIncomingPacks(c,[{pack:'00-commun',records:[rec(ids[0],'bad')]}]));throws(()=>auditIncomingPacks(c,[{pack:'01-famille',records:[rec(ids[0])]}]));console.log('13 contrôles ciblés du rapprochement des ZIP réussis');
+
+const plan=planMissingBatches(c,incomingAudit);
+check(plan.total===644);check(plan.conflicts.includes(ids[3]));check(!plan.lots.some(l=>l.assets.includes(ids[3])));check(!plan.lots.some(l=>l.assets.includes(ids[0])));check(plan.generationEstimate<plan.individualEstimate);check(plan.estimatedCallsSaved===plan.total-plan.generationEstimate);check(plan.lots.every(l=>l.batches.every(b=>b.assets.length<=4)));check(plan.lots.filter(l=>!['object','ui'].includes(l.type)).every(l=>l.batches.every(b=>b.assets.length===1)));check(new Set(plan.lots.flatMap(l=>l.assets)).size===plan.total);check(planMissingBatches(c,incomingAudit,1).generationEstimate===plan.total);check(planMissingBatches(c,{...incomingAudit,errors:[{file:'bad.zip'}]}).provisional);throws(()=>planMissingBatches(c,incomingAudit,8));throws(()=>planMissingBatches(c,{...incomingAudit,missing:['missing']}));console.log('13 contrôles ciblés du plan économique réussis');

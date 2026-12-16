@@ -70,3 +70,23 @@ export function auditIncomingPacks(c,archives,states={}){
  const packs=c.packs.map(p=>{const es=entries.filter(e=>e.pack===p.id),present=c.assets.filter(a=>a.pack===p.id&&installed.has(a.id)).length;return {id:p.id,total:p.count,installed:present,...counts(es),projected:present+es.filter(e=>e.status==='new').length}});
  return {schema:1,format:'notre-univers-incoming-audit',total:idx.size,installed:installed.size,archives:archives.length,uniqueIncoming:entries.length,duplicateCopies:entries.reduce((n,e)=>n+e.copies-1,0),...counts(entries),projected:installed.size+entries.filter(e=>e.status==='new').length,packs,entries,missing:c.assets.filter(a=>!installed.has(a.id)&&(!incoming.has(a.id)||new Set(incoming.get(a.id).map(r=>r.sha256)).size!==1)).map(a=>a.id)};
 }
+
+/** A conservative generation plan from the verified archive comparison, never a generation action. */
+export function planMissingBatches(c,audit,maxObjects=4){
+ const idx=catalogIndex(c);
+ if(!Number.isInteger(maxObjects)||maxObjects<1||maxObjects>4)throw Error('Maximum quatre objets par planche');
+ if(audit?.format!=='notre-univers-incoming-audit'||audit.total!==idx.size||!Array.isArray(audit.missing)||!Array.isArray(audit.entries))throw Error('Diagnostic incompatible');
+ const missing=new Set(audit.missing),seen=new Set();
+ if(missing.size!==audit.missing.length||[...missing].some(id=>!idx.has(id)))throw Error('Identifiants manquants invalides');
+ for(const e of audit.entries){if(!idx.has(e.id)||seen.has(e.id)||!['new','already-installed','replacement','conflict'].includes(e.status))throw Error('Entrée de diagnostic invalide');seen.add(e.id)}
+ const conflicts=audit.entries.filter(e=>e.status==='conflict').map(e=>e.id),hold=new Set(conflicts);
+ const failed=Array.isArray(audit.errors)?audit.errors.length:0;
+ const lots=productionLots(c).flatMap(l=>{
+  const assets=l.assets.filter(id=>missing.has(id)&&!hold.has(id)&&!seen.has(id));if(!assets.length)return [];
+  const group=['object','ui'].includes(l.type)?maxObjects:1,batches=[];
+  for(let i=0;i<assets.length;i+=group){const ids=assets.slice(i,i+group);batches.push({id:l.id+'-sous-lot-'+String(batches.length+1).padStart(2,'0'),assets:ids,mode:ids.length>1?'separate-objects-sheet':'individual',prompt:promptLot(c,{...l,assets:ids})+(ids.length>1?'\nPlanche éventuelle : objets isolés en cellules séparées, aucun chevauchement ni légende; découper et valider chaque fichier individuel.':'')})}
+  return [{id:l.id,pack:l.pack,type:l.type,assets,batches}];
+ });
+ const total=lots.reduce((n,l)=>n+l.assets.length,0),generationEstimate=lots.reduce((n,l)=>n+l.batches.length,0);
+ return {schema:1,format:'notre-univers-quota-plan',source:'archives-verified',total,conflicts,failedArchives:failed,provisional:failed>0,maxObjects,generationEstimate,individualEstimate:total,estimatedCallsSaved:total-generationEstimate,lots,note:'Estimation de planches, pas de crédits ni de quota disponible. Vérifier les archives absentes, les pilotes, les dépendances et la qualité avant toute génération. Aucun achat ni lancement automatique.'};
+}
