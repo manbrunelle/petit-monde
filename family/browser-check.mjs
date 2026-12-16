@@ -280,7 +280,7 @@ try{
  let md,gd;try{md=await mediaStore(factory);gd=await graphicsStore(factory);await md.restore(await inspectMedia(await verified.parts[1].blob.text()),()=>true);if((await md.load()).books.length!==1||await (await md.load()).voices[0].audio.text()!=='voix de test')throw Error('Restauration média incomplète');n++;
  const g=await inspectPack(verified.parts[2].blob,c);await gd.installMany([g],()=>true);const saved=(await gd.read(a.pack)).current.records[0];if(saved.sha256!==hash||saved.blob.size!==blob.size)throw Error('Restauration graphique incomplète');n++;
  await md.recover(()=>true);if((await md.load()).books.length!==0)throw Error('Secours média impossible');n++;
- }finally{md?.close();gd?.close();for(const name of names)await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=ok;r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('Base de test occupée'))})}return n
+ }finally{md?.close();gd?.close();for(const name of names)await new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name),timeout=setTimeout(()=>no(Error('Base de test toujours occupée après 5 secondes : '+name)),5000);r.onsuccess=()=>{clearTimeout(timeout);ok()};r.onerror=()=>{clearTimeout(timeout);no(r.error)};r.onblocked=()=>{}})}return n
  })()`,true);
  if(recoveryTests!==5)throw Error('Tests restauration isolée incomplets : '+recoveryTests);
  console.log(recoveryTests+' tests navigateur de récupération avec bases isolées réussis');
