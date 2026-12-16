@@ -52,7 +52,7 @@ export function createGuest({send,changed=()=>{},save=()=>{},clock=()=>Date.now(
  function receive(m){
   if(!m||typeof m.roomId!=='string'||!/^[a-f0-9]{32}$/.test(m.roomId))return false;
   if(m.type==='invite'){
-   const extra=Object.hasOwn(EXTRA,m.game)?EXTRA[m.game]:null;if(!['morpion','connect4','memory','air','pong','racing','foosball'].includes(m.game)&&(!extra||extra.hidden&&!privateViews))return false;if(!Number.isInteger(m.capacity)||m.capacity<2||m.capacity>(extra?.max||(m.game==='memory'?4:2)))return false;const roles=m.game==='morpion'?['X','O']:m.game==='connect4'?[1,2]:Array.from({length:m.capacity},(_,i)=>i);if(!roles.slice(1).includes(m.role)||!!m.private!==!!(privateViews&&isPrivate(m.game)))return false;
+   const extra=Object.hasOwn(EXTRA,m.game)?EXTRA[m.game]:null;if(!['morpion','connect4','memory','air','pong','racing','foosball-arcade'].includes(m.game)&&(!extra||extra.hidden&&!privateViews))return false;if(!Number.isInteger(m.capacity)||m.capacity<2||m.capacity>(extra?.max||(m.game==='memory'?4:2)))return false;const roles=m.game==='morpion'?['X','O']:m.game==='connect4'?[1,2]:Array.from({length:m.capacity},(_,i)=>i);if(!roles.slice(1).includes(m.role)||!!m.private!==!!(privateViews&&isPrivate(m.game)))return false;
    if(invitation&&(invitation.roomId!==m.roomId||invitation.game!==m.game||invitation.role!==m.role))return false;
    lastSeen=clock();invitation={roomId:m.roomId,game:m.game,role:m.role,capacity:m.capacity,private:!!m.private};accepted=false;paused=true;changed(report());return true;
   }
