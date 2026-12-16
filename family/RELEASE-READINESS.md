@@ -154,3 +154,6 @@ rc-prep.7 : deux calibrations supplémentaires (cheveux courts sur l'aîné, bou
 
 
 rc-prep.8 : tests de concurrence du verrou parental et de modification des anciennes clés pendant une restauration ; refus d'exporter une sauvegarde familiale dépassant la taille acceptée par son propre lecteur. Aucune donnée privée utilisée ; aucune publication.
+
+
+rc-prep.9 : optimisation du cycle de vie des images et de la lecture des packs ; minuteur de sommeil déclenché même après retard d'exécution ou veille, avec tests. Aucun changement de V3 ou de l'application historique.

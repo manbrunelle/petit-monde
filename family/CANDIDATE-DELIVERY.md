@@ -34,3 +34,6 @@ Dans Sauvegardes et migration, le diagnostic local vérifie le contexte sécuris
 
 
 La rc-prep.8 relit les tentatives de code parental après le calcul asynchrone du hash, refuse une validation si un autre onglet a déclenché le délai ou changé le code, et contrôle le contenu des anciennes clés familiales avant une restauration. Le PIN local reste une protection enfant, pas une authentification réseau ; deux écritures véritablement simultanées entre processus ne sont pas garanties atomiques par localStorage. Utiliser un seul onglet pendant les imports et restaurations.
+
+
+rc-prep.9 : lectures graphiques simultanées mutualisées, URL d'images libérées lorsque plus aucun élément visible ne les utilise ; minuteur de lecture contrôlé au retour de veille et avant les callbacks de fin de narration. Aucun stockage familial modifié par ces optimisations. La consommation réelle de mémoire reste à mesurer sur tablette.
