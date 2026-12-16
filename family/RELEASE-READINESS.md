@@ -128,3 +128,6 @@ La mission personnalisée de travail propose maintenant trois compétences diff�
 
 
 Le suivi parental des 649 validations distingue les fichiers absents, installés en attente, à corriger, approuvés pour leur empreinte et modifiés depuis la dernière décision. Il fournit les totaux des 166 priorités, 41 animations et 15 calques et exporte un rapport local. Aucune approbation automatique. La séance scolaire de trois activités dispose aussi d'un scénario navigateur complet.
+
+
+Candidate de préparation 1.0.0-rc-prep.1 : registre de recette manuelle à 14 contrôles, indépendant des données familiales, export par type d'appareil et affichage de l'identifiant sur le portail. Déplacement de mobilier entre zones avec vérification de l'objet source et de la destination libre ; interaction chien sans empilement de canevas. Toujours aucun déploiement, aucune migration réelle, aucune validation physique automatique. Les tenues incompatibles restent en aperçu.

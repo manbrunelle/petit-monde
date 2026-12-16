@@ -19,3 +19,9 @@
 10. Confirmer aucun débordement, aucune commande illisible et aucune perte de données ; consigner appareil, orientation, commit, écran et résultat. Tout défaut bloquant empêche la validation finale.
 
 Ces contrôles sont à effectuer sur de vrais appareils avec les vrais packs. Ils ne sont pas déclarés réussis par les tests automatisés.
+
+
+## Candidate de préparation 1.0.0-rc-prep.1
+La version identifiée reste sur notre-univers-socle et n'est pas publiée. Dans l'espace adulte, « Sauvegardes et migration » contient un registre de 14 contrôles, avec trois états (à faire, réussi, échec) et export JSON indépendant pour téléphone, tablette ou deux appareils ensemble. Tous les contrôles sont initialement à faire ; le registre n'écrit pas dans les sauvegardes. Exporter le rapport avant navigation. Un résultat tout vert ne constitue jamais une autorisation de publication.
+
+Ordre recommandé : sauvegardes externes et vérification de la copie Giulia sans restauration réelle ; test du ZIP V3 sur une installation de recette distincte ; parcours des quatre profils ; test hors connexion ; test de coopération à deux appareils ; relevé des anomalies et nouvelle régression. Ne pas importer une archive réelle sur la version historique pour tester.
