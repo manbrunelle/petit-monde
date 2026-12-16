@@ -48,7 +48,7 @@ jobs:
           git archive --format=zip --output="${RUNNER_TEMP}/nu-dossier/source-famille.zip" HEAD family graphic-library.js icon.svg
       - uses: actions/upload-artifact@v4
         with:
-          name: Notre-Univers-rc-prep-4-dossier
+          name: Notre-Univers-rc-prep-5-dossier
           path: ${{ runner.temp }}/nu-dossier/
           retention-days: 7
           if-no-files-found: error

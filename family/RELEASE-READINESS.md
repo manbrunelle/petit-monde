@@ -140,3 +140,6 @@ rc-prep.3 : construction locale testée avec un hôte fictif et un lien historiq
 
 
 rc-prep.4 : inventaire d'intégrité des fichiers livrés, procédure V3 et Giulia, dossier exemple CI sans données. Pas de déploiement. L'hôte et l'URL réelle restent à déterminer.
+
+
+rc-prep.5 : pause/reprise des animations selon visibilité, respect du mouvement réduit, animation ponctuelle terminée non relancée. Contrôles de l'horloge de lecture et nouvelle régression navigateur. Aucun changement de fichier V3 ni publication.

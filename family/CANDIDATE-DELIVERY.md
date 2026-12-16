@@ -1,4 +1,4 @@
-# Notre Univers — procédure de recette privée (rc-prep.4)
+# Notre Univers — procédure de recette privée (rc-prep.5)
 
 **Aucune publication autorisée.** Le dossier exemple utilise des domaines fictifs et refuse de démarrer ailleurs. Ne jamais le déployer tel quel.
 
@@ -20,3 +20,6 @@
 3. Copier uniquement les voix/dessins/comptines compatibles, avec accord adulte, sans remplacement. Contrôler le profil destinataire. Une seconde copie identique doit être idempotente ; une autre archive ne doit pas écraser la première.
 4. Exporter le dossier .nub et le vérifier ; simuler la restauration des profils sans écrire dans les données réelles. Comparer les créations et voix avec l'application historique. Les réglages/progrès non migrables restent dans Giulia. Ne jamais libérer une copie de secours pour tester.
 5. Pour chaque appareil, renseigner le rapport de recette. Pour jouer ensemble, garder le Wi-Fi local actif même si Internet est coupé. Les sauvegardes ne sont pas automatiquement synchronisées. Aucun feu vert automatique.
+
+
+La version rc-prep.5 conserve la progression des animations pendant une pause et empêche la répétition automatique d'une animation ponctuelle terminée. Les 41 planches V3 restent inchangées.
