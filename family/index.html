@@ -40,4 +40,21 @@ main:has(.school-experience){max-width:1080px}
 .school-feedback[data-success="true"]{background:#e2f4d0;border-color:#4d8a43}
 .school-support{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.school-support-label{width:100%;font-size:14px;color:#36594e}
 @media(max-width:480px){.school-experience{padding:12px;gap:10px}.school-experience .school-visual button{min-width:60px;min-height:66px}.school-choices button{min-height:66px}}
+
+/* Family entry points: illustrated, responsive cards; text remains available without packs. */
+main:has(.profile-grid),main:has(.world-grid),main:has(.parent-grid){max-width:1120px}
+.profile-grid,.world-grid,.parent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:20px 0}
+.profile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.profile-grid .portal-card,.world-grid .portal-card,.parent-grid .portal-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:180px;padding:18px;border:2px solid #b1c9b9;border-radius:24px;color:#193b3c;background:#fffdf4;box-shadow:0 5px 0 #b1c9b9;text-align:center;transition:transform .12s}
+.portal-card:active{transform:translateY(3px);box-shadow:none}.portal-card .portal-label{font-size:clamp(18px,2.5vw,25px);font-weight:750;line-height:1.2}.portal-card small{display:block;color:#36594e;font-size:14px;font-weight:500;line-height:1.35}
+.portal-art{display:grid!important;place-items:center;width:clamp(68px,12vw,132px);height:clamp(68px,12vw,132px);margin:0!important;border-radius:22px;background:#e7f2e5;font-size:clamp(36px,7vw,72px)!important}
+.portal-art .family-graphic{width:100%;height:100%;margin:0;object-fit:contain}.portal-art:has(img)>span{display:none}.portal-art>span{display:block;margin:0!important;font-size:inherit!important}
+.portal-card[data-profile="older"],.portal-card[data-theme="adventure"]{background:#e2f0de;border-color:#94b697}.portal-card[data-profile="younger"],.portal-card[data-theme="play"]{background:#fff0d9;border-color:#d5b781}
+.portal-card[data-profile^="adult"],.portal-card[data-theme="parent"]{background:#edf3f7;border-color:#b1c5d3}
+.world-grid .portal-card{min-height:220px}.parent-grid .portal-card{min-height:145px;align-items:flex-start;text-align:left;gap:7px}.parent-grid .portal-art{width:62px;height:62px;font-size:32px!important}.parent-grid .portal-label{font-size:18px}
+.portal-intro{display:flex;align-items:center;gap:14px;border:2px solid #bfd4c0;background:#fdf9e8;border-radius:20px;padding:16px;color:#194e43;margin:12px 0}
+.portal-intro .portal-art{flex:none;width:84px;height:84px;font-size:48px!important}.portal-intro p{margin:0;font-size:clamp(16px,2.6vw,22px);font-weight:650}
+@media(max-width:750px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.profile-grid,.world-grid,.parent-grid{gap:10px}.profile-grid .portal-card,.world-grid .portal-card,.parent-grid .portal-card{padding:10px;min-height:150px}.portal-card .portal-label{font-size:18px}.portal-art{width:68px;height:68px}.portal-intro .portal-art{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.portal-card{transition:none!important}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>

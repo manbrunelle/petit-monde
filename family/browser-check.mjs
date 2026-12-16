@@ -295,4 +295,14 @@ try{
  if(touchAssembly!==4)throw Error('Tests glisser tactile incomplets : '+touchAssembly);
  console.log(touchAssembly+' tests glisser-déposer tactile et annulation réussis');
 
+ const portals=await evaluate(`(async()=>{const wait=async f=>{for(let i=0;i<150;i++){if(f())return;await new Promise(r=>setTimeout(r,40))}throw Error('Écran familial non disponible')},click=s=>{const b=document.querySelector(s);if(!b)throw Error('Commande absente '+s);b.click()},submit=()=>document.querySelector('#main form').requestSubmit();let n=0;
+ const title=()=>document.querySelector('#main h1')?.textContent||'';
+ document.querySelector('#pin').value='246810';document.querySelector('#confirmation').value='246810';submit();await wait(()=>document.querySelectorAll('.profile-grid [data-profile]').length===4);n++;
+ if([...document.querySelectorAll('.profile-grid button')].some(b=>!b.querySelector('.portal-label')||b.getBoundingClientRect().height<100))throw Error('Cartes profils incomplètes');n++;
+ click('[data-profile=older]');await wait(()=>document.querySelector('.world-grid [data-target=school]'));if(!document.querySelector('[data-target=collection]'))throw Error('Accueil explorateur incomplet');n++;
+ click('#nav button');await wait(()=>document.querySelector('[data-profile=younger]'));click('[data-profile=younger]');await wait(()=>document.querySelector('.world-grid [data-target=legacy]'));if(document.querySelector('[data-target=school]')||!document.querySelector('[data-target=preview]'))throw Error('Accueil cadet incorrect');n++;
+ for(const id of ['adult1','adult2']){click('#nav button');await wait(()=>document.querySelector('[data-profile='+id+']'));click('[data-profile='+id+']');await wait(()=>document.querySelector('#pin'));if(document.querySelector('.parent-grid'))throw Error('Accès parent sans code');document.querySelector('#pin').value='246810';submit();await wait(()=>document.querySelectorAll('.parent-grid [data-target]').length===10);n++}
+ click('#nav button');await wait(()=>document.querySelectorAll('.profile-grid button').length===4);if(document.querySelector('.parent-grid'))throw Error('Verrouillage incomplet');n++;return n})()`,true);
+ if(portals!==7)throw Error('Tests des portails familiaux incomplets : '+portals);
+ console.log(portals+' contrôles navigateur des quatre accueils et du verrou parental réussis');
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
