@@ -5,9 +5,10 @@ import {fileURLToPath} from 'node:url';
 import {candidateConfig} from './candidate-isolation.mjs';
 import {CANDIDATE} from './candidate.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const [target,production,directory]=process.argv.slice(2);
-if(!target||!production||!directory)throw Error('Usage: node family/build-isolated-candidate.mjs https://hote-recette https://hote-production /chemin/nouveau-dossier');
+const [target,production,directory,legacyUrl]=process.argv.slice(2);
+if(!target||!production||!directory)throw Error('Usage: node family/build-isolated-candidate.mjs https://hote-recette https://hote-production /chemin/nouveau-dossier https://hote-production/chemin/index.html');
 const config=candidateConfig(target,production,CANDIDATE),out=resolve(directory);
+if(!legacyUrl)throw Error('Indique aussi l’URL exacte du Petit Monde historique');const legacy=new URL(legacyUrl);if(legacy.origin!==config.production||legacy.username||legacy.password||legacy.search||legacy.hash)throw Error('URL historique non conforme à l’origine déclarée');
 try{await access(out);throw Error('Le dossier existe déjà : aucun écrasement autorisé')}catch(e){if(e.code!=='ENOENT')throw e}
 const sw=await readFile(join(root,'family/sw.js'),'utf8'),m=sw.match(/const assets=(\[[^\n]+?\])\.map/);
 if(!m)throw Error('Liste runtime introuvable');
@@ -24,7 +25,7 @@ await writeFile(html,source.replace('src="./shell.mjs"','src="./candidate-bootst
 const shell=join(out,'family/shell.mjs'),s=await readFile(shell,'utf8');
 if(!s.includes("a.href='../index.html';"))throw Error('Lien historique inattendu');
 // No historical application bundled or opened implicitly from the isolated origin.
-await writeFile(shell,s.replace("a.href='../index.html';","a.href="+JSON.stringify(config.production+"/")+";a.target='_blank';a.rel='noopener noreferrer';"));
+await writeFile(shell,s.replace("a.href='../index.html';","a.href="+JSON.stringify(legacy.href)+";a.target='_blank';a.rel='noopener noreferrer';"));
 const manifestPath=join(out,'family/manifest.webmanifest'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 await writeFile(manifestPath,JSON.stringify({...manifest,id:'/family/recette-notre-univers',name:'Notre Univers — recette isolée',short_name:'NU Recette'},null,2));
 await writeFile(join(out,'family/sw.js'),sw.replace("'shell.mjs',","'candidate-bootstrap.mjs','candidate-config.mjs','candidate-isolation.mjs','shell.mjs',").replace("const scope=new URL(self.registration.scope);","const scope=new URL(self.registration.scope);\nif(scope.origin!=="+JSON.stringify(config.origin)+"||scope.pathname!=='/family/')throw Error('Scope de recette refusé');"),{flag:'wx'});

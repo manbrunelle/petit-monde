@@ -134,3 +134,6 @@ Candidate de préparation 1.0.0-rc-prep.1 : registre de recette manuelle à 14 c
 
 
 Préparation rc-prep.2 : outil de construction locale pour un hôte HTTPS distinct, bootstrap avec contrôle d'origine avant accès au stockage, scope service worker borné, manifeste PWA de recette. Aucune adresse de test choisie ni aucun hébergement effectué. Tests unitaires de rejet d'origine non conforme ; installation physique toujours à valider.
+
+
+rc-prep.3 : construction locale testée avec un hôte fictif et un lien historique explicite, consolidation des rapports par appareil avec vérification de version. Les tests de recette ne prouvent ni l'hébergement réel ni l'isolation sur appareils physiques.
