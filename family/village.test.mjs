@@ -30,3 +30,9 @@ const reset=resetAvatar(rooms,'older',true);check(!reset.avatars.older);check(ro
  assert.equal(accessoryFit('dog','village.accessory.chapeau',bases.adult1,hashes.chapeau),null);count++;assert.equal(accessoryFit('older','village.accessory.cheveux-courts',bases.older,hashes.chapeau),null);count++;
  console.log(count+' contrôles de calibration des chapeaux et casquettes réussis');
 }
+
+{
+ const {accessoryFit}=await import('./village.mjs');const assert=(await import('node:assert/strict')).default;let n=0;
+ const bases={adult1:'3b85a2142ac2ef3ef010344576db286fe49d1c2b42e7cb4b33ceaf39dcf820b0',adult2:'5844ea0d7eb8001c6079061b69093f07a158f34bb889ce7478bfdc55fec66832',older:'e75b819a930b0457a22c85e59df4048b6cbf33a5b53b55515a753311d4f1eefb',younger:'15bbeef5f9cff29a5adf47b2ecb27b69a0e8e47ac46ae409cfa2695000bbd576'};
+ for(const [id,sha] of Object.entries(bases)){const slot='village.accessory.cheveux-longs',h='4e7e7c5824e34ebf1ed9a8fecfd83e7337fa1e60445d3f34997af392ad5cb940',m=accessoryFit(id,slot,sha,h);assert.ok(m?.length===6&&m.every(Number.isFinite)&&m[0]>0);n++;assert.equal(accessoryFit(id,slot,sha,'0'.repeat(64)),null);n++;assert.equal(accessoryFit(id,slot,'0'.repeat(64),h),null);n++;m[0]=0;assert.ok(accessoryFit(id,slot,sha,h)[0]>0);n++}console.log(n+' contrôles de calibration des cheveux longs réussis');
+}
