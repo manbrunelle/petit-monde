@@ -21,3 +21,12 @@ const lens='16f9138664971f71f130935b744484fe3b4543ad3eff6ad5826ab3be28075f1c';fo
 console.log(n+' tests ciblés construction, ateliers, reprise et sauvegarde réussis');
 
 const reset=resetAvatar(rooms,'older',true);check(!reset.avatars.older);check(rooms.avatars.older.accessories.eyes==='lunettes');check(reset.rooms===rooms.rooms&&reset.positions===rooms.positions&&reset.homeLife===rooms.homeLife);check(avatarLayers(reset,'older').icon==='👦');throws(()=>resetAvatar(rooms,'older',false));throws(()=>resetAvatar(rooms,'unknown',true));console.log('6 contrôles ciblés réinitialisation individuelle des avatars réussis');
+
+{
+ const {accessoryFit}=await import('./village.mjs');const assert=(await import('node:assert/strict')).default;
+ const bases={adult1:'3b85a2142ac2ef3ef010344576db286fe49d1c2b42e7cb4b33ceaf39dcf820b0',adult2:'5844ea0d7eb8001c6079061b69093f07a158f34bb889ce7478bfdc55fec66832',older:'e75b819a930b0457a22c85e59df4048b6cbf33a5b53b55515a753311d4f1eefb',younger:'15bbeef5f9cff29a5adf47b2ecb27b69a0e8e47ac46ae409cfa2695000bbd576'};
+ const hashes={"chapeau":"4ed4f93fd8637d18ae26c3fccc4d24029d40742d838112e89452f81d21378c84","casquette":"c5cf504b2497bf5007f57c99060197180647c3c430726cefd6d53c2891f5ca34"};let count=0;
+ for(const [id,sha] of Object.entries(bases))for(const [hat,h] of Object.entries(hashes)){const slot='village.accessory.'+hat,m=accessoryFit(id,slot,sha,h);assert.ok(m?.length===6&&m.every(Number.isFinite)&&m[0]>0);count++;assert.equal(accessoryFit(id,slot,'0'.repeat(64),h),null);count++;assert.equal(accessoryFit(id,slot,sha,'0'.repeat(64)),null);count++;m[0]=0;assert.ok(accessoryFit(id,slot,sha,h)[0]>0);count++}
+ assert.equal(accessoryFit('dog','village.accessory.chapeau',bases.adult1,hashes.chapeau),null);count++;assert.equal(accessoryFit('older','village.accessory.cheveux-courts',bases.older,hashes.chapeau),null);count++;
+ console.log(count+' contrôles de calibration des chapeaux et casquettes réussis');
+}
