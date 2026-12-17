@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test family/immersive-world-engine.test.mjs family/immersive-world-contract.test.mjs
+      - run: node --test family/immersive-world-engine.test.mjs family/immersive-world-contract.test.mjs family/immersive-world-presence.test.mjs
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: |
