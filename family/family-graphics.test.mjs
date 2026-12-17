@@ -54,3 +54,15 @@ console.log('6 contrôles ciblés du ZIP global réussis');
  const once=spriteClock(a,true);assert.equal(once.step(100).elapsed,0);n++;assert.equal(spriteFrame(a,once.step(300).elapsed).i,1);n++;once.pause();assert.equal(once.step(9000).elapsed,200);n++;assert.equal(spriteFrame(a,once.step(9500).elapsed).i,4);n++;assert.equal(once.step(9900).complete,true);n++;assert.equal(spriteFrame(a,once.state().elapsed).i,5);n++;once.pause();assert.equal(once.step(20000).complete,true);n++;assert.equal(spriteFrame(a,once.state().elapsed,true).i,0);n++;
  const loop=spriteClock(a);loop.step(0);assert.equal(loop.step(1200).complete,false);n++;loop.pause();assert.equal(loop.step(8000).elapsed,1200);n++;assert.equal(spriteFrame(a,loop.step(8200).elapsed).i,2);n++;assert.throws(()=>loop.step(-1));n++;console.log(n+' contrôles de pause, reprise et fin des animations réussis');
 }
+
+const {ensurePublishedPack}=await import('./family-graphics.mjs');
+{
+ const pack=c.packs[0].id, assets=c.assets.filter(a=>a.pack===pack),records=assets.map(a=>({id:a.id,sha256:digest,blob:new Blob([data])}));
+ const custom={...records[0],sha256:'a'.repeat(64)};let state={current:{pack,records:[custom]}},downloads=0,installs=0;
+ const deps={openStore:async()=>({read:async()=>state,close(){},installMany:async groups=>{installs++;state=mergeNewPack(state,groups[0]).state}}),download:async()=>{downloads++;return new Response(file)},inspect:async()=>({pack,records,missing:[]})};
+ const first=ensurePublishedPack(pack,c,deps);check(first===ensurePublishedPack(pack,c,deps));await first;
+ check(downloads===1&&installs===1);check(state.current.records.length===assets.length);check(state.current.records[0]===custom);
+ await ensurePublishedPack(pack,c,{...deps,download:async()=>{throw Error('offline')}});check(downloads===1&&installs===1);
+ state={current:{pack,records:[custom]}};await rejects(()=>ensurePublishedPack(pack,c,{...deps,inspect:async()=>({pack,records,missing:['missing']})}));check(state.current.records.length===1);
+ console.log('Chargement progressif, conservation locale et absence de téléchargement hors connexion : contrôles réussis');
+}
