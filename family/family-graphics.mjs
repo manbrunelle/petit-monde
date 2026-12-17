@@ -119,3 +119,13 @@ export async function resolveAsset(id){const pack=id.split('/')[0],db=await grap
   publishedQueue=p.catch(()=>{});publishedPending.set(pack,p);
   p.then(()=>publishedPending.delete(pack),()=>publishedPending.delete(pack));return p;
  }
+
+// Resume at pack boundaries; existing local artwork is never overwritten.
+export async function downloadAllGraphics(catalog,{openStore=graphicsStore,ensure=ensurePublishedPack,valid=()=>true,onProgress=()=>{}}={}){
+ const total=catalog.assets.length;let installed=0,complete=0;const failures=[];
+ async function count(pack){const db=await openStore();try{const state=await db.read(pack);const ids=new Set((state?.current?.records||[]).filter(r=>r.blob?.size>0).map(r=>r.id));return catalog.assets.filter(a=>a.pack===pack&&ids.has(a.id)).length}finally{db.close()}}
+ const counts=new Map();for(const p of catalog.packs){if(!valid())return {installed,complete,total,failures,interrupted:true};const n=await count(p.id);counts.set(p.id,n);installed+=n;if(n===p.count)complete++}
+ const report=(pack)=>onProgress({pack,installed,complete,total,packs:catalog.packs.length,failures:[...failures]});report(null);
+ for(const p of catalog.packs){if(!valid())return {installed,complete,total,failures,interrupted:true};const before=counts.get(p.id);if(before===p.count)continue;report(p.id);try{await ensure(p.id,catalog);const n=await count(p.id);installed+=n-before;if(n===p.count)complete++;else throw Error('Pack incomplet après installation')}catch(e){failures.push({pack:p.id,error:String(e.message||e)})}if(valid())report(p.id)}
+ return {installed,complete,total,failures,interrupted:!valid()};
+}
