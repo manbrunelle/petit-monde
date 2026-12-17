@@ -95,3 +95,27 @@ export async function graphicsStore(factory=globalThis.indexedDB){
  return {read,installMany,install:(v,auth)=>change(v.pack,auth,old=>({...old,current:mergePack(old.current,v),previous:old.current})),restore:(pack,auth)=>change(pack,auth,old=>{if(!old.previous)fail('Aucune version précédente');return {...old,current:old.previous,previous:old.current}}),review:(pack,id,sha256,decision,auth)=>change(pack,auth,old=>setGraphicReview(old,id,sha256,decision,auth())),close:()=>db.close()}
 }
 export async function resolveAsset(id){const pack=id.split('/')[0],db=await graphicsStore();try{return (await db.read(pack))?.current?.records.find(r=>r.id===id)?.blob||null}finally{db.close()}}
+
+ // Published V3 packs: one download/validation at a time; preserve local customizations.
+ const publishedPending=new Map();let publishedQueue=Promise.resolve();
+ export function ensurePublishedPack(pack,catalog){
+  if(publishedPending.has(pack))return publishedPending.get(pack);
+  const p=publishedQueue.then(async()=>{
+   const spec=catalog.packs.find(x=>x.id===pack);if(!spec)return;
+   const db=await graphicsStore();
+   try{
+    const before=await db.read(pack),ids=new Set((before?.current?.records||[]).map(r=>r.id));
+    if(catalog.assets.filter(a=>a.pack===pack).every(a=>ids.has(a.id)))return;
+    const url=new URL('Notre_Univers_'+pack+'_'+spec.count+'-ressources.zip',import.meta.url);
+    const response=await fetch(url,{credentials:'same-origin',redirect:'error'});
+    if(!response.ok)throw Error('Pack graphique indisponible');
+    const verified=await inspectPack(await response.blob(),catalog);
+    if(verified.pack!==pack||verified.missing.length)throw Error('Pack publié incomplet');
+    const latest=await db.read(pack),existing=new Set((latest?.current?.records||[]).map(r=>r.id));
+    const records=verified.records.filter(r=>!existing.has(r.id));
+    if(records.length)await db.installMany([{pack,records}],()=>true);
+   }finally{db.close()}
+  });
+  publishedQueue=p.catch(()=>{});publishedPending.set(pack,p);
+  p.then(()=>publishedPending.delete(pack),()=>publishedPending.delete(pack));return p;
+ }
