@@ -4,7 +4,7 @@ import {mountLab} from './lesson-lab.mjs';
 import {ADVENTURES} from './school-content.mjs';
 import {GUIDED,traceGuide} from './handwriting.mjs';
 import {SKILLS,STAGES,newSchool,localDay,unlocked,nextSkill,progress,levelFor,exerciseFor,freshExercise,questionSignature,record,recordPractice,configure,overrideDay,TRACE_PATHS,dueSkills,reviewPlan,REAL_MISSIONS,completeMission,schoolSummary,personalizedPlan} from './school.mjs';
-function speech(t,lang='fr'){if(!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance)return false;const voice=speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===lang);if(!voice)return false;const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);return true}
+function speech(t,lang='fr'){const synth=globalThis.speechSynthesis,U=globalThis.SpeechSynthesisUtterance;if(!synth||!U)return false;try{const voices=synth.getVoices(),matches=v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang;const voice=voices.find(v=>v.localService&&matches(v));if(!voice&&voices.length&&lang!=='fr')return false;const u=new U(t);u.lang=voice?.lang||(lang==='fr'?'fr-FR':lang);if(voice)u.voice=voice;u.rate=.85;synth.cancel();synth.resume();synth.speak(u);return true}catch{return false}}
 export function mountSchool(root,{load,save,mode='home',onGames,valid=()=>true,cue=null,stopCue=()=>{},parentNames={}}){
  let advanceTimer=null;let disposed=false,state=load()||newSchool(),round=0;const previous=new Map(),day=()=>localDay();
  const el=(tag,t,p=root)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;p.append(e);return e};
