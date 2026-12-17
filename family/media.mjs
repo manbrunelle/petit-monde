@@ -74,3 +74,9 @@ export async function inspectMedia(t){
  for(const v of s.voices)voices.push({person:v.person,key:v.key,audio:await read(v.audio,'audio')});return validateMedia({schema:1,books,voices})
 }
 export function sleepDeadline(minutes,now=Date.now()){if(![0,5,10,15,20,30,45,60].includes(minutes))fail('Minuteur invalide');return minutes?now+minutes*60000:null}
+
+// One independent alternating voice selector per listening context.
+export function alternatingParentVoice(random=Math.random){
+ let next=random()<.5?'adult1':'adult2',busy=false;const other=id=>id==='adult1'?'adult2':'adult1';
+ return async function listen(play,valid=()=>true){if(busy||!valid())return null;busy=true;try{const first=next;for(const id of [first,other(first)]){if(!valid())return null;if(await play(id)){if(!valid())return null;next=other(id);return id}}next=other(first);return null}finally{busy=false}};
+}
