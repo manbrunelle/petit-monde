@@ -1,0 +1,23 @@
+import {project,screenToWorld,zoomAt,pan,recenter,route,advance,DESTINATIONS} from './immersive-world-engine.mjs';
+const size=24;
+const places=DESTINATIONS.map((id,i)=>({id,x:3+(i%4)*5,y:3+Math.floor(i/4)*5}));
+const labels=['École','Dinosaures','Garage','Port','Animaux','Laboratoire','Fouilles','Mécanique','Observatoire','Corps','Paysages','Jardin','Village'];
+const grid=Array.from({length:size},(_,y)=>Array.from({length:size},(_,x)=>+(x===0||y===0||x===size-1||y===size-1||(x===12&&y!==6&&y!==16)||places.some(p=>p.x===x&&p.y===y))));
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),status=document.querySelector('output');
+let pos={x:2,y:2},path=[],camera=recenter(pos,innerWidth,innerHeight),last=0,selected=null;
+const pointers=new Map();let moved=false,origin=null;
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);camera=recenter(pos,r.width,r.height,camera.zoom)}
+function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function pair(){const [a,b]=[...pointers.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
+canvas.addEventListener('pointerdown',e=>{if(pointers.size>=2)return;canvas.setPointerCapture(e.pointerId);const p=point(e);if(!pointers.size){origin=p;moved=false}else moved=true;pointers.set(e.pointerId,p)});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const p=point(e),old=pointers.get(e.pointerId),before=pointers.size===2?pair():null;pointers.set(e.pointerId,p);if(before){const after=pair();camera=pan(camera,after.x-before.x,after.y-before.y);if(before.d>0)camera=zoomAt(camera,after,after.d/before.d);moved=true}else{if(Math.hypot(p.x-origin.x,p.y-origin.y)>7)moved=true;if(moved)camera=pan(camera,p.x-old.x,p.y-old.y)}});
+function target(p){const w=screenToWorld(p,camera),end={x:Math.round(w.x),y:Math.round(w.y)};const building=places.find(a=>a.x===end.x&&a.y===end.y);if(building)end.y++;const anchor=path[0]||{x:Math.round(pos.x),y:Math.round(pos.y)},next=route(grid,anchor,end);if(!next){status.textContent='Ce passage est bloqué.';return}path=next;selected=building||null;status.textContent=building?'En route vers '+labels[places.indexOf(building)]:'Exploration libre'}
+canvas.addEventListener('pointerup',e=>{if(!pointers.has(e.pointerId))return;if(!moved&&pointers.size===1)target(point(e));pointers.delete(e.pointerId)});
+canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);moved=true});canvas.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);moved=true});
+canvas.addEventListener('wheel',e=>{e.preventDefault();camera=zoomAt(camera,point(e),Math.exp(-e.deltaY*.001))},{passive:false});
+document.querySelector('#center').onclick=()=>{camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)};
+function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
+function tile(x,y){const p=project({x,y});ctx.save();ctx.translate(p.x,p.y);const water=x===12&&y!==6&&y!==16;polygon([[0,-24],[48,0],[0,24],[-48,0]],water?'#58a9c5':x===12?'#c49b63':x%5===2||y%5===4?'#d8c49b':(x+y)%2?'#9bc879':'#a6d185');ctx.restore()}
+function building(a,i){const p=project(a);ctx.save();ctx.translate(p.x,p.y);polygon([[-33,0],[0,17],[0,-35],[-33,-52]],'#b78d61');polygon([[0,17],[33,0],[33,-52],[0,-35]],'#e4bd83');polygon([[-40,-50],[0,-72],[40,-50],[0,-28]],['#bd6650','#568da1','#7865a0'][i%3]);ctx.fillStyle='#263c31';ctx.fillRect(-6,-13,12,23);ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(labels[i],0,-79);ctx.restore()}
+function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(path.length){const a=advance(pos,path,dt*3);pos=a.position;path=a.path;if(!path.length&&selected)status.textContent='Arrivée : '+labels[places.indexOf(selected)]+' (entrée non intégrée)'}ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.zoom,camera.zoom);for(let y=0;y<size;y++)for(let x=0;x<size;x++)tile(x,y);const actors=places.map((p,i)=>({...p,i})).concat({...pos,i:-1}).sort((a,b)=>a.x+a.y-b.x-b.y);for(const a of actors){if(a.i>=0)building(a,a.i);else{const p=project(a);ctx.fillStyle='#315b85';ctx.beginPath();ctx.ellipse(p.x,p.y-12,9,15,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0c49a';ctx.beginPath();ctx.arc(p.x,p.y-29,8,0,Math.PI*2);ctx.fill()}}ctx.restore();requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
