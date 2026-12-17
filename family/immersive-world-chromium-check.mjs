@@ -8,6 +8,9 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-preview.html');
  await page.locator('canvas').waitFor();
+ const expected=['village.avatar.adult1','village.avatar.adult2','village.avatar.older','village.avatar.younger','rex.neutral','village.object.tree','village.object.house','village.object.garage','collection.card.boat'].sort();
+ await page.waitForFunction(expected=>{try{return JSON.stringify(JSON.parse(document.querySelector('canvas').dataset.loadedGraphics||'[]'))===JSON.stringify(expected)}catch{return false}},expected,{timeout:120000});
+ console.log('Nine real WebP decoded from repository archives:',expected.join(', '));
  const cdp=await context.newCDPSession(page);
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const tap=async(x,y)=>{await touch('touchStart',[{x,y}]);await touch('touchEnd',[])};
@@ -42,5 +45,5 @@ try{
  await page.waitForTimeout(300);
  assert.deepEqual(await saved(),prior);
  assert.deepEqual(errors,[]);
- console.log('Chromium navigation smoke checks passed; real archive import and nine decoded graphics require a separate seeded fixture.');
+ console.log('Chromium navigation smoke checks passed with nine decoded graphics.');
 }finally{await browser.close()}
