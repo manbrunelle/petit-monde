@@ -24,8 +24,9 @@ try{
  await page.locator('#center').tap();
  await page.reload();
  await page.locator('#center').tap();
- await tap(500,365); // school facade at spawn-relative y+48
+ await tap(500,398); // school facade at spawn-relative y+48
  await page.locator('#enter').waitFor({state:'visible',timeout:10000});
+ assert.deepEqual((await saved()).older,{x:3,y:4});
  await page.locator('#enter').tap();
  await page.locator('#interior').waitFor({state:'visible'});
  const before=await saved();
@@ -35,6 +36,11 @@ try{
  await page.locator('#profile').selectOption('younger');
  await page.locator('#profile').selectOption('older');
  assert.deepEqual((await saved()).older,before.older);
+ await page.locator('#center').tap();
+ const prior=await saved();
+ await tap(500-48*3,350-24*5); // outside the navigable grid or boundary
+ await page.waitForTimeout(300);
+ assert.deepEqual(await saved(),prior);
  assert.deepEqual(errors,[]);
  console.log('Chromium navigation smoke checks passed; real archive import and nine decoded graphics require a separate seeded fixture.');
 }finally{await browser.close()}
