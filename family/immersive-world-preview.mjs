@@ -15,7 +15,7 @@ const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),status
 let rex={x:2,y:2},trail=[],pos={x:2,y:2},path=[],camera=recenter(pos,innerWidth,innerHeight),last=0,selected=null;
 function restorePosition(){pos=restoreSaved(grid,readPositions(),profile);rex={...pos};trail=[];path=[];selected=null;inside=null;camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)}
 const graphics=graphicsSession(),images=new Map(),slots=['village.avatar.adult1','village.avatar.adult2','village.avatar.older','village.avatar.younger','rex.neutral','village.object.tree','village.object.house','village.object.garage','collection.card.boat'];let disposed=false;
-async function loadGraphic(slot){try{const r=await graphics.resource(slot);const image=await decodeGraphic(r,createImageBitmap);if(!image)return;if(disposed){image.close();return}if(image.width!==r.asset.width||image.height!==r.asset.height){image.close();return}images.set(slot,image)}catch{}}
+async function loadGraphic(slot){try{const r=await graphics.resource(slot);const image=await decodeGraphic(r,createImageBitmap);if(!image)return;if(disposed){image.close();return}if(image.width!==r.asset.width||image.height!==r.asset.height){image.close();return}images.set(slot,image);canvas.dataset.loadedGraphics=JSON.stringify([...images.keys()].sort())}catch{}}
 for(const slot of slots)loadGraphic(slot);
 addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;graphics.close();for(const image of images.values())image.close();images.clear()});
 function drawGraphic(slot,x,y,w,h){const image=images.get(slot);if(!image)return false;const scale=Math.min(w/image.width,h/image.height),a=image.width*scale,b=image.height*scale;ctx.drawImage(image,x-a/2,y-b,a,b);return true}
