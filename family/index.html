@@ -234,4 +234,24 @@ main[data-screen=games] .game-room-grid,main[data-screen=games] .game-room-modes
 
 /* Panoramic map: anchors share the same transformed coordinate system. */
 #main .adventure-map.pan-map{display:block;position:relative;overflow:hidden;touch-action:none;min-height:0;height:clamp(380px,65vh,680px);padding:0;isolation:isolate}#main .pan-map .map-pan-surface{position:absolute;inset:0;transform-origin:0 0;overflow:hidden}#main .pan-map .map-landscape{position:absolute;inset:0;opacity:1}#main .pan-map .map-landscape img{width:100%;height:100%;object-fit:fill}#main .pan-map .map-destination{position:absolute;transform:translate(-50%,-50%);width:clamp(64px,12%,145px);min-height:44px;padding:3px;display:flex;flex-direction:column;align-items:center;background:transparent;border:0;box-shadow:none;gap:2px;z-index:2}#main .pan-map .map-destination .portal-art{width:clamp(36px,6vw,78px);height:clamp(36px,6vw,78px);margin:0}#main .pan-map .map-destination .portal-label{font-size:clamp(10px,1.3vw,15px);line-height:1.15;background:#fffef0;color:#173b35;border-radius:8px;padding:3px 5px;text-align:center}#main .pan-map .map-destination small{display:none}#main .pan-map .map-traveller{position:absolute;z-index:3;pointer-events:none;transition:left .45s ease,top .45s ease} .map-zoom-controls{display:flex;justify-content:center;gap:8px}.map-zoom-controls button{min-width:44px;min-height:44px}@media(prefers-reduced-motion:reduce){#main .pan-map .map-traveller{transition:none}}
+
+/* Arthur: explicit layout areas, no implicit grid placement. */
+body[data-role=older] #main[data-screen=home]{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "guide" "portals" "mission" "status";gap:10px;align-content:start}
+body[data-role=older] #main[data-screen=home]>h1{grid-area:heading}
+body[data-role=older] #main[data-screen=home]>.portal-intro{grid-area:guide;min-width:0;background:#fff9e899;border:0;box-shadow:none;margin:0;padding:8px}
+body[data-role=older] #main[data-screen=home]>.world-grid{grid-area:portals;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{grid-area:mission;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;background:#fff9e8dd}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission p{margin:0;flex:1 1 180px;font-size:14px}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{min-height:0;padding:6px;background:#fff9e8c9;box-shadow:none}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{background:transparent;height:clamp(64px,12vh,115px);aspect-ratio:auto}
+body[data-role=older] #main[data-screen=home]>.world-grid small{display:none}
+body[data-role=older] #main[data-screen=home]>.home-landscape>.family-graphic{opacity:.85}
+@media(orientation:landscape) and (min-width:650px){
+body[data-role=older] #main[data-screen=home]{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);grid-template-areas:"heading heading" "guide portals" "mission mission" "status status";gap:8px}
+body[data-role=older] #main[data-screen=home]>.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+body[data-role=older] #main[data-screen=home]>.portal-intro{align-self:stretch;justify-content:center;text-align:center;background:transparent}
+body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(110px,32vh,260px)}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-label{font-size:clamp(13px,1.8vw,20px)}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission h2{font-size:15px}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
