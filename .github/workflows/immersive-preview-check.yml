@@ -1,0 +1,26 @@
+name: Immersive preview checks
+on:
+  push:
+    branches: [notre-univers-socle]
+    paths:
+      - 'family/immersive-world-*'
+      - '.github/workflows/immersive-preview-check.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test family/immersive-world-engine.test.mjs family/immersive-world-contract.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/immersive-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/family/immersive-world-preview.html >/dev/null && break; sleep 1; done
+          node family/immersive-world-chromium-check.mjs
