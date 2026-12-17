@@ -243,7 +243,25 @@ function playSession(initial,tournament=null){
  node('p','Chaque joueur déplace son palet sur sa moitié. Premier à 5. Pause et sauvegarde automatiques en quittant le jeu.',area);persist();draw();
 }
 try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
- document.addEventListener('visibilitychange',()=>{if(document.hidden){const was=model.authorized()||view==='auth';model.lock();if(was)choose()}});
+ let graphicsGate=null;
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)return;
+  if(graphicsGate){model.lock();return}
+  const owner=model.current(),was=model.authorized()||view==='auth';
+  if(view==='graphics'&&model.authorized()&&['adult1','adult2'].includes(owner)){
+   model.lock();const g=generation;
+   main.inert=true;nav.inert=true;main.hidden=true;nav.hidden=true;
+   const gate=document.createElement('section');graphicsGate=gate;document.body.append(gate);
+   node('h1','Espace parental verrouillé',gate);
+   const form=node('form',undefined,gate),pin=input(form,'pin','Code parental à six chiffres',true),message=node('p','',gate);
+   const submit=node('button','Déverrouiller',form);submit.type='submit';
+   const finish=()=>{gate.remove();graphicsGate=null;main.inert=false;nav.inert=false;main.hidden=false;nav.hidden=false};
+   button(gate,'Retour aux profils',()=>{model.lock();finish();choose()});
+   form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const ok=await model.unlock(pin.value);pin.value='';if(!ok||document.hidden||g!==generation){model.lock();message.textContent='Code incorrect ou session interrompue.';return}model.select(owner);finish()}catch(err){message.textContent=err.message}finally{submit.disabled=false}};
+   return;
+  }
+  model.lock();if(was)choose()
+ });
  window.addEventListener('storage',e=>{if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();choose()}});
  setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents','arcade-menu','arcade','media','collection','rex','explorer-home','coop','village','labs','graphics','world-map','journal','exercise'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
