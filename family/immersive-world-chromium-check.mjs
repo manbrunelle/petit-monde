@@ -74,4 +74,24 @@ try{
  }
  assert.deepEqual(errors,[]);
  console.log('All thirteen experimental shell round trips passed.');
+ const other=await browser.newContext();
+ try{
+ const b=await other.newPage();await b.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-preview.html');
+ for(const [p,profile,peer] of [[page,'older','younger'],[b,'younger','older']]){
+ await p.evaluate(async ({profile,peer})=>{const {createMapLink}=await import('./immersive-world-link.mjs');window.testPosition={x:1,y:1};window.testPeers=[];window.testLink=createMapLink({grid:[[0,0,0],[0,0,0],[0,0,0]],profile,peerProfile:peer,authorize:async()=>true,position:()=>window.testPosition,onPeers:v=>window.testPeers=v})},{profile,peer});
+ }
+ const offer=await page.evaluate(()=>window.testLink.makeOffer());
+ const answer=await b.evaluate(s=>window.testLink.acceptOffer(s),offer);
+ await page.evaluate(s=>window.testLink.acceptAnswer(s),answer);
+ await page.evaluate(()=>window.testLink.approve());await b.evaluate(()=>window.testLink.approve());
+ await page.waitForFunction(()=>window.testLink.state().ready);await b.waitForFunction(()=>window.testLink.state().ready);
+ const localBefore=await saved();
+ await b.evaluate(()=>{window.testPosition={x:2,y:1}});
+ await page.waitForFunction(()=>window.testPeers.some(p=>p.profile==='younger'&&p.x===2&&p.y===1));
+ assert.deepEqual(await saved(),localBefore);
+ await b.evaluate(()=>window.testLink.close());
+ await page.waitForFunction(()=>window.testPeers.length===0,{},{timeout:20000});
+ await page.evaluate(()=>window.testLink.close());
+ console.log('Two isolated browser contexts: real WebRTC presence, movement, disconnect and local save protection passed.');
+ }finally{await other.close()}
 }finally{await browser.close()}
