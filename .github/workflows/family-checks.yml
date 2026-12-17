@@ -36,6 +36,8 @@ jobs:
           node family/family-graphics.test.mjs
           node family/graphics-production.test.mjs
           node family/family-finalization.test.mjs
+      - name: Audit des 13 archives graphiques réelles
+        run: node family/real-graphics-check.mjs family/Notre_Univers_*.zip
       - name: Liaison WebRTC dans Chromium
         run: node family/browser-check.mjs
       - name: Préparer le dossier exemple non déployable
