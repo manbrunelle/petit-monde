@@ -1,10 +1,11 @@
+import {PROFILES,STORAGE_KEY,parsePositions,restorePosition as restoreSaved,savePosition as saveSaved,isTap,decodeGraphic} from './immersive-world-contract.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
 import {project,screenToWorld,zoomAt,pan,recenter,route,advance,DESTINATIONS} from './immersive-world-engine.mjs';
 const size=24;
-const profiles=['adult1','adult2','older','younger'];let profile='older',withRex=true,inside=null;
-const storageKey='notre-univers-immersive-preview-v1';
-function readPositions(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}}
-function savePosition(){try{const all=readPositions();all[profile]={x:Math.round(pos.x),y:Math.round(pos.y)};localStorage.setItem(storageKey,JSON.stringify(all))}catch{}}
+const profiles=PROFILES;let profile='older',withRex=true,inside=null;
+const storageKey=STORAGE_KEY;
+function readPositions(){try{return parsePositions(localStorage.getItem(storageKey))}catch{return {}}}
+function savePosition(){try{localStorage.setItem(storageKey,JSON.stringify(saveSaved(grid,readPositions(),profile,pos)))}catch{}}
 
 const places=DESTINATIONS.map((id,i)=>({id,x:3+(i%4)*5,y:3+Math.floor(i/4)*5}));
 const trees=Array.from({length:24},(_,i)=>({x:1+(i*7)%22,y:1+(i*11)%22})).filter(p=>p.x!==12&&!places.some(a=>a.x===p.x&&Math.abs(a.y-p.y)<=1)&&!(p.x===2&&p.y===2)&&p.x%5!==2&&p.y%5!==4);
@@ -12,9 +13,9 @@ const labels=['École','Dinosaures','Garage','Port','Animaux','Laboratoire','Fou
 const grid=Array.from({length:size},(_,y)=>Array.from({length:size},(_,x)=>+(x===0||y===0||x===size-1||y===size-1||(x===12&&y!==6&&y!==16)||trees.some(p=>p.x===x&&p.y===y)||places.some(p=>p.x===x&&p.y===y))));
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),status=document.querySelector('output');
 let rex={x:2,y:2},trail=[],pos={x:2,y:2},path=[],camera=recenter(pos,innerWidth,innerHeight),last=0,selected=null;
-function restorePosition(){const p=readPositions()[profile];pos=p&&Number.isInteger(p.x)&&Number.isInteger(p.y)&&grid[p.y]?.[p.x]===0?{x:p.x,y:p.y}:{x:2,y:2};rex={...pos};trail=[];path=[];selected=null;inside=null;camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)}
+function restorePosition(){pos=restoreSaved(grid,readPositions(),profile);rex={...pos};trail=[];path=[];selected=null;inside=null;camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)}
 const graphics=graphicsSession(),images=new Map(),slots=['village.avatar.adult1','village.avatar.adult2','village.avatar.older','village.avatar.younger','rex.neutral','village.object.tree','village.object.house','village.object.garage','collection.card.boat'];let disposed=false;
-async function loadGraphic(slot){try{const r=await graphics.resource(slot);if(!r||!r.asset.alpha||r.blob.type!=='image/webp')return;const image=await createImageBitmap(r.blob);if(disposed){image.close();return}if(image.width!==r.asset.width||image.height!==r.asset.height){image.close();return}images.set(slot,image)}catch{}}
+async function loadGraphic(slot){try{const r=await graphics.resource(slot);const image=await decodeGraphic(r,createImageBitmap);if(!image)return;if(disposed){image.close();return}if(image.width!==r.asset.width||image.height!==r.asset.height){image.close();return}images.set(slot,image)}catch{}}
 for(const slot of slots)loadGraphic(slot);
 addEventListener('pagehide',e=>{if(e.persisted)return;disposed=true;graphics.close();for(const image of images.values())image.close();images.clear()});
 function drawGraphic(slot,x,y,w,h){const image=images.get(slot);if(!image)return false;const scale=Math.min(w/image.width,h/image.height),a=image.width*scale,b=image.height*scale;ctx.drawImage(image,x-a/2,y-b,a,b);return true}
@@ -25,7 +26,7 @@ function pair(){const [a,b]=[...pointers.values()];return {x:(a.x+b.x)/2,y:(a.y+
 canvas.addEventListener('pointerdown',e=>{if(pointers.size>=2)return;canvas.setPointerCapture(e.pointerId);const p=point(e);if(!pointers.size){origin=p;moved=false}else moved=true;pointers.set(e.pointerId,p)});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const p=point(e),old=pointers.get(e.pointerId),before=pointers.size===2?pair():null;pointers.set(e.pointerId,p);if(before){const after=pair();camera=pan(camera,after.x-before.x,after.y-before.y);if(before.d>0)camera=zoomAt(camera,after,after.d/before.d);moved=true}else{if(Math.hypot(p.x-origin.x,p.y-origin.y)>7)moved=true;if(moved)camera=pan(camera,p.x-old.x,p.y-old.y)}});
 function target(p){if(inside)return;const w=screenToWorld(p,camera),end={x:Math.round(w.x),y:Math.round(w.y)};const building=places.find(a=>{const q=project(a),sx=q.x*camera.zoom+camera.x,sy=q.y*camera.zoom+camera.y;return Math.abs(p.x-sx)<38*camera.zoom&&p.y>=sy-75*camera.zoom&&p.y<=sy+17*camera.zoom})||places.find(a=>a.x===end.x&&a.y===end.y);if(building){end.x=building.x;end.y=building.y}if(building)end.y++;const anchor=path[0]||{x:Math.round(pos.x),y:Math.round(pos.y)},next=route(grid,anchor,end);if(!next){status.textContent='Ce passage est bloqué.';return}path=next;selected=building||null;document.querySelector('#enter').hidden=true;status.textContent=building?'En route vers '+labels[places.indexOf(building)]:'Exploration libre'}
-canvas.addEventListener('pointerup',e=>{if(!pointers.has(e.pointerId))return;if(!moved&&pointers.size===1&&Math.hypot(point(e).x-origin.x,point(e).y-origin.y)<=7)target(point(e));pointers.delete(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{if(!pointers.has(e.pointerId))return;if(isTap(origin,point(e),moved,pointers.size))target(point(e));pointers.delete(e.pointerId)});
 canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);moved=true});canvas.addEventListener('lostpointercapture',e=>{if(pointers.delete(e.pointerId))moved=true});
 canvas.addEventListener('wheel',e=>{e.preventDefault();camera=zoomAt(camera,point(e),Math.exp(-e.deltaY*.001))},{passive:false});
 document.querySelector('#center').onclick=()=>{camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)};
