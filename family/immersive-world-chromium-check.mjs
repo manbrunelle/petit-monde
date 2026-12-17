@@ -96,6 +96,30 @@ try{
  }
  console.log('Authenticated map profile:',id);
  }
+ await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/index.html');
+ await page.getByText('Grand frère',{exact:true}).click();
+ for(let i=0;i<destinations.length;i++){
+   const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
+   await page.evaluate(({key,entrance})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all.older=entrance;localStorage.setItem(key,JSON.stringify(all))},{key,entrance});
+   await page.reload();
+   await page.getByText('Ma carte des aventures',{exact:true}).click();
+   await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
+   const frame=page.frameLocator('iframe');
+   await frame.locator('#center').click();
+   const canvas=frame.locator('canvas'),bounds=await canvas.boundingBox();
+   await canvas.click({position:{x:bounds.width/2+48,y:bounds.height/2-24}});
+   await frame.locator('#enter').waitFor({state:'visible',timeout:15000});
+   assert.deepEqual((await saved()).older,entrance);
+   await frame.locator('#enter').click();
+   await page.locator('#main[data-screen='+screens[i]+']').waitFor();
+   const before=await saved();
+   await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
+   await page.frameLocator('iframe').locator('canvas').waitFor();
+   assert.deepEqual(await saved(),before);
+   console.log('Main shell activity round trip:',destinations[i]);
+ }
+ assert.deepEqual(errors,[]);
+ console.log('All thirteen main shell round trips passed.');
  const other=await browser.newContext();
  try{
  const b=await other.newPage();await b.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-preview.html');
