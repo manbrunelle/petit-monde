@@ -97,7 +97,9 @@ try{
  console.log('Authenticated map profile:',id);
  }
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/index.html');
- await page.getByText('Grand frère',{exact:true}).click();
+ await page.locator('#main[data-screen]').waitFor();
+ if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
+ await page.locator('[data-profile=older]').click();
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
    await page.evaluate(({key,entrance})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all.older=entrance;localStorage.setItem(key,JSON.stringify(all))},{key,entrance});
