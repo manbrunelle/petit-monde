@@ -122,6 +122,31 @@ try{
  }
  assert.deepEqual(errors,[]);
  console.log('All thirteen main shell round trips passed.');
+ const savedBeforeSwitch=await saved();
+ await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
+ await page.locator('[data-profile=adult1]').click();
+ await page.locator('form input').waitFor();
+ assert.equal(await page.locator('iframe').count(),0);
+ await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click().catch(async()=>{await page.reload();});
+ if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
+ await page.locator('[data-profile=older]').click();
+ await page.getByText('Ma carte des aventures',{exact:true}).click();
+ await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
+ await page.frameLocator('iframe').locator('canvas').waitFor();
+ assert.deepEqual(await saved(),savedBeforeSwitch);
+ console.log('Main shell profile switch preserves positions and requires adult authentication.');
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await context.setOffline(true);
+ try{
+ await page.reload();
+ await page.getByText('Ma carte des aventures',{exact:true}).click();
+ await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
+ await page.frameLocator('iframe').locator('canvas').waitFor();
+ await page.frameLocator('iframe').locator('#center').click();
+ assert.deepEqual(await saved(),savedBeforeSwitch);
+ console.log('Main immersive map opens offline with preserved positions.');
+ }finally{await context.setOffline(false)}
  const other=await browser.newContext();
  try{
  const b=await other.newPage();await b.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-preview.html');
