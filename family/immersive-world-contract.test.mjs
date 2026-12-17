@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PROFILES,parsePositions,restorePosition,savePosition,isTap,enterActivity,decodeGraphic} from './immersive-world-contract.mjs';
+import {DESTINATIONS} from './immersive-world-engine.mjs';
+const grid=Array.from({length:5},()=>Array(5).fill(0));grid[1][1]=1;
+test('invalid storage safely rejected',()=>{for(const raw of ['null','[]','1','"x"','{'])assert.deepEqual(parsePositions(raw),{})});
+test('four profiles independent',()=>{let all={};PROFILES.forEach((p,i)=>{all=savePosition(grid,all,p,{x:i,y:3})});PROFILES.forEach((p,i)=>assert.deepEqual(restorePosition(grid,all,p),{x:i,y:3}))});
+test('blocked or malformed positions rejected',()=>{assert.deepEqual(savePosition(grid,{},'older',{x:1,y:1}),{});assert.deepEqual(restorePosition(grid,{older:{x:99,y:1}},'older'),{x:2,y:2})});
+test('tap excludes drag and pinch',()=>{const p={x:0,y:0};assert.ok(isTap(p,{x:3,y:4},false,1));assert.ok(!isTap(p,{x:8,y:0},false,1));assert.ok(!isTap(p,p,true,1));assert.ok(!isTap(p,p,false,2))});
+test('all thirteen activities dispatch only to allowlisted handlers',()=>{let calls=[];const handlers=Object.fromEntries(['schoolHome','collectionScreen','labsScreen','explorerHome'].map(k=>[k,(id,back)=>{calls.push(id);back()}]));let returns=0;for(const id of DESTINATIONS)assert.ok(enterActivity(id,handlers,()=>returns++));assert.deepEqual(calls,DESTINATIONS);assert.equal(returns,13);assert.equal(enterActivity('__proto__',handlers,()=>{}),false)});
+test('WebP decode validates dimensions and rejects wrong format',async()=>{const asset={alpha:true,width:10,height:20},blob={type:'image/webp'},image={width:10,height:20};assert.equal(await decodeGraphic({asset,blob},async()=>image),image);assert.equal(await decodeGraphic({asset,blob:{type:'image/png'}},async()=>image),null);let closed=false;assert.equal(await decodeGraphic({asset,blob},async()=>({width:1,height:2,close(){closed=true}})),null);assert.ok(closed)});
