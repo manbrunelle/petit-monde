@@ -24,3 +24,15 @@ async function runTests(createFamily){
  return n;
 }
 console.log((await runTests(createFamily))+' tests profils réussis');
+
+{
+ const assert=(await import('node:assert/strict')).default;const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};let clock=1000,n=0;const pending=[];const random=()=> 'a'.repeat(32),make=()=>createFamily({storage,random,now:()=>clock,derive:pin=>new Promise(resolve=>pending.push(()=>resolve(pin.padEnd(64,'0'))))});
+ const a=make(),b=make();let promise=a.setupPin('123456','123456');pending.shift()();await promise;
+ for(let i=0;i<2;i++){const x=a.unlock('000000'),y=b.unlock('000000');pending.shift()();pending.shift()();assert.equal(await x,false);n++;assert.equal(await y,false);n++}
+ assert.equal(JSON.parse(map.get('notre-univers:v1:attempts')).count,4);n++;
+ const wrong=a.unlock('000000'),correct=b.unlock('123456');pending.shift()();assert.equal(await wrong,false);n++;pending.shift()();assert.equal(await correct,false);n++;assert.equal(JSON.parse(map.get('notre-univers:v1:attempts')).count,5);n++;assert.equal(b.authorized(),false);n++;
+ assert.equal(await b.unlock('123456'),false);n++;clock+=60001;const good=b.unlock('123456');pending.shift()();assert.equal(await good,true);n++;assert.equal(b.authorized(),true);n++;
+ b.lock();const stale=b.unlock('123456');map.set('notre-univers:v1:pin',JSON.stringify({salt:'b'.repeat(32),hash:'9'.repeat(64)}));pending.shift()();assert.equal(await stale,false);n++;assert.equal(b.authorized(),false);n++;
+ map.set('notre-univers:v1:attempts',JSON.stringify({count:5,until:0}));await assert.rejects(()=>a.unlock('123456'));n++;
+ console.log(n+' contrôles des tentatives parentales concurrentes réussis');
+}

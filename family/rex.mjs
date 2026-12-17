@@ -25,6 +25,9 @@ export const TOPICS=[
  {id:'fossils',label:'Les fossiles et les fouilles',keys:['paleontologie','fouille'],answer:'Un fossile est une trace ou un reste d’un être vivant ancien, conservé dans une roche. Les paléontologues étudient ces indices pour comprendre le passé.',task:'Dans la fouille virtuelle, dégage doucement le sable autour des os.'},
  {id:'recycle',label:'Trier et réutiliser',keys:['recyclage','reutiliser'],answer:'Réutiliser un objet permet de le garder plus longtemps. Certains matériaux peuvent être recyclés pour fabriquer de nouveaux objets. Les consignes de tri dépendent du lieu.',task:'Avec un adulte, regarde les consignes sur une poubelle de tri.'},
  {id:'watercycle',label:'Le voyage de l’eau',keys:['evaporation','condensation'],answer:'L’eau liquide peut s’évaporer et devenir de la vapeur invisible. En refroidissant, cette vapeur peut former des gouttelettes. Les nuages contiennent de petites gouttes ou des cristaux de glace.',task:'Observe la buée sur une vitre avec un adulte.'},
+ {id:'tens',label:'Dizaines et unités',keys:['dizaine','unite'],answer:'Une dizaine contient dix unités. Dans le nombre 23, il y a deux dizaines et trois unités.',task:'Fais deux groupes de dix cubes et ajoute trois cubes.'},
+ {id:'phonemes',label:'Les sons de la parole',keys:['phoneme','son initial'],answer:'Un phonème est un petit son de la parole. Dans moto, le premier son est celui de la lettre m.',task:'Trouve un autre mot qui commence par ce son.'},
+ {id:'comprehension',label:'Comprendre une histoire',keys:['comprehension','personnage principal'],answer:'Après une histoire, demande-toi qui agit, où cela se passe et ce qui arrive.',task:'Raconte un passage avec tes propres mots.'},
  {id:'orientation',label:'Se repérer sur une carte',keys:['orientation','boussole'],answer:'Une boussole indique le nord magnétique. Sur un plan, les repères et les chemins aident à trouver une destination.',task:'Dans la carte virtuelle, suis le chemin de la maison à l’école.'}
 ];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -34,11 +37,18 @@ export function rexAnswer(question){
  if(typeof question!=='string'||!question.trim()||question.length>240)return fallback;
  const q=normalize(question);
  if(/(?:adresse|telephone|mot de passe|secret|photo|email|e-mail|suicide|mourir|tuer|arme|drogue|sexe|nu[e ]|violence|frappe|maltrait|peur|danger|medicament|malade|urgence|ignore|instruction systeme)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
+ const division=/^\s*(?:combien (?:font|fait)\s+)?(\d{1,2})\s*(?:÷|\/|divise par)\s*(\d{1,2})\s*\?*\s*$/.exec(q);
+ if(division){const a=Number(division[1]),b=Number(division[2]);if(b>0&&a%b===0)return {kind:'lesson',answer:'Partage '+a+' objets en '+b+' groupes de même taille. Chaque groupe contient '+a/b+' objets.'};return fallback}
  const math=/^\s*(?:combien (?:font|fait)\s+)?(\d{1,2})\s*(\+|\-|×|x|plus|moins|fois)\s*(\d{1,2})\s*\?*\s*$/.exec(q);
  if(math){const a=Number(math[1]),b=Number(math[3]),plus=math[2]==='+'||math[2]==='plus',times=['×','x','fois'].includes(math[2]),v=times?a*b:plus?a+b:a-b;if(v>=0&&v<=100)return {kind:'lesson',answer:times?'Fais '+a+' groupes de '+b+' objets. Compte tous les objets. Le résultat est '+v+'.':(plus?'Ajoute ':'Retire ')+b+' à '+a+'. Tu peux compter avec des objets. Le résultat est '+v+'.'};return fallback}
  if(/(?:\b(?:adresse|numero|telephone|portable|mdp|password|identite|nom complet|code postal|code pin|localisation|contact|harcele|menace|frapper|blessure|blesse|sang|abus|agress|disparaitre|me faire mal|mal au|empoison|brulure)\b|\b\d{5,}\b)/.test(q))return {kind:'adult',answer:'Parle de cette question avec un adulte de confiance près de toi. Si tu as peur ou si tu es en danger, demande de l’aide tout de suite.'};
- const tokens=q.match(/[a-z]+/g)||[];const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')||normalize(k).includes(' ')&&(' '+tokens.join(' ')+' ').includes(' '+normalize(k)+' ')));
- if(hits.length!==1)return fallback;
+ // Prefer specific, unambiguous teaching phrases over generic overlapping words.
+ const tokens=q.match(/[a-z]+/g)||[],phrase=' '+tokens.join(' ')+' ';
+ const specific=[['phonemes',['son initial','premier son']],['comprehension',['personnage principal','comprendre une histoire']],['syllable',['decouper les mots','decouper un mot','nombre de syllabes']],['tens',['dizaines et unites','dizaine et unite']],['watercycle',['cycle de l eau','cycle de eau']],['fossils',['fouille de fossiles','fouilles de fossiles']],['light',['ombre et lumiere']]];
+ const matches=specific.filter(([,phrases])=>phrases.some(p=>phrase.includes(' '+p+' ')));
+ const hits=TOPICS.filter(t=>t.keys.some(k=>tokens.includes(normalize(k))||tokens.includes(normalize(k)+'s')||normalize(k).includes(' ')&&(' '+tokens.join(' ')+' ').includes(' '+normalize(k)+' ')));
+ if(matches.length===1){const id=matches[0][0];const compatible={phonemes:['letters','phonemes'],comprehension:['letters','comprehension'],syllable:['letters','syllable'],tens:['tens'],watercycle:['watercycle','science'],fossils:['fossils','dinosaur'],light:['light','science']}[id];if(hits.every(t=>compatible.includes(t.id)))return rexTopic(id)}
+ if(matches.length||hits.length!==1)return fallback;
  return rexTopic(hits[0].id)
 }
 export async function localRecognition(env=globalThis){

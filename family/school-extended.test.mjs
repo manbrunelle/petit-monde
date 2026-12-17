@@ -35,3 +35,24 @@ let m=createSession('memory',{deck:[0,1,2,0,1,2],players:2,solo:true,junior:true
 for(let i=0;i<100&&!m.state.finished;i++){const st=m.state;const a=st.turn===1?legacyBot('memory',st,m.actions,true):st.open.length===2?{type:'close',player:0}:{type:'flip',index:st.deck.findIndex((_,j)=>!st.matched.includes(j)&&!st.open.includes(j)),player:0};assert.ok(a);const next=advance(m,a);assert.notEqual(next,m);m=next}
 check(m.state.finished);
 console.log(n+' tests compétences étendues, révisions et Memory réussis');
+
+// Journal rewards are derived, not persisted or randomly granted.
+{const {explorerJournal}=await import('./explorer-journal.mjs'),{newCollection,earn}=await import('./collection.mjs'),{newLabProgress}=await import('./discovery-labs.mjs');const day='2026-12-16';let s=newSchool(),cards=newCollection(),labs=newLabProgress();const get=()=>explorerJournal(s,day,cards,labs);assert.ok(get().badges.every(b=>!b.earned));assert.equal(get().tip.target,'school');s=record(s,'number',{correct:true,assisted:true,day});assert.equal(get().autonomous,0);assert.equal(get().badges.find(b=>b.id==='first').earned,true);for(let i=0;i<5;i++)s=record(s,'number',{correct:true,assisted:false,day});assert.equal(get().badges.find(b=>b.id==='autonomy').earned,true);for(const id of ['tri','fossil','diplo','fire','train'])cards=earn(cards,id);cards=earn(cards,'tri');assert.equal(get().personal,5);assert.equal(get().badges.find(b=>b.id==='collector').earned,true);labs={...labs,tactile:['fossils','mechanic','body']};assert.equal(get().badges.find(b=>b.id==='builder').earned,true);const before=JSON.stringify([s,cards,labs]);get();assert.equal(JSON.stringify([s,cards,labs]),before);console.log('9 contrôles carnet et badges réels réussis')}
+
+{
+ const {configure,freshExercise,questionSignature,validateSchool,progress}=await import('./school.mjs');let s=configure(newSchool(),{stage:'CP'},true),n=0;const day='2026-12-16';const k='number';
+ for(let i=0;i<8;i++){const e=freshExercise(s,k,17),sig=questionSignature(e);if(i){assert.notEqual(sig,progress(s,k).lastQuestion);n++}s=record(s,k,{correct:true,assisted:false,day,signature:sig});assert.ok(progress(s,k).questionHistory.length<=4);n++}
+ const p=progress(s,k);assert.equal(new Set(p.questionHistory).size,p.questionHistory.length);n++;assert.deepEqual(validateSchool(s),s);n++;assert.throws(()=>validateSchool({...s,skills:{...s.skills,[k]:{...p,questionHistory:['a','a']}}}));n++;const next=record(s,'letters',{correct:false,assisted:true,day,signature:'letters-test'});assert.deepEqual(progress(next,k),p);n++;assert.equal(progress(next,'letters').questionHistory[0],'letters-test');n++;console.log(n+' contrôles de mémoire adaptative des exercices réussis');
+}
+
+{
+ const {personalizedPlan,configure,DAILY_SKILLS}=await import('./school.mjs');let n=0;const day='2026-12-16';
+ for(const stage of ['GS','CP','CE1','CE2']){const state=configure(newSchool(),{stage},true),before=JSON.stringify(state),p=personalizedPlan(state,day);assert.equal(p.length,3);n++;assert.equal(new Set(p).size,3);n++;assert.ok(p.every(k=>DAILY_SKILLS[stage].includes(k)));n++;assert.ok(new Set(p.map(k=>SKILLS[k].area)).size>=2);n++;assert.equal(JSON.stringify(state),before);n++}
+ let state=configure(newSchool(),{stage:'CP'},true);state=record(state,'tens',{correct:false,assisted:true,day:'2026-12-14'});assert.equal(personalizedPlan(state,day)[0],'tens');n++;assert.equal(personalizedPlan(state,day,1).length,1);n++;assert.throws(()=>personalizedPlan(state,day,0));n++;assert.throws(()=>personalizedPlan(state,'2026-02-30'));n++;assert.equal(state.daily.done,0);n++;console.log(n+' contrôles des séances personnalisées par niveau scolaire réussis');
+}
+
+{
+ const {personalizedPlan,configure,DAILY_SKILLS}=await import('./school.mjs');let n=0;const day='2026-12-16',start='2026-12-12';
+ for(const stage of ['GS','CP','CE1','CE2']){let state=configure(newSchool(),{stage},true);const groups={};for(const k of DAILY_SKILLS[stage]){(groups[SKILLS[k].area]??=[]).push(k)}const keys=Object.values(groups).find(a=>a.length>=2);if(!keys)continue;for(const k of keys.slice(0,2))state=record(state,k,{correct:false,assisted:true,day:start});const before=JSON.stringify(state),plan=personalizedPlan(state,day);assert.ok(plan.slice(0,2).every(k=>keys.slice(0,2).includes(k)));n++;assert.equal(new Set(plan).size,plan.length);n++;assert.equal(JSON.stringify(state),before);n++;assert.equal(state.daily.done,0);n++}
+ console.log(n+' contrôles des révisions prioritaires dans les séances réussis');
+}

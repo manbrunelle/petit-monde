@@ -41,11 +41,18 @@ export async function legacyKeepsakeId(fingerprint,db,key){if(!/^[a-f0-9]{64}$/.
 export async function legacyKeepsakeBook(state,fingerprint,db,key){if(!/^[a-f0-9]{64}$/.test(fingerprint))throw Error('Empreinte invalide');const e=legacyEntries(state).find(x=>x.db===db&&x.key===key);if(!e)throw Error('Souvenir introuvable');const blob=e.kind==='structured'?await renderLegacyCreation(state,e.value):entryBlob(e);if(!blob)throw Error('Création non restituable : conservée dans l’archive originale');const id=await legacyKeepsakeId(fingerprint,db,key);const title=(e.kind==='audio'?'Comptine · ':e.kind==='structured'?'Création · ':'Dessin · ')+e.title;const b=bookTemplate(title.slice(0,120),LEGACY_AUTHOR,['younger'],id);const creation=e.kind==='structured'?await portableCreation(state,e.value):null;return {...b,pages:[{text:'',image:e.kind!=='audio'?blob:null,audio:e.kind==='audio'?blob:null}],...(creation?{creation}:{})}}
 export async function listStagedKeepsakes(authorize,progress){const {state}=await stagedVoiceState(authorize,progress);return legacyKeepsakes(state)}
 export async function readStagedKeepsake(db,key,authorize,progress){const {state,fingerprint}=await stagedVoiceState(authorize,progress);const book=await legacyKeepsakeBook(state,fingerprint,db,key);if(!authorize())throw Error('Accès parent verrouillé');return book}
+// The same verified archive may be selected twice; a different original is never overwritten.
+export function legacyStageDecision(existing,report){
+ if(!existing)return 'add';
+ if(existing.report?.fingerprint!==report.fingerprint||!/^[a-f0-9]{64}$/.test(report.fingerprint||''))throw Error('Une autre archive originale de Giulia est déjà conservée');
+ verifyLegacyReport(report,existing.report);return 'same';
+}
 export async function stageLegacy(file,authorize,progress){
  if(!authorize())throw Error('Accès parent verrouillé');const report=await inspectLegacy(file,progress);
  if(!authorize())throw Error('Accès parent verrouillé');
  // Keep the entire original binary, not a converted subset. Never overwrite.
- await tx('readwrite',s=>{if(!authorize())throw Error('Accès parent verrouillé');return s.add({file,report},'giulia-source')});
+ const existing=await getStagedLegacy(authorize);if(legacyStageDecision(existing,report)==='same'){verifyLegacyReport(await inspectLegacy(existing.file,progress),existing.report);if(!authorize())throw Error('Accès parent verrouillé');return report}
+ try{await tx('readwrite',s=>{if(!authorize())throw Error('Accès parent verrouillé');return s.add({file,report},'giulia-source')})}catch(err){const current=await getStagedLegacy(authorize);if(!current||legacyStageDecision(current,report)!=='same')throw err;verifyLegacyReport(await inspectLegacy(current.file,progress),current.report);if(!authorize())throw Error('Accès parent verrouillé')}
  return report;
 }
 export async function verifyStagedLegacy(authorize,progress){const entry=await getStagedLegacy(authorize);if(!entry)throw Error('Aucune copie importée');const report=await inspectLegacy(entry.file,progress);if(!authorize())throw Error('Accès parent verrouillé');return verifyLegacyReport(report,entry.report)}

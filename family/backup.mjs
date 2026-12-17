@@ -1,3 +1,4 @@
+import {validateJuniorCounting,newJuniorCounting} from './core.mjs';
 import {validateVisits} from './visits.mjs';
 import {validateBookmarks} from './bookmarks.mjs';
 import {validateVillage,newVillage} from './village.mjs';
@@ -24,6 +25,7 @@ export function validateData(input){
   else if(ids.slice(0,2).some(id=>k==='data:'+id)){if(!v||Object.keys(v).length!==1||!Number.isSafeInteger(v.completed)||v.completed<0)fail('Progrès invalides')}
   else if(k==='games'){vCheckGames(v)}
   else if(k==='school:older'){validateSchool(v)}
+  else if(k==='junior-counting'){validateJuniorCounting(v)}
   else if(k==='reading-bookmarks'){validateBookmarks(v)}
   else if(k==='visit-progress'){validateVisits(v)}
   else if(k==='collection'){validateCollection(v)}
@@ -59,7 +61,7 @@ export function writeDataMany(storage,changes){
 export function describeBackup(data,current={}){validateData(data);validateData(current);const incoming=Object.keys(data),changed=incoming.filter(k=>JSON.stringify(data[k])!==JSON.stringify(current[k]));return {keys:incoming.length,profiles:ids.filter(id=>Object.hasOwn(data,'name:'+id)).length,games:Object.keys(data.games||{}).length,skills:Object.keys(data['school:older']?.skills||{}).length,bookmarks:Object.values(data['reading-bookmarks']||{}).reduce((n,x)=>n+Object.keys(x).length,0),changed:changed.length,absent:Object.keys(current).filter(k=>!Object.hasOwn(data,k))}}
 export function createBackup(storage,digest){
  async function pack(data=snapshot(storage)){
-  const payload=JSON.stringify(validateData(data));return JSON.stringify({format:'notre-univers-family',schema:1,payload,sha256:await digest(payload)});
+  const payload=JSON.stringify(validateData(data));const text=JSON.stringify({format:'notre-univers-family',schema:1,payload,sha256:await digest(payload)});if(text.length>2000000)fail('Sauvegarde familiale trop volumineuse');return text;
  }
  async function inspect(text){
   if(typeof text!=='string'||text.length>2000000)fail('Taille invalide');
@@ -68,10 +70,15 @@ export function createBackup(storage,digest){
   return validateData(JSON.parse(a.payload));
  }
  async function restore(text,authorize){
-  const data=await inspect(text);const original=storage.getItem(DATA_KEY);const current=snapshot(storage);for(const k of ['last-child',...ids.map(id=>'name:'+id),...ids.slice(0,2).map(id=>'data:'+id)])if(!Object.hasOwn(data,k)&&Object.hasOwn(current,k))data[k]=current[k];for(const k of ['village','discovery-labs','coop-checkpoint','reading-bookmarks','visit-progress','local-coop-checkpoint'])if(!Object.hasOwn(data,k)&&Object.hasOwn(current,k))data[k]=current[k];if(!Object.hasOwn(data,'games'))data.games=snapshot(storage).games||{};if(!Object.hasOwn(data,'tournaments')&&snapshot(storage).tournaments)data.tournaments=snapshot(storage).tournaments;if(!Object.hasOwn(data,'arcades')&&snapshot(storage).arcades)data.arcades=snapshot(storage).arcades;if(!Object.hasOwn(data,'school:older')&&snapshot(storage)['school:older'])data['school:older']=snapshot(storage)['school:older'];if(!Object.hasOwn(data,'explorer-home')&&snapshot(storage)['explorer-home'])data['explorer-home']=snapshot(storage)['explorer-home'];if(!Object.hasOwn(data,'collection')&&snapshot(storage).collection)data.collection=snapshot(storage).collection;if(!authorize())fail('Accès parent verrouillé');
+  const data=await inspect(text);const original=storage.getItem(DATA_KEY);const current=snapshot(storage);
+  // All current validated family keys missing from an older/partial archive survive.
+  // An explicitly supplied value still follows normal restore semantics.
+  for(const [k,v] of Object.entries(current))if(!Object.hasOwn(data,k))data[k]=v;
+  if(!Object.hasOwn(data,'games'))data.games={};
+  if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(RESCUE_KEY)!==null)fail('Une copie de secours existe déjà');
-  const before=snapshot(storage);const old=await pack({...before,...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
-  if(storage.getItem(DATA_KEY)!==original||storage.getItem(RESCUE_KEY)!==null)fail('Les données ont changé dans un autre onglet. Recommencez la restauration.');
+  const before=snapshot(storage),beforeJSON=JSON.stringify(before);const old=await pack({...before,...(Object.hasOwn(data,'junior-counting')?{'junior-counting':before['junior-counting']||newJuniorCounting()}:{}),...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
+  if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==beforeJSON||storage.getItem(RESCUE_KEY)!==null)fail('Les données ont changé dans un autre onglet. Recommencez la restauration.');
   storage.setItem(RESCUE_KEY,old);
   // One atomic setItem; if quota is exceeded the previous snapshot stays intact.
   storage.setItem(DATA_KEY,JSON.stringify(data));
@@ -79,7 +86,7 @@ export function createBackup(storage,digest){
  }
  async function recover(authorize){
   const raw=storage.getItem(RESCUE_KEY);if(raw===null)fail('Aucune copie de secours');
-  const original=storage.getItem(DATA_KEY);const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
+  const original=storage.getItem(DATA_KEY),before=JSON.stringify(snapshot(storage));const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==before||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
   storage.setItem(DATA_KEY,JSON.stringify({...old,games:old.games||snapshot(storage).games||{}}));return old;
  }
  function release(authorize){if(!authorize())fail('Accès parent verrouillé');storage.removeItem(RESCUE_KEY)}

@@ -37,3 +37,17 @@ check(rexTopic('unknown').kind==='adult');check(rexAnswer('mon adresse et les tr
 for(const theme of GENRES){const opts={hero:'older',companion:'dog',theme,audience:['older'],length:'long'},first=originalStory({...opts,variant:0},'a'.repeat(32)),third=originalStory({...opts,variant:2},'a'.repeat(32));check(third.pages.length===7&&third.pages[2].text!==first.pages[2].text);check(third.pages.every(p=>p.text.length>10))}throws(()=>originalStory({hero:'older',companion:'dog',theme:'dinos',audience:['older'],variant:3},'a'.repeat(32)));for(const q of ['paleontologie','recyclage','evaporation','boussole'])check(rexAnswer(q).kind==='lesson');console.log('21 contrôles ciblés histoires et nouvelles fiches de Rex réussis');
 
 check(rexTopic('geometry').answer.includes('quatre angles droits'));check(rexTopic('letters').answer.includes('groupes de lettres'));
+
+{
+ const {librarySearch}=await import('./media-enrich.mjs');const books=[{title:'La forêt enchantée',author:'Maman'},{title:'Le voyage en mer',author:'Papa'}];let n=0;
+ assert.deepEqual(librarySearch(books,'MAMAN foret'),[books[0]]);n++;assert.deepEqual(librarySearch(books,'mer papa'),[books[1]]);n++;assert.deepEqual(librarySearch(books,'   '),books);n++;assert.deepEqual(librarySearch(books,'foret papa'),[]);n++;
+ assert.equal(rexAnswer('12 ÷ 3').kind,'lesson');n++;assert.ok(rexAnswer('12 divisé par 3').answer.includes('4 objets'));n++;assert.equal(rexAnswer('12 / 0').kind,'adult');n++;assert.equal(rexAnswer('7 / 3').kind,'adult');n++;assert.equal(rexAnswer('12 / 3 mot de passe').kind,'adult');n++;console.log(n+' contrôles recherche des histoires et calculs guidés Rex réussis');
+}
+
+{let n=0;for(const [q,id] of [['Une dizaine ?','tens'],['Un phonème ?','phonemes'],['Le personnage principal ?','comprehension']]){assert.deepEqual(rexAnswer(q),rexTopic(id));n++}assert.equal(rexAnswer('Mon adresse et une dizaine').kind,'adult');n++;assert.equal(rexAnswer('Une question inconnue xyz').kind,'adult');n++;console.log(n+' contrôles des leçons CP supplémentaires de Rex réussis')}
+
+{
+ let n=0;for(const [q,id] of [['Le premier son d’une lettre','phonemes'],['Lire et comprendre une histoire','comprehension'],['Découper un mot en syllabes','syllable'],['Les dizaines et unités','tens'],['Le cycle de l’eau','watercycle'],['Fouille de fossiles','fossils'],['Ombre et lumière','light']]){assert.deepEqual(rexAnswer(q),rexTopic(id));n++}
+ for(const q of ['Mon adresse et le premier son','danger ombre et lumière','Le premier son du dinosaure et les bateaux','Ombre et lumière et le personnage principal','mon code PIN et les dizaines et unités']){assert.equal(rexAnswer(q).kind,'adult');n++}
+ console.log(n+' contrôles des formulations pédagogiques précises de Rex réussis');
+}

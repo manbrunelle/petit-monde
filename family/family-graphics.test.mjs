@@ -23,3 +23,34 @@ const otherDigest='f'.repeat(64),candidate={id:b.id,sha256:digest,blob:new Blob(
 const groups=groupNewRecords([v,{pack:b.pack,records:[candidate,candidate]}],[{id:b.id,sha256:digest}],c);
 check(groups.length===1&&groups[0].records.length===1);check(groups[0].records[0]===candidate);throws(()=>groupNewRecords([v],[{id:b.id,sha256:digest}],c));throws(()=>groupNewRecords([{pack:b.pack,records:[{...candidate,sha256:otherDigest}]}],[{id:b.id,sha256:digest}],c));throws(()=>groupNewRecords([v],[{id:a.id,sha256:digest},{id:a.id,sha256:digest}],c));
 const next=mergeNewPack(oldPack,groups[0]);check(next.added===1&&next.state.current.records.length===2);check(next.state.previous===oldPack.current&&next.state.reviews===oldPack.reviews);check(oldPack.current.records.length===1);check(mergeNewPack(next.state,groups[0]).state===next.state);throws(()=>mergeNewPack(next.state,{pack:b.pack,records:[{...candidate,sha256:otherDigest}]}));console.log('10 contrôles ciblés import groupé sans remplacement réussis');
+
+const {reviewCandidates,PRIORITY_GRAPHICS}=await import('./family-graphics-ui.mjs');
+check(PRIORITY_GRAPHICS.length===166&&new Set(PRIORITY_GRAPHICS).size===166&&PRIORITY_GRAPHICS.every(id=>idx.has(id)));
+check(reviewCandidates(c).length===166);check(reviewCandidates(c,'all').length===649);check(reviewCandidates(c,'animations').length===41);check(reviewCandidates(c,'layers').length===15);check(reviewCandidates(c,'priority','05-mer').length===30);check(reviewCandidates(c,'priority','00-commun').length===0);console.log('7 contrôles de la revue graphique réussis');
+
+const {inspectGraphicsSelection}=await import('./family-graphics.mjs');
+check((await inspectGraphicsSelection(file,c,{entries:entries(),decode})).length===1);
+const containers=c.packs.map((p,i)=>{const bytes=new Uint8Array(32).fill(i+1);return {p,bytes,entry:entry('Notre_Univers_'+p.id+'_'+p.count+'-ressources.zip',bytes)}});
+const globalEntries=async blob=>{if(blob===file)return containers.map(x=>x.entry);const index=(new Uint8Array(await blob.arrayBuffer()))[0]-1;const p=containers[index]?.p;if(!p)throw Error('wrong fixture');const aa=c.assets.filter(x=>x.pack===p.id);const mm={format:'notre-univers-graphics',schema:1,pack:p.id,assets:aa.map(a=>({id:a.id,file:a.file,sha256:digest}))};return [entry('manifest.json',enc.encode(JSON.stringify(mm))),...aa.map(a=>entry(a.file,data))]};
+const complete=await inspectGraphicsSelection(file,c,{entries:globalEntries,decode:async bytes=>new Blob([bytes])});check(complete.length===13&&complete.reduce((n,x)=>n+x.records.length,0)===649);
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>containers.slice(1).map(x=>x.entry)}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containers.map(x=>x.entry),entry('unrelated.zip',data)]}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async blob=>blob===file?containers.map(x=>x.entry):entries()(),decode:async bytes=>new Blob([bytes])}));
+await rejects(()=>inspectGraphicsSelection(file,c,{entries:async()=>[...containers.map(x=>x.entry),containers[0].entry]}));
+console.log('6 contrôles ciblés du ZIP global réussis');
+
+{
+ const {spriteFrameAudit}=await import('./family-graphics.mjs');const a={width:9,height:6,animation:{columns:3,rows:2,frames:6}},d=new Uint8ClampedArray(216);for(let f=0;f<6;f++){const i=((Math.floor(f/3)*3+1)*9+(f%3*3+1))*4;d[i]=f*20;d[i+3]=255}let q=spriteFrameAudit(d,a);assert.equal(q.distinct,6);assert.deepEqual(q.empty,[]);assert.deepEqual(q.edges,[]);d[(4*9+7)*4]=0;d[0]=255;q=spriteFrameAudit(d,a);assert.equal(q.distinct,5);assert.deepEqual(q.duplicates,[[1,6]]);d[(4*9+7)*4+3]=0;assert.deepEqual(spriteFrameAudit(d,a).empty,[6]);d[3]=255;assert.deepEqual(spriteFrameAudit(d,a).edges,[1]);assert.throws(()=>spriteFrameAudit(new Uint8ClampedArray(1),a));console.log('8 contrôles des poses visibles, distinctes et des bords réussis');
+}
+
+{
+ const {graphicReviewStatus,graphicReviewSummary}=await import('./family-graphics-ui.mjs');const first=c.assets.find(a=>PRIORITY_GRAPHICS.includes(a.id)),second=c.assets.find(a=>a.pack===first.pack&&a.id!==first.id),good='a'.repeat(64),other='b'.repeat(64);const records=[{id:first.id,sha256:good},{id:second.id,sha256:good}];const state={current:{records},reviews:{[first.id]:{sha256:good,decision:'approved'},[second.id]:{sha256:other,decision:'approved'}}};let n=0;
+ assert.equal(graphicReviewStatus(first,null),'missing');n++;assert.equal(graphicReviewStatus(first,state),'approved');n++;assert.equal(graphicReviewStatus(second,state),'changed');n++;assert.equal(graphicReviewStatus(first,{current:{records}}),'pending');n++;assert.equal(graphicReviewStatus(first,{...state,reviews:{[first.id]:{sha256:good,decision:'revise'}}}),'revise');n++;
+ const report=graphicReviewSummary(c,{[first.pack]:state});assert.equal(report.all.total,649);n++;assert.equal(report.all.missing,647);n++;assert.equal(report.all.approved,1);n++;assert.equal(report.all.changed,1);n++;assert.equal(report.priority.total,166);n++;assert.equal(report.animations.total,41);n++;assert.equal(report.layers.total,15);n++;assert.equal(report.rows.length,649);n++;assert.equal(report.rows.find(x=>x.id===second.id).status,'changed');n++;assert.equal(report.byPack[first.pack].approved,1);n++;console.log(n+' contrôles du suivi des validations graphiques réussis');
+}
+
+{
+ const {spriteClock,spriteFrame}=await import('./sprite-player.mjs');const a={width:1536,height:1024,animation:{columns:3,rows:2,frames:6,fps:6}};let n=0;
+ const once=spriteClock(a,true);assert.equal(once.step(100).elapsed,0);n++;assert.equal(spriteFrame(a,once.step(300).elapsed).i,1);n++;once.pause();assert.equal(once.step(9000).elapsed,200);n++;assert.equal(spriteFrame(a,once.step(9500).elapsed).i,4);n++;assert.equal(once.step(9900).complete,true);n++;assert.equal(spriteFrame(a,once.state().elapsed).i,5);n++;once.pause();assert.equal(once.step(20000).complete,true);n++;assert.equal(spriteFrame(a,once.state().elapsed,true).i,0);n++;
+ const loop=spriteClock(a);loop.step(0);assert.equal(loop.step(1200).complete,false);n++;loop.pause();assert.equal(loop.step(8000).elapsed,1200);n++;assert.equal(spriteFrame(a,loop.step(8200).elapsed).i,2);n++;assert.throws(()=>loop.step(-1));n++;console.log(n+' contrôles de pause, reprise et fin des animations réussis');
+}

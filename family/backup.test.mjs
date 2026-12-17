@@ -82,3 +82,40 @@ const prepared=await prepareLegacyKeepsakes(onlyAudioAndRaster,fp,[draw.id]);che
 
 const liveBefore=JSON.stringify([...map]),rehearsal=await rehearseFamilyRestore(await b.pack({'name:older':'Copie test'}),storage,()=>true);
 check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.writesToLiveStorage===0);check(JSON.stringify([...map])===liveBefore);await rejects(()=>rehearseFamilyRestore('invalide',storage,()=>true));await rejects(async()=>rehearseFamilyRestore(await b.pack(),storage,()=>false));console.log('6 contrôles ciblés simulation sans écriture réelle réussis');
+
+{
+ const {legacyStageDecision}=await import('./legacy-stage.mjs');
+ assert.equal(legacyStageDecision(null,fullReport),'add');assert.equal(legacyStageDecision({report:fullReport},fullReport),'same');
+ assert.throws(()=>legacyStageDecision({report:fullReport},{...fullReport,fingerprint:'0'.repeat(64)}));
+ assert.throws(()=>legacyStageDecision({report:fullReport},{...fullReport,rows:fullReport.rows+1}));
+ const {newSchool,record,progress}=await import('./school.mjs');const {writeData}=await import('./backup.mjs');const m=new Map([['drawing','legacy']]);const st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};const bk=createBackup(st,async t=>createHash('sha256').update(t).digest('hex'));
+ let school=record(newSchool(),'number',{correct:true,assisted:false,day:'2026-12-16',signature:'q1'});writeData(st,'school:older',school);
+ const partial=await bk.pack({'name:older':'Copie'});await bk.restore(partial,()=>true);assert.deepEqual(progress(snapshot(st)['school:older'],'number').questionHistory,['q1']);assert.equal(m.get('drawing'),'legacy');await bk.recover(()=>true);assert.deepEqual(snapshot(st)['school:older'],school);bk.release(()=>true);
+ console.log('7 contrôles de sauvegarde adaptative et réimport non destructif de Giulia réussis');
+}
+
+{
+ const {newSchool,record}=await import('./school.mjs'),{setBookmark}=await import('./bookmarks.mjs'),{newVillage,setAccessory}=await import('./village.mjs');let n=0;
+ let marks=setBookmark({},'older','a'.repeat(32),{page:2,favorite:true});marks=setBookmark(marks,'younger','a'.repeat(32),{page:1});
+ const full={'name:adult1':'Parent 1','name:adult2':'Parent 2','name:older':'Enfant A','name:younger':'Enfant B','data:older':{completed:8},'data:younger':{completed:3},'school:older':record(newSchool(),'number',{correct:true,assisted:false,day:'2026-12-16',signature:'q1'}),'reading-bookmarks':marks,village:setAccessory(newVillage(),'older','bag','sac-dos',true),games:{}};
+ const live=new Map([[DATA_KEY,JSON.stringify(full)],['historic-drawing','ne pas changer'],[PREFIX+'pin','private']]);const st={getItem:k=>live.get(k)??null,setItem:(k,v)=>live.set(k,v),removeItem:k=>live.delete(k)},bk=createBackup(st,hash),initial=JSON.stringify([...live]);
+ const text=await bk.pack();assert.ok(!text.includes('private')&&!text.includes('historic-drawing'));n++;assert.deepEqual(await bk.inspect(text),full);n++;const complete=await rehearseFamilyRestore(text,st,()=>true);assert.equal(complete.restored,Object.keys(full).length);n++;assert.equal(complete.writesToLiveStorage,0);n++;const partial=await rehearseFamilyRestore(await bk.pack({'name:older':'Enfant test'}),st,()=>true);assert.equal(partial.preserved,Object.keys(full).length-1);n++;assert.equal(partial.recovered,Object.keys(full).length);n++;assert.equal(JSON.stringify([...live]),initial);n++;assert.notDeepEqual(marks.older,marks.younger);n++;console.log(n+' contrôles de restauration des quatre profils sans écriture historique réussis');
+}
+
+{
+ const assert=(await import('node:assert/strict')).default;const {createBackup,DATA_KEY,RESCUE_KEY,PREFIX,snapshot}=await import('./backup.mjs');let n=0;
+ const m=new Map([[PREFIX+'name:older',JSON.stringify('Avant')],['historical','keep']]);const st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ let mutate=false,lock=false;const digest=async text=>{if(mutate&&text.includes('Avant')){mutate=false;m.set(PREFIX+'name:older',JSON.stringify('Nouveau'));}if(lock&&text.includes('Nouveau')){lock=false;authorized=false}return hash(text)};let authorized=true;const bk=createBackup(st,digest),archive=await bk.pack({'name:older':'Import'});
+ mutate=true;await assert.rejects(()=>bk.restore(archive,()=>authorized),/changé/);n++;assert.equal(snapshot(st)['name:older'],'Nouveau');n++;assert.equal(m.has(DATA_KEY),false);n++;assert.equal(m.has(RESCUE_KEY),false);n++;
+ lock=true;await assert.rejects(()=>bk.restore(archive,()=>authorized),/verrouillé/);n++;assert.equal(m.has(RESCUE_KEY),false);n++;assert.equal(m.get('historical'),'keep');n++;
+ authorized=true;await bk.restore(archive,()=>authorized);assert.equal(snapshot(st)['name:older'],'Import');n++;assert.ok(m.has(RESCUE_KEY));n++;await bk.recover(()=>true);assert.equal(snapshot(st)['name:older'],'Nouveau');n++;
+ console.log(n+' contrôles de sauvegarde concurrente et verrouillage en cours de restauration réussis');
+}
+
+{
+ const {newJuniorCounting,juniorCountingResult}=await import('./core.mjs');let n=0;let state=newJuniorCounting();for(let i=0;i<3;i++)state=juniorCountingResult(state,false);const m=new Map([['drawing','historical']]),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash);const archive=await bk.pack({'junior-counting':state});assert.deepEqual((await bk.inspect(archive))['junior-counting'],state);n++;await bk.restore(archive,()=>true);assert.deepEqual(snapshot(st)['junior-counting'],state);n++;await bk.recover(()=>true);assert.deepEqual(snapshot(st)['junior-counting'],newJuniorCounting());n++;bk.release(()=>true);await bk.restore(archive,()=>true);bk.release(()=>true);await bk.restore(await bk.pack({'name:older':'Copie'}),()=>true);assert.deepEqual(snapshot(st)['junior-counting'],state);n++;assert.equal(m.get('drawing'),'historical');n++;await assert.rejects(()=>bk.pack({'junior-counting':{level:5,successes:0,helped:0}}));n++;console.log(n+' contrôles de sauvegarde et récupération du comptage junior réussis')
+}
+
+{
+ const {newJuniorCounting,juniorCountingAdvance}=await import('./core.mjs');let n=0;const m=new Map([['drawing','historical']]),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash),old=newJuniorCounting(),next=juniorCountingAdvance(old,true);await bk.restore(await bk.pack({'junior-counting':next}),()=>true);assert.deepEqual(snapshot(st)['junior-counting'],next);n++;await bk.recover(()=>true);assert.deepEqual(snapshot(st)['junior-counting'],old);n++;bk.release(()=>true);await bk.restore(await bk.pack({'junior-counting':next}),()=>true);bk.release(()=>true);await bk.restore(await bk.pack({'name:older':'Copie'}),()=>true);assert.deepEqual(snapshot(st)['junior-counting'],next);n++;assert.equal(m.get('drawing'),'historical');n++;console.log(n+' contrôles de récupération de la position junior réussis');
+}

@@ -10,6 +10,17 @@ export function catalogIndex(c){
 export async function loadCatalog(){const r=await fetch(new URL('./graphics-inventory.json',import.meta.url),{credentials:'same-origin'});if(!r.ok)fail('Catalogue inaccessible');const c=await r.json();catalogIndex(c);return c}
 const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export function spriteVisibility(data,a){if(!a.animation)return true;const {columns,rows,frames}=a.animation,w=a.width/columns,h=a.height/rows;if(data.length!==a.width*a.height*4||!Number.isInteger(w)||!Number.isInteger(h))return false;for(let frame=0;frame<frames;frame++){let visible=false;const left=frame%columns*w,top=Math.floor(frame/columns)*h;for(let y=top;y<top+h&&!visible;y++)for(let x=left;x<left+w;x++)if(data[(y*a.width+x)*4+3]>0){visible=true;break}if(!visible)return false}return true}
+// Audit displayed pixels, ignoring invisible RGB; duplicate frames are review warnings, not a destructive import rejection.
+export function spriteFrameAudit(data,a){
+ const m=a?.animation;if(!m||![m.columns,m.rows,m.frames,a.width,a.height].every(v=>Number.isInteger(v)&&v>0)||m.frames>m.columns*m.rows||a.width%m.columns||a.height%m.rows||data.length!==a.width*a.height*4)fail('Planche invalide');
+ const w=a.width/m.columns,h=a.height/m.rows,hashes=new Map(),duplicates=[],empty=[],edges=[];
+ const offset=(f,x,y)=>((Math.floor(f/m.columns)*h+y)*a.width+f%m.columns*w+x)*4;
+ function same(a,b){for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=offset(a,x,y),j=offset(b,x,y);if(data[i+3]!==data[j+3]||data[i+3]&&(data[i]!==data[j]||data[i+1]!==data[j+1]||data[i+2]!==data[j+2]))return false}return true}
+ for(let f=0;f<m.frames;f++){let visible=false,edge=false,hash=2166136261;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=offset(f,x,y),alpha=data[i+3];hash=Math.imul(hash^alpha,16777619);if(alpha){visible=true;if(!x||!y||x===w-1||y===h-1)edge=true;for(let k=0;k<3;k++)hash=Math.imul(hash^data[i+k],16777619)}}if(!visible)empty.push(f+1);if(edge)edges.push(f+1);const prior=hashes.get(hash)||[],d=prior.find(p=>same(p,f));if(d!==undefined)duplicates.push([d+1,f+1]);prior.push(f);hashes.set(hash,prior)}
+ return {frames:m.frames,distinct:m.frames-duplicates.length,duplicates,empty,edges};
+}
+export async function inspectSpriteQuality(blob,a){const im=await createImageBitmap(blob);try{if(im.width!==a.width||im.height!==a.height)fail('Dimensions incompatibles : '+a.id);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0);return spriteFrameAudit(ctx.getImageData(0,0,c.width,c.height).data,a)}finally{im.close()}}
+
 export async function inspectImage(bytes,a){
  if(bytes.length<20||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP'||new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(4,true)+8!==bytes.length)fail('WebP invalide : '+a.id);
  // No native animated WebP: declared spritesheets are static.
@@ -29,6 +40,23 @@ export async function inspectPack(file,catalog,{entries,decode=inspectImage}={})
  const records=[],seen=new Set();for(const item of m.assets){const a=index.get(item?.id);if(!a||a.pack!==m.pack||item.file!==a.file||seen.has(a.id)||!(/^[a-f0-9]{64}$/.test(item.sha256)))fail('Association invalide');seen.add(a.id);const entry=files.find(e=>e.path===a.file);if(!entry||entry.size<20||entry.size>MAX_IMAGE)fail('Illustration absente ou trop volumineuse');const bytes=await entry.read();if(await sha(bytes)!==item.sha256)fail('Empreinte invalide : '+a.id);const blob=await decode(bytes,a);records.push({id:a.id,sha256:item.sha256,blob})}
  return {pack:m.pack,records,missing:[...index.values()].filter(a=>a.pack===m.pack&&!seen.has(a.id)).map(a=>a.id)}
 }
+
+ // A delivery bundle is only a container for the 13 independent packs. It has no write access.
+ export async function inspectGraphicsSelection(file,catalog,{entries,decode=inspectImage}={}){
+  if(!(file instanceof Blob)||file.size<22||file.size>MAX_PACK)fail('Taille de ZIP invalide');
+  if(!entries){await import('../graphic-library.js');entries=globalThis.GraphicLibrary.zipEntries}
+  const files=await entries(file);
+  if(files.some(e=>e.path==='manifest.json'))return [await inspectPack(file,catalog,{entries:async()=>files,decode})];
+  if(!Array.isArray(catalog.packs)||catalog.packs.length!==13)fail('Catalogue des packs invalide');
+  if(files.length<13||files.length>16||new Set(files.map(e=>e.path)).size!==files.length||files.reduce((s,e)=>s+e.size,0)>MAX_PACK)fail('Archive globale invalide');
+  const metadata=new Set(['LISEZ-MOI.txt','audit.json','audit_649.csv']),expected=new Map(catalog.packs.map(p=>['Notre_Univers_'+p.id+'_'+p.count+'-ressources.zip',p.id]));
+  if(files.some(e=>!expected.has(e.path)&&!metadata.has(e.path))||[...expected.keys()].some(n=>!files.some(e=>e.path===n)))fail('Le ZIP global doit contenir exactement les 13 packs officiels');
+  const checked=[];
+  for(const entry of files){if(!expected.has(entry.path))continue;const inner=new Blob([await entry.read()],{type:'application/zip'});const v=await inspectPack(inner,catalog,{entries,decode});
+   if(v.pack!==expected.get(entry.path)||v.missing.length)fail('Pack global incomplet ou mal nommé : '+entry.path);checked.push(v)}
+  return checked;
+ }
+
 export function mergePack(old,verified){const byId=new Map((old?.records||[]).map(r=>[r.id,r]));for(const r of verified.records)byId.set(r.id,r);return {pack:verified.pack,records:[...byId.values()]}}
 // Approval is tied to the exact bytes reviewed, never to the filename alone.
 export function setGraphicReview(old,id,sha256,decision,authorized){if(!authorized)fail('Accès parent requis');if(!old?.current?.records?.some(r=>r.id===id&&r.sha256===sha256)||!/^[a-f0-9]{64}$/.test(sha256)||!['approved','revise'].includes(decision))fail('Référence absente ou remplacée');return {...old,reviews:{...old.reviews,[id]:{sha256,decision}}}}

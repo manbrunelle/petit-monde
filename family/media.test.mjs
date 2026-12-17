@@ -26,3 +26,15 @@ lab=newLab({kind:'remove',a:5,b:2});check(labValue(moveLab(moveLab(lab)))===3);
 lab=newLab({kind:'tens',t:2,u:3});for(let i=0;i<23;i++)lab=moveLab(lab);check(labValue(lab)===23);check(Math.floor(labValue(lab)/10)===2);
 lab=newLab({kind:'dots',a:4,b:0});check(labValue(moveLab(lab))===1);throws(()=>moveLab(lab,2));
 console.log(n+' tests médias, cursive et missions réelles réussis');
+
+{
+ const assert=(await import('node:assert/strict')).default;const {audioController}=await import('./media-ui.mjs');let clock=100,n=0,fired=0,id=0;const tasks=new Map(),schedule=(fn,ms)=>{tasks.set(++id,{fn,ms});return id},cancel=k=>tasks.delete(k),p=audioController({now:()=>clock,schedule,cancel});
+ p.sleep(5,()=>fired++);assert.equal(tasks.size,1);n++;assert.equal([...tasks.values()][0].ms,300000);n++;clock+=300001;assert.equal(p.check(),false);n++;assert.equal(fired,1);n++;assert.equal(tasks.size,0);n++;assert.equal(p.check(),true);n++;
+ p.sleep(5,()=>fired++);const stale=[...tasks.values()][0].fn;p.sleep(0,()=>fired++);stale();assert.equal(fired,1);n++;assert.equal(tasks.size,0);n++;
+ p.sleep(5,()=>fired++);const [key,task]=[...tasks.entries()][0];tasks.delete(key);clock+=1000;task.fn();assert.equal(fired,1);n++;assert.equal([...tasks.values()][0].ms,299000);n++;const [k,t]=[...tasks.entries()][0];tasks.delete(k);clock+=299000;t.fn();assert.equal(fired,2);n++;assert.equal(tasks.size,0);n++;p.close();p.sleep(5,()=>fired++);assert.equal(tasks.size,0);n++;assert.equal(p.check(),false);n++;console.log(n+' contrôles du minuteur après veille et arrêt de lecture réussis');
+}
+
+{
+ const assert=(await import('node:assert/strict')).default;const {audioController}=await import('./media-ui.mjs');let clock=0,fired=0,id=0,n=0;const tasks=new Map(),p=audioController({now:()=>clock,schedule:(fn,ms)=>{tasks.set(++id,{fn,ms});return id},cancel:k=>tasks.delete(k)});
+ p.sleep(5,()=>fired++);const stale=[...tasks.values()][0].fn;p.sleep(10,()=>fired++);stale();assert.equal(tasks.size,1);n++;assert.equal([...tasks.values()][0].ms,600000);n++;clock=300000;stale();assert.equal(p.check(),true);n++;assert.equal(fired,0);n++;clock=600000;assert.equal(p.check(),false);n++;assert.equal(fired,1);n++;p.close();console.log(n+' contrôles des anciens minuteurs annulés réussis');
+}

@@ -24,7 +24,7 @@ export function dueSkills(s,day){if(!dayOK(day))fail();return Object.keys(s.skil
 function fail(){throw Error('Données pédagogiques invalides')}
 export function validateSchool(s){
  if(s?.schema!==1||!int(s.settings?.gate,0,2)||!STAGES.includes(s.settings?.stage)||!s.skills||typeof s.skills!=='object'||Array.isArray(s.skills)||!int(s.practice,0,10000000)||!s.daily||!(s.daily.day===''||dayOK(s.daily.day))||!int(s.daily.done,0,2)||typeof s.daily.override!=='boolean')fail();
- for(const [k,v] of Object.entries(s.skills)){if(!own(SKILLS,k)||k==='trace'||!int(v?.level,0,5)||!int(v.total,0,10000000)||!int(v.correct,0,v.total)||!int(v.helped,0,v.total)||!int(v.autonomous,0,v.correct)||!Array.isArray(v.recent)||v.recent.length>9||v.recent.some(x=>!int(x,0,2))||!(v.last===''||dayOK(v.last))||v.due!==undefined&&!dayOK(v.due)||v.interval!==undefined&&!int(v.interval,1,30)||v.practiceRecent!==undefined&&(!Array.isArray(v.practiceRecent)||v.practiceRecent.length>4||v.practiceRecent.some(x=>!int(x,0,2)))||v.lastQuestion!==undefined&&(typeof v.lastQuestion!=='string'||v.lastQuestion.length>8192||!v.lastQuestion.length))fail()}
+ for(const [k,v] of Object.entries(s.skills)){if(!own(SKILLS,k)||k==='trace'||!int(v?.level,0,5)||!int(v.total,0,10000000)||!int(v.correct,0,v.total)||!int(v.helped,0,v.total)||!int(v.autonomous,0,v.correct)||!Array.isArray(v.recent)||v.recent.length>9||v.recent.some(x=>!int(x,0,2))||!(v.last===''||dayOK(v.last))||v.due!==undefined&&!dayOK(v.due)||v.interval!==undefined&&!int(v.interval,1,30)||v.practiceRecent!==undefined&&(!Array.isArray(v.practiceRecent)||v.practiceRecent.length>4||v.practiceRecent.some(x=>!int(x,0,2)))||v.lastQuestion!==undefined&&(typeof v.lastQuestion!=='string'||v.lastQuestion.length>8192||!v.lastQuestion.length)||v.questionHistory!==undefined&&(!Array.isArray(v.questionHistory)||v.questionHistory.length>4||new Set(v.questionHistory).size!==v.questionHistory.length||v.questionHistory.some(q=>typeof q!=='string'||!q.length||q.length>8192)))fail()}
  if(s.missions!==undefined&&(!s.missions||typeof s.missions!=='object'||Array.isArray(s.missions)||Object.entries(s.missions).some(([k,v])=>!REAL_MISSIONS.some(m=>m.id===k)||!dayOK(v))))fail();
  return JSON.parse(JSON.stringify(s))
 }
@@ -34,7 +34,7 @@ export function levelFor(s,k){return Math.min(progress(s,k).level,[2,3,4,5][STAG
 // The long-term mastery score is unchanged; recent responses quietly adjust the next practice.
 export function practiceLevel(s,k){const p=progress(s,k),level=levelFor(s,k),cap=[2,3,4,5][STAGES.indexOf(s.settings.stage)],recent=p.practiceRecent||p.recent;if(recent.length>=2&&recent.slice(-2).every(v=>v!==2))return Math.max(0,level-1);if(recent.length>=4&&recent.slice(-4).every(v=>v===2))return Math.min(cap,level+1);return level}
 export function questionSignature(e){return JSON.stringify([e.prompt,e.listen??null,e.answer,e.visual??null])}
-export function freshExercise(s,k,seed,previous=progress(s,k).lastQuestion||''){const level=practiceLevel(s,k);let e=exerciseFor(k,level,seed>>>0);for(let n=1;n<=12&&questionSignature(e)===previous;n++)e=exerciseFor(k,level,(seed+Math.imul(n,2654435761))>>>0);return e}
+export function freshExercise(s,k,seed,previous=progress(s,k).lastQuestion||''){const level=practiceLevel(s,k),p=progress(s,k),avoid=new Set([...(p.questionHistory||[]),p.lastQuestion,previous].filter(Boolean));let e=exerciseFor(k,level,seed>>>0),fallback=e;for(let n=0;n<=24;n++){if(n)e=exerciseFor(k,level,(seed+Math.imul(n,2654435761))>>>0);const sig=questionSignature(e);if(!avoid.has(sig))return e;if(sig!==previous&&sig!==p.lastQuestion)fallback=e}return fallback}
 export function normalizeDay(s,day){if(!dayOK(day))fail();return s.daily.day===day?s:{...s,daily:{day,done:0,override:false}}}
 export function unlocked(s,day){const d=normalizeDay(s,day).daily;return d.override||d.done>=s.settings.gate}
 export function configure(s,settings,authorized){if(!authorized)throw Error('Accès parent requis');return validateSchool({...s,settings:{...s.settings,...settings}})}
@@ -45,7 +45,7 @@ export function record(s,k,{correct,assisted,day,gate=false,signature}){
  s=normalizeDay(s,day);const old=progress(s,k),recent=[...old.recent,correct&&!assisted?2:correct?1:0];let practiceRecent=[...(old.practiceRecent||old.recent),recent[recent.length-1]].slice(-4);let level=old.level;
  if(recent.length===10){const n=recent.filter(x=>x===2).length;if(n>=9)level=Math.max(level,Math.min(5,[2,3,4,5][STAGES.indexOf(s.settings.stage)],level+1));else if(n<=3)level=Math.max(0,level-1);recent.length=0;if(level!==old.level)practiceRecent=[]}
  const autonomous=correct&&!assisted;const interval=!autonomous?1:!old.due?1:day>=old.due?Math.min(30,(old.interval||1)*2):old.interval||1;const due=autonomous&&old.due&&day<old.due?old.due:addDays(day,interval);
- const v={level,total:old.total+1,correct:old.correct+Number(correct),helped:old.helped+Number(assisted),autonomous:old.autonomous+Number(correct&&!assisted),recent,practiceRecent,last:day,due,interval,...(signature!==undefined?{lastQuestion:signature}:old.lastQuestion?{lastQuestion:old.lastQuestion}:{})};
+ const v={level,total:old.total+1,correct:old.correct+Number(correct),helped:old.helped+Number(assisted),autonomous:old.autonomous+Number(correct&&!assisted),recent,practiceRecent,last:day,due,interval,...(signature!==undefined?{lastQuestion:signature,questionHistory:[...(old.questionHistory||[old.lastQuestion].filter(Boolean)).filter(q=>q!==signature),signature].slice(-4)}:old.lastQuestion?{lastQuestion:old.lastQuestion,...(old.questionHistory?{questionHistory:old.questionHistory}:{})}:{})};
  return validateSchool({...s,skills:{...s.skills,[k]:v},daily:{...s.daily,done:gate?Math.min(s.settings.gate,s.daily.done+1):s.daily.done}})
 }
 export function reviewPlan(s,day,limit=3){validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>10)fail();return dueSkills(s,day).slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return x.due.localeCompare(y.due)||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)}).slice(0,limit)}
@@ -55,6 +55,16 @@ export const DAILY_SKILLS=Object.freeze({
  CE1:['reading','comprehension','dictation','addition','subtraction','tens','problems','measures','grammar'],
  CE2:['comprehension','dictation','grammar','problems','multiplication','measures','tens','reading']
 });
+// Three short activities at the configured school stage, with diversity of skills and no new gate.
+export function personalizedPlan(s,day,limit=3){
+ validateSchool(s);if(!dayOK(day)||!Number.isInteger(limit)||limit<1||limit>5)fail();
+ const due=k=>{const p=progress(s,k);return !!p.due&&p.due<=day};
+ const ranked=DAILY_SKILLS[s.settings.stage].slice().sort((a,b)=>{const x=progress(s,a),y=progress(s,b);return Number(due(b))-Number(due(a))||Number(x.last===day)-Number(y.last===day)||(due(a)&&due(b)?x.due.localeCompare(y.due):0)||x.total-y.total||x.autonomous/Math.max(1,x.total)-y.autonomous/Math.max(1,y.total)});
+ const chosen=[],areas=new Set();
+ while(chosen.length<limit&&ranked.length){const eligibleDue=due(ranked[0]);const fresh=ranked.findIndex(k=>due(k)===eligibleDue&&!areas.has(SKILLS[k].area));const k=ranked.splice(fresh<0?0:fresh,1)[0];chosen.push(k);areas.add(SKILLS[k].area)}
+ return chosen;
+}
+
 export function schoolSummary(s,day){validateSchool(s);if(!dayOK(day))fail();const areas={};for(const [k,v] of Object.entries(SKILLS)){if(k==='trace')continue;const a=areas[v.area]||(areas[v.area]={skills:0,practiced:0,total:0,autonomous:0,helped:0,due:0});const p=progress(s,k);a.skills++;a.practiced+=Number(p.total>0);a.total+=p.total;a.autonomous+=p.autonomous;a.helped+=p.helped;a.due+=Number(!!p.due&&p.due<=day)}return {areas,stage:s.settings.stage,review:reviewPlan(s,day),trace:s.practice}}
 export function nextSkill(s,day,gate=false){
  if(!dayOK(day))fail();const keys=gate?DAILY_SKILLS[s.settings.stage]:Object.keys(SKILLS).filter(k=>k!=='trace');

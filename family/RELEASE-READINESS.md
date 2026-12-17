@@ -89,3 +89,85 @@ Exp.45 : contrôle du poids des composants avant décodage, simulation de restau
 Exp.46 : glisser-déposer tactile des pièces, annulation et refus des mauvais emplacements, accessibilité des boutons avatar et réinitialisation individuelle non destructive. Aucun changement de catalogue, aucun média personnel et aucune publication. CI à relever.
 
 Exp.47 : carte de trajet continue sans grille, repères ordonnés et suivi du doigt avec interpolation, commande alternative de progression et repères accessibles. Les fichiers graphiques existants restent conservés ; la carte est dessinée par l'interface et les repères forêt/école utilisent les ressources disponibles. CI à relever ; aucun essai physique ni publication.
+
+
+## Jalon de préparation d'une candidate — 16 décembre 2026
+
+Ne pas confondre existence du code, test synthétique, essai avec les archives réelles et validation familiale. Aucun déploiement autorisé. Le dossier livré V2 contient les 13 packs et les 649 WebP (41 planches de six poses). Les anciennes affirmations de non-production dans ce journal sont historiques.
+
+Critères bloquants avant une candidate utilisable :
+
+| Contrôle | Preuve exigée | État au départ |
+|---|---|---|
+| Régression | Workflows isolés et OCR verts sur le commit candidat | 4909 contrôles verts sur exp.73 |
+| Archives | Import V2 des 13 ZIP dans une base de test, réouverture et réimport sans doublon | test navigateur optionnel préparé ; exécution réelle à confirmer |
+| Graphismes | Revue des 166 références prioritaires, toutes corrections bloquantes approuvées par empreinte | revue partielle |
+| Avatars | Les quatre bases gardent visage et vêtements lisibles ; chaque calque incompatible reste aperçu distinct | calibrations partielles, tenues non assemblées |
+| Animations | 41 planches lisibles, six poses, pas de fuite après navigation, mode mouvement réduit | tests synthétiques et contrôle fichiers ; rendu réel à confirmer |
+| Profils | Les deux enfants restent séparés ; les deux adultes passent le verrou parental ; essai complet sur téléphone et tablette | tests simulés, appareils à vérifier |
+| Arthur et Rex | Exercice CP, reprise, adaptation, voix et fonctionnement hors ligne ; Rex local avec repli adulte | tests de code, essai utilisateur nécessaire |
+| Histoires | Import autorisé de photos et audio, lecture et minuteur, favoris et reprise indépendants | tests de code, essai utilisateur nécessaire |
+| Coopération | Appairage, partie, perte de réseau, reprise sur au moins deux appareils physiques avec Internet coupé | WebRTC synthétique, essai physique nécessaire |
+| Giulia | Export original, empreinte vérifiée, restauration en copie, contrôle des dessins et voix sans suppression | aucune migration réelle |
+| Récupération | Sauvegarde familiale exportée et testée en stockage jetable, originaux inchangés | simulation partielle |
+| Publication | Autorisation explicite, candidate identifiée, plan de retour arrière | bloqué volontairement |
+
+Interdiction de publier automatiquement. Aucune donnée familiale privée ne doit être ajoutée au dépôt ou aux journaux CI.
+
+Contrôle indépendant Chromium de la livraison réelle : V2, 649 images décodées, quatre planches avec des poses identiques après compositing (coeur-bat, poumons-respirent, page-tourne, micro-actif). V3 : quatre WebP corrigés par programmation, 645 conservés octet pour octet ; 649 décodages et 246 poses distinctes réussis. L'outil de revue rapporte désormais les poses vides, répétées et touchant les bords. Ce contrôle a été effectué sur un document Chromium isolé, sans installation dans la base applicative. Le test optionnel d'import et la validation physique restent obligatoires. Les fichiers V3 restent externes au dépôt.
+
+
+### Renforcement avant candidate (exp.76)
+Le ZIP V3 local a été revérifié : 83 001 728 octets, 13 packs, répertoire et CRC intacts ; aucun pack interne ne dépasse la limite historique de 32 Mio. Le test Chromium CI prépare une livraison synthétique complète au format exact des 13 ZIP imbriqués, la valide, l’installe dans une base jetable, vérifie les 686 associations, réouvre la base, contrôle 41 animations et le réimport sans écrasement. Les archives privées V3 ne sont ni transmises à CI ni inscrites au dépôt. L'essai optionnel NU_REAL_PACKS avec le ZIP réel reste obligatoire avant validation sur appareil. Test supplémentaire de reprise d'histoire et d'isolation des marque-pages entre enfants.
+
+
+Les quatre aperçus du sac à dos ont été composés à partir des fichiers V3 existants. Le calque calibré est placé derrière le personnage et lié aux empreintes du sac et de la base. Il ne couvre ni le visage ni les vêtements. Il reste à valider sur appareil; les tenues complètes et les coiffures incompatibles restent des aperçus séparés. Aucune modification du ZIP V3.
+
+
+La mission personnalisée de travail propose maintenant trois compétences différentes au niveau scolaire configuré, privilégie les révisions échues et varie les domaines sans modifier la porte d'accès quotidienne. Rex ajoute trois fiches locales (dizaines, phonèmes, compréhension). Les tests de restauration complète et partielle couvrent simultanément quatre profils fictifs, les marque-pages distincts, l'école et le sac à dos, sans écrire sur le stockage source. Aucune donnée familiale réelle utilisée.
+
+
+Le suivi parental des 649 validations distingue les fichiers absents, installés en attente, à corriger, approuvés pour leur empreinte et modifiés depuis la dernière décision. Il fournit les totaux des 166 priorités, 41 animations et 15 calques et exporte un rapport local. Aucune approbation automatique. La séance scolaire de trois activités dispose aussi d'un scénario navigateur complet.
+
+
+Candidate de préparation 1.0.0-rc-prep.1 : registre de recette manuelle à 14 contrôles, indépendant des données familiales, export par type d'appareil et affichage de l'identifiant sur le portail. Déplacement de mobilier entre zones avec vérification de l'objet source et de la destination libre ; interaction chien sans empilement de canevas. Toujours aucun déploiement, aucune migration réelle, aucune validation physique automatique. Les tenues incompatibles restent en aperçu.
+
+
+Préparation rc-prep.2 : outil de construction locale pour un hôte HTTPS distinct, bootstrap avec contrôle d'origine avant accès au stockage, scope service worker borné, manifeste PWA de recette. Aucune adresse de test choisie ni aucun hébergement effectué. Tests unitaires de rejet d'origine non conforme ; installation physique toujours à valider.
+
+
+rc-prep.3 : construction locale testée avec un hôte fictif et un lien historique explicite, consolidation des rapports par appareil avec vérification de version. Les tests de recette ne prouvent ni l'hébergement réel ni l'isolation sur appareils physiques.
+
+
+rc-prep.4 : inventaire d'intégrité des fichiers livrés, procédure V3 et Giulia, dossier exemple CI sans données. Pas de déploiement. L'hôte et l'URL réelle restent à déterminer.
+
+
+rc-prep.5 : pause/reprise des animations selon visibilité, respect du mouvement réduit, animation ponctuelle terminée non relancée. Contrôles de l'horloge de lecture et nouvelle régression navigateur. Aucun changement de fichier V3 ni publication.
+
+
+rc-prep.6 : contrôle du type, du statut et de l'adresse des ressources du cache hors connexion ; refus des pages d'authentification redirigées ; garde d'origine au début du module principal de la livraison isolée. Test simulé du cache et régression navigateur. Aucun changement de V3 ou de données historiques.
+
+Le premier passage OCR rc-prep.6 a révélé un MIME JSON erroné dans son serveur de test local (échec de l'installation du cache). Le serveur est aligné sur le test Chromium principal, sans relâcher la règle de validation des ressources. Le résultat doit être confirmé par le nouveau workflow.
+
+
+rc-prep.7 : deux calibrations supplémentaires (cheveux courts sur l'aîné, boucles sur adulte-2), liées aux mêmes empreintes V3 ; quatre combinaisons restantes et tenues complètes en aperçu. Diagnostic de stockage en lecture seule et procédure d'accès privé. Le ZIP V3 reste identique ; essai d'installation locale interrompu par le démarrage du navigateur. Les tests physiques restent obligatoires.
+
+
+rc-prep.8 : tests de concurrence du verrou parental et de modification des anciennes clés pendant une restauration ; refus d'exporter une sauvegarde familiale dépassant la taille acceptée par son propre lecteur. Aucune donnée privée utilisée ; aucune publication.
+
+
+rc-prep.9 : optimisation du cycle de vie des images et de la lecture des packs ; minuteur de sommeil déclenché même après retard d'exécution ou veille, avec tests. Aucun changement de V3 ou de l'application historique.
+
+
+rc-prep.10 : arrêt des anciens callbacks de minuteur et sauvegarde des arcades lors de pagehide ; mise en pause du salon coopératif au départ de la page. Les scénarios Chromium simulent pagehide sur les trois arcades. La coopération physique et les performances réelles restent à vérifier. Aucun déploiement.
+
+
+rc-prep.11 : les formulations pédagogiques spécifiques de Rex sont reconnues sans élargir les sujets sensibles ni autoriser le réseau ; les révisions échues précèdent les nouvelles compétences dans la mission personnalisée. Une arcade coopérative est sauvegardée au passage d'une liaison jouable à une liaison insuffisante, sans attendre la prochaine seconde de jeu. Aucun changement de V3 ou de données historiques. Les essais physiques restent indispensables.
+
+Le premier passage rc-prep.11 a révélé une formulation pédagogique ambiguë qui retombait sur une fiche générique. Cette voie est désormais bloquée : si une formulation précise est détectée mais incompatible avec les autres sujets, Rex renvoie vers un adulte.
+
+
+rc-prep.12 : comptage junior adaptatif limité à trois niveaux (1 à 5 animaux), augmentation après trois réussites sans aide, simplification après deux exercices avec erreur. Progrès stockés uniquement dans Notre Univers, sauvegardés avec le profil junior et conservés lors d'un import partiel. Trois nouvelles routines fictives : vaisselle, linge et poupée. Aucun fichier historique modifié. Les essais physiques et la validation des tenues restent nécessaires.
+
+
+rc-prep.13 : le comptage junior conserve le prochain animal entre les sessions ; une erreur est enregistrée une seule fois dès la première mauvaise réponse, sans compter une activité terminée. L'enfant peut changer d'animal après une erreur. La réussite ultérieure ne compte pas une seconde fois pour la difficulté. Compatibilité des anciens enregistrements à trois champs et refus d'une progression devenue obsolète dans un autre onglet. La récupération contrôle également les données issues d'anciennes clés durant la vérification asynchrone. Aucun accès aux données historiques.

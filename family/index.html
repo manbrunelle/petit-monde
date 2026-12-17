@@ -12,4 +12,157 @@ select,textarea{font:inherit;color:#213e3b;background:white;border:1px solid #9f
 .touch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:480px;margin:12px auto}.touch-grid button{aspect-ratio:1;min-width:0;padding:4px;font-size:clamp(18px,5vw,36px)}.assembly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.assembly-grid button{min-height:56px}
 .family-graphic{display:block;width:48px;height:48px;object-fit:contain;pointer-events:none;margin:0 auto 4px}.touch-grid .family-graphic{width:80%;height:auto;max-height:48px}
 .count-unit{display:inline-flex;align-items:center;justify-content:center;min-width:16px}.count-unit .family-graphic{width:24px;height:24px;margin:0}.count-unit:has(img)>span,.ten-bar:has(img)>span{display:none}.ten-bar:has(img){display:flex}.ten-bar .family-graphic{width:80px;height:32px;margin:0;object-fit:contain}.school-coin .family-graphic{width:32px;height:32px;margin:0}
+
+/* Tablet beta: readable navigation and an immersive, accessible school stage. */
+header nav button{color:#193b3c;background:#f4faf4;border:2px solid #a6c7b9;font-weight:700;min-height:48px}
+header nav button:focus-visible{outline:3px solid #ffce75;outline-offset:3px}
+main:has(.school-experience){max-width:1080px}
+.school-experience{--forest:#194e43;--sand:#fff4d8;--gold:#ffce75;display:flex;flex-direction:column;gap:12px;padding:clamp(14px,3vw,28px);border:1px solid #c0d8c6;border-radius:26px;background:linear-gradient(145deg,#e1f1df,#fdf5dc);box-shadow:0 6px 24px #193b3c12}
+.school-experience h2{margin:0;font-size:clamp(24px,4vw,36px);color:var(--forest)}
+.school-experience p{margin:4px 0;line-height:1.45}
+.school-experience button{color:#194e43;background:#fff;border:2px solid #c1d5c7;font-weight:650;min-height:52px}
+.school-experience button.primary{background:#194e43;color:#fff;border-color:#194e43;min-height:60px;font-size:clamp(18px,3vw,24px)}
+.school-rex{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid #b5d1b3;background:#fffdf1;border-radius:20px}
+.school-rex-figure{display:grid;place-items:center;flex:none;width:clamp(62px,13vw,100px);height:clamp(62px,13vw,100px);font-size:clamp(40px,8vw,66px)}
+.school-rex-figure .family-graphic{width:100%;height:100%;margin:0}.school-rex-figure:has(img)>span{display:none}
+.school-rex strong{font-size:18px;color:#194e43}.school-rex p{font-size:clamp(16px,2.6vw,22px)}
+.school-experience .school-prompt{font-size:clamp(21px,3.8vw,32px);font-weight:750;color:#183d35}
+.school-experience .school-visual{justify-content:center;min-height:110px;margin:0;padding:16px;background:#fffaf0;border:2px solid #d5dcc0;border-radius:20px;gap:10px}
+.school-experience .school-visual:empty{display:none}
+.school-experience .school-visual button{min-width:76px;min-height:82px;font-size:clamp(32px,6vw,48px)}
+.school-creature .family-graphic{width:clamp(48px,9vw,88px);height:clamp(48px,9vw,88px);margin:0 auto}
+.school-creature:has(img)>span{display:none}
+.school-experience .school-visual .counted{background:#c9e6b9;border-color:#397545;outline:2px solid #397545}
+.school-experience .school-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr));gap:12px;margin:0}
+.school-choices button{min-height:76px;font-size:clamp(23px,4vw,34px);background:#fff;box-shadow:0 4px 0 #afc8ad}
+.school-choices button .family-graphic{width:64px;height:64px}
+.school-feedback:not(:empty){border-radius:16px;padding:14px;background:#fff;border:2px solid #c0d6b8;color:#194e43;font-weight:650}
+.school-feedback[data-success="true"]{background:#e2f4d0;border-color:#4d8a43}
+.school-support{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.school-support-label{width:100%;font-size:14px;color:#36594e}
+@media(max-width:480px){.school-experience{padding:12px;gap:10px}.school-experience .school-visual button{min-width:60px;min-height:66px}.school-choices button{min-height:66px}}
+
+/* Family entry points: illustrated, responsive cards; text remains available without packs. */
+main:has(.profile-grid),main:has(.world-grid),main:has(.parent-grid){max-width:1120px}
+.profile-grid,.world-grid,.parent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:20px 0}
+.profile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.profile-grid .portal-card,.world-grid .portal-card,.parent-grid .portal-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:180px;padding:18px;border:2px solid #b1c9b9;border-radius:24px;color:#193b3c;background:#fffdf4;box-shadow:0 5px 0 #b1c9b9;text-align:center;transition:transform .12s}
+.portal-card:active{transform:translateY(3px);box-shadow:none}.portal-card .portal-label{font-size:clamp(18px,2.5vw,25px);font-weight:750;line-height:1.2}.portal-card small{display:block;color:#36594e;font-size:14px;font-weight:500;line-height:1.35}
+.portal-art{display:grid!important;place-items:center;width:clamp(68px,12vw,132px);height:clamp(68px,12vw,132px);margin:0!important;border-radius:22px;background:#e7f2e5;font-size:clamp(36px,7vw,72px)!important}
+.portal-art .family-graphic{width:100%;height:100%;margin:0;object-fit:contain}.portal-art:has(img)>span{display:none}.portal-art>span{display:block;margin:0!important;font-size:inherit!important}
+.portal-card[data-profile="older"],.portal-card[data-theme="adventure"]{background:#e2f0de;border-color:#94b697}.portal-card[data-profile="younger"],.portal-card[data-theme="play"]{background:#fff0d9;border-color:#d5b781}
+.portal-card[data-profile^="adult"],.portal-card[data-theme="parent"]{background:#edf3f7;border-color:#b1c5d3}
+.world-grid .portal-card{min-height:220px}.parent-grid .portal-card{min-height:145px;align-items:flex-start;text-align:left;gap:7px}.parent-grid .portal-art{width:62px;height:62px;font-size:32px!important}.parent-grid .portal-label{font-size:18px}
+.portal-intro{display:flex;align-items:center;gap:14px;border:2px solid #bfd4c0;background:#fdf9e8;border-radius:20px;padding:16px;color:#194e43;margin:12px 0}
+.portal-intro .portal-art{flex:none;width:84px;height:84px;font-size:48px!important}.portal-intro p{margin:0;font-size:clamp(16px,2.6vw,22px);font-weight:650}
+@media(max-width:750px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.profile-grid,.world-grid,.parent-grid{gap:10px}.profile-grid .portal-card,.world-grid .portal-card,.parent-grid .portal-card{padding:10px;min-height:150px}.portal-card .portal-label{font-size:18px}.portal-art{width:68px;height:68px}.portal-intro .portal-art{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.portal-card{transition:none!important}}
+
+/* Interactive adventure map: landscape styling, responsive destinations, no new image files. */
+main:has(.adventure-map){max-width:1120px}
+.adventure-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px;border:3px solid #9dbf9e;border-radius:28px;background:radial-gradient(ellipse at 90% 15%,#d1e8f4 0 15%,transparent 42%),radial-gradient(ellipse at 5% 90%,#f6dfab 0 20%,transparent 48%),linear-gradient(145deg,#dcebd0,#f6f1d8);overflow:hidden}
+.adventure-map .portal-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;text-align:center;min-height:180px;padding:14px;border:2px solid #9ebc9d;border-radius:24px;background:#fffdf4;color:#193b3c;box-shadow:0 5px 0 #91ae91}
+.adventure-map .portal-card:nth-child(3n+2){transform:translateY(8px)}
+.adventure-map .portal-art{width:100%;height:100px;background:#e4eedb}.adventure-map .portal-art img{object-fit:contain}
+.adventure-map .portal-label{font-size:clamp(17px,2.4vw,23px)}
+.adventure-map .portal-card small{font-size:14px}.adventure-map .portal-card:focus-visible{outline:4px solid #9c561c;outline-offset:3px}
+.adventure-map .portal-card[data-theme="sea"]{background:#e8f4fb;border-color:#94bad0}.adventure-map .portal-card[data-theme="space"]{background:#e9e9fa;border-color:#aaa9d4}.adventure-map .portal-card[data-theme="sand"]{background:#fff0d9;border-color:#d5b781}
+.map-legend{color:#36594e;font-size:15px;margin-top:12px}
+@media(max-width:680px){.adventure-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.adventure-map .portal-card{min-height:150px}.adventure-map .portal-art{height:80px}.adventure-map .portal-card:nth-child(3n+2){transform:none}}
+ 
+.journal-counts,.journal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
+.journal-counts section,.journal-badge{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px;border:2px solid #bfd4c0;background:#fffdf4;border-radius:20px;gap:8px}.journal-counts strong{font-size:36px;color:#194e43}.journal-counts span{font-weight:650}.journal-badge h3,.journal-badge p{margin:0}.journal-badge[data-earned="true"]{background:#e2f4d0;border-color:#548a49}.journal-badge progress{width:100%;height:14px;accent-color:#347464}.journal-badge .portal-art{width:76px;height:76px;font-size:42px!important}
+
+/* Family game room: visual game covers and explicit modes, including without imported packs. */
+main:has(.game-room-grid){max-width:1120px}
+.game-room-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:16px 0}
+.game-room-modes .portal-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px;background:#fffdf4;color:#193b3c;border:2px solid #aac5b2;border-radius:20px;text-align:center;padding:12px}
+.game-room-modes .portal-card[aria-pressed=true]{background:#e2f0de;border-color:#397545;outline:2px solid #397545}
+.game-room-modes .portal-art{width:64px;height:64px;font-size:36px!important}
+.game-room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:18px 0}
+.game-room-grid .game-tile{background:#fffdf4;border:2px solid #bdcebe;border-radius:22px;padding:14px;box-shadow:0 4px 0 #c4d5c1;min-width:0}
+.game-room-grid .game-tile h2{margin:8px 0;font-size:clamp(20px,3vw,26px);text-align:center}
+.game-room-grid .portal-art{width:100%;height:115px;background:linear-gradient(145deg,#e1efdc,#fbefd0);font-size:60px!important}
+.game-room-grid .portal-art img{object-fit:contain}
+.game-room-grid button{min-height:52px;font-weight:650}
+.game-room-grid .game-resume{background:#e2f4d0;color:#194e43;border:1px solid #8aaf7d}
+.game-room-grid .game-status{font-size:14px;text-align:center;color:#36594e}
+.game-room-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.game-room-search input{flex:1;min-width:140px}
+@media(max-width:480px){.game-room-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-room-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-room-grid .game-tile{padding:9px}.game-room-grid .portal-art{height:80px;font-size:42px!important}.game-room-grid button{font-size:15px}}
+
+/* Immersive house, using the existing room scenes and furniture catalog. */
+main:has(.family-house){max-width:1120px}.family-house{display:flex;flex-direction:column;gap:12px}
+.house-tabs,.house-modes,.house-floors{display:flex;flex-wrap:wrap;gap:8px}.family-house button[aria-pressed=true]{border:2px solid #347464;background:#e2f0de;color:#194e43}
+.house-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.house-rooms button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:100px;background:#fffdf4;font-weight:650;border-radius:16px}
+.house-rooms .family-graphic{width:100%;height:65px;object-fit:cover;border-radius:10px}
+.house-scene{position:relative;min-height:140px;padding:18px;border:2px solid #adc7b5;border-radius:22px;background:linear-gradient(145deg,#d9ebd9,#fcf0d0);display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;text-align:center}
+.house-scene .family-graphic{width:100%;height:clamp(120px,24vw,260px);object-fit:cover;border-radius:14px}.house-scene h3{margin:8px 0;font-size:clamp(21px,4vw,32px)}
+.house-workspace{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:14px;align-items:start}.house-board{background:#fffdf4;border:2px solid #b8cfbd;border-radius:20px;padding:12px}.house-board .village-grid{max-width:100%;width:100%;margin:0 auto;gap:4px;padding:8px!important}.house-board .village-grid button{min-height:0;touch-action:manipulation;position:relative}.house-board[data-mode=move] .village-grid button{touch-action:none}.house-board .village-grid .family-graphic{width:80%;height:65%;max-height:70px;margin:0 auto}.house-board .village-grid .house-occupant{position:absolute;bottom:2px;right:2px;font-size:clamp(14px,2.4vw,25px);background:#fff9;border-radius:8px;line-height:1}
+.house-palette{background:#fffdf4;border:2px solid #b8cfbd;border-radius:20px;padding:12px;min-width:0}.house-furniture{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px;max-height:430px;overflow:auto;padding:3px}.house-furniture button{min-width:0;font-size:13px;padding:6px;min-height:58px}.house-furniture .family-graphic{height:44px;width:44px}.house-furniture .house-erase{grid-column:1/-1}.house-members{display:flex;flex-wrap:wrap;gap:8px}.house-members button{flex:1;min-width:100px}.house-members .family-graphic{width:70px;height:70px}
+.house-avatar-panel{padding:16px;border:2px solid #b8cfbd;border-radius:20px;background:#fffdf4}.house-avatar-panel button{margin:3px}.house-life-panel{background:#e8f4e4;border:2px solid #b4ceb2;border-radius:20px;padding:14px}
+@media(max-width:650px){.house-workspace{grid-template-columns:1fr}.house-furniture{max-height:240px;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.house-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.house-rooms button{font-size:13px;padding:6px}.house-board{padding:5px}}
+
+/* Junior: picture-first navigation, spacious targets, no reading required for the activity. */
+.junior-world{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.junior-world .portal-card{min-height:180px;border-radius:26px;padding:12px;background:#fff2da;border:2px solid #d5bd85}
+.junior-world .portal-card[data-target=legacy]{background:#e2f0de;border-color:#94b697}
+.junior-world .portal-art{width:clamp(100px,18vw,164px);height:clamp(100px,18vw,164px);font-size:clamp(56px,9vw,92px)!important}
+.junior-world .portal-label{font-size:clamp(19px,3vw,26px)}.junior-world .portal-card small{display:none}
+.junior-stage{padding:clamp(12px,3vw,24px);background:#fff8e9;border:2px solid #c9d5af;border-radius:26px}
+.junior-animals{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;min-height:180px;align-items:center;padding:18px;border-radius:20px;background:#e1f1f3}
+.junior-animal{display:grid;place-items:center;min-width:90px;min-height:100px;border-radius:20px;font-size:clamp(48px,10vw,90px);background:#fffdf4}
+.junior-animal[aria-pressed=true]{background:#d6edca;border:3px solid #4d8a43}.junior-animal .portal-art{background:transparent;width:clamp(70px,13vw,130px);height:clamp(70px,13vw,130px)}
+.junior-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.junior-answers button{font-size:clamp(34px,7vw,58px);min-height:88px;border-radius:20px;font-weight:750;background:#fff;color:#194e43;border:2px solid #abc8b0}
+.junior-answers button[data-correct=true]{background:#d6edca;border-color:#4d8a43}.junior-listen{font-weight:700;min-height:56px;margin:10px 0}.junior-feedback{font-size:clamp(18px,3vw,25px);font-weight:650;min-height:32px}.junior-next{width:100%;min-height:62px;font-size:22px}
+@media(max-width:480px){.junior-world{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.junior-world .portal-card{min-height:155px}.junior-world .portal-art{width:90px;height:90px}.junior-animals{gap:7px;padding:8px}.junior-animal{min-width:70px;min-height:85px}}
+
+/* Shared immersive activity language; all illustrations remain optional local resources. */
+.activity-scene{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;padding:12px;border:2px solid #b2cbb7;border-radius:22px;background:linear-gradient(145deg,#deedd9,#fdf1d5);overflow:hidden;text-align:center}
+.activity-scene .family-graphic{width:100%;height:clamp(125px,25vw,250px);object-fit:contain;margin:0 auto;border-radius:12px}.activity-scene .scene-fallback{font-size:clamp(40px,7vw,72px);line-height:1.2}.activity-scene:has(img) .scene-fallback{display:none}.activity-scene[data-world=fishing]{background:#e2f2fa;border-color:#a1c6d9}.activity-scene[data-world=space]{background:#e9e9fa;border-color:#aaa9d4}.activity-scene[data-world=dinos],.activity-scene[data-world=fossils]{background:#f8eaca;border-color:#cdb584}
+.activity-scene .scene-caption{font-weight:700;color:#194e43;margin:6px 0}
+.school-experience .activity-scene{min-height:84px}.school-experience .activity-scene .family-graphic{height:clamp(100px,18vw,180px)}.school-experience .scene-fallback{font-size:40px}
+.school-help{border:2px solid #c1d5c7;background:#f8fbf3;border-radius:16px;padding:12px}.school-help summary{cursor:pointer;font-weight:700;color:#194e43;padding:8px;min-height:44px}.school-help[open]>*:not(summary){margin-top:8px}.school-help button{margin:4px}
+.tactile-experience,.visit-experience{display:flex;flex-direction:column;gap:12px}.tactile-experience .activity-scene,.visit-experience .activity-scene{margin:4px 0}.tactile-experience [data-piece],.tactile-experience [data-slot]{min-height:70px;border-radius:16px;background:#fffdf4;font-weight:650;color:#193b3c}.tactile-experience [data-piece][aria-pressed=true]{background:#e1f1d8;outline:3px solid #397545}.tactile-experience [data-slot]{border:2px dashed #9fb9a6}.tactile-experience [data-slot]:disabled{border-style:solid;background:#e4efdf;opacity:1}
+.tactile-experience [data-piece] .family-graphic,.tactile-experience [data-slot] .family-graphic{height:64px;width:64px}.tactile-experience .assembly-grid{padding:10px;border-radius:20px;background:#f2f6e8}
+.visit-places,.visit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}.visit-places button,.visit-options button{min-height:60px;background:#fffdf4;border:2px solid #b7cdb9;border-radius:16px;font-weight:650}.visit-places .family-graphic{width:100%;height:88px;object-fit:contain;border-radius:8px}.visit-options>div{display:flex;flex-direction:column;gap:6px}.visit-options button+button{font-size:14px;min-height:48px}
+@keyframes activity-enter{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.activity-scene,.school-choices,.junior-stage{animation:activity-enter .18s ease-out}
+@media(prefers-reduced-motion:reduce){.activity-scene,.school-choices,.junior-stage{animation:none!important}}
+
+/* Accessible visual feedback for play; never relies on colour alone. */
+.school-choices button[data-response=retry]{border-color:#b48743;background:#fff0d6;color:#633f12}
+.school-choices button[data-response=correct]{border-color:#397545;background:#d9efd2;color:#194e43;opacity:1}
+.school-rex[data-mood=encourage]{border-color:#c3a265;background:#fff6e1}.school-rex[data-mood=success]{border-color:#7bb17b;background:#e6f4df}
+.school-rex .rex-voice{min-height:44px;font-size:15px;margin-top:6px;padding:8px 12px}
+.activity-progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f4f8ed;border:1px solid #b9cbb5;border-radius:16px;padding:12px;color:#194e43;font-weight:650}
+.activity-progress progress{flex:1;min-width:100px;height:16px;accent-color:#347464}.activity-progress span{white-space:normal}
+.tactile-experience [data-slot][data-hover=true]{outline:3px solid #347464;outline-offset:2px;background:#dceee0}.tactile-experience [data-slot][data-placed=true]{border-style:solid;background:#e0efda}
+.game-play-status{padding:10px 14px;border:1px solid #b9cbb5;border-radius:16px;background:#f4f8ed;font-weight:650;color:#194e43}
+.game-play-board>p:first-child{background:#e4efdf;border-radius:16px;padding:12px;font-size:clamp(18px,3vw,26px);font-weight:750;color:#193b3c}
+.game-play-board button{min-height:48px;border-radius:12px;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.game-play-board>div{max-width:100%}.game-play-board>div[style*="grid"] button{padding:5px}
+.arcade-experience .air-field{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;touch-action:none;border-radius:20px;border:2px solid #a7c7b1;background:#e4efdf}.arcade-experience>button{min-height:56px;font-weight:750}.arcade-experience .game-play-status{font-size:clamp(18px,3vw,26px)}
+@media(max-width:480px){.school-rex{gap:8px;padding:8px}.school-rex-figure{width:64px;height:64px}.school-choices button{min-height:64px;white-space:normal;overflow-wrap:anywhere}.tactile-experience .assembly-grid{gap:6px;padding:6px}.tactile-experience [data-piece],.tactile-experience [data-slot]{min-height:60px;font-size:14px}.tactile-experience [data-piece] .family-graphic,.tactile-experience [data-slot] .family-graphic{width:48px;height:48px}.game-play-board>div[style*="grid"] button{font-size:12px;padding:2px;min-height:36px}}
+
+/* Story library and family administration: calm reading, clear groups and large controls. */
+.story-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:16px 0}
+.story-library-grid .story-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;background:#fffaf0;border:2px solid #c9c4a4;border-radius:22px;padding:14px}
+.story-card h3{margin:4px 0;font-size:clamp(20px,3vw,26px);color:#193b3c}.story-card .story-image,.story-card>.family-graphic{width:100%;height:180px;object-fit:contain;background:#f1eddb;border-radius:12px}
+.story-card button{min-height:54px}.story-card button[aria-pressed=true]{background:#e2f0de;color:#194e43;border:2px solid #7fa47e}.story-card .book-detail{font-size:14px;color:#36594e}
+.story-toolbar,.story-reader-controls,.story-page-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.story-toolbar button[aria-pressed=true]{background:#e2f0de;color:#194e43;border:2px solid #7fa47e}
+.story-reader-page{border:2px solid #d5c6a6;background:#fffdf6;border-radius:24px;padding:clamp(14px,4vw,32px);max-width:900px;margin:12px auto;min-height:160px}.story-reader-page .story-image{width:auto;max-width:100%;max-height:65vh;object-fit:contain;margin:12px auto}.story-reader-page .story-text{font-size:clamp(20px,3vw,29px);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:#283e38}.story-reader-page .page-indicator{font-size:15px;color:#36594e;font-weight:650}
+.story-page-nav button,.story-reader-controls button{flex:1 1 130px;min-height:56px}.story-reader-controls .primary{min-height:66px}
+.story-advanced,.parent-tool-group{border:1px solid #b8cdbb;background:#f6faf1;border-radius:18px;padding:14px;margin:14px 0}.story-advanced summary{cursor:pointer;min-height:48px;font-weight:700;color:#194e43}.story-advanced button{margin:5px}.parent-tool-group h2{margin-top:0;font-size:clamp(21px,3vw,28px)}.parent-tool-group .parent-grid{margin-bottom:0}
+.media-parent-panel{border:1px solid #bacfc0;background:#f9fbf5;border-radius:18px;padding:16px;margin:16px 0}.media-parent-panel label{display:block;font-weight:650;margin-top:8px}.media-parent-panel button{margin:5px}.media-parent-panel input:not([type=checkbox]),.media-parent-panel select{max-width:100%}.media-parent-panel .game-tile{margin:10px 0}
+@media(max-width:480px){.story-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.story-library-grid .story-card{padding:9px}.story-card .story-image,.story-card>.family-graphic{height:110px}.story-card button{font-size:14px}.story-reader-controls button,.story-page-nav button{flex-basis:100px}.story-reader-page{padding:12px}}
+
+/* Final responsive and keyboard hardening. */
+main,header,nav,.school-experience,.school-rex>div,.parent-tool-group,.house-workspace,.house-board,.house-palette,.story-card,.portal-intro>p{min-width:0}
+main img,main canvas{max-width:100%}.portal-art{max-width:100%}.portal-card,.school-choices button,.junior-answers button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8a5018;outline-offset:3px}
+header nav button:focus-visible{outline-color:#ffce75}button.primary:disabled{color:#fff;background:#526b61;opacity:1}
+@media(max-width:360px){.profile-grid,.junior-world,.game-room-grid,.story-library-grid{gap:8px}.profile-grid .portal-card,.junior-world .portal-card{padding:8px}.portal-intro{padding:10px;gap:8px}.school-experience{padding:8px}.school-rex{padding:8px}.house-rooms button{min-width:0;overflow-wrap:anywhere}.game-room-grid .game-tile button{padding:6px}}
+@media(prefers-reduced-motion:reduce){.portal-card:active{transform:none}.adventure-map .portal-card:nth-child(3n+2){transform:none}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
