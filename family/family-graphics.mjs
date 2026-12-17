@@ -98,18 +98,18 @@ export async function resolveAsset(id){const pack=id.split('/')[0],db=await grap
 
  // Published V3 packs: one download/validation at a time; preserve local customizations.
  const publishedPending=new Map();let publishedQueue=Promise.resolve();
- export function ensurePublishedPack(pack,catalog){
+ export function ensurePublishedPack(pack,catalog,{openStore=graphicsStore,download=fetch,inspect=inspectPack}={}){
   if(publishedPending.has(pack))return publishedPending.get(pack);
   const p=publishedQueue.then(async()=>{
    const spec=catalog.packs.find(x=>x.id===pack);if(!spec)return;
-   const db=await graphicsStore();
+   const db=await openStore();
    try{
     const before=await db.read(pack),ids=new Set((before?.current?.records||[]).map(r=>r.id));
     if(catalog.assets.filter(a=>a.pack===pack).every(a=>ids.has(a.id)))return;
     const url=new URL('Notre_Univers_'+pack+'_'+spec.count+'-ressources.zip',import.meta.url);
-    const response=await fetch(url,{credentials:'same-origin',redirect:'error'});
+    const response=await download(url,{credentials:'same-origin',redirect:'error'});
     if(!response.ok)throw Error('Pack graphique indisponible');
-    const verified=await inspectPack(await response.blob(),catalog);
+    const verified=await inspect(await response.blob(),catalog);
     if(verified.pack!==pack||verified.missing.length)throw Error('Pack publié incomplet');
     const latest=await db.read(pack),existing=new Set((latest?.current?.records||[]).map(r=>r.id));
     const records=verified.records.filter(r=>!existing.has(r.id));
