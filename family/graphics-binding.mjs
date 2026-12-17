@@ -1,11 +1,11 @@
 import {mountSprite} from './sprite-player.mjs';
-import {loadCatalog,graphicsStore} from './family-graphics.mjs';
+import {loadCatalog,graphicsStore,ensurePublishedPack} from './family-graphics.mjs';
 // Resolve optional graphics only. The text and controls remain functional without them.
 export function graphicsSession(){
  let closed=false,db=null,urls=new Map(),requests=new WeakMap(),catalog=null,loading=null;const animations=new Map(),images=new Map(),reads=new Map();let observer=null;
  const open=()=>loading||(loading=(async()=>{catalog=await loadCatalog();if(closed)return;const d=await graphicsStore();if(closed)d.close();else db=d})().catch(()=>{}));
  // Share only pending IndexedDB reads. A later attachment still sees newly installed files.
- function readPack(pack){if(reads.has(pack))return reads.get(pack);const p=Promise.resolve().then(()=>db.read(pack)).finally(()=>{if(reads.get(pack)===p)reads.delete(pack)});reads.set(pack,p);return p}
+ function readPack(pack){if(reads.has(pack))return reads.get(pack);const p=Promise.resolve().then(async()=>{try{await ensurePublishedPack(pack,catalog)}catch{}return db.read(pack)}).finally(()=>{if(reads.get(pack)===p)reads.delete(pack)});reads.set(pack,p);return p}
  function dropImage(node){const entry=images.get(node);if(!entry)return;images.delete(node);entry.image.remove();const u=urls.get(entry.key);if(u&&--u.refs===0){URL.revokeObjectURL(u.url);urls.delete(entry.key)}idleObserver()}
  function idleObserver(){if(!animations.size&&!images.size){observer?.disconnect();observer=null}}
  function observe(){if(observer)return;observer=new MutationObserver(()=>{for(const [n,a] of animations)if(!n.isConnected||!a.canvas.isConnected)removeAnimation(n);for(const [n,a] of images)if(!n.isConnected||!a.image.isConnected||!n.contains(a.image))dropImage(n)});observer.observe(document.documentElement,{childList:true,subtree:true})}
