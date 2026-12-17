@@ -18,7 +18,7 @@ export function mountRoute(root,{path,variant=0,progress,advance,graphics,valid=
  const closeTo=(p,point)=>Math.hypot(p.x-point[0],p.y-point[1])<=30;
  const clear=()=>{active=null;last=null};
  board.onpointerdown=e=>{if(!live()||active!==null||e.button!==0)return;const p=coord(e),i=progress()-1;if(i<0||!closeTo(p,points[i]))return;active=e.pointerId;last=p;try{board.setPointerCapture(e.pointerId)}catch{}};
- board.onpointermove=e=>{if(!live()||active!==e.pointerId||!last)return;if(e.pointerType==='mouse'&&!e.buttons){clear();return}const p=coord(e);e.preventDefault();brushSegment(last,p,(x,y)=>{const i=progress();if(live()&&i<path.length&&closeTo({x,y},ROUTE_POINTS[i]))advance(path[i])},10);last=p};
+ board.onpointermove=e=>{if(!live()||active!==e.pointerId||!last)return;if(e.pointerType==='mouse'&&!e.buttons){clear();return}const p=coord(e);e.preventDefault();brushSegment(last,p,(x,y)=>{const i=progress();if(live()&&i<path.length&&closeTo({x,y},points[i]))advance(path[i])},10);last=p};
  board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(active===e.pointerId)clear()};
  next.onclick=()=>{if(live()&&progress()<path.length)advance(path[progress()])};paint();return {refresh:paint,close(){dead=true;clear()}}
 }
