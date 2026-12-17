@@ -4,7 +4,7 @@ import {graphicsSession} from './graphics-binding.mjs';
 import {project,screenToWorld,zoomAt,pan,recenter,route,advance,DESTINATIONS} from './immersive-world-engine.mjs';
 const size=24;
 const embedded=parent!==window&&new URLSearchParams(location.search).get('embedded')==='1';
-const profiles=PROFILES;let profile='older',withRex=true,inside=null;
+const profiles=PROFILES;let profile=embedded&&PROFILES.includes(new URLSearchParams(location.search).get('profile'))?new URLSearchParams(location.search).get('profile'):'older',withRex=true,inside=null;
 const storageKey=STORAGE_KEY;
 function readPositions(){try{return parsePositions(localStorage.getItem(storageKey))}catch{return {}}}
 function savePosition(){try{localStorage.setItem(storageKey,JSON.stringify(saveSaved(grid,readPositions(),profile,pos)))}catch{}}
@@ -39,7 +39,7 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();camera=zoomAt(camera,poin
 document.querySelector('#center').onclick=()=>{camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)};
 document.querySelector('#profile').onchange=e=>{savePosition();profile=profiles.includes(e.target.value)?e.target.value:'older';restorePosition();document.querySelector('#enter').hidden=true;document.querySelector('#interior').hidden=true};
 document.querySelector('#rex').onclick=e=>{withRex=!withRex;e.target.setAttribute('aria-pressed',String(withRex))};
-document.querySelector('#enter').onclick=()=>{if(path.length||!selected)return;inside=selected;savePosition();if(parent!==window&&new URLSearchParams(location.search).get('embedded')==='1'){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return;}document.querySelector('#room-name').textContent=labels[places.indexOf(inside)];document.querySelector('#interior').hidden=false;document.querySelector('#enter').hidden=true};
+document.querySelector('#enter').onclick=()=>{if(path.length||!selected)return;if(embedded&&profile!=='older'){status.textContent='Exploration libre : cette activité est réservée au grand frère.';return}inside=selected;savePosition();if(parent!==window&&new URLSearchParams(location.search).get('embedded')==='1'){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return;}document.querySelector('#room-name').textContent=labels[places.indexOf(inside)];document.querySelector('#interior').hidden=false;document.querySelector('#enter').hidden=true};
 document.querySelector('#exit').onclick=()=>{inside=null;document.querySelector('#interior').hidden=true;document.querySelector('#enter').hidden=false};
 function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
 function tile(x,y){const p=project({x,y});ctx.save();ctx.translate(p.x,p.y);const water=x===12&&y!==6&&y!==16;polygon([[0,-24],[48,0],[0,24],[-48,0]],water?'#58a9c5':x===12?'#c49b63':x%5===2||y%5===4?'#d8c49b':y>15?'#b9d39a':x>12?'#c5d8a0':y<8?'#8fbd76':(x+y)%2?'#9bc879':seasonGround[season]);if(water){ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();const shift=Math.sin(clock*2+y)*8;ctx.moveTo(-18+shift,0);ctx.lineTo(6+shift,0);ctx.stroke()}ctx.restore()}
