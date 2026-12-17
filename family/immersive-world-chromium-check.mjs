@@ -46,4 +46,23 @@ try{
  assert.deepEqual(await saved(),prior);
  assert.deepEqual(errors,[]);
  console.log('Chromium navigation smoke checks passed with nine decoded graphics.');
+ await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-shell.html');
+ await page.locator('form input').nth(0).fill('123456');
+ await page.locator('form input').nth(1).fill('123456');
+ await page.getByRole('button',{name:'Créer le verrou'}).click();
+ await page.getByText('Grand frère',{exact:true}).click();
+ await page.getByText('Ma carte des aventures',{exact:true}).click();
+ const frame=page.frameLocator('iframe');
+ await frame.locator('#center').click();
+ const canvas=frame.locator('canvas');
+ await canvas.click({position:{x:(await canvas.boundingBox()).width/2,y:(await canvas.boundingBox()).height/2-24}});
+ await frame.locator('#enter').waitFor({state:'visible',timeout:15000});
+ await frame.locator('#enter').click();
+ await page.locator('#main[data-screen=school]').waitFor();
+ const entrance=await saved();
+ await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
+ await page.frameLocator('iframe').locator('canvas').waitFor();
+ assert.deepEqual(await saved(),entrance);
+ assert.deepEqual(errors,[]);
+ console.log('Experimental shell school round trip passed.');
 }finally{await browser.close()}
