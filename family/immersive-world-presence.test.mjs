@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createMapPresence,publishPresence} from './immersive-world-presence.mjs';
+const grid=[[0,1],[0,0]];
+test('presence rejects spoofing, obstacles and replay; expires without saving',()=>{let t=0;const p=createMapPresence(grid,{now:()=>t});const m={type:'map-presence',profile:'older',position:{x:0,y:1},sequence:1};assert.equal(p.receive(m,'younger'),false);assert.equal(p.receive({...m,position:{x:1,y:0}},'older'),false);assert.equal(p.receive(m,'older'),true);assert.equal(p.receive(m,'older'),false);assert.deepEqual(p.visible(),[{profile:'older',x:0,y:1}]);t=10000;assert.deepEqual(p.visible(),[])});
+test('publish only valid coordinates',()=>{const messages=[],link={send:m=>messages.push(m)};assert.equal(publishPresence(link,'older',{x:1,y:0},1,grid),false);assert.equal(publishPresence(link,'older',{x:0,y:1},1,grid),true);assert.equal(messages.length,1)});
