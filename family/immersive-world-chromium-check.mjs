@@ -10,6 +10,8 @@ try{
  await page.locator('canvas').waitFor();
  const expected=['village.avatar.adult1','village.avatar.adult2','village.avatar.older','village.avatar.younger','rex.neutral','village.object.tree','village.object.house','village.object.garage','collection.card.boat'].sort();
  await page.waitForFunction(expected=>{try{return JSON.stringify(JSON.parse(document.querySelector('canvas').dataset.loadedGraphics||'[]'))===JSON.stringify(expected)}catch{return false}},expected,{timeout:120000});
+ await page.waitForFunction(()=>document.querySelector('canvas').dataset.scenerySprites==='["bird","car","dino"]',{},{timeout:120000});
+ console.log('Three real scenery sprite sheets decoded.');
  console.log('Nine real WebP decoded from repository archives:',expected.join(', '));
  const cdp=await context.newCDPSession(page);
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
@@ -74,6 +76,26 @@ try{
  }
  assert.deepEqual(errors,[]);
  console.log('All thirteen experimental shell round trips passed.');
+ for(const [name,id] of [['Petite sœur','younger'],['Parent 1','adult1'],['Parent 2','adult2'],['Grand frère','older']]){
+ await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
+ await page.getByText(name,{exact:true}).click();
+ if(id.startsWith('adult')){await page.locator('form input').fill('123456');await page.getByRole('button',{name:'Déverrouiller'}).click()}
+ await page.getByText('Ma carte des aventures',{exact:true}).click();
+ await page.locator('iframe').waitFor();
+ assert.ok((await page.locator('iframe').getAttribute('src')).includes('profile='+id));
+ const frame=page.frameLocator('iframe');await frame.locator('canvas').waitFor();
+ if(id==='younger'){
+ await frame.getByText('Jouer ensemble',{exact:true}).click();
+ await frame.getByRole('button',{name:'Créer une invitation'}).click();
+ await page.locator('dialog input').fill('123456');
+ await page.locator('dialog').getByRole('button',{name:'Autoriser',exact:true}).click();
+ await page.locator('dialog').waitFor({state:'hidden'});
+ await frame.locator('textarea').nth(1).waitFor();
+ await page.waitForFunction(()=>{const d=document.querySelector('iframe').contentDocument;return d.querySelectorAll('textarea')[1]?.value.includes('offer')},{},{timeout:20000});
+ await frame.getByRole('button',{name:'Déconnecter'}).click();
+ }
+ console.log('Authenticated map profile:',id);
+ }
  const other=await browser.newContext();
  try{
  const b=await other.newPage();await b.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-preview.html');
