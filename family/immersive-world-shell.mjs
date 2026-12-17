@@ -60,7 +60,8 @@ function worldMapScreen(){
  clear('world-map');button(nav,'Retour',home);
  const frame=node('iframe');frame.title='Carte immersive expérimentale';frame.src='./immersive-world-preview.html?embedded=1';frame.style.cssText='width:100%;height:75vh;border:0;display:block';
  const routes={school:()=>schoolHome(),dinos:()=>collectionScreen('dinos'),vehicles:()=>collectionScreen('vehicles'),fishing:()=>collectionScreen('fishing'),animals:()=>collectionScreen('animals'),science:()=>collectionScreen('science'),fossils:()=>labsScreen('fossils'),mechanic:()=>labsScreen('mechanic'),space:()=>labsScreen('space'),body:()=>labsScreen('body'),geography:()=>labsScreen('geography'),experiments:()=>labsScreen('experiments'),village:()=>explorerHome()};
- const receive=e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='immersive-enter'||model.current()!=='older'||!Object.hasOwn(routes,e.data.id))return;immersiveReturn=true;routes[e.data.id]()};
+ const authorize=pairAuthorization('older');
+ const receive=e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='immersive-authorize'&&model.current()==='older'){const request=e.data.request;Promise.resolve(authorize()).then(ok=>{if(frame.isConnected)frame.contentWindow.postMessage({type:'immersive-authorized',request,ok:!!ok},location.origin)}).catch(()=>{if(frame.isConnected)frame.contentWindow.postMessage({type:'immersive-authorized',request,ok:false},location.origin)});return}if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=='immersive-enter'||model.current()!=='older'||!Object.hasOwn(routes,e.data.id))return;immersiveReturn=true;routes[e.data.id]()};
  window.addEventListener('message',receive);cleanup=()=>window.removeEventListener('message',receive);
 }
 function returnFromImmersive(fallback){return ()=>{if(immersiveReturn){immersiveReturn=false;worldMapScreen()}else fallback()}}
