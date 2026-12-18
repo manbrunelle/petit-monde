@@ -6,3 +6,10 @@ test('pieces are permuted without changing semantic slots',()=>{for(const id of 
 test('three geography routes reject shortcuts and accept their own ordered checkpoints',async()=>{const {ROUTE_VARIANTS}=await import('./tactile-labs.mjs');const {ROUTE_LAYOUTS}=await import('./route-trace.mjs');assert.equal(new Set(ROUTE_VARIANTS.map(x=>x.join(','))).size,3);for(let i=0;i<3;i++){let s=newTask('geography',i);assert.equal(ROUTE_LAYOUTS[i].length,7);assert.equal(actTask(s,{type:'walk',index:18}),s);for(const index of ROUTE_VARIANTS[i].slice(1))s=actTask(s,{type:'walk',index});assert.ok(taskDone(s))}});
 
 test('workshop difficulty is independent by profile and workshop and preserves historical progress',async()=>{const {newLabProgress,recordLabAttempt,labDifficulty}=await import('./discovery-labs.mjs');let s={...newLabProgress(),done:['space'],tactile:['body']};s=recordLabAttempt(s,'older','space',0);s=recordLabAttempt(s,'older','space',0);assert.equal(labDifficulty(s,'older','space').level,1);assert.equal(labDifficulty(s,'younger','space').level,0);assert.equal(labDifficulty(s,'older','body').level,0);s=recordLabAttempt(s,'older','space',3);s=recordLabAttempt(s,'older','space',4);assert.equal(labDifficulty(s,'older','space').level,0);assert.deepEqual(s.done,['space']);assert.deepEqual(s.tactile,['body'])});
+
+// Replaying with identical random draws must still produce a new unsorted tray.
+import {test as replayTest} from 'node:test';
+import replayAssert from 'node:assert/strict';
+replayTest('workshop replay changes the tray even with identical random draws',()=>{
+ for(const n of [5,8]){const first=shuffledParts(n,()=>0);const second=shuffledParts(n,()=>0,first);replayAssert.notDeepEqual(second,first);replayAssert.notDeepEqual(second,Array.from({length:n},(_,i)=>i));replayAssert.deepEqual([...second].sort((a,b)=>a-b),Array.from({length:n},(_,i)=>i));}
+});
