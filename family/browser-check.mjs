@@ -461,13 +461,13 @@ console.log('Five Chromium science hypothesis and manipulation progress checks p
  await cdp('Page.navigate',{url:new URL('immersive-world-preview.html',url).href});
  await wait(()=>evaluate('location.pathname.endsWith("immersive-world-preview.html") && !!document.querySelector("canvas")?.dataset.camera'));
  const mapTap=async(x,y)=>{const p=await evaluate(`(()=>{const c=JSON.parse(document.querySelector('canvas').dataset.camera);return {x:c.x+(${x}-${y})*48*c.zoom,y:c.y+(${x}+${y})*24*c.zoom}})()`);await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1})};
- await mapTap(4,2);
- await wait(()=>evaluate('Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).x-4)<.01 && document.querySelector("canvas").dataset.facing==="1"'));
- await mapTap(2,2);
+ await mapTap(4,1);
+ await wait(()=>evaluate('Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).x-4)<.01 && Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).y-1)<.01 && document.querySelector("canvas").dataset.facing==="1"'));
+ await mapTap(2,1);
  await wait(()=>evaluate('document.querySelector("canvas").dataset.facing==="-1" && JSON.parse(document.querySelector("canvas").dataset.position).x<3.4 && JSON.parse(document.querySelector("canvas").dataset.position).x>2.6'));
  await evaluate(`(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden})()`);
  const checkpoint=await evaluate('JSON.parse(localStorage.getItem("notre-univers-immersive-preview-v1")).older');
- if(!checkpoint||checkpoint.x>=4||checkpoint.y!==2)throw Error('Checkpoint arrière-plan absent : '+JSON.stringify(checkpoint));
+ if(!checkpoint||checkpoint.x!==3||checkpoint.y!==1)throw Error('Checkpoint arrière-plan absent : '+JSON.stringify(checkpoint));
  console.log('Three Chromium map pointer movement, reverse facing and simulated background checkpoint checks passed.');
 
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
