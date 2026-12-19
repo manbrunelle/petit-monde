@@ -206,9 +206,34 @@ try{
     }
     await page.setViewportSize({width:1000,height:700});
     if(destinations[i]==='science'){
+     await page.setViewportSize({width:1024,height:600});
+     await room.getByRole('button',{name:/Glace/}).tap();
+     const lab=page.locator('.collection-stage[data-stage=experiment]');
+     await lab.waitFor();
+     for(const name of ['Glace','Aimant','Graine','Arc-en-ciel']){
+      await lab.getByRole('heading',{name,exact:true}).waitFor({timeout:15000});
+      assert.equal(await lab.locator('.collection-answers').count(),0);
+      const facts=new Set();
+      for(let step=0;step<3;step++){
+       const before=await lab.locator('svg').innerHTML();
+       facts.add(await lab.locator('.bench-fact').innerText());
+       if(step===0&&['Glace','Aimant'].includes(name)){
+        const slider=lab.locator('input');
+        await slider.focus();await slider.press('End');
+       }else await lab.locator('.bench-action').tap();
+       assert.notEqual(await lab.locator('svg').innerHTML(),before);
+      }
+      facts.add(await lab.locator('.bench-fact').innerText());
+      assert.equal(facts.size,4);
+      assert.ok(await lab.evaluate(node=>[...node.querySelectorAll('button')].every(b=>b.getBoundingClientRect().bottom<=innerHeight+1)));
+      await lab.getByRole('button',{name:'Continuer'}).waitFor();
+      if(name!=='Glace')await lab.getByRole('button',{name:'Continuer'}).tap();
+     }
+     await room.waitFor();
+     assert.equal(await room.locator('.collection-discovery small').count(),4);
      await room.getByRole('button',{name:/Aimant/}).tap();
-     await page.locator('.collection-stage[data-stage=question]').waitFor();
-     await page.locator('.collection-stage').getByRole('button',{name:'Retour',exact:true}).tap();
+     await lab.getByRole('button',{name:'Retour',exact:true}).tap();
+     await page.setViewportSize({width:1000,height:700});
      await room.waitFor();
     }
    }
