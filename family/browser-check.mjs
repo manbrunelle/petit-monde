@@ -465,9 +465,8 @@ console.log('Five Chromium science hypothesis and manipulation progress checks p
  await wait(()=>evaluate('Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).x-4)<.01 && Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).y-1)<.01 && document.querySelector("canvas").dataset.facing==="1"'));
  await mapTap(2,1);
  await wait(()=>evaluate('document.querySelector("canvas").dataset.facing==="-1" && JSON.parse(document.querySelector("canvas").dataset.position).x<3.4 && JSON.parse(document.querySelector("canvas").dataset.position).x>2.6'));
- await evaluate(`(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden})()`);
- const checkpoint=await evaluate('JSON.parse(localStorage.getItem("notre-univers-immersive-preview-v1")).older');
- if(!checkpoint||checkpoint.x!==3||checkpoint.y!==1)throw Error('Checkpoint arrière-plan absent : '+JSON.stringify(checkpoint));
+ const checkpoint=await evaluate(`(()=>{const p=JSON.parse(document.querySelector('canvas').dataset.position),expected={x:Math.round(p.x),y:Math.round(p.y)};const before=JSON.parse(localStorage.getItem('notre-univers-immersive-preview-v1')).older;Object.defineProperty(document,'hidden',{configurable:true,value:true});try{document.dispatchEvent(new Event('visibilitychange'))}finally{delete document.hidden}const saved=JSON.parse(localStorage.getItem('notre-univers-immersive-preview-v1')).older;return {expected,before,saved}})()`);
+ if(checkpoint.expected.x!==3||JSON.stringify(checkpoint.before)===JSON.stringify(checkpoint.expected)||JSON.stringify(checkpoint.saved)!==JSON.stringify(checkpoint.expected))throw Error('Checkpoint arrière-plan incorrect : '+JSON.stringify(checkpoint));
  console.log('Three Chromium map pointer movement, reverse facing and simulated background checkpoint checks passed.');
 
 }finally{ws?.close();if(browser){browser.kill();await new Promise(r=>{browser.once('exit',r);setTimeout(r,1500)})}server.close();await rm(temp,{recursive:true,force:true}).catch(()=>{})}
