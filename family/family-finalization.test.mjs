@@ -120,3 +120,15 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
 
 
 {const {scienceObservationIds}=await import('./science-lab.mjs');let s=newScience();const observed=new Set();for(const a of [{type:'heat',value:0},{type:'heat',value:20},{type:'object',value:'cork'},{type:'object',value:'stone'},{type:'light',value:'cardboard'},{type:'lamp',value:true},{type:'light',value:'glass'}]){const next=scienceState(s,a);for(const n of scienceObservationIds(s,next,a))observed.add(n);s=next}assert.deepEqual([...observed].sort(),[0,1,2,3,4,5]);assert.deepEqual(scienceObservationIds(s,s,{type:'hypothesis'}),[]);const off=newScience(),card=scienceState(off,{type:'light',value:'cardboard'});assert.deepEqual(scienceObservationIds(off,card,{type:'light'}),[]);console.log('Three science manipulation-only observation assertions passed.')}
+
+// RC17 -> RC37: legacy map migration must not mutate the existing snapshot on read.
+{
+ const old={'name:older':'Arthur','name:younger':'Giulia','name:adult1':'Papa','name:adult2':'Maman','data:older':{completed:7},'data:younger':{completed:3}};
+ const raw=JSON.stringify(old),legacy=JSON.stringify({older:{x:2,y:2},younger:{x:2,y:1}});
+ const m=new Map([[DATA_KEY,raw],['notre-univers-immersive-preview-v1',legacy],['drawing','legacy-giulia']]);
+ const s={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ const migrated=snapshot(s);check(migrated['map-positions'].older.x===2);check(m.get(DATA_KEY)===raw);check(m.get('notre-univers-immersive-preview-v1')===legacy);
+ writeData(s,'name:older','Arthur');for(const [k,v] of Object.entries(old))check(JSON.stringify(snapshot(s)[k])===JSON.stringify(v));
+ const bk=createBackup(s,async t=>createHash('sha256').update(t).digest('hex'));const payload=JSON.stringify(old);await bk.restore(JSON.stringify({format:'notre-univers-family',schema:1,payload,sha256:createHash('sha256').update(payload).digest('hex')}),()=>true);
+ check(snapshot(s)['map-positions'].older.x===2);check(m.get('drawing')==='legacy-giulia');check(m.get('notre-univers-immersive-preview-v1')===legacy);
+}
