@@ -65,3 +65,10 @@ console.log(n+' tests compétences étendues, révisions et Memory réussis');
  assert.ok(normal.level>=2);assert.equal(retry.level,normal.level-1);assert.notEqual(questionSignature(normal),questionSignature(retry));assert.equal(JSON.stringify(s),old);assert.equal(practiceLevel(s,'number'),normal.level);
  assert.throws(()=>freshExercise(s,'number',7,'',-1));console.log('6 contrôles de reprise pédagogique simplifiée sans écriture de progression réussis');
 }
+
+{
+ const {SCHOOL_ROOMS,schoolRoomForSkill}=await import('./school-ui.mjs'),{SKILLS:all}=await import('./school.mjs');
+ const ids=SCHOOL_ROOMS.flatMap(r=>r.skills);assert.equal(SCHOOL_ROOMS.length,6);assert.equal(ids.length,Object.keys(all).length);assert.equal(new Set(ids).size,ids.length);
+ for(const id of Object.keys(all)){assert.ok(schoolRoomForSkill(id));assert.ok(schoolRoomForSkill(id).skills.includes(id))}
+ assert.equal(schoolRoomForSkill('absent'),null);console.log('Six salles et toutes les compétences existantes vérifiées, sans modifier les identifiants.');
+}

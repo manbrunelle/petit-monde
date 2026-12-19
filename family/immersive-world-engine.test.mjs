@@ -49,3 +49,21 @@ test('building hit test uses visual depth and camera follows only outside the sa
  const screen=project({x:14,y:8});assert.ok(screen.x*camera.zoom+camera.x<=1024*.73);assert.ok(screen.y*camera.zoom+camera.y<=600*.77);
  const places=[{x:5,y:5,id:'rear'},{x:5,y:6,id:'front'}];assert.equal(buildingAt(places,{x:488,y:280},c).id,'front')
 });
+
+import {LANDMARKS,BIOMES,terrainBiome,drawTerrainTile,drawLandmark,drawLandmarkLabel,roadConnections,landmarkIds} from './immersive-world-art.mjs';
+test('all thirteen buildings have distinct original facade drawings',()=>{
+ assert.deepEqual(landmarkIds(),DESTINATIONS);assert.equal(new Set(Object.values(LANDMARKS).map(v=>v.style)).size,13);
+ function capture(){const calls=[];return {calls,ctx:new Proxy({},{get:(_,key)=>(...args)=>{calls.push([key,...args])},set:(_,key,value)=>{calls.push([key,value]);return true}})}}
+ const signatures=new Set();
+ for(const id of DESTINATIONS){const {ctx,calls}=capture();assert.equal(drawLandmark(ctx,id,{night:true,selected:true}),true);drawLandmarkLabel(ctx,id,id);assert.ok(calls.length>35);signatures.add(JSON.stringify(calls))}
+ assert.equal(signatures.size,13);assert.equal(drawLandmark(capture().ctx,'absent'),false);
+});
+test('terrain zones and connecting roads are cosmetic and keep the original layout',()=>{
+ const zones=new Set();const layout=createWorldLayout();
+ for(let y=0;y<24;y++)for(let x=0;x<24;x++){const biome=terrainBiome(x,y);assert.ok(Object.hasOwn(BIOMES,biome));zones.add(biome);if(!isRoad(x,y))assert.deepEqual(roadConnections(x,y),[])}
+ assert.equal(zones.size,7);assert.equal(roadConnections(12,6).length>0,true);assert.equal(roadConnections(12,16).length>0,true);
+ for(const {x,y,id} of layout.places){assert.ok(worldRoute(layout.grid,{x:2,y:2},{x,y:y+1}),id);assert.equal(layout.grid[y][x],1)}
+ const calls=[];const ctx=new Proxy({},{get:(_,key)=>(...args)=>calls.push([key,...args]),set:(_,key,value)=>{calls.push([key,value]);return true}});
+ for(const [x,y] of [[12,5],[12,6],[2,4],[8,5],[20,20]])drawTerrainTile(ctx,x,y,'winter',0,true);
+ assert.ok(calls.length>30);
+});
