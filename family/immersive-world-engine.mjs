@@ -65,7 +65,7 @@ export function createPatrols(grid){
 }
 export function buildingAt(places,screen,camera){
  // Draw order and hit order agree when tall facades overlap.
- return [...places].sort((a,b)=>b.x+b.y-a.x-a.y).find(a=>{const q=project(a),sx=q.x*camera.zoom+camera.x,sy=q.y*camera.zoom+camera.y;return Math.abs(screen.x-sx)<38*camera.zoom&&screen.y>=sy-75*camera.zoom&&screen.y<=sy+17*camera.zoom})||null
+ return [...places].sort((a,b)=>b.x+b.y-a.x-a.y).find(a=>{const q=project(a),sx=q.x*camera.zoom+camera.x,sy=q.y*camera.zoom+camera.y;return Math.abs(screen.x-sx)<38*camera.zoom&&screen.y>=sy-96*camera.zoom&&screen.y<=sy+17*camera.zoom})||null
 }
 export function followCamera(camera,p,width,height,dt,size=WORLD_SIZE){
  const q=project(p),sx=q.x*camera.zoom+camera.x,sy=q.y*camera.zoom+camera.y;

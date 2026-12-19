@@ -482,4 +482,33 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  body[data-role=older] .school-rex{min-width:0;overflow:hidden}
  body[data-role=older] .school-experience button{overflow-wrap:normal;word-break:normal;hyphens:auto}
 }
+
+/* RC38 school rooms: large illustrated doors, one subject at a time. */
+.school-room-grid,.school-room-activities{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin:0 auto}
+.school-room-card,.school-activity-card{position:relative;display:grid!important;grid-template-columns:minmax(54px,32%) minmax(0,1fr);align-items:center;text-align:left;gap:12px;min-height:84px!important;padding:10px!important;background:#fff9e8;color:#193b3c;border:2px solid #b1c6a9;border-radius:20px;box-shadow:0 3px 0 #92aa91;min-width:0;white-space:normal;overflow:hidden}
+.school-room-card strong,.school-activity-card strong{font-size:clamp(14px,2.1vw,20px);line-height:1.18;min-width:0;overflow-wrap:anywhere}
+.school-room-art{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;width:100%;height:64px;font-size:38px;line-height:1;background:linear-gradient(145deg,#e1efc9,#f9e3aa);border-radius:13px}
+.school-room-art>.family-graphic{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;margin:0!important}
+.school-room-card[data-room=reading],.school-room-card[data-room=writing]{background:#faf0df;border-color:#cfaa79}
+.school-room-card[data-room=english],.school-room-card[data-room=discovery]{background:#e8f4f1;border-color:#9bbfbe}
+.school-room-back{min-height:44px}
+.school-money-piece{min-width:66px;min-height:66px;position:relative;padding:6px;border:2px solid #bda05e;border-radius:50%;background:#ffdf88;display:grid;place-items:center;font-weight:800}
+.school-money-piece[aria-pressed=true]{outline:3px solid #238763;background:#d9f4d8}
+.school-money-piece .school-coin-mark{z-index:2;background:#fff6cd;border-radius:10px;padding:2px 6px}
+.school-money-piece>.family-graphic{max-width:45px;max-height:45px;object-fit:contain}
+@media(min-width:650px){.school-room-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.school-room-activities{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.school-room-card,.school-activity-card{grid-template-columns:42px minmax(0,1fr);gap:7px;min-height:72px!important;padding:7px!important}.school-room-art{height:50px;font-size:30px}}
+
+.school-shortcuts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.school-shortcuts>button{flex:1 1 155px;min-height:44px;min-width:0;font-size:15px;line-height:1.15;padding:6px 9px}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older] .school-experience:is([data-stage=classroom],[data-stage=classroom-room]) .school-rex-figure{width:80px;height:80px;flex:0 0 80px}
+ .school-experience:is([data-stage=classroom],[data-stage=classroom-room]) .school-rex{padding:7px;gap:10px}
+ .school-experience:is([data-stage=classroom],[data-stage=classroom-room]) .school-rex p{margin:4px 0}
+ .school-experience:is([data-stage=classroom],[data-stage=classroom-room]) h2{margin:3px 0}
+ .school-room-grid,.school-room-activities{gap:8px}
+ .school-room-card,.school-activity-card{min-height:72px!important;padding:6px!important}
+ .school-room-art{height:56px}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
+
