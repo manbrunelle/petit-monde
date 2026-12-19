@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,roadDistance,roadPathFrom,advanceMap,groundRoute,pointAlong,birdFlight,walkable,validateIllustratedPositions,roadRoute,onFerry} from './adventure-map-layout.mjs';
+import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,roadDistance,roadPathFrom,advanceMap,followTrail,distance,groundRoute,pointAlong,birdFlight,walkable,validateIllustratedPositions,roadRoute,onFerry} from './adventure-map-layout.mjs';
 import {createMapPresence,publishPresence} from './immersive-world-presence.mjs';
 assert.equal(Object.keys(DESTINATION_LAYOUT).length,13);
 assert.ok(DESTINATION_LAYOUT.dinos.anchor.x<25&&DESTINATION_LAYOUT.dinos.anchor.y<25);
@@ -13,3 +13,27 @@ let seed=9;const bird=birdFlight(()=>((seed=seed*16807%2147483647)/2147483647));
 assert.deepEqual(validateIllustratedPositions({older:MAP_START}),{older:MAP_START});assert.throws(()=>validateIllustratedPositions({older:{x:80,y:97}}));assert.throws(()=>validateIllustratedPositions({unknown:MAP_START}));
 const grid=[[0,0],[0,0]],mode=createMapPresence(grid,{map:'adventure-art-v1'}),legacy=createMapPresence(grid);let message;const link={send:m=>message=m};assert.ok(publishPresence(link,'older',{x:1,y:1},0,grid,'adventure-art-v1'));assert.ok(mode.receive(message,'older'));assert.equal(legacy.receive(message,'older'),false);
 console.log('Illustrated map: 13 destinations, connected paths, all car samples on road, solo Rex, free birds, terrain, presence mode and saved positions OK.');
+
+// Regression from the tablet video: at the bend near the lab Rex used to
+// oscillate at the western junction, never boarding the ferry.
+for(const dt of [1/60,1/30,.06]){
+ let leader=ROAD_NODES.green,follower={x:leader.x-4.2,y:leader.y+1},turns=[];
+ for(const goal of [ROAD_NODES.island,ROAD_NODES.green]){
+  let path=groundRoute(leader,goal),crossed=false;
+  turns.push(leader);
+  for(let i=0;i<Math.ceil(10/dt);i++){
+   const next=advanceMap(leader,path,dt*11);
+   turns.push(...path.slice(0,path.length-next.path.length));
+   path=next.path;leader=next.position;
+   const step=followTrail(follower,turns,leader,dt*12,4.2);
+   assert.ok(distance(step.position,follower)<=dt*12+.00001);
+   follower=step.position;turns=step.turns;
+   assert.ok(walkable(follower));
+   if(onFerry(follower))crossed=true;
+  }
+  assert.ok(crossed);
+  assert.deepEqual(leader,goal);
+  assert.ok(distance(follower,goal)<=4.201);
+ }
+}
+console.log('Rex follows across the ferry in both directions at three frame rates.');

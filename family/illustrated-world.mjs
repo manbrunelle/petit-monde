@@ -1,4 +1,4 @@
-import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,groundRoute,roadPathFrom,closestRoad,roadDistance,pointAlong,birdFlight,walkable,destinationByPoint,onFerry} from './adventure-map-layout.mjs';
+import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,followTrail,groundRoute,roadPathFrom,closestRoad,roadDistance,pointAlong,birdFlight,walkable,destinationByPoint,onFerry} from './adventure-map-layout.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {mountMapPairing} from './immersive-world-pairing.mjs';
 const PROFILES=['adult1','adult2','older','younger'];
@@ -13,6 +13,15 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  const old=document.querySelector('canvas'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.setAttribute('aria-label','Carte des aventures illustrée et explorable');canvas.dataset.mapMode='illustrated';canvas.dataset.characterSize=JSON.stringify({arthur:characterSize('older'),rex:characterSize('rex')});old.replaceWith(canvas);document.body.dataset.mapMode='illustrated';
  const $=s=>document.querySelector(s),status=$('output'),enter=$('#enter'),follow=$('#follow'),rexButton=$('#rex'),sound=$('#rex-sound');
  let profile=initialProfile,pos=loadPosition(profile),rex=initialProfile==='older'?companionStart(pos):{...closestRoad(pos)},path=[],rexPath=[],selected=null,following=false,withRex=initialProfile==='older',face=1,rexFace=1,inside=false,clock=0,last=0,dead=false,raf=0,zoom=1,ox=0,oy=0,peers=[],latestSaved=getPositions()[profile]??null;
+ let turns=[];
+ function reconnect(){
+  turns=[];
+  if(!withRex)return;
+  const route=groundRoute(rex,pos);
+  if(route)turns=route.slice(0,-1);
+  else rex=companionStart(pos);
+ }
+ reconnect();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,birds=Array.from({length:5},()=>birdFlight());
  const pointer=new Map(),signBounds=new Map();let start=null,moved=false;
  const size=()=>({w:canvas.clientWidth,h:canvas.clientHeight});
@@ -23,7 +32,7 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  function screen(q){const d=dims();return {x:ox+q.x*d.w/100,y:oy+q.y*d.h/100}}
  function world(q){const d=dims();return {x:(q.x-ox)*100/d.w,y:(q.y-oy)*100/d.h}}
  function zoomAt(f,q){const at=world(q);zoom=Math.min(3.2,Math.max(1,zoom*f));const d=dims();ox=q.x-at.x*d.w/100;oy=q.y-at.y*d.h/100;bound()}
- function save(){try{const current=getPositions();if(JSON.stringify(current[profile]??null)!==JSON.stringify(latestSaved)){label(status,'Position actualisée depuis une autre session.');pos=loadPosition(profile);latestSaved=current[profile]??null;path=[];selected=null;enter.hidden=true;return false}if(!walkable(pos))return false;writeData(localStorage,ILLUSTRATED_DATA,{...current,[profile]:{...pos}});latestSaved={...pos};return true}catch{label(status,'Position non sauvegardée.');return false}}
+ function save(){try{const current=getPositions();if(JSON.stringify(current[profile]??null)!==JSON.stringify(latestSaved)){label(status,'Position actualisée depuis une autre session.');pos=loadPosition(profile);latestSaved=current[profile]??null;reconnect();path=[];selected=null;enter.hidden=true;return false}if(!walkable(pos))return false;writeData(localStorage,ILLUSTRATED_DATA,{...current,[profile]:{...pos}});latestSaved={...pos};return true}catch{label(status,'Position non sauvegardée.');return false}}
  // Keep the action in map coordinates, independent of the wrapping toolbar.
  canvas.after(enter);
  const toolbar=$('aside');
@@ -65,6 +74,7 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
   const route=groundRoute(pos,d?ROAD_NODES[d.road]:q);
   selected=null;enter.hidden=true;
   if(!route){label(status,'Choisis un chemin ou un terrain accessible.');return}
+  if(withRex&&(!turns.length||distance(turns.at(-1),pos)>.001))turns.push(pos);
   selected=d;path=route;
   if(d)enter.setAttribute('aria-label','Entrer · '+d.label);
   label(status,d?'En route vers '+d.label:'En exploration');
@@ -80,14 +90,14 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  follow.onclick=()=>{following=!following;follow.setAttribute('aria-pressed',String(following));if(following)center()};
  $('#center').onclick=()=>center();
  rexButton.setAttribute('aria-label','Rex : suivre le personnage ou se promener sur les chemins');
- rexButton.onclick=()=>{if(profile!=='older'){label(status,'Rex se promène sur les chemins.');return}withRex=!withRex;rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');rexPath=[];if(!withRex)rexPath=[closestRoad(rex)];label(status,withRex?'Rex te rejoint':'Rex se promène sur les chemins')};
+ rexButton.onclick=()=>{if(profile!=='older'){label(status,'Rex se promène sur les chemins.');return}withRex=!withRex;reconnect();rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');rexPath=[];if(!withRex)rexPath=[closestRoad(rex)];label(status,withRex?'Rex te rejoint':'Rex se promène sur les chemins')};
  label(rexButton,withRex?'Rex accompagne':'Rex se promène');rexButton.setAttribute('aria-pressed',String(withRex));sound.disabled=false;sound.onclick=()=>playSound(()=>!dead&&!document.hidden);
- $('#profile').onchange=e=>{save();profile=PROFILES.includes(e.target.value)?e.target.value:'older';pos=loadPosition(profile);latestSaved=getPositions()[profile]??null;withRex=profile==='older';rex=withRex?companionStart(pos):closestRoad(pos);rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');path=[];rexPath=[];selected=null;inside=false;enter.hidden=true;$('#interior').hidden=true;center()};
+ $('#profile').onchange=e=>{save();profile=PROFILES.includes(e.target.value)?e.target.value:'older';pos=loadPosition(profile);latestSaved=getPositions()[profile]??null;withRex=profile==='older';rex=withRex?companionStart(pos):closestRoad(pos);reconnect();rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');path=[];rexPath=[];selected=null;inside=false;enter.hidden=true;$('#interior').hidden=true;center()};
  function enterPlace(){
   if(dead||inside||!selected)return;
   if(embedded&&profile!=='older'){label(status,'Cette activité est réservée au grand frère.');return}
   // A second deliberate tap can finish the already validated walk immediately.
-  if(path.length){pos={...path.at(-1)};path=[]}
+  if(path.length){pos={...path.at(-1)};path=[];if(withRex){rex=companionStart(pos);reconnect()}}
   if(!save())return;
   inside=true;enter.hidden=true;
   if(embedded){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return}
@@ -109,15 +119,21 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  ctx.font=Math.max(14,h*.7)+'px system-ui';ctx.textAlign='center';ctx.fillText(kind==='car'?'🚗':kind==='bird'?'🐦':kind==='rex'?'🦖':'🚶',0,0);ctx.restore()}
  function sign(id,place){const a=screen(place.anchor),d=dims(),font=Math.max(10,Math.min(17,d.w/100));ctx.font='600 '+font+'px system-ui';ctx.textAlign='center';const pad=6,h=font+8,w=ctx.measureText(place.label).width+pad*2;signBounds.set(id,{x:a.x-w/2,y:a.y-h/2,w,h});ctx.fillStyle=selected?.id===id?'#ffe9a4':'#fffdf0e8';ctx.beginPath();ctx.roundRect(a.x-w/2,a.y-h/2,w,h,6);ctx.fill();ctx.fillStyle='#153b35';ctx.fillText(place.label,a.x,a.y+font*.33);if(rewardIds().has(id)){ctx.fillStyle='#ffce4d';ctx.font='22px system-ui';ctx.fillText('★',a.x+w/2,a.y-h/2)}}
  function tick(t){if(dead)return;const dt=Math.min(.06,(t-last)/1000||0);last=t;if(!reduced)clock+=dt;
- if(path.length){const a=advanceMap(pos,path,dt*11);if(Math.abs(a.position.x-pos.x)>.001)face=a.position.x<pos.x?-1:1;pos=a.position;path=a.path;if(!path.length&&save()&&selected){label(status,'Arrivée : '+selected.label)}}
- if(withRex){const d=distance(rex,pos);if(d>COMPANION_GAP){const route=groundRoute(rex,pos);if(route){const a=advanceMap(rex,route,Math.min(dt*12,d-COMPANION_GAP));if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position}}}
+ if(path.length){const a=advanceMap(pos,path,dt*11);if(Math.abs(a.position.x-pos.x)>.001)face=a.position.x<pos.x?-1:1;if(withRex)turns.push(...path.slice(0,path.length-a.path.length));
+ pos=a.position;path=a.path;if(!path.length&&save()&&selected){label(status,'Arrivée : '+selected.label)}}
+ const oldRex=rex;
+ if(withRex){
+  const step=followTrail(rex,turns,pos,dt*12,COMPANION_GAP);
+  if(Math.abs(step.position.x-rex.x)>.001)rexFace=step.position.x<rex.x?-1:1;
+  rex=step.position;turns=step.turns;
+ }
  else {if(!rexPath.length){const targets=Object.values(ROAD_NODES),goal=targets[Math.floor(Math.random()*targets.length)];rexPath=roadPathFrom(rex,goal)}const a=advanceMap(rex,rexPath,dt*6);if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position;rexPath=a.path}
  if(following&&!pointer.size)center();const {w,h}=size(),d=dims();ctx.clearRect(0,0,w,h);ctx.fillStyle='#78b7cb';ctx.fillRect(0,0,w,h);ctx.drawImage(background,ox,oy,d.w,d.h);
  for(const [id,q] of Object.entries(DESTINATION_LAYOUT))sign(id,q);
  if(selected)positionEntry();
  // The only water crossing is the little ferry between the two pre-existing shores.
  if(onFerry(pos)){const a=screen(pos),scale=d.w/background.width;ctx.font=Math.max(22,70*scale)+'px system-ui';ctx.textAlign='center';ctx.fillText('⛵',a.x,a.y+12*scale)}
- const actors=CAR_ROUTES.map((route,i)=>({kind:'car',...pointAlong(route,clock*(4+i*.7)+i*16)}));actors.push({kind:profile,...pos,face,animate:!!path.length},{kind:'rex',...rex,face:rexFace,animate:!!path.length||!withRex});for(const peer of peers)actors.push({...peer,kind:peer.profile,face:1});actors.sort((a,b)=>a.y-b.y);
+ const actors=CAR_ROUTES.map((route,i)=>({kind:'car',...pointAlong(route,clock*(4+i*.7)+i*16)}));actors.push({kind:profile,...pos,face,animate:!!path.length},{kind:'rex',...rex,face:rexFace,animate:distance(oldRex,rex)>.001});for(const peer of peers)actors.push({...peer,kind:peer.profile,face:1});actors.sort((a,b)=>a.y-b.y);
  for(const a of actors){const {w,h}=characterSize(a.kind);sprite(a.kind,a,w,h,a.face,a.animate)}
  birds.forEach(b=>sprite('bird',b(reduced?0:dt),48,38));
  canvas.dataset.rewards=JSON.stringify([...rewardIds()]);canvas.dataset.artSize=JSON.stringify(d);canvas.dataset.position=JSON.stringify(pos);canvas.dataset.rexPosition=JSON.stringify(rex);canvas.dataset.rexMode=withRex?'companion':'road';canvas.dataset.camera=JSON.stringify({zoom,x:ox,y:oy});raf=requestAnimationFrame(tick)}

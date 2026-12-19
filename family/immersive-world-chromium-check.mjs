@@ -143,6 +143,27 @@ try{
  assert.equal(await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).count(),0);
  const moveArt=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated][data-camera]');
  await moveArt.waitFor({timeout:120000});
+ const profilesButton=page.locator('#nav .profiles-switch');
+ assert.equal(await page.getByRole('button',{name:'Verrouiller',exact:true}).count(),0);
+ await page.waitForFunction(()=>document.querySelectorAll('.profiles-switch img').length===4);
+ assert.ok(await profilesButton.evaluate(async b=>{
+  const portraits=[...b.querySelectorAll('img')];
+  await Promise.all(portraits.map(img=>img.decode()));
+  return portraits.every(img=>img.getBoundingClientRect().width>=18);
+ }));
+ const fullButton=page.locator('header .fullscreen-toggle');
+ for(const [width,height] of [[800,1280],[1024,600],[1000,700]]){
+  await page.setViewportSize({width,height});
+  assert.ok(await fullButton.evaluate(b=>{
+   const style=getComputedStyle(b),r=b.getBoundingClientRect();
+   return style.color==='rgb(17, 60, 56)'&&style.backgroundColor==='rgb(255, 221, 112)'&&r.right<=innerWidth&&r.height>=44;
+  }));
+ }
+ await fullButton.tap();
+ await page.waitForFunction(()=>document.fullscreenElement&&document.querySelector('.fullscreen-toggle').ariaPressed==='true');
+ await fullButton.tap();
+ await page.waitForFunction(()=>!document.fullscreenElement&&document.querySelector('.fullscreen-toggle').ariaPressed==='false');
+ console.log('Four family portraits and fullscreen toggle checked in portrait and landscape.');
  const charSize=JSON.parse(await moveArt.getAttribute('data-character-size'));assert.ok(charSize.arthur.h>=150&&charSize.rex.h>=140);
  const point=await moveArt.evaluate(async cv=>{const {ROAD_NODES}=await import('./adventure-map-layout.mjs');const q=ROAD_NODES.bridgeStart,c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+q.x*d.w/100,y:c.y+q.y*d.h/100}});
  await moveArt.tap({position:point});
@@ -160,7 +181,7 @@ try{
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
    await seedPosition(entrance);
-   await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:id==='school'?ROAD_NODES.plazaSW:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
+   await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:id==='school'?ROAD_NODES.plazaSW:id==='dinos'?ROAD_NODES.green:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
    await page.reload();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    const frame=page.frameLocator('iframe'),canvas=frame.locator('canvas[data-map-mode=illustrated]');
@@ -180,6 +201,14 @@ try{
    assert.deepEqual(check,{visible:true,near:true,clear:true,usable:true},destinations[i]+' '+JSON.stringify(check));
    await page.waitForTimeout(600);assert.equal(await page.locator('#main').getAttribute('data-screen'),'world-map');
    assert.deepEqual((await saved()).older,entrance);
+   if(destinations[i]==='dinos'){
+    await page.waitForFunction(()=>{
+     const cv=document.querySelector('iframe').contentDocument.querySelector('canvas[data-map-mode=illustrated]');
+     const rex=JSON.parse(cv.dataset.rexPosition),arthur=JSON.parse(cv.dataset.position);
+     return cv.dataset.rexMode==='companion'&&arthur.x<14&&arthur.y<22&&rex.y<23&&rex.x<19&&Math.hypot(rex.x-arthur.x,rex.y-arthur.y)<4.25;
+    },null,{timeout:20000});
+    console.log('Arthur and Rex both reached Dinosaur Island from the laboratory.');
+   }
    if(i%2)await canvas.tap({position:click});
    else await action.tap();
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
