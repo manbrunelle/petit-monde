@@ -14,7 +14,8 @@ export function createLocalSpeaker(env=globalThis,{schedule=setTimeout,cancel=cl
  }
  function speak(text,{lang='fr',onWait=()=>{},onStart=()=>{},onEnd=()=>{},onError=()=>{},onCancel=()=>{},valid=()=>true}={}){
   stop();const synth=env.speechSynthesis,U=env.SpeechSynthesisUtterance;
-  if(!text||!valid()||!synth||!U)return false;
+  if(!text||!valid())return false;
+  if(!synth||!U){onError('speech-unavailable');return false;}
   let timer=null,listener=null,utterance=null,started=false;
   const entry={onCancel,dispose(){if(timer!==null)cancel(timer);timer=null;if(listener)synth.removeEventListener?.('voiceschanged',listener);listener=null;if(utterance){utterance.onstart=utterance.onend=utterance.onerror=null}}};
   current=entry;
@@ -39,4 +40,4 @@ export function createLocalSpeaker(env=globalThis,{schedule=setTimeout,cancel=cl
 const deviceSpeaker=createLocalSpeaker();
 export const speakLocal=(text,options)=>deviceSpeaker.speak(text,options);
 export const cancelLocalSpeech=()=>deviceSpeaker.stop();
-export function speechErrorMessage(reason){return reason==='no-local-voice'?'Aucune voix locale compatible. Active une voix hors connexion dans les paramètres de synthèse vocale Android.':reason==='end-timeout'?'La lecture locale a été interrompue. Touche Écouter pour recommencer.':reason==='not-allowed'||reason==='start-timeout'?'La lecture ne démarre pas. Touche Écouter pour réessayer et vérifie le volume multimédia.':'La voix locale est indisponible. Réessaie ou demande de l’aide à un adulte.'}
+export function speechErrorMessage(reason){return reason==='speech-unavailable'?'La synthèse vocale est indisponible dans ce navigateur. Vérifie le moteur vocal Android.':reason==='no-local-voice'?'Aucune voix locale compatible. Active une voix hors connexion dans les paramètres de synthèse vocale Android.':reason==='end-timeout'?'La lecture locale a été interrompue. Touche Écouter pour recommencer.':reason==='not-allowed'||reason==='start-timeout'?'La lecture ne démarre pas. Touche Écouter pour réessayer et vérifie le volume multimédia.':'La voix locale est indisponible. Réessaie ou demande de l’aide à un adulte.'}
