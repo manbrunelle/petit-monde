@@ -5,11 +5,14 @@ const PROFILES=['adult1','adult2','older','younger'];
 export const ILLUSTRATED_DATA='illustrated-map-positions';
 const getPositions=()=>{try{return snapshot(localStorage)[ILLUSTRATED_DATA]||{}}catch{return {}}};
 const loadPosition=id=>getPositions()[id]||{...MAP_START};
+const COMPANION_GAP=4.2;
+const companionStart=q=>{for(const [dx,dy] of [[-COMPANION_GAP,1],[COMPANION_GAP,1],[0,8],[0,-8]]){const candidate={x:q.x+dx,y:q.y+dy};if(walkable(candidate)&&groundRoute(q,candidate))return candidate}return closestRoad(q)};
+export const characterSize=kind=>kind==='car'?{w:58,h:38}:kind==='rex'?{w:122,h:155}:{w:125,h:165};
 const label=(el,text)=>{if(el.textContent!==text)el.textContent=text};
 export function mountIllustratedWorld({background,graphics,embedded,initialProfile,graphicImage,spriteImage,authorize,playSound,stopSound,rewardIds=()=>new Set(),onClose}){
- const old=document.querySelector('canvas'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.setAttribute('aria-label','Carte des aventures illustrée et explorable');canvas.dataset.mapMode='illustrated';old.replaceWith(canvas);document.body.dataset.mapMode='illustrated';
+ const old=document.querySelector('canvas'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.setAttribute('aria-label','Carte des aventures illustrée et explorable');canvas.dataset.mapMode='illustrated';canvas.dataset.characterSize=JSON.stringify({arthur:characterSize('older'),rex:characterSize('rex')});old.replaceWith(canvas);document.body.dataset.mapMode='illustrated';
  const $=s=>document.querySelector(s),status=$('output'),enter=$('#enter'),follow=$('#follow'),rexButton=$('#rex'),sound=$('#rex-sound');
- let profile=initialProfile,pos=loadPosition(profile),rex={...closestRoad(pos)},path=[],rexPath=[],selected=null,following=false,withRex=initialProfile==='older',face=1,rexFace=1,inside=false,clock=0,last=0,dead=false,raf=0,zoom=1,ox=0,oy=0,peers=[],latestSaved=getPositions()[profile]??null;
+ let profile=initialProfile,pos=loadPosition(profile),rex=initialProfile==='older'?companionStart(pos):{...closestRoad(pos)},path=[],rexPath=[],selected=null,following=false,withRex=initialProfile==='older',face=1,rexFace=1,inside=false,clock=0,last=0,dead=false,raf=0,zoom=1,ox=0,oy=0,peers=[],latestSaved=getPositions()[profile]??null;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,birds=Array.from({length:5},()=>birdFlight());
  const pointer=new Map(),signBounds=new Map();let start=null,moved=false;
  const size=()=>({w:canvas.clientWidth,h:canvas.clientHeight});
@@ -34,7 +37,7 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  rexButton.setAttribute('aria-label','Rex : suivre le personnage ou se promener sur les chemins');
  rexButton.onclick=()=>{if(profile!=='older'){label(status,'Rex se promène sur les chemins.');return}withRex=!withRex;rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');rexPath=[];if(!withRex)rexPath=[closestRoad(rex)];label(status,withRex?'Rex te rejoint':'Rex se promène sur les chemins')};
  label(rexButton,withRex?'Rex accompagne':'Rex se promène');rexButton.setAttribute('aria-pressed',String(withRex));sound.disabled=false;sound.onclick=()=>playSound(()=>!dead&&!document.hidden);
- $('#profile').onchange=e=>{save();profile=PROFILES.includes(e.target.value)?e.target.value:'older';pos=loadPosition(profile);latestSaved=getPositions()[profile]??null;rex=closestRoad(pos);withRex=profile==='older';rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');path=[];rexPath=[];selected=null;inside=false;enter.hidden=true;$('#interior').hidden=true;center()};
+ $('#profile').onchange=e=>{save();profile=PROFILES.includes(e.target.value)?e.target.value:'older';pos=loadPosition(profile);latestSaved=getPositions()[profile]??null;withRex=profile==='older';rex=withRex?companionStart(pos):closestRoad(pos);rexButton.setAttribute('aria-pressed',String(withRex));label(rexButton,withRex?'Rex accompagne':'Rex se promène');path=[];rexPath=[];selected=null;inside=false;enter.hidden=true;$('#interior').hidden=true;center()};
  enter.onclick=()=>{if(!selected||path.length||inside)return;if(embedded&&profile!=='older'){label(status,'Cette activité est réservée au grand frère.');return}if(!save())return;if(embedded){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return}inside=true;$('#interior').hidden=false;label($('#room-name'),selected.label)};
  $('#exit').onclick=()=>{inside=false;$('#interior').hidden=true};
  // The original procedural world retains its positions and protocol. This mode has
@@ -52,14 +55,14 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  function sign(id,place){const a=screen(place.anchor),d=dims(),font=Math.max(10,Math.min(17,d.w/100));ctx.font='600 '+font+'px system-ui';ctx.textAlign='center';const pad=6,h=font+8,w=ctx.measureText(place.label).width+pad*2;signBounds.set(id,{x:a.x-w/2,y:a.y-h/2,w,h});ctx.fillStyle=selected?.id===id?'#ffe9a4':'#fffdf0e8';ctx.beginPath();ctx.roundRect(a.x-w/2,a.y-h/2,w,h,6);ctx.fill();ctx.fillStyle='#153b35';ctx.fillText(place.label,a.x,a.y+font*.33);if(rewardIds().has(id)){ctx.fillStyle='#ffce4d';ctx.font='22px system-ui';ctx.fillText('★',a.x+w/2,a.y-h/2)}}
  function tick(t){if(dead)return;const dt=Math.min(.06,(t-last)/1000||0);last=t;if(!reduced)clock+=dt;
  if(path.length){const a=advanceMap(pos,path,dt*11);if(Math.abs(a.position.x-pos.x)>.001)face=a.position.x<pos.x?-1:1;pos=a.position;path=a.path;if(!path.length&&save()&&selected){label(status,'Arrivée : '+selected.label);enter.hidden=false}}
- if(withRex){const d=distance(rex,pos);if(d>2.6){const route=groundRoute(rex,pos);if(route){const a=advanceMap(rex,route,Math.min(dt*12,d-2.6));if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position}}}
+ if(withRex){const d=distance(rex,pos);if(d>COMPANION_GAP){const route=groundRoute(rex,pos);if(route){const a=advanceMap(rex,route,Math.min(dt*12,d-COMPANION_GAP));if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position}}}
  else {if(!rexPath.length){const targets=Object.values(ROAD_NODES),goal=targets[Math.floor(Math.random()*targets.length)];rexPath=roadPathFrom(rex,goal)}const a=advanceMap(rex,rexPath,dt*6);if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position;rexPath=a.path}
  if(following&&!pointer.size)center();const {w,h}=size(),d=dims();ctx.clearRect(0,0,w,h);ctx.fillStyle='#78b7cb';ctx.fillRect(0,0,w,h);ctx.drawImage(background,ox,oy,d.w,d.h);
  for(const [id,q] of Object.entries(DESTINATION_LAYOUT))sign(id,q);
  // The only water crossing is the little ferry between the two pre-existing shores.
  if(onFerry(pos)){const a=screen(pos),scale=d.w/background.width;ctx.font=Math.max(22,70*scale)+'px system-ui';ctx.textAlign='center';ctx.fillText('⛵',a.x,a.y+12*scale)}
  const actors=CAR_ROUTES.map((route,i)=>({kind:'car',...pointAlong(route,clock*(4+i*.7)+i*16)}));actors.push({kind:profile,...pos,face,animate:!!path.length},{kind:'rex',...rex,face:rexFace,animate:!!path.length||!withRex});for(const peer of peers)actors.push({...peer,kind:peer.profile,face:1});actors.sort((a,b)=>a.y-b.y);
- for(const a of actors)sprite(a.kind,a,a.kind==='car'?58:68,a.kind==='car'?38:90,a.face,a.animate);
+ for(const a of actors){const {w,h}=characterSize(a.kind);sprite(a.kind,a,w,h,a.face,a.animate)}
  birds.forEach(b=>sprite('bird',b(reduced?0:dt),48,38));
  canvas.dataset.rewards=JSON.stringify([...rewardIds()]);canvas.dataset.artSize=JSON.stringify(d);canvas.dataset.position=JSON.stringify(pos);canvas.dataset.rexPosition=JSON.stringify(rex);canvas.dataset.rexMode=withRex?'companion':'road';canvas.dataset.camera=JSON.stringify({zoom,x:ox,y:oy});raf=requestAnimationFrame(tick)}
  const visibility=()=>{last=0;if(document.hidden){save();stopSound()}};

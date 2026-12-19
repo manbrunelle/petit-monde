@@ -156,3 +156,22 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
  assert.deepEqual(snapshot(st)['map-positions'],{older:{x:2,y:2}});
  console.log('Illustrated coordinate saves coexist with and preserve the original map; backup and recovery OK.');
 }
+{
+ const {isOwnMapPositionEvent}=await import('./backup.mjs');
+ const url='https://example.test/family/immersive-world-preview.html?embedded=1&art=1&profile=older',expected='https://example.test/family/immersive-world-preview.html';
+ const before={'last-child':'older','name:older':'Arthur','illustrated-map-positions':{older:{x:13,y:64},younger:{x:17,y:17}}};
+ const updated={...before,'illustrated-map-positions':{...before['illustrated-map-positions'],older:{x:17,y:17}}};
+ const event=(a,b,extra={})=>({key:DATA_KEY,url,oldValue:JSON.stringify(a),newValue:JSON.stringify(b),...extra});
+ assert.ok(isOwnMapPositionEvent(event(before,updated),'older',expected));
+ assert.equal(isOwnMapPositionEvent(event(before,{...updated,'name:older':'Autre'}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,{...updated,'data:older':{completed:1}}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,{...updated,'illustrated-map-positions':{older:{x:17,y:17},younger:{x:13,y:64}}}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,updated,{key:PREFIX+'pin'}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,updated,{url:'https://example.test/family/index.html'}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,updated,{url:url.replace('profile=older','profile=younger')}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,updated),'younger',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,updated,{newValue:null}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,{...before,'illustrated-map-positions':{older:{x:13,y:64}}}),'older',expected),false);
+ assert.equal(isOwnMapPositionEvent(event(before,{...updated,'illustrated-map-positions':{...updated['illustrated-map-positions'],older:{x:80,y:97}}}),'older',expected),false);
+ console.log('Same-profile position-only iframe storage events distinguished from profile, PIN, progress and cross-tab changes.');
+}

@@ -135,20 +135,40 @@ try{
  await page.locator('#main[data-screen]').waitFor();
  if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
  await page.locator('[data-profile=older]').click();
- await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']})});
+ await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');const {MAP_START}=await import('./adventure-map-layout.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']});writeData(localStorage,'illustrated-map-positions',{older:MAP_START})});
+ // Real regression: a touch that changes the stored coordinate must not close
+ // the parent page or switch profiles. Previous checks seeded the arrival itself.
+ await page.getByText('Ma carte des aventures',{exact:true}).click();
+ assert.equal(await page.locator('.adventure-map').count(),0);
+ assert.equal(await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).count(),0);
+ const moveArt=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]');
+ await moveArt.waitFor({timeout:120000});
+ const charSize=JSON.parse(await moveArt.getAttribute('data-character-size'));assert.ok(charSize.arthur.h>=150&&charSize.rex.h>=140);
+ const point=await moveArt.evaluate(async cv=>{const {ROAD_NODES}=await import('./adventure-map-layout.mjs');const q=ROAD_NODES.bridgeStart,c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+q.x*d.w/100,y:c.y+q.y*d.h/100}});
+ await moveArt.tap({position:point});
+ await page.waitForFunction(()=>{const pos=JSON.parse(localStorage.getItem('notre-univers:v1:snapshot'))['illustrated-map-positions']?.older;return pos&&Math.abs(pos.x-246/16)<.2&&Math.abs(pos.y-689/9)<.2},{},{timeout:15000});
+ await page.waitForTimeout(1200);
+ assert.equal(await page.locator('#main').getAttribute('data-screen'),'world-map');
+ assert.equal(await page.locator('iframe').count(),1);
+ assert.equal(await page.locator('.profile-grid').count(),0);
+ await moveArt.waitFor();
+ console.log('Real tablet touch: position changed and saved, illustrated world and Arthur profile stayed open.');
+ await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
+ await page.locator('#main[data-screen=home]').waitFor();
+
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
    await seedPosition(entrance);
-   await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
+   await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:id==='school'?ROAD_NODES.plazaSW:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
    await page.reload();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
-   await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
    const frame=page.frameLocator('iframe'),canvas=frame.locator('canvas[data-map-mode=illustrated]');
    await canvas.waitFor({timeout:120000});
    await frame.locator('canvas[data-rewards]').waitFor();assert.deepEqual(JSON.parse(await canvas.getAttribute('data-rewards')),['fossils']);
    const click=await canvas.evaluate(async (cv,id)=>{const {DESTINATION_LAYOUT}=await import('./adventure-map-layout.mjs');const {x,y}=DESTINATION_LAYOUT[id].anchor;const c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+x*d.w/100,y:c.y+y*d.h/100}},destinations[i]);
    await canvas.click({position:click});
    await frame.locator('#enter').waitFor({state:'visible',timeout:15000});
+   await page.waitForTimeout(600);assert.equal(await page.locator('#main').getAttribute('data-screen'),'world-map');
    assert.deepEqual((await saved()).older,entrance);
    await frame.locator('#enter').click();
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
@@ -163,7 +183,7 @@ try{
    }
    const before=await saved();
    await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
-   await page.frameLocator('iframe').locator('canvas').waitFor();
+   await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
    assert.deepEqual(await saved(),before);
    console.log('Main shell activity round trip:',destinations[i]);
  }
@@ -173,7 +193,7 @@ try{
  await page.frameLocator('iframe').locator('#rex').click();
  await art.waitFor({state:'visible'});
  assert.equal(await art.getAttribute('data-rex-mode'),'road');
- await page.waitForTimeout(1000);
+ await page.waitForTimeout(1600);
  assert.ok(await art.evaluate(async cv=>{const {roadDistance}=await import('./adventure-map-layout.mjs');return roadDistance(JSON.parse(cv.dataset.rexPosition))<.1}));
  await page.frameLocator('iframe').locator('#rex').click();
  const savedBeforeSwitch=await saved();
@@ -185,8 +205,7 @@ try{
  if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
  await page.locator('[data-profile=older]').click();
  await page.getByText('Ma carte des aventures',{exact:true}).click();
- await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
- await page.frameLocator('iframe').locator('canvas').waitFor();
+ await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
  assert.deepEqual(await saved(),savedBeforeSwitch);
  console.log('Main shell profile switch preserves positions and requires adult authentication.');
  const backupMap=await page.evaluate(async()=>{const {createBackup,sha256,readMapPositions}=await import('./backup.mjs');const b=createBackup(localStorage,sha256),archive=await b.inspect(await b.pack());return JSON.stringify(archive['map-positions'])===JSON.stringify(readMapPositions(localStorage))});
@@ -198,8 +217,7 @@ try{
  try{
  await page.reload();
  await page.getByText('Ma carte des aventures',{exact:true}).click();
- await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
- await page.frameLocator('iframe').locator('canvas').waitFor();
+ await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
  await page.frameLocator('iframe').locator('#center').click();
  assert.deepEqual(await saved(),savedBeforeSwitch);
  console.log('Main immersive map opens offline with preserved positions.');
