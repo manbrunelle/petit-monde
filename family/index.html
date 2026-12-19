@@ -216,7 +216,7 @@ main[data-screen=games] .game-room-grid,main[data-screen=games] .game-room-modes
 .collection-stage[data-stage=explore]{position:relative;isolation:isolate;min-height:60vh;padding:14px;border-radius:24px;overflow:hidden;background:#d9ebbf}.collection-stage[data-stage=explore]>.collection-landscape{position:static;background:none;height:auto;min-height:0;overflow:visible}.collection-stage[data-stage=explore]>.collection-landscape>.family-graphic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65;z-index:-1}.collection-stage[data-stage=explore]>.collection-landscape h2{position:relative;background:#fff9e8e8;color:#193b3c;border-radius:12px;padding:8px}.collection-discovery{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff9e8e8;color:#193b3c;border:2px solid #fff9e8;border-radius:18px;min-width:0}.discovery-art{display:grid;place-items:center;width:100%;height:clamp(90px,25vh,220px);font-size:44px}.discovery-art>.family-graphic{width:100%;height:100%;object-fit:contain;max-height:none}.discovery-art:has(img){font-size:0}.collection-discovery small{color:#225e51}.collection-discovery:focus-visible{outline:4px solid #285f92}@media(orientation:landscape) and (min-width:650px){.collection-stage[data-stage=explore] .collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.collection-stage[data-stage=question] .collection-figure>.family-graphic{height:clamp(130px,32vh,300px);width:100%;object-fit:contain}}
 
 /* RC16 illustrated family rooms. */
-.scenic-room{position:relative;isolation:isolate;min-height:calc(100dvh - 70px)}.room-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:20px}.room-backdrop>.family-graphic{width:100%;height:100%;object-fit:cover;opacity:.38;margin:0}.scenic-room>.portal-intro{background:#fff9e8e8}.scenic-room .game-room-grid .game-tile,.scenic-room .story-card{background:#fff9e8ed;color:#193b3c}.collection-figure.rex-animated>img{display:none}.collection-figure canvas{width:100%;height:auto;max-width:260px!important}.discovery-motion{min-height:48px;background:#fff9e8;color:#193b3c}.scenic-room .game-room-search{background:#fff9e8e8;padding:8px;border-radius:12px}.scenic-room .house-tabs,.scenic-room .house-rooms,.scenic-room .house-modes{background:#fff9e8e8;border-radius:12px;padding:6px}.scenic-room .village-grid{background:#e2efd4e8;padding:8px;border-radius:18px}@media(orientation:landscape) and (min-width:650px){.scenic-room[data-screen=games] .game-room-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scenic-room[data-screen=games] .game-room-modes .portal-art{height:clamp(55px,12vh,100px)}.scenic-room[data-screen=games] .game-room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.scenic-room[data-screen=games]>.portal-intro,.scenic-room[data-screen=media]>.portal-intro{padding:6px;margin:6px 0}.scenic-room[data-screen=games]>.portal-intro .portal-art,.scenic-room[data-screen=media]>.portal-intro .portal-art{height:70px;width:100px}.scenic-room .immersive-library .story-library-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+.scenic-room{position:relative;isolation:isolate;min-height:calc(100dvh - 70px)}.room-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:20px}.room-backdrop>.family-graphic{width:100%;height:100%;object-fit:cover;opacity:.38;margin:0}.scenic-room>.portal-intro{background:#fff9e8e8}.scenic-room .game-room-grid .game-tile,.scenic-room .story-card{background:#fff9e8ed;color:#193b3c}.collection-figure.rex-animated>img{display:none}.collection-stage[data-world=dinos] .collection-figure{position:relative;opacity:1;isolation:isolate}.collection-stage[data-world=dinos] .collection-figure>img,.collection-stage[data-world=dinos] .collection-figure>canvas[data-family-animation]{opacity:1;mix-blend-mode:normal}.collection-stage[data-world=dinos] .collection-figure.rex-animated>canvas[data-family-animation]{width:min(100%,360px)!important;max-width:360px!important;max-height:34vh;object-fit:contain}.collection-figure canvas{width:100%;height:auto;max-width:260px!important}.discovery-motion{min-height:48px;background:#fff9e8;color:#193b3c}.scenic-room .game-room-search{background:#fff9e8e8;padding:8px;border-radius:12px}.scenic-room .house-tabs,.scenic-room .house-rooms,.scenic-room .house-modes{background:#fff9e8e8;border-radius:12px;padding:6px}.scenic-room .village-grid{background:#e2efd4e8;padding:8px;border-radius:18px}@media(orientation:landscape) and (min-width:650px){.scenic-room[data-screen=games] .game-room-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scenic-room[data-screen=games] .game-room-modes .portal-art{height:clamp(55px,12vh,100px)}.scenic-room[data-screen=games] .game-room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.scenic-room[data-screen=games]>.portal-intro,.scenic-room[data-screen=media]>.portal-intro{padding:6px;margin:6px 0}.scenic-room[data-screen=games]>.portal-intro .portal-art,.scenic-room[data-screen=media]>.portal-intro .portal-art{height:70px;width:100px}.scenic-room .immersive-library .story-library-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
 
 .house-occupant{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}.house-board-avatar{display:inline-block;width:clamp(20px,4vw,48px);height:clamp(20px,4vw,48px)}.house-board-avatar:empty{display:none}.house-board-avatar>.family-graphic{width:100%;height:100%;object-fit:contain;margin:0}.house-occupant:has(.house-board-avatar img){font-size:0}@keyframes avatar-arrive{from{transform:translateY(-8px);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:no-preference){.avatar-arrival{animation:avatar-arrive .3s ease-out}}
 
@@ -257,4 +257,217 @@ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission h2{font-si
 
 /* Compact classroom: keep the backdrop outside the grid flow. */
 @media(orientation:landscape) and (min-width:650px){.school-experience[data-stage=question]{grid-template-columns:minmax(110px,22%) minmax(0,1fr);grid-auto-rows:min-content;gap:5px;padding:8px}.school-experience[data-stage=question]>.activity-scene{grid-column:auto;grid-row:auto}.school-experience[data-stage=question]>.school-rex{grid-column:1;grid-row:1/span 5;min-width:0;max-width:100%;padding:5px}.school-experience[data-stage=question]>.school-rex .school-rex-figure{height:clamp(75px,19vh,145px)}.school-experience[data-stage=question]>.school-rex p{font-size:13px;margin:4px 0}.school-experience[data-stage=question]>.school-prompt{font-size:clamp(17px,2.4vw,25px);margin:0;padding:5px}.school-experience[data-stage=question]>.school-visual{min-height:0;gap:5px}.school-experience[data-stage=question] .school-visual .school-creature{min-height:44px;max-height:85px}.school-experience[data-stage=question] .school-choices button{min-height:48px;padding:5px;font-size:clamp(18px,3vw,30px)}.school-experience[data-stage=question]>button{min-height:44px;padding:5px;margin:0}.school-experience[data-stage=question]>.school-feedback:empty{display:none}.school-experience[data-stage=question]>.school-help{grid-column:2}.school-experience[data-stage=question]>h2{font-size:20px}}
+
+/* Landscape discovery: preserve the scene and keep navigation touch-accessible. */
+@media(orientation:landscape) and (min-width:650px){
+#main[data-screen=collection] .collection-stage[data-stage=question]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:center}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-question{grid-column:1;grid-row:1/span 5;min-height:0;padding:8px}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-prompt{grid-column:2;font-size:clamp(18px,2.4vw,28px);margin:4px 0}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-answers{grid-column:2;gap:6px;margin:4px 0}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-answers button{min-height:48px;font-size:clamp(16px,2vw,24px)}
+#main[data-screen=collection] .collection-stage[data-stage=question]>button{grid-column:2;min-height:44px;margin:0}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-question .collection-backdrop{opacity:1}
+#main[data-screen=collection] .collection-stage[data-stage=question]>.collection-question h2{padding:5px 12px;margin:4px auto;font-size:20px}
+}
+
+/* Compact tablet home: fit the six portals, guide and mission in the landscape viewport. */
+.fullscreen-toggle{min-height:44px;white-space:nowrap;flex:none}
+.school-rex-figure[data-speaking=true],.workshop-rex[data-speaking=true],[data-speaking=true]>.family-graphic{animation:rex-speaking .5s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes rex-speaking{from{transform:translateY(0)}to{transform:translateY(-5px) rotate(-2deg)}}
+.workshop-rex{position:absolute;right:4%;bottom:8%;width:clamp(54px,10vw,112px);height:clamp(54px,10vw,112px);display:grid;place-items:center;z-index:2;pointer-events:none;font-size:36px}
+.workshop-rex>.family-graphic{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.workshop-rex:has(img){font-size:0}
+@media(prefers-reduced-motion:reduce){.school-rex-figure[data-speaking=true],.workshop-rex[data-speaking=true],[data-speaking=true]>.family-graphic{animation:none}}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older] #main[data-screen=home]{padding:8px 14px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr);grid-template-areas:"heading heading" "guide portals" "mission mission" "status status";gap:6px}
+ body[data-role=older] #main[data-screen=home]>h1{margin:0;line-height:1.15}
+ body[data-role=older] #main[data-screen=home]>.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:stretch;min-height:0}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{min-height:44px;justify-content:center;gap:4px;padding:5px}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{height:clamp(48px,12vh,100px)}
+ body[data-role=older] #main[data-screen=home]>.portal-intro{display:flex;flex-direction:column;justify-content:center;min-height:0}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{width:100%;height:clamp(100px,28vh,220px);flex:none}
+ body[data-role=older] #main[data-screen=home]>.portal-intro p{margin:0;line-height:1.2}
+ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{padding:6px;gap:6px}
+ body[data-role=older] #main[data-screen=home]>#status:empty{display:none}
+}
+body[data-screen=world-map]:has(.immersive-map-frame){display:flex;flex-direction:column;height:100dvh;min-height:0}
+body[data-screen=world-map]:has(.immersive-map-frame) header{flex:0 0 auto}
+body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
+#main[data-screen=world-map]:has(>.immersive-map-frame){padding:0;margin:0;max-width:none;min-height:0;width:100%;flex:1}
+.immersive-map-frame{height:100%}
+
+.science-lab{grid-column:1/-1;min-width:0}.science-stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.science-station{display:flex;flex-direction:column;gap:6px;min-width:0;background:#f8f6e8;border:1px solid #a7bdb4;border-radius:16px;padding:8px}.science-station h4,.science-station p{margin:0}.science-hypothesis{display:flex;gap:6px;flex-wrap:wrap}.science-hypothesis button{min-height:44px;flex:1;padding:6px;font-size:14px}.science-hypothesis button[aria-pressed=true]{outline:3px solid #267e6c;background:#d7f3e5}.science-hypothesis[data-result=confirmed]{border-left:4px solid #267e6c}.science-hypothesis[data-result=revised]{border-left:4px solid #d59b31}.science-station input[type=range]{width:100%;margin:0}.science-station [data-science]{pointer-events:none}.science-verdict{min-height:1.5em;margin:8px 0}.science-observations{display:flex;flex-wrap:wrap;gap:6px}.science-observations span{font-size:14px;padding:6px 9px;border-radius:12px;background:#e6ecd9;color:#31574d}.science-observations span[data-observed=true]{background:#d0f0d7;font-weight:700}
+@media(orientation:landscape) and (min-width:650px){.science-stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.science-station{padding:6px}.science-station p,.science-station h4{font-size:14px}.science-station button{font-size:13px}.science-station>div:has([data-science]){min-width:0;max-width:100%;overflow:hidden}.science-station>div:has([data-science])>div{max-width:100%}}
+
+/* Interactive assembly workspace: real assets remain attached while a piece is selected. */
+.tactile-experience .workshop-assembly[hidden],.tactile-experience .workshop-tray[hidden],.tactile-experience .workshop-dig[hidden],.tactile-experience [hidden]{display:none!important}
+.workshop-assembly{display:flex;flex-direction:column;gap:8px;min-width:0}
+.workshop-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:5px;align-content:start}
+.tactile-experience .workshop-tray [data-piece]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;min-height:62px;padding:4px;line-height:1.12;font-size:13px;text-align:center;touch-action:none}
+.tactile-experience .workshop-tray [data-piece].piece-placed{opacity:.42}
+.workshop-tray .piece-icon{font-size:30px}
+.workshop-tray [data-piece]:has(img) .piece-icon{display:none}
+.tactile-experience .workshop-tray [data-piece]>.family-graphic{width:42px;height:42px;object-fit:contain;margin:0}
+.tactile-experience .workshop-board{position:relative;display:block;width:100%;max-width:760px;margin:0 auto;min-height:280px;aspect-ratio:2/1;padding:0;border:1px solid #9aaca7;overflow:hidden;border-radius:20px;background:#dfead8;isolation:isolate}
+.workshop-board[data-assembly=mechanic]{background:linear-gradient(#e9f1ef 65%,#a7a9a4 65%,#848e89 100%)}
+.workshop-board[data-assembly=fossils]{background:radial-gradient(ellipse at center,#dfbc81,#b58d57)}
+.workshop-board[data-assembly=space]{background:radial-gradient(ellipse at center,#24375b,#0d1730)}
+.workshop-board[data-assembly=body]{background:#e5efdf}
+.assembly-support{position:absolute;inset:0;pointer-events:none;z-index:-1;display:grid;place-items:center}
+.assembly-support>.family-graphic{width:100%;height:100%;object-fit:contain;margin:0;opacity:.38}
+.assembly-support.anatomical-outline{inset:3% 29%;background:#c9b29f;display:block}
+.assembly-support.anatomical-outline:has(img){background:none}
+.assembly-support.anatomical-outline>.family-graphic{opacity:.8;width:100%;height:100%;object-fit:contain}
+.orbit-sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(28px,5vw,47px);filter:drop-shadow(0 0 7px #ffd36b)}
+.orbit-rings{position:absolute;inset:0;width:100%;height:100%}
+.tactile-experience .workshop-board [data-slot]{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:clamp(44px,12%,80px);height:44px;min-width:44px;min-height:44px;padding:2px;font-size:12px;border-radius:12px;text-align:center;overflow-wrap:anywhere;z-index:1;line-height:1.05;background:#fff9e8d9}
+.tactile-experience .workshop-board[data-assembly=space] [data-slot]{border:2px dashed #faf1c9;background:#213553;color:#fff4d9;border-radius:50%;width:44px;font-size:18px}
+.tactile-experience .workshop-board [data-slot][data-placed=true]{width:var(--piece-w);height:var(--piece-h);min-width:0;min-height:0;background:transparent!important;border:0;box-shadow:none;padding:0;pointer-events:none;opacity:1;z-index:1}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot="0"][data-placed=true]{z-index:0}
+.tactile-experience .workshop-board[data-assembly=body] [data-slot="2"][data-placed=true]{z-index:2}
+.tactile-experience .workshop-board[data-assembly=space] [data-slot][data-placed=true]{width:clamp(26px,var(--planet-size),58px);height:clamp(26px,var(--planet-size),58px);min-width:0}
+.tactile-experience .workshop-board [data-slot][data-placed=true]>.family-graphic{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;margin:0}
+.tactile-experience .workshop-board [data-slot][data-placed=true] .assembly-fallback{font-size:clamp(23px,5vw,56px)}
+.tactile-experience .workshop-board [data-slot][data-placed=true]:has(img) .assembly-fallback{display:none}
+.workshop-assembly-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.workshop-message{min-height:1.25em;margin:0}
+.workshop-hint{margin:0}
+.workshop-dig{min-width:0}.dig-back,.dig-switch{min-height:44px}
+@media(orientation:landscape) and (min-width:650px){
+ #main[data-screen=labs]:has(.lab-task.tactile-experience)>h1{display:none}
+ #main[data-screen=labs]:has(.lab-task.tactile-experience){padding:6px 12px}
+ .immersive-labs>.lab-task.tactile-experience{margin:0;padding:6px}
+ .tactile-experience[data-workshop]{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(100px,.8fr) minmax(110px,.9fr);grid-template-areas:"title voice back" "hint hint scene" "progress progress scene" "message message scene" "stage stage stage";gap:5px;align-items:center}
+ .tactile-experience .workshop-title{grid-area:title;margin:0;font-size:clamp(17px,2.4vw,25px);line-height:1.15}
+ .tactile-experience .workshop-back{grid-area:back;min-height:44px;padding:6px}
+ .tactile-experience .workshop-voice{grid-area:voice;min-height:44px;padding:6px}
+ .tactile-experience .workshop-hint{grid-area:hint;font-size:14px}
+ .tactile-experience .activity-progress{grid-area:progress;margin:0}
+ .tactile-experience .workshop-message{grid-area:message;font-size:14px}
+ .tactile-experience .activity-scene{grid-area:scene;min-height:0;height:74px;padding:2px;margin:0}
+ .tactile-experience .activity-scene>.family-graphic{height:100%;width:100%;object-fit:cover}
+ .tactile-experience .activity-scene .workshop-rex{height:62px;width:62px;bottom:1px;right:4%}
+ .tactile-experience .workshop-stage{grid-area:stage;min-width:0}
+ .tactile-experience .workshop-science{grid-column:1/-1}
+ .workshop-assembly{display:grid;grid-template-columns:minmax(150px,28%) minmax(0,1fr);grid-template-areas:"tray board" "controls controls";gap:6px;align-items:start}
+ .workshop-tray{grid-area:tray;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .workshop-board{grid-area:board}
+ .workshop-assembly:has(.workshop-tray[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "controls"}
+ .workshop-assembly-controls{grid-area:controls}
+ .tactile-experience .workshop-board{min-height:280px;aspect-ratio:auto;height:clamp(280px,48vh,380px)}
+ .workshop-dig{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,22%);align-items:center;gap:6px}
+ .workshop-dig>div:first-child{grid-row:1/span 3;width:auto!important;max-width:640px!important;height:clamp(260px,43vh,340px);aspect-ratio:640/420}
+ .workshop-dig>p{margin:0}
+ .dig-back{grid-column:1/-1}
+}
+@media(max-width:480px){.tactile-experience .workshop-board{min-height:285px}.workshop-tray{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.workshop-dinosaur{position:absolute;left:8%;bottom:4%;width:clamp(60px,12vw,125px);height:clamp(60px,12vw,125px);z-index:2;display:grid;place-items:center;pointer-events:none;font-size:38px;opacity:1}.workshop-dinosaur>.family-graphic{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;opacity:1}.workshop-dinosaur:has(img),.workshop-dinosaur.sprite-ready{font-size:0}.workshop-dinosaur.sprite-ready>img{display:none}
+@media(orientation:landscape) and (min-width:650px){.tactile-experience .activity-scene .workshop-dinosaur{width:63px;height:63px;bottom:1px}}
+
+/* Geography: continuous touch route and a distinct landscape for each mission. */
+.route-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}
+.route-backdrop{position:absolute;inset:0;pointer-events:none}
+.route-backdrop .family-graphic{width:100%;height:100%;object-fit:cover;display:block}
+.route-board [data-route]{z-index:1;display:grid;place-items:center;overflow:hidden}
+.route-board [data-route].route-marker-ready{font-size:0!important}
+.route-board [data-route] .family-graphic{width:100%;height:100%;max-width:38px;max-height:38px;object-fit:contain}
+.route-explorer{position:absolute;width:44px;height:50px;transform:translate(-50%,-95%);font-size:30px;display:grid;place-items:center;pointer-events:none;z-index:2;transition:left .2s ease-out,top .2s ease-out}
+.route-explorer.sprite-ready{font-size:0}
+.route-explorer canvas{width:100%;height:100%;object-fit:contain}
+.route-controls{display:flex;flex-direction:column;gap:6px;min-width:0}
+.route-controls h3,.route-controls p{margin:0}
+.route-compass{font-weight:700;text-align:center;padding:5px;border:1px solid #a7b49c;border-radius:10px;background:#edf3df;color:#244a33}
+.route-choices{display:flex;flex-wrap:wrap;gap:6px}
+.route-choices button{flex:1;min-height:44px}
+@media(orientation:landscape) and (min-width:650px){
+ .route-workspace{grid-template-columns:minmax(0,1fr) minmax(150px,26%);gap:8px}
+ .route-workspace .route-board{height:clamp(245px,44vh,360px);width:auto!important;max-width:100%;aspect-ratio:640/420}
+ .route-controls{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.route-explorer{transition:none}}
+
+.assembly-landscape{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.assembly-landscape>.family-graphic{width:100%;height:100%;object-fit:cover;opacity:.46;margin:0}
+.tactile-experience .workshop-board [data-slot][data-hint=true]{outline:3px solid #e8ab26;outline-offset:3px;box-shadow:0 0 0 6px #fff3a777}
+.workshop-help{min-height:44px}
+.workshop-rex.sprite-ready{font-size:0}
+.workshop-rex.sprite-ready>img{visibility:hidden}
+.workshop-rex.sprite-ready>canvas{display:block}
+
+/* Full-width workshop focus; navigation and safety controls stay accessible. */
+.science-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 6px}
+.science-navigation button{min-width:0;min-height:44px;font-size:14px;padding:5px}
+.science-navigation button[aria-pressed=true]{background:#225e51;color:white}
+.science-navigation button[data-complete=true]::after{content:" ✓"}
+.science-focused .science-stations{display:block}
+.science-focused .science-station{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;isolation:isolate}
+.science-focused .science-controls{display:flex;flex-direction:column;gap:6px;min-width:0;justify-content:center}
+.science-focused .science-device{min-height:175px!important;position:relative;overflow:hidden;background:linear-gradient(180deg,#d9e8e4,#a6c2b9)!important}
+.science-focused .science-device>div:first-child{width:min(90%,290px)!important;height:155px!important}
+.science-focused .science-controls>p:has(.family-graphic){display:flex;align-items:center;gap:5px}
+.science-focused .science-controls>p>.family-graphic{width:37px;height:37px;margin:0;flex:none}
+.science-focused .science-feedback-bar{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.science-focused .science-feedback-bar p{flex:1;margin:0;min-width:160px;font-size:14px}
+.science-focused .science-feedback-bar button{min-height:44px;padding:5px;font-size:14px}
+.workshop-board[data-assembly=space] .assembly-landscape>.family-graphic{opacity:.16}
+.workshop-board[data-assembly=body] .assembly-landscape>.family-graphic{opacity:.24}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header{padding:4px 10px;gap:6px;flex-wrap:nowrap}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header strong{font-size:19px;white-space:nowrap}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header nav{gap:4px;justify-content:flex-end}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header button{min-height:44px;padding:5px 8px;font-size:14px}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) footer{display:none}
+ #main[data-screen=labs]:has(.lab-task.tactile-experience){width:100%;max-width:1280px;padding:3px 8px}
+ .immersive-labs>.lab-task.tactile-experience{padding:4px}
+ .tactile-experience[data-workshop]{grid-template-areas:"title voice back" "hint hint scene" "progress progress scene" "message message scene" "stage stage stage";gap:4px}
+ .tactile-experience .activity-scene{height:66px}
+ .tactile-experience .workshop-board{margin:0 auto;min-height:245px;height:clamp(245px,44dvh,350px)}
+ .workshop-tray{align-content:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .tactile-experience .workshop-tray [data-piece]{min-height:55px;gap:1px;padding:2px}
+ .tactile-experience .workshop-tray [data-piece]>.family-graphic{width:34px;height:34px}
+ .tactile-experience .workshop-tray .piece-icon{font-size:26px}
+ .science-focused .science-station{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:7px;padding:5px}
+ .science-focused .science-device{min-height:175px!important}
+ .science-focused .science-device>div:first-child{width:min(94%,330px)!important;height:155px!important}
+ .tactile-experience[data-workshop=experiments] .science-observations{display:flex;flex-wrap:wrap;gap:4px;margin:0;font-size:12px}
+ .tactile-experience[data-workshop=experiments] .science-observations>span{padding:2px 6px}
+ .tactile-experience[data-workshop=experiments] .workshop-science{margin:0}
+}
+
+.workshop-voice[data-audio-status=waiting]::after{content:" · attente";font-size:11px}
+.workshop-voice[data-audio-status=error]::after{content:" · réessayer";font-size:11px;font-weight:bold}
+.workshop-voice[data-audio-status=error]{border-color:#b98238;background:#fff2dc}
+.workshop-voice[data-audio-status=speaking]{border-color:#2b7c65;background:#e4f2df}
+
+.adventure-turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}
+.adventure-child{display:flex;align-items:center;gap:7px;background:#e6ede7;border:2px solid transparent;border-radius:14px;padding:6px;min-width:0}
+.adventure-child[data-turn=true]{border-color:#397e65;background:#d7f0d7}
+.adventure-child>span:first-child{width:50px;height:53px;display:grid;place-items:center;font-size:32px;position:relative;flex:none}
+.adventure-child>span:first-child>.family-graphic{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.adventure-child>span:first-child:has(img){font-size:0}
+.adventure-active{font-weight:bold;font-size:14px;color:#24563f}
+.coop-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px}
+.coop-answers button{min-height:48px}
+
+/* Tablet landscape: compact chrome and proportional portal artwork without clipping content. */
+@media (orientation:landscape) and (min-width:650px) and (max-height:800px){
+ body[data-role=older]:has(#main[data-screen=home]) header{padding:4px 10px;gap:6px}
+ body[data-role=older]:has(#main[data-screen=home]) header nav{gap:4px}
+ body[data-role=older]:has(#main[data-screen=home]) header button{min-height:44px;padding:4px 8px}
+ body[data-role=older] #main[data-screen=home]{width:100%;max-width:1280px;box-sizing:border-box;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+ body[data-role=older] #main[data-screen=home]>.world-grid>*{min-width:0}
+ body[data-role=older] #main[data-screen=home] .portal-label{overflow-wrap:anywhere;line-height:1.15}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(90px,24dvh,185px);object-fit:contain}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{height:clamp(48px,10dvh,80px);object-fit:contain}
+ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{min-width:0;overflow-wrap:anywhere}
+ .tactile-experience .workshop-stage,.tactile-experience .workshop-assembly,.route-workspace,.science-focused .science-station{min-width:0;max-width:100%;box-sizing:border-box}
+ .tactile-experience .workshop-board{max-width:100%}
+}
+@media (orientation:landscape) and (min-width:650px) and (max-height:650px){
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{padding:3px;gap:2px}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(80px,20dvh,130px)}
+ .tactile-experience .activity-scene{height:58px}
+ .tactile-experience .workshop-board{height:clamp(230px,42dvh,280px);min-height:230px}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>

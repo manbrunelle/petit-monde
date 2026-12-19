@@ -10,12 +10,30 @@ import {validateSchool,newSchool} from './school.mjs';
 import {validateTournaments} from './tournaments.mjs';
 import {validateSession,SESSION_GAMES} from './game-session.mjs';
 import {GAMES} from './games.mjs';
+import {createWorldLayout} from './immersive-world-engine.mjs';
+import {STORAGE_KEY,parsePositions,validPosition} from './immersive-world-contract.mjs';
 // Family-only backup. No legacy storage writes, no PIN export.
 export const PREFIX='notre-univers:v1:';
 export const DATA_KEY=PREFIX+'snapshot';
 export const RESCUE_KEY=PREFIX+'rescue';
 const ids=['older','younger','adult1','adult2'];
 const fail=message=>{throw Error(message)};
+const mapGrid=createWorldLayout().grid;
+export function validateMapPositions(value){
+ if(!value||typeof value!=='object'||Array.isArray(value))fail('Positions de carte invalides');
+ for(const [id,p] of Object.entries(value))if(!ids.includes(id)||!p||Object.keys(p).length!==2||!validPosition(mapGrid,p))fail('Position de carte invalide');
+ return value
+}
+function legacyMapPositions(storage){
+ const old=parsePositions(storage.getItem(STORAGE_KEY)),positions={};for(const id of ids)if(validPosition(mapGrid,old[id]))positions[id]={x:old[id].x,y:old[id].y};
+ return positions
+}
+// Fast read for the map: validate its four coordinates without validating every
+// other module's data on each frame. Once saved, the family snapshot is authoritative.
+export function readMapPositions(storage){
+ const raw=storage.getItem(DATA_KEY);if(raw!==null){const data=JSON.parse(raw);if(Object.hasOwn(data,'map-positions'))return validateMapPositions(data['map-positions'])}
+ return legacyMapPositions(storage)
+}
 export function validateData(input){
  if(!input||typeof input!=='object'||Array.isArray(input))fail('Données invalides');
  const out={};
@@ -33,6 +51,7 @@ export function validateData(input){
   else if(k==='coop-checkpoint'||k==='local-coop-checkpoint'){if(v!==null)validateAdventure(v)}
   else if(k==='village'){validateVillage(v)}
   else if(k==='discovery-labs'){validateLabProgress(v)}
+  else if(k==='map-positions'){validateMapPositions(v)}
   else if(k==='arcades'){validateArcades(v)}
   else if(k==='tournaments'){validateTournaments(v);if(v.some(t=>!GAMES.includes(t.game)))fail('Jeu de tournoi inconnu')}
   else fail('Clé non autorisée : '+k);
@@ -49,6 +68,7 @@ export function snapshot(storage){
   const value=storage.getItem(PREFIX+key);if(value!==null)data[key]=JSON.parse(value);
  }
  }
+ if(!Object.hasOwn(data,'map-positions')){const positions=legacyMapPositions(storage);if(Object.keys(positions).length)data['map-positions']=positions}
  if(!Object.hasOwn(data,'games')){const games={};for(const id of ids)for(const game of SESSION_GAMES){const key=id+':'+game,raw=storage.getItem('notre-univers:games:v1:'+key);if(raw!==null){if(raw.length>1000000)fail('Ancienne partie trop volumineuse');games[key]=validateSession(JSON.parse(raw));if(games[key].game!==game)fail('Ancienne partie incohérente')}}if(Object.keys(games).length)data.games=games}
  return validateData(data);
 }
@@ -77,7 +97,7 @@ export function createBackup(storage,digest){
   if(!Object.hasOwn(data,'games'))data.games={};
   if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(RESCUE_KEY)!==null)fail('Une copie de secours existe déjà');
-  const before=snapshot(storage),beforeJSON=JSON.stringify(before);const old=await pack({...before,...(Object.hasOwn(data,'junior-counting')?{'junior-counting':before['junior-counting']||newJuniorCounting()}:{}),...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
+  const before=snapshot(storage),beforeJSON=JSON.stringify(before);const old=await pack({...before,...(Object.hasOwn(data,'map-positions')?{'map-positions':before['map-positions']||{}}:{}),...(Object.hasOwn(data,'junior-counting')?{'junior-counting':before['junior-counting']||newJuniorCounting()}:{}),...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==beforeJSON||storage.getItem(RESCUE_KEY)!==null)fail('Les données ont changé dans un autre onglet. Recommencez la restauration.');
   storage.setItem(RESCUE_KEY,old);
   // One atomic setItem; if quota is exceeded the previous snapshot stays intact.
@@ -87,7 +107,7 @@ export function createBackup(storage,digest){
  async function recover(authorize){
   const raw=storage.getItem(RESCUE_KEY);if(raw===null)fail('Aucune copie de secours');
   const original=storage.getItem(DATA_KEY),before=JSON.stringify(snapshot(storage));const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==before||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
-  storage.setItem(DATA_KEY,JSON.stringify({...old,games:old.games||snapshot(storage).games||{}}));return old;
+  const current=snapshot(storage);storage.setItem(DATA_KEY,JSON.stringify({...old,...(!Object.hasOwn(old,'map-positions')&&Object.hasOwn(current,'map-positions')?{'map-positions':current['map-positions']}:{}),games:old.games||current.games||{}}));return old;
  }
  function release(authorize){if(!authorize())fail('Accès parent verrouillé');storage.removeItem(RESCUE_KEY)}
  return {pack,inspect,restore,recover,release,rescue:()=>storage.getItem(RESCUE_KEY)};
@@ -96,3 +116,4 @@ export async function sha256(text){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
+

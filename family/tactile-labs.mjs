@@ -1,4 +1,6 @@
-import {mountRoute} from './route-trace.mjs';
+import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
+import {speakLocal,cancelLocalSpeech,speechErrorMessage} from './speech-local.mjs';
+import {mountRoute,routeInstruction} from './route-trace.mjs';
 import {mountSand} from './sand-dig.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
 import {mountScience} from './science-lab.mjs';
@@ -11,38 +13,127 @@ export const TASKS={
  geography:{title:'Trace le chemin sur la carte',kind:'route',parts:['Maison','Forêt','Pont','École'],path:[0,1,6,7,12,13,18],hint:'Suis le chemin avec ton doigt, de la maison à l’école.'},
  experiments:{title:'Mon laboratoire virtuel',kind:'experiment',parts:['Glace','Eau','Liège','Pierre','Vitre','Carton'],hint:'Manipule les objets virtuels pour observer trois phénomènes.'}
 };
-export function newTask(id){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],path:[0],observed:[]}}
+export function shuffledParts(n,random=Math.random,previous=null){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());if(n>2&&previous?.length===n&&a.every((v,i)=>v===previous[i])){a.push(a.shift());if(a.every((v,i)=>v===i))a.push(a.shift())}return a}
+export const ROUTE_VARIANTS=Object.freeze([[0,1,6,7,12,13,18],[0,2,3,8,9,14,18],[0,4,5,10,11,15,18]].map(Object.freeze));
+export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],path:[0],observed:[],...(id==='geography'?{routeVariant:Math.max(0,Math.min(2,Math.trunc(variant)||0))}:{})}}
 export function taskDone(s){const t=TASKS[s.id];return t.kind==='route'?s.path.length===t.path.length:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
 export function actTask(s,a){
  const t=TASKS[s.id];if(!t||taskDone(s)||!a)return s;
  if(a.type==='dig'&&t.kind==='dig'&&Number.isInteger(a.index)&&a.index>=0&&a.index<25&&!s.dug.includes(a.index))return {...s,dug:[...s.dug,a.index]};
  if(a.type==='place'&&['dig','assemble'].includes(t.kind)&&Number.isInteger(a.part)&&a.part>=0&&a.part<t.parts.length&&a.part===a.slot&&!s.placed.includes(a.part)&&(t.kind!=='dig'||s.dug.includes(t.buried[a.part])))return {...s,placed:[...s.placed,a.part]};
- if(a.type==='walk'&&t.kind==='route'&&a.index===t.path[s.path.length])return {...s,path:[...s.path,a.index]};
+ if(a.type==='walk'&&t.kind==='route'&&a.index===ROUTE_VARIANTS[s.routeVariant||0][s.path.length])return {...s,path:[...s.path,a.index]};
  if(a.type==='observe'&&t.kind==='experiment'&&Number.isInteger(a.index)&&a.index>=0&&a.index<6&&!s.observed.includes(a.index))return {...s,observed:[...s.observed,a.index]};
  return s
 }
 const experiments=['La glace se réchauffe et fond.','L’eau liquide prend la forme du récipient.','Le liège flotte.','La pierre coule généralement.','La vitre laisse passer la lumière.','Le carton opaque bloque la lumière.'];
 const glyph={fossils:['💀','🦴','🦴','🦴','🦴'],mechanic:['🚙','⚫','⚫','💡','⭕'],space:['🟤','🟡','🌍','🔴','🟠','🪐','🔵','🔵'],body:['🧠','🫁','❤️','◒','➰']};
-export function mountTask(root,{id,finish,back,valid=()=>true}){
- let s=newTask(id),selected=null,dead=false;const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');
+// Functional clues let a child reason about a piece, rather than memorise a label.
+const CLUES=Object.freeze({
+ fossils:['La tête contient le crâne.','La colonne relie la tête et la queue.','La queue prolonge le dos.','La patte avant est près de la tête.','La patte arrière est près de la queue.'],
+ mechanic:['La carrosserie protège les passagers.','La roue avant est près du phare.','La roue arrière est à l’arrière du véhicule.','Le phare éclaire devant la voiture.','Le volant sert à diriger la voiture.'],
+ space:['Mercure est la plus proche du Soleil.','Vénus est la deuxième planète.','La Terre vient après Vénus.','Mars est la quatrième planète.','Jupiter, la plus grande, vient après Mars.','Saturne et ses anneaux viennent après Jupiter.','Uranus est la septième planète.','Neptune est la plus éloignée du Soleil.'],
+ body:['Le cerveau se trouve dans la tête.','Les poumons sont dans la poitrine et servent à respirer.','Le cœur pompe le sang entre les poumons.','L’estomac reçoit les aliments sous la poitrine.','Les intestins occupent le bas de l’abdomen.']
+});
+export function pieceClue(id,index){return CLUES[id]?.[index]||''}
+export function assemblyLabel(id,index,level){
+ if(level>=2)return '?';if(id==='space')return String(index+1);
+ if(level===0)return TASKS[id].parts[index];
+ return ({fossils:['Tête','Dos','Arrière','Avant','Arrière-bas'],mechanic:['Centre','Avant-bas','Arrière-bas','Avant','Habitacle'],body:['Tête','Poitrine','Poitrine','Sous la poitrine','Abdomen']})[id]?.[index]||'?'
+}
+export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
+ let level=Math.max(0,Math.min(2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,id==='geography'?level:0),selected=null,dead=false,order=shuffledParts(TASKS[id].parts.length);const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
- const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);const scene=el('section');scene.className='activity-scene';scene.dataset.world=id;scene.setAttribute('aria-hidden','true');el('span',({fossils:'🦴',mechanic:'🔧',space:'🚀',body:'🫀',geography:'🌍',experiments:'🧪'})[id],scene).className='scene-fallback';graphics.attach(scene,'lab.heading.'+id);if(['fossils','mechanic','body','space'].includes(id))graphics.attach(heading,'tactile.scene.'+id);el('p',t.hint);const msg=el('p','');msg.setAttribute('aria-live','polite');const progressBox=el('div');progressBox.className='activity-progress';const progressBar=el('progress',undefined,progressBox);progressBar.setAttribute('aria-label','Progression de l’atelier');const progressText=el('span','',progressBox);const stage=el('div');let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null; const stopScience=id==='experiments'?mountScience(el('section',undefined,root)):()=>{};
- function update(a){if(dead||!valid()||done)return;const next=actTask(s,a);if(next===s){msg.textContent='Essaie un autre emplacement.';return}s=next;msg.textContent=a.type==='dig'?'Un fossile découvert !':'Bien joué !';if(taskDone(s)){try{finish(id);done=true;msg.textContent='Atelier terminé !'}catch(e){s={...s,...(a.type==='place'?{placed:s.placed.filter(i=>i!==a.part)}:a.type==='walk'?{path:s.path.slice(0,-1)}:{observed:s.observed.filter(i=>i!==a.index)})};msg.textContent=e.message;render();return}}render()}
+ let rex=null,voiceButton=null;
+ const instruction=()=>id==='geography'?routeInstruction(s.routeVariant||0,s.path.length,level):pieceClue(id,hintPart??selected) || t.hint;
+ let speechToken=0;
+ const speak=text=>{if(dead||!valid())return;const token=++speechToken,live=()=>!dead&&valid()&&root.isConnected&&token===speechToken;
+  const status=(state,reason)=>{if(!live()||!voiceButton)return;voiceButton.dataset.audioStatus=state;voiceButton.title=reason?speechErrorMessage(reason):'';voiceButton.setAttribute('aria-label','Écouter Rex'+(reason?' · '+voiceButton.title:state==='waiting'?' · initialisation de la voix locale':''))};
+  const end=()=>{if(live()&&rex)rex.dataset.speaking='false'};
+  end();status('requested');const started=speakLocal(text,{valid:live,onWait:()=>status('waiting'),onStart:()=>{if(!live())return;if(rex)rex.dataset.speaking='true';status('speaking')},onEnd:()=>{end();status('ready')},onCancel:()=>{end();status('idle')},onError:reason=>{end();status('error',reason)}});if(!started&&voiceButton?.dataset.audioStatus!=='error')status('error','no-local-voice')
+ };
+
+ const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);heading.className='workshop-title';nav.className='workshop-back';const scene=el('section');scene.className='activity-scene';scene.dataset.world=id;scene.setAttribute('aria-hidden','true');el('span',({fossils:'🦴',mechanic:'🔧',space:'🚀',body:'🫀',geography:'🌍',experiments:'🧪'})[id],scene).className='scene-fallback';graphics.attach(scene,'lab.heading.'+id);el('p',t.hint).className='workshop-hint';rex=el('span','🦖',scene);rex.className='workshop-rex';rex.setAttribute('aria-hidden','true');graphics.attach(rex,'rex.neutral');if(id==='fossils'){const visitor=el('span','🦕',scene);visitor.className='workshop-dinosaur';visitor.setAttribute('aria-hidden','true');graphics.attach(visitor,'collection.card.trex');graphics.attachAnimation(visitor,'animation.03-dinos.dino-marche').then(ok=>{if(ok&&visitor.isConnected)visitor.classList.add('sprite-ready')})}voiceButton=btn(root,'Écouter Rex',()=>speak(instruction()));voiceButton.className='workshop-voice';const msg=el('p','');msg.className='workshop-message';msg.setAttribute('aria-live','polite');const progressBox=el('div');progressBox.className='activity-progress';const progressBar=el('progress',undefined,progressBox);progressBar.setAttribute('aria-label','Progression de l’atelier');const progressText=el('span','',progressBox);const stage=el('div');stage.className='workshop-stage';let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null,assembly=null,phase='dig'; const sciencePanel=id==='experiments'?el('section',undefined,root):null;if(sciencePanel)sciencePanel.className='workshop-science';let stopScience=()=>{};function resetScience(){stopScience();if(!sciencePanel)return;sciencePanel.replaceChildren();stopScience=mountScience(sciencePanel,{difficulty:level,onObservation:i=>{if(!s.observed.includes(i))update({type:'observe',index:i})},onSpeaking:active=>{if(rex)rex.dataset.speaking=String(active)}})}resetScience();
+ function update(a){if(dead||!valid()||done)return;const next=actTask(s,a);if(next===s){errors++;if(a.type==='place'&&Number.isInteger(a.part)){const n=(failures.get(a.part)||0)+1;failures.set(a.part,n);if(n>=2){showHint(a.part);return}}msg.textContent='Essaie un autre emplacement.';speak(msg.textContent);refreshAssembly();return}if(a.type==='place'){failures.delete(a.part);if(hintPart===a.part)hintPart=null}s=next;msg.textContent=a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s={...s,...(a.type==='place'?{placed:s.placed.filter(i=>i!==a.part)}:a.type==='walk'?{path:s.path.slice(0,-1)}:{observed:s.observed.filter(i=>i!==a.index)})};msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe')speak(id==='geography'?instruction():msg.textContent);render()}
  function cancelDrag(){for(const x of stage.querySelectorAll('[data-hover]'))delete x.dataset.hover;if(!drag)return;const d=drag;drag=null;d.ghost?.remove();try{if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer)}catch{}}
+ function dropTarget(x,y){const slots=[...stage.querySelectorAll('[data-slot]')].filter(b=>!b.disabled&&b.getClientRects().length);const hit=nearestDrop({x,y},slots.map(b=>{const r=b.getBoundingClientRect();return {b,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));return hit?.b||null}
  function bindPiece(b,i){
   b.style.touchAction='none';b.dataset.piece=String(i);
   b.onpointerdown=e=>{if(dead||!valid()||b.disabled||!b.isConnected||e.pointerType==='mouse'||e.button!==0||drag)return;drag={button:b,part:i,pointer:e.pointerId,x:e.clientX,y:e.clientY,ghost:null};try{b.setPointerCapture(e.pointerId)}catch{}};
-  b.onpointermove=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId||dead||!valid())return;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){const g=b.cloneNode(true);g.removeAttribute('id');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.disabled=true;g.style.cssText='position:fixed;z-index:10000;pointer-events:none;opacity:.92;max-width:160px;background:white;border:2px solid #aa8555;border-radius:12px;transform:translate(-50%,-50%);';document.body.append(g);d.ghost=g}if(d.ghost){e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';for(const slot of stage.querySelectorAll('[data-slot]')){const r=slot.getBoundingClientRect();if(!slot.disabled&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)slot.dataset.hover='true';else delete slot.dataset.hover}}};
-  b.onpointerup=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId)return;const moved=!!d.ghost;cancelDrag();if(!moved||dead||!valid())return;e.preventDefault();const slot=[...stage.querySelectorAll('[data-slot]')].find(x=>{const r=x.getBoundingClientRect();return !x.disabled&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});selected=null;if(slot)update({type:'place',part:i,slot:Number(slot.dataset.slot)});else{msg.textContent='Dépose la pièce sur son emplacement.';render()}};
+  b.onpointermove=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId||dead||!valid())return;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){const g=b.cloneNode(true);g.removeAttribute('id');g.removeAttribute('data-piece');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.disabled=true;g.style.cssText='position:fixed;z-index:10000;pointer-events:none;opacity:.92;width:100px;background:white;border:2px solid #aa8555;border-radius:12px;transform:translate(-50%,-50%);';document.body.append(g);d.ghost=g}if(d.ghost){e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const hit=dropTarget(e.clientX,e.clientY);for(const slot of stage.querySelectorAll('[data-slot]')){if(slot===hit)slot.dataset.hover='true';else delete slot.dataset.hover}}};
+  b.onpointerup=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId)return;const moved=!!d.ghost,hit=moved?dropTarget(e.clientX,e.clientY):null;cancelDrag();if(!moved||dead||!valid())return;e.preventDefault();selected=null;if(hit)update({type:'place',part:i,slot:Number(hit.dataset.slot)});else{msg.textContent='Dépose la pièce sur son emplacement.';refreshAssembly()}};
   b.onpointercancel=b.onlostpointercapture=()=>{if(drag?.button===b)cancelDrag()};
  }
- function render(){cancelDrag();const total=t.kind==='route'?t.path.length-1:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.path.length-1:t.kind==='experiment'?s.observed.length:s.placed.length;progressBar.max=total;progressBar.value=count;progressText.textContent=count+' / '+total+(t.kind==='route'?' repères':t.kind==='experiment'?' observations':' pièces assemblées');for(const child of [...stage.children])if(child!==sand&&child!==route)child.remove();if(done){routeUI?.close();routeUI=null;route?.remove();route=null;dig?.close();dig=null;sand?.remove();sand=null;btn(stage,'Rejouer',()=>{s=newTask(id);done=false;selected=null;render()});return}
- if(t.kind==='dig'){if(!sand){sand=el('section',undefined,stage);dig=mountSand(sand,{graphics,valid:()=>!dead&&valid()&&!done,found:i=>s.dug.includes(t.buried[i]),discover:i=>update({type:'dig',index:t.buried[i]})})}}
- if(['dig','assemble'].includes(t.kind)){const parts=el('div',undefined,stage);parts.className='row';t.parts.forEach((name,i)=>{const b=btn(parts,glyph[id][i]+' '+name,()=>{selected=i;render()});b.disabled=s.placed.includes(i)||t.kind==='dig'&&!s.dug.includes(t.buried[i]);b.setAttribute('aria-pressed',String(selected===i));graphics.attach(b,'tactile.'+id+'.part.'+i);bindPiece(b,i);b.draggable=!b.disabled;b.ondragstart=e=>{selected=i;e.dataTransfer.setData('text/plain',String(i))}});
- const slots=el('div',undefined,stage);slots.className='assembly-grid';if(id==='space')el('p','☀️ Soleil →',slots);t.parts.forEach((name,i)=>{const b=btn(slots,s.placed.includes(i)?glyph[id][i]+' '+name:'□ '+(id==='space'?'Orbite '+(i+1):name),()=>{if(selected!==null){const p=selected;selected=null;update({type:'place',part:p,slot:i})}});b.dataset.slot=String(i);b.dataset.placed=String(s.placed.includes(i));b.disabled=s.placed.includes(i);b.setAttribute('aria-label',(s.placed.includes(i)?'Pièce placée : ':'Emplacement : ')+name);if(s.placed.includes(i))graphics.attach(b,'tactile.'+id+'.part.'+i);else if(id==='space'||id==='body'||id==='mechanic'&&[1,2,3,4].includes(i))graphics.attach(b,'tactile.'+id+'.target.'+(id==='mechanic'&&i===2?1:i));b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();if(selected!==null)update({type:'place',part:selected,slot:i})}})}
- if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:t.path,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
- if(t.kind==='experiment'){const box=el('div',undefined,stage);box.className='assembly-grid';t.parts.forEach((name,i)=>{const b=btn(box,name,()=>update({type:'observe',index:i}));b.disabled=s.observed.includes(i);graphics.attach(b,'tactile.experiments.part.'+i);if(s.observed.includes(i)){const result=el('div',undefined,box);result.className='lesson-demo';el('p',['🧊 → 💧','💧 → 🥛','🟫〰️','〰️\n🪨','☀️ → ▫️ → 💡','☀️ → ▪️ → 🌑'][i],result);el('p',experiments[i],result)}})}
+ const reduced=()=>globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ function stopAssembly(){if(!assembly)return;for(const a of assembly.animations)a.cancel();assembly.wrap.remove();assembly=null}
+ function animateAssembly(){
+  if(!assembly||!done||reduced())return;
+  for(const a of assembly.animations)a.cancel();assembly.animations=[];
+  const anim=(node,frames,options)=>assembly.animations.push(node.animate(frames,options));
+  const transform='translate(-50%,-50%)';
+  if(id==='space'){for(const [i,b] of assembly.slots.entries())anim(b,orbitFrames(i),{duration:4500+i*2100,iterations:Infinity});return}
+  if(id==='mechanic'){
+   for(const i of [1,2])anim(assembly.slots[i],[{transform:transform+' rotate(0deg)'},{transform:transform+' rotate(360deg)'}],{duration:1400,iterations:3});
+   anim(assembly.board,[{transform:'translateX(0)'},{transform:'translateX(8px)'},{transform:'translateX(-8px)'},{transform:'translateX(0)'}],{duration:1800,iterations:3});
+  }
+  if(id==='fossils'){
+   for(const i of [2,3,4]){const b=assembly.slots[i];b.style.transformOrigin=i===2?'12% 50%':'50% 12%';anim(b,[{transform:transform+' rotate(-8deg)'},{transform:transform+' rotate(8deg)'},{transform:transform+' rotate(0deg)'}],{duration:900,iterations:3,direction:'alternate'})}
+  }
+  if(id==='body'){anim(assembly.slots[2],[{transform:transform+' scale(1)'},{transform:transform+' scale(1.13)'},{transform:transform+' scale(1)'}],{duration:760,iterations:3});anim(assembly.slots[1],[{transform:transform+' scale(1)'},{transform:transform+' scale(1.09)'},{transform:transform+' scale(1)'}],{duration:2300,iterations:3})}
  }
- render();return ()=>{dead=true;root.classList.remove('tactile-experience');cancelDrag();routeUI?.close();dig?.close();stopScience();graphics.close()}
+ function showHint(part){
+  if(done||!Number.isInteger(part)||!pieceClue(id,part)||s.placed.includes(part))return;
+  hintPart=part;assistedParts.add(part);msg.textContent=pieceClue(id,part);voiceButton.dataset.instruction=instruction();speak(msg.textContent);refreshAssembly()
+ }
+ function buildAssembly(){
+  const wrap=el('section',undefined,stage);wrap.className='workshop-assembly';
+  const tray=el('div',undefined,wrap);tray.className='workshop-tray';tray.setAttribute('aria-label','Pièces à placer');
+  const pieces=new Map();
+  for(const i of order){const b=btn(tray,'',()=>{selected=i;if(hintPart!==i)hintPart=null;refreshAssembly()});b.dataset.piece=String(i);b.setAttribute('aria-label',t.parts[i]);const icon=el('span',glyph[id][i],b);icon.className='piece-icon';icon.setAttribute('aria-hidden','true');el('span',t.parts[i],b).className='piece-name';graphics.attach(b,'tactile.'+id+'.part.'+i);bindPiece(b,i);b.ondragstart=e=>{if(b.disabled)return e.preventDefault();selected=i;e.dataTransfer.setData('text/plain',String(i))};b.ondragend=()=>{selected=null;refreshAssembly()};pieces.set(i,b)}
+  const board=el('div',undefined,wrap);board.className='assembly-grid workshop-board';board.dataset.assembly=id;board.dataset.complete='false';
+  const support=el('div',undefined,board);support.className='assembly-support';support.setAttribute('aria-hidden','true');
+  if(id==='body'){support.classList.add('anatomical-outline');support.style.clipPath='polygon(35% 0%,65% 0%,78% 16%,68% 23%,95% 35%,100% 65%,80% 65%,70% 43%,70% 70%,80% 100%,53% 100%,50% 77%,47% 100%,20% 100%,30% 70%,30% 43%,20% 65%,0 65%,5% 35%,32% 23%,22% 16%)';graphics.attach(support,'tactile.scene.body').then(ok=>{if(ok&&support.isConnected)support.style.clipPath='none'})}
+  else if(id==='space'){
+   support.classList.add('orbit-support');const sun=el('span','☀️',support);sun.className='orbit-sun';
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('orbit-rings');support.prepend(svg);
+   for(const r of ORBITS){const ring=document.createElementNS(svg.namespaceURI,'ellipse');for(const [k,v] of Object.entries({cx:50,cy:50,rx:r.rx,ry:r.ry,fill:'none',stroke:'#9baac7','stroke-opacity':'.65','stroke-width':'.26'}))ring.setAttribute(k,v);svg.append(ring)}
+  }else graphics.attach(support,'tactile.scene.'+id);
+  if(['fossils','mechanic','space','body'].includes(id)){
+   const decor=el('div',undefined,board);decor.className='assembly-landscape';decor.setAttribute('aria-hidden','true');graphics.attach(decor,'lab.heading.'+id)
+  }
+  const slots=t.parts.map((name,i)=>{
+   const b=btn(board,'',()=>{if(selected!==null){const p=selected;selected=null;update({type:'place',part:p,slot:i})}});b.dataset.slot=String(i);b.dataset.placed='false';
+   const pos=assemblyPosition(id,i);b.style.left=pos.x+'%';b.style.top=pos.y+'%';b.style.setProperty('--piece-w',pos.w+'%');b.style.setProperty('--piece-h',pos.h+'%');if(id==='space')b.style.setProperty('--planet-size',PLANET_DIAMETERS[i]+'px');
+   const label=el('span',assemblyLabel(id,i,level),b);label.className='slot-label';
+   b.setAttribute('aria-label','Emplacement : '+(level>=2&&id!=='space'?'zone '+(i+1):id==='space'?'orbite '+(i+1):name));b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const p=selected;selected=null;if(p!==null)update({type:'place',part:p,slot:i})};
+   return b
+  });
+  const control=el('div',undefined,wrap);control.className='workshop-assembly-controls';const help=btn(control,'Indice de Rex',()=>{const p=selected??[...pieces].find(([i,b])=>!b.disabled&&!s.placed.includes(i))?.[0];showHint(p)});help.className='workshop-help';const replay=btn(control,'Rejouer',resetRound);replay.hidden=true;const animate=btn(control,'Observer encore',animateAssembly);animate.hidden=true;
+  assembly={wrap,tray,pieces,board,slots,help,replay,animate,animations:[],completed:false};
+ }
+ function resetRound(){
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?((s.routeVariant||0)+1)%3:0);errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?t.hint+' '+instruction():t.hint)
+ }
+ function refreshAssembly(){
+  if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate}=assembly;voiceButton.dataset.instruction=instruction();
+  wrap.hidden=id==='fossils'&&phase==='dig'&&!done;tray.hidden=done;board.dataset.complete=String(done);
+  for(const [i,b] of pieces){b.disabled=s.placed.includes(i)||id==='fossils'&&!s.dug.includes(t.buried[i]);b.draggable=!b.disabled;b.setAttribute('aria-pressed',String(selected===i));b.classList.toggle('piece-placed',s.placed.includes(i))}
+  slots.forEach((b,i)=>{const placed=s.placed.includes(i);b.disabled=placed;b.dataset.placed=String(placed);if(!placed&&hintPart===i)b.dataset.hint='true';else delete b.dataset.hint;if(placed&&!b.dataset.installed){b.dataset.installed='true';b.replaceChildren();const span=el('span',glyph[id][i],b);span.className='assembly-fallback';span.setAttribute('aria-hidden','true');b.setAttribute('aria-label','Pièce placée : '+t.parts[i]);graphics.attach(b,'tactile.'+id+'.part.'+i);if(!reduced()&&typeof b.animate==='function'){const pulse=b.animate([{opacity:.55,scale:'.78'},{opacity:1,scale:'1.08',offset:.65},{opacity:1,scale:'1'}],{duration:320,easing:'ease-out'});assembly.animations.push(pulse)}}});
+  help.hidden=done;help.disabled=![...pieces.values()].some(b=>!b.disabled);replay.hidden=!done;animate.hidden=!done||reduced();if(done){const back=wrap.querySelector('.dig-back');if(back)back.hidden=true;if(!assembly.completed){assembly.completed=true;animateAssembly()}}
+ }
+ function render(){
+  voiceButton.dataset.instruction=instruction();cancelDrag();const total=t.kind==='route'?ROUTE_VARIANTS[s.routeVariant||0].length:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.path.length:t.kind==='experiment'?s.observed.length:s.placed.length;
+  progressBar.max=total;progressBar.value=count;progressText.textContent=count+' / '+total+(t.kind==='route'?' repères':t.kind==='experiment'?' observations':' pièces assemblées');
+  for(const child of [...stage.children])if(child!==sand&&child!==route&&child!==assembly?.wrap)child.remove();
+  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative';if(!reduced()&&typeof reward.animate==='function')reward.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})}if(t.kind==='route'){routeUI?.refresh();routeUI?.close()}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
+  if(t.kind==='dig'&&!done){
+   if(!sand){sand=el('section',undefined,stage);sand.className='workshop-dig';dig=mountSand(sand,{graphics,valid:()=>!dead&&valid()&&!done&&phase==='dig',found:i=>s.dug.includes(t.buried[i]),discover:i=>update({type:'dig',index:t.buried[i]})});const switchTo=btn(sand,'Assembler les os dégagés',()=>{phase='assemble';render()});switchTo.className='dig-switch'}
+   sand.hidden=phase!=='dig';sand.querySelector('.dig-switch').disabled=s.dug.length===0;dig.refresh()
+  }
+  if(['dig','assemble'].includes(t.kind)){if(!assembly)buildAssembly();if(id==='fossils'&&!done){let backTo=assembly.wrap.querySelector('.dig-back');if(!backTo){backTo=btn(assembly.wrap,'Retour à la fouille',()=>{phase='dig';render()});backTo.className='dig-back'}backTo.hidden=phase==='dig'||t.buried.every(i=>s.dug.includes(i))}refreshAssembly();return}
+ if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:ROUTE_VARIANTS[s.routeVariant||0],variant:s.routeVariant||0,level,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,onMistake:()=>{errors++;msg.textContent='Observe le chemin avec Rex.';speak('Repars du dernier repère. '+instruction())},valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
+ if(t.kind==='experiment'){const box=el('div',undefined,stage);box.className='science-observations';t.parts.forEach((name,i)=>{const item=el('span',(s.observed.includes(i)?'✓ ':'○ ')+name,box);item.dataset.observed=String(s.observed.includes(i));if(s.observed.includes(i))item.title=experiments[i]})}
+ }
+ render();speak(id==='geography'?t.hint+' '+instruction():t.hint);return ()=>{dead=true;cancelLocalSpeech();root.classList.remove('tactile-experience');delete root.dataset.workshop;cancelDrag();routeUI?.close();dig?.close();stopAssembly();stopScience();graphics.close()}
 }
+
