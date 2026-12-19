@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createLocalSpeaker,speechInfo} from './speech-local.mjs';
+import {createLocalSpeaker,speechInfo,voiceId,normalizeRexVoice,readRexVoice,saveRexVoice,DEFAULT_REX_VOICE,REX_VOICE_KEY} from './speech-local.mjs';
 let n=0,voices=[],listener,spoken=[],errors=[],started=0,ended=0,id=0,resumed=0,cancels=0;const tasks=new Map();
 const synth={getVoices:()=>voices,addEventListener:(event,fn)=>{listener=fn},removeEventListener:(event,fn)=>{if(listener===fn)listener=null},cancel(){cancels++},resume(){resumed++},speak(u){spoken.push(u)}};
 const env={speechSynthesis:synth,SpeechSynthesisUtterance:class{constructor(text){this.text=text}}};
@@ -15,4 +15,23 @@ voices=[{lang:'fr-FR',localService:false}];check(speak('privé'),true);check(spo
 voices=[{lang:'en-US',localService:false}];check(speak('privé sans voix'),true);while(tasks.size)fire();check(spoken.length,3);check(errors.at(-1),'no-local-voice');
 voices=[];let valid=true;check(speak('ancien écran',()=>valid),true);valid=false;voices=[{lang:'fr-FR',localService:true}];listener();check(spoken.length,3);check(tasks.size,0);check(listener,null);
 check(speechInfo({speechSynthesis:{getVoices:()=>[{lang:'fr-FR',localService:true}]}},'fr-FR').local,1);
+
+const preferred={name:'Camille',voiceURI:'local-camille',lang:'fr-FR',localService:true};
+const other={name:'Thomas',voiceURI:'local-thomas',lang:'fr-FR',localService:true};
+const network={...preferred,localService:false};
+voices=[network,other,preferred];
+check(speechInfo(env,'fr',voiceId(preferred)).voice,preferred);
+check(speechInfo(env,'fr',voiceId({name:'missing',lang:'fr-FR'})).voice,other);
+check(speechInfo(env,'fr').localVoices,[other,preferred]);
+check(player.speak('Bonjour Rex',{voiceId:voiceId(preferred),rate:1.1,pitch:.8}),true);
+check(spoken.at(-1).voice,preferred);check(spoken.at(-1).rate,1.1);check(spoken.at(-1).pitch,.8);player.stop();
+voices=[other,network];check(player.speak('Voix retirée',{voiceId:voiceId(preferred)}),true);
+check(spoken.at(-1).voice,other);check(spoken.at(-1).rate,.85);check(spoken.at(-1).pitch,1);player.stop();
+voices=[network];check(player.speak('Pas de réseau',{voiceId:voiceId(preferred)}),true);while(tasks.size)fire();check(spoken.at(-1).text,'Voix retirée');
+const data=new Map([['notre-univers:v1:snapshot','untouched']]);const storageEnv={localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)}};
+check(readRexVoice(storageEnv),DEFAULT_REX_VOICE);
+const chosen={voiceId:voiceId(preferred),rate:1.05,pitch:1.2};check(saveRexVoice(chosen,storageEnv),chosen);check(readRexVoice(storageEnv),chosen);check(data.get('notre-univers:v1:snapshot'),'untouched');
+data.set(REX_VOICE_KEY,'invalid json');check(readRexVoice(storageEnv),DEFAULT_REX_VOICE);check(readRexVoice({}),DEFAULT_REX_VOICE);
+check(normalizeRexVoice({voiceId:123,rate:20,pitch:-2}),{voiceId:'',rate:1.2,pitch:.75});
+check(normalizeRexVoice({rate:NaN,pitch:Infinity}),DEFAULT_REX_VOICE);
 console.log(n+' contrôles voix locales Android simulées, annulation et délai réussis.');
