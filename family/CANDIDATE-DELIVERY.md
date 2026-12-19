@@ -41,3 +41,11 @@ rc-prep.9 : lectures graphiques simultanées mutualisées, URL d'images libéré
 
 ## rc-prep.37 — recette tablette
 Le registre et le cache portent la version 1.0.0-rc-prep.37. Vérifier la version dans l'espace adulte avant tout import. Sur Android, tester Rex avec une voix française locale, puis couper Internet et répéter la lecture. Noter le message exact en cas d'échec. En paysage, suivre un trajet dans les deux sens, vérifier le recentrage à l'arrivée, mettre l'application en arrière-plan puis revenir et relancer pour contrôler la position. Utiliser uniquement des profils fictifs avant validation. Le dossier CI exemple reste non déployable : reconstruire pour l'origine HTTPS privée réelle après accord explicite et vérifier son inventaire SHA-256. Aucun déploiement automatique.
+
+
+### Procédure privée RC37 — Cloudflare Pages + Access (proposition, non activée)
+1. Choisir une origine HTTPS dédiée, distincte de toute origine de production. Configurer Access avec refus par défaut et autorisation des seuls comptes adultes, sur toutes les routes et tous les alias publics ou de prévisualisation ; vérifier en navigation privée que les ressources directes sont également protégées.
+2. Construire avec build-isolated-candidate.mjs et les origines réelles conformément à la commande ci-dessus ; vérifier verifyDeliveryInventory avant transfert. Ne transférer que la sortie isolée, jamais le dossier source, les sauvegardes ni les ZIP privés. Ne pas utiliser l'exemple CI.
+3. Après autorisation explicite, contrôler la redirection d'authentification, les fichiers manifest et service worker, les types MIME, le scope et l'absence de cache partagé des réponses d'authentification. Vérifier également l'accès refusé aux alias non autorisés.
+4. Sur Chrome Android, ouvrir l'origine autorisée, vérifier RC37, installer depuis le menu Chrome, ouvrir depuis l'icône, puis tester le mode avion et le retour en ligne. Utiliser des profils fictifs et exporter le rapport avant tout import familial. Le contrôle Access protège le téléchargement en ligne, pas les données déjà mises en cache sur une tablette déverrouillée.
+5. En cas d'échec, conserver les sauvegardes et la version publique intactes ; ne pas effacer le stockage ni désinstaller une application contenant des données sans export vérifié.
