@@ -433,6 +433,9 @@ console.log('Five Chromium science hypothesis and manipulation progress checks p
  if(fullPackCheck!==104)throw Error('Contrôles du ZIP intégral incomplets : '+fullPackCheck);
  console.log(fullPackCheck+' contrôles navigateur des 649 WebP synthétiques, des 686 associations et des 41 animations réussis');
 
+ const mapRegression=await evaluate(`(async()=>{const {project,recenter,followCamera,createWorldLayout}=await import('./immersive-world-engine.mjs');const {savePosition,restorePosition}=await import('./immersive-world-contract.mjs');const {grid}=createWorldLayout();let n=0;const start={x:2,y:2},end={x:7,y:2};if(!(project(end).x>project(start).x&&project(start).x<project(end).x))throw Error('Projection direction incorrecte');n++;let camera=recenter(start,1024,600);for(let i=0;i<180;i++)camera=followCamera(camera,end,1024,600,1/60);const q=project(end),sx=q.x*camera.zoom+camera.x,sy=q.y*camera.zoom+camera.y;if(sx>1024*.72+1||sy>600*.76+1)throw Error('Suivi caméra après arrêt incorrect');n++;const saved=savePosition(grid,{younger:{x:2,y:2}},'older',{x:2.2,y:2.1});if(restorePosition(grid,saved,'older').x!==2||saved.younger.x!==2)throw Error('Checkpoint ou séparation profil incorrect');n++;return n})()`,true);
+ if(mapRegression!==3)throw Error('Régression carte incomplète');console.log('Three Chromium map projection, settled camera and profile checkpoint checks passed.');
+
  // Optional end-to-end import of the actual private delivery, into a disposable database.
  if(process.env.NU_REAL_PACKS){
   const archivePath=resolve(process.env.NU_REAL_PACKS);await access(archivePath);
