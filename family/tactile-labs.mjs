@@ -1,6 +1,6 @@
 import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
 import {speakRex,cancelLocalSpeech,speechErrorMessage} from './speech-local.mjs';
-import {mountRoute,routeInstruction} from './route-trace.mjs';
+import {mountRoute,newMaze} from './route-trace.mjs';
 import {mountSand} from './sand-dig.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
 import {mountScience} from './science-lab.mjs';
@@ -10,18 +10,22 @@ export const TASKS={
  mechanic:{title:'Assemble la voiture miniature',kind:'assemble',parts:['carrosserie','roue avant','roue arrière','phare','volant'],hint:'Place les pièces sur leurs silhouettes. Une vraie voiture est réparée par un professionnel.'},
  space:{title:'Explore le système solaire',kind:'assemble',parts:['Mercure','Vénus','Terre','Mars','Jupiter','Saturne','Uranus','Neptune'],hint:'Place les planètes de la plus proche à la plus éloignée du Soleil.'},
  body:{title:'Reconstitue le corps humain',kind:'assemble',parts:['cerveau','poumons','cœur','estomac','intestins'],hint:'Replace les organes sur un schéma simplifié.'},
- geography:{title:'Trace le chemin sur la carte',kind:'route',parts:['Maison','Forêt','Pont','École'],path:[0,1,6,7,12,13,18],hint:'Suis le chemin avec ton doigt, de la maison à l’école.'},
+ geography:{title:'Le labyrinthe',kind:'route',parts:[],hint:'Guide Arthur jusqu’à l’école avec les quatre flèches.'},
  experiments:{title:'Mon laboratoire virtuel',kind:'experiment',parts:['Glace','Eau','Liège','Pierre','Vitre','Carton'],hint:'Manipule les objets virtuels pour observer trois phénomènes.'}
 };
 export function shuffledParts(n,random=Math.random,previous=null){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());if(n>2&&previous?.length===n&&a.every((v,i)=>v===previous[i])){a.push(a.shift());if(a.every((v,i)=>v===i))a.push(a.shift())}return a}
-export const ROUTE_VARIANTS=Object.freeze([[0,1,6,7,12,13,18],[0,2,3,8,9,14,18],[0,4,5,10,11,15,18]].map(Object.freeze));
-export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],path:[0],observed:[],...(id==='geography'?{routeVariant:Math.max(0,Math.min(2,Math.trunc(variant)||0))}:{})}}
-export function taskDone(s){const t=TASKS[s.id];return t.kind==='route'?s.path.length===t.path.length:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
+
+export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],observed:[],...(id==='geography'?{maze:newMaze(Math.max(0,Math.min(2,Math.trunc(variant)||0)))}:{})}}
+export function taskDone(s){const t=TASKS[s.id];return t.kind==='route'?s.maze.position===s.maze.goal:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
 export function actTask(s,a){
  const t=TASKS[s.id];if(!t||taskDone(s)||!a)return s;
  if(a.type==='dig'&&t.kind==='dig'&&Number.isInteger(a.index)&&a.index>=0&&a.index<25&&!s.dug.includes(a.index))return {...s,dug:[...s.dug,a.index]};
  if(a.type==='place'&&['dig','assemble'].includes(t.kind)&&Number.isInteger(a.part)&&a.part>=0&&a.part<t.parts.length&&a.part===a.slot&&!s.placed.includes(a.part)&&(t.kind!=='dig'||s.dug.includes(t.buried[a.part])))return {...s,placed:[...s.placed,a.part]};
- if(a.type==='walk'&&t.kind==='route'&&a.index===ROUTE_VARIANTS[s.routeVariant||0][s.path.length])return {...s,path:[...s.path,a.index]};
+ if(a.type==='walk'&&t.kind==='route'){
+  const {cells,position,moves}=s.maze;
+  if(typeof a.direction!=='string'||!Object.hasOwn(cells[position],a.direction))return s;
+  return {...s,maze:{...s.maze,position:cells[position][a.direction],moves:moves+1}};
+ }
  if(a.type==='observe'&&t.kind==='experiment'&&Number.isInteger(a.index)&&a.index>=0&&a.index<6&&!s.observed.includes(a.index))return {...s,observed:[...s.observed,a.index]};
  return s
 }
@@ -45,7 +49,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
  let rex=null,voiceButton=null;
- const instruction=()=>id==='geography'?routeInstruction(s.routeVariant||0,s.path.length,level):pieceClue(id,hintPart??selected) || t.hint;
+ const instruction=()=>id==='geography'?(taskDone(s)?'Bravo, tu as trouvé l’école !':t.hint+' Tu peux faire demi-tour dans une impasse.'):pieceClue(id,hintPart??selected) || t.hint;
  let speechToken=0;
  const speak=(text,reaction)=>{if(dead||!valid())return;const token=++speechToken,live=()=>!dead&&valid()&&root.isConnected&&token===speechToken;
   const status=(state,reason)=>{if(!live()||!voiceButton)return;voiceButton.dataset.audioStatus=state;voiceButton.title=reason?speechErrorMessage(reason):'';voiceButton.setAttribute('aria-label','Écouter Rex'+(reason?' · '+voiceButton.title:state==='waiting'?' · initialisation de la voix locale':''))};
@@ -54,7 +58,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
  };
 
  const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);heading.className='workshop-title';nav.className='workshop-back';const scene=el('section');scene.className='activity-scene';scene.dataset.world=id;scene.setAttribute('aria-hidden','true');el('span',({fossils:'🦴',mechanic:'🔧',space:'🚀',body:'🫀',geography:'🌍',experiments:'🧪'})[id],scene).className='scene-fallback';graphics.attach(scene,'lab.heading.'+id);el('p',t.hint).className='workshop-hint';rex=el('span','🦖',scene);rex.className='workshop-rex';rex.setAttribute('aria-hidden','true');graphics.attach(rex,'rex.neutral');if(id==='fossils'){const visitor=el('span','🦕',scene);visitor.className='workshop-dinosaur';visitor.setAttribute('aria-hidden','true');graphics.attach(visitor,'collection.card.trex');graphics.attachAnimation(visitor,'animation.03-dinos.dino-marche').then(ok=>{if(ok&&visitor.isConnected)visitor.classList.add('sprite-ready')})}voiceButton=btn(root,'Écouter Rex',()=>speak(instruction()));voiceButton.className='workshop-voice';const msg=el('p','');msg.className='workshop-message';msg.setAttribute('aria-live','polite');const progressBox=el('div');progressBox.className='activity-progress';const progressBar=el('progress',undefined,progressBox);progressBar.setAttribute('aria-label','Progression de l’atelier');const progressText=el('span','',progressBox);const stage=el('div');stage.className='workshop-stage';let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null,assembly=null,phase='dig'; const sciencePanel=id==='experiments'?el('section',undefined,root):null;if(sciencePanel)sciencePanel.className='workshop-science';let stopScience=()=>{};function resetScience(){stopScience();if(!sciencePanel)return;sciencePanel.replaceChildren();stopScience=mountScience(sciencePanel,{difficulty:level,onObservation:i=>{if(!s.observed.includes(i))update({type:'observe',index:i})},onSpeaking:active=>{if(rex)rex.dataset.speaking=String(active)}})}resetScience();
- function update(a){if(dead||!valid()||done)return;const next=actTask(s,a);if(next===s){errors++;if(a.type==='place'&&Number.isInteger(a.part)){const n=(failures.get(a.part)||0)+1;failures.set(a.part,n);if(n>=2){showHint(a.part);return}}msg.textContent='Essaie un autre emplacement.';speak(msg.textContent,'think');refreshAssembly();return}if(a.type==='place'){failures.delete(a.part);if(hintPart===a.part)hintPart=null}s=next;msg.textContent=a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s={...s,...(a.type==='place'?{placed:s.placed.filter(i=>i!==a.part)}:a.type==='walk'?{path:s.path.slice(0,-1)}:{observed:s.observed.filter(i=>i!==a.index)})};msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
+ function update(a){if(dead||!valid()||done)return;const previous=s,next=actTask(s,a);if(next===s){errors++;if(a.type==='walk'){msg.textContent='Passage bloqué. Essaie une autre flèche.';return}if(a.type==='place'&&Number.isInteger(a.part)){const n=(failures.get(a.part)||0)+1;failures.set(a.part,n);if(n>=2){showHint(a.part);return}}msg.textContent='Essaie un autre emplacement.';speak(msg.textContent,'think');refreshAssembly();return}if(a.type==='place'){failures.delete(a.part);if(hintPart===a.part)hintPart=null}s=next;msg.textContent=a.type==='walk'?'':a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s=previous;msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe'&&a.type!=='walk')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
  function cancelDrag(){for(const x of stage.querySelectorAll('[data-hover]'))delete x.dataset.hover;if(!drag)return;const d=drag;drag=null;d.ghost?.remove();try{if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer)}catch{}}
  function dropTarget(x,y){const slots=[...stage.querySelectorAll('[data-slot]')].filter(b=>!b.disabled&&b.getClientRects().length);const hit=nearestDrop({x,y},slots.map(b=>{const r=b.getBoundingClientRect();return {b,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));return hit?.b||null}
  function bindPiece(b,i){
@@ -112,7 +116,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   assembly={wrap,tray,pieces,board,slots,help,replay,animate,animations:[],completed:false};
  }
  function resetRound(){
-  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?((s.routeVariant||0)+1)%3:0);errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?t.hint+' '+instruction():t.hint)
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?Math.min(2,s.maze.level+1):0);msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
  }
  function refreshAssembly(){
   if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate}=assembly;voiceButton.dataset.instruction=instruction();
@@ -122,18 +126,24 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   help.hidden=done;help.disabled=![...pieces.values()].some(b=>!b.disabled);replay.hidden=!done;animate.hidden=!done||reduced();if(done){const back=wrap.querySelector('.dig-back');if(back)back.hidden=true;if(!assembly.completed){assembly.completed=true;animateAssembly()}}
  }
  function render(){
-  voiceButton.dataset.instruction=instruction();cancelDrag();const total=t.kind==='route'?ROUTE_VARIANTS[s.routeVariant||0].length:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.path.length:t.kind==='experiment'?s.observed.length:s.placed.length;
-  progressBar.max=total;progressBar.value=count;progressText.textContent=count+' / '+total+(t.kind==='route'?' repères':t.kind==='experiment'?' observations':' pièces assemblées');
+  voiceButton.dataset.instruction=instruction();cancelDrag();const total=t.kind==='route'?3:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.maze.level+Number(done):t.kind==='experiment'?s.observed.length:s.placed.length;
+  progressBar.max=total;progressBar.value=count;
+  progressText.textContent=t.kind==='route'?'Niveau '+(s.maze.level+1)+' / 3 · '+s.maze.moves+' pas':count+' / '+total+(t.kind==='experiment'?' observations':' pièces assemblées');
   for(const child of [...stage.children])if(child!==sand&&child!==route&&child!==assembly?.wrap)child.remove();
-  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative';if(!reduced()&&typeof reward.animate==='function')reward.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})}if(t.kind==='route'){routeUI?.refresh();routeUI?.close()}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
+  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative';if(!reduced()&&typeof reward.animate==='function')reward.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})}if(t.kind==='route'){routeUI.refresh(s.maze);btn(routeUI.controls,s.maze.level<2?'Continuer':'Nouveau labyrinthe',resetRound).className='primary';return}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
   if(t.kind==='dig'&&!done){
    if(!sand){sand=el('section',undefined,stage);sand.className='workshop-dig';dig=mountSand(sand,{graphics,valid:()=>!dead&&valid()&&!done&&phase==='dig',found:i=>s.dug.includes(t.buried[i]),discover:i=>update({type:'dig',index:t.buried[i]})});const switchTo=btn(sand,'Assembler les os dégagés',()=>{phase='assemble';render()});switchTo.className='dig-switch'}
    sand.hidden=phase!=='dig';sand.querySelector('.dig-switch').disabled=s.dug.length===0;dig.refresh()
   }
   if(['dig','assemble'].includes(t.kind)){if(!assembly)buildAssembly();if(id==='fossils'&&!done){let backTo=assembly.wrap.querySelector('.dig-back');if(!backTo){backTo=btn(assembly.wrap,'Retour à la fouille',()=>{phase='dig';render()});backTo.className='dig-back'}backTo.hidden=phase==='dig'||t.buried.every(i=>s.dug.includes(i))}refreshAssembly();return}
- if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:ROUTE_VARIANTS[s.routeVariant||0],variant:s.routeVariant||0,level,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,onMistake:()=>{errors++;msg.textContent='Observe le chemin avec Rex.';speak('Repars du dernier repère. '+instruction())},valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
+ if(t.kind==='route'){
+  if(!route){
+   route=el('section',undefined,stage);
+   routeUI=mountRoute(route,{maze:s.maze,graphics,move:direction=>update({type:'walk',direction}),valid:()=>!dead&&valid()&&!done});
+  }else routeUI.refresh(s.maze);
+ }
  if(t.kind==='experiment'){const box=el('div',undefined,stage);box.className='science-observations';t.parts.forEach((name,i)=>{const item=el('span',(s.observed.includes(i)?'✓ ':'○ ')+name,box);item.dataset.observed=String(s.observed.includes(i));if(s.observed.includes(i))item.title=experiments[i]})}
  }
- render();speak(id==='geography'?t.hint+' '+instruction():t.hint);return ()=>{dead=true;cancelLocalSpeech();root.classList.remove('tactile-experience');delete root.dataset.workshop;cancelDrag();routeUI?.close();dig?.close();stopAssembly();stopScience();graphics.close()}
+ render();speak(id==='geography'?instruction():t.hint);return ()=>{dead=true;cancelLocalSpeech();root.classList.remove('tactile-experience');delete root.dataset.workshop;cancelDrag();routeUI?.close();dig?.close();stopAssembly();stopScience();graphics.close()}
 }
 
