@@ -65,6 +65,14 @@ if(i===4){ctx.strokeStyle='#785e3c';ctx.lineWidth=3;for(let x=-30;x<=30;x+=10){c
 if(i===6){polygon([[-32,-35],[0,-65],[32,-35]],'#e0c58e');ctx.strokeStyle='#8c6b45';ctx.beginPath();ctx.moveTo(0,-65);ctx.lineTo(0,12);ctx.stroke()}
 if(i===7){ctx.fillStyle='#45565c';ctx.fillRect(-28,-28,20,25);ctx.fillStyle='#e3b45e';ctx.fillRect(12,-44,8,24)}
 if(i===10){ctx.fillStyle='#659f83';ctx.beginPath();ctx.arc(0,-49,19,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d5e7b0';ctx.strokeRect(-12,-58,24,18)}
+// Landmark-specific details, without changing navigable tiles.
+if(i===0){polygon([[-39,-50],[0,-78],[39,-50],[0,-28]],'#b85a42');ctx.fillStyle='#fff0c8';ctx.fillRect(-13,-49,26,17);ctx.fillStyle='#526f78';ctx.beginPath();ctx.arc(0,-40,6,0,Math.PI*2);ctx.fill()}
+if(i===3){ctx.fillStyle='#f4e6cc';ctx.fillRect(18,-76,12,49);polygon([[14,-76],[24,-88],[34,-76]],'#b75042');ctx.fillStyle='#e3b65e';ctx.fillRect(19,-73,10,9)}
+if(i===5){ctx.fillStyle='#8cc6c6';ctx.fillRect(12,-48,15,27);ctx.strokeStyle='#e8f4ec';ctx.strokeRect(12,-48,15,27);ctx.beginPath();ctx.moveTo(19,-48);ctx.lineTo(19,-21);ctx.stroke()}
+if(i===8){ctx.save();ctx.translate(7,-66);ctx.rotate(-.65);ctx.fillStyle='#526d91';ctx.fillRect(-5,-19,10,28);ctx.fillStyle='#d5e5ef';ctx.fillRect(-8,-22,16,6);ctx.restore()}
+if(i===9){ctx.fillStyle='#fff4e5';ctx.fillRect(-10,-52,20,20);ctx.fillStyle='#c65a5b';ctx.fillRect(-3,-49,6,14);ctx.fillRect(-7,-45,14,6)}
+if(i===11){for(let j=0;j<4;j++){ctx.fillStyle='#56894e';ctx.beginPath();ctx.ellipse(-26+j*17,9,7,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=['#e6b24e','#d97580','#f3e5a1','#c78ed2'][j];ctx.beginPath();ctx.arc(-26+j*17,5,3,0,Math.PI*2);ctx.fill()}}
+ctx.fillStyle='#263c31';
 ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(labels[i],0,-88);ctx.font='25px system-ui';ctx.fillText(['🏫','🦕','🚒','⚓','🐾','🔬','🦴','🔧','🔭','🫀','🌍','🌱','🏡'][i],0,-26);ctx.restore()}
 const season=['winter','spring','summer','autumn'][Math.floor(((new Date().getMonth()+1)%12)/3)];const seasonGround={winter:'#c9dce1',spring:'#a6d185',summer:'#b9cb77',autumn:'#c7ac72'};
 let clock=0;const nightLevel=()=> (1-Math.cos(clock*Math.PI/60))/2;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
