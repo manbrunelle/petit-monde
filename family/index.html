@@ -533,5 +533,38 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  .tactile-experience .activity-progress{padding:4px 8px;gap:6px}
  .workshop-dig>div:first-child{margin-block:0!important}
 }
+/* The discovery room owns the space below Arthur's navigation bar. */
+body[data-role=older] #main[data-screen=collection]:has(>.collection-stage[data-world])>:is(h1,.collection-tools){display:none}
+body[data-role=older] .collection-stage[data-stage=explore]>.collection-landscape{isolation:auto;padding:0}
+body[data-role=older] .collection-stage[data-stage=explore]>.collection-landscape>.family-graphic{opacity:1;pointer-events:none}
+body[data-role=older] .collection-landscape h2{background:#fff9e8;color:#123831}
+body[data-role=older] .collection-grid .collection-discovery{
+ position:relative;isolation:isolate;background:#fff9e8;color:#123831;border:2px solid #fff;
+ box-shadow:0 3px 0 #346559,0 5px 12px #163c3844;padding:6px;gap:3px;touch-action:manipulation
+}
+body[data-role=older] .collection-discovery strong{font-size:clamp(15px,1.9vw,22px);line-height:1.12}
+body[data-role=older] .collection-discovery small{font-weight:bold;font-size:14px;color:#17503d}
+body[data-role=older] .collection-discovery .discovery-art{position:relative;min-height:0}
+body[data-role=older] .discovery-art>.family-graphic{position:absolute;inset:0;object-fit:contain;opacity:1;margin:0;mix-blend-mode:normal}
+body[data-role=older] .collection-discovery:active{background:#ffe5a0}
+body[data-role=older] .collection-figure{background:#fff9e8;border-radius:20px;opacity:1}
+body[data-role=older] .collection-figure>:is(img,canvas){opacity:1;mix-blend-mode:normal}
+body[data-role=older] .collection-reward>p{display:table;margin:8px auto;padding:10px;border-radius:14px;background:#fff9e8;color:#123831}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older][data-screen=collection]:has(.collection-stage[data-stage=explore]){height:100dvh;display:flex;flex-direction:column}
+ body[data-role=older][data-screen=collection]:has(.collection-stage[data-stage=explore]) header{padding:4px 10px;flex:none}
+ body[data-role=older] #main[data-screen=collection]:has(>.collection-stage[data-stage=explore]){flex:1;min-height:0;padding:0;margin:0;width:100%;max-width:none;display:flex}
+ body[data-role=older] .collection-stage[data-stage=explore]{
+  flex:1;display:grid;grid-template-rows:minmax(116px,1fr) auto;min-height:0;border-radius:0;padding:10px;gap:8px;overflow:auto
+ }
+ body[data-role=older] .collection-stage[data-stage=explore]>.collection-landscape{display:flex;flex-direction:column;align-items:center;min-height:0}
+ body[data-role=older] .collection-landscape h2{margin:0 auto;font-size:clamp(18px,3.8dvh,26px);padding:5px 14px}
+ body[data-role=older] .collection-rex-guide{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+ body[data-role=older] .collection-rex-guide>:is(img,canvas){position:absolute;inset:0;margin:auto;object-fit:contain;width:min(28vw,210px)!important;height:100%!important;max-height:210px}
+ body[data-role=older] .collection-rex-guide button{position:absolute;right:6px;bottom:4px;background:#164e43;color:white;font-weight:700}
+ body[data-role=older] .collection-stage[data-stage=explore]>button{position:absolute;top:8px;left:8px;margin:0}
+ body[data-role=older] .collection-stage[data-stage=explore] .collection-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;gap:10px}
+ body[data-role=older] .collection-discovery .discovery-art{height:clamp(68px,23dvh,180px)}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
