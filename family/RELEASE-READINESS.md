@@ -229,3 +229,6 @@ Le lecteur de planches ne redessine plus une pose identique à chaque rafraîchi
 
 ## rc-prep.35 — lecture privée et studio vocal
 La reprise audio signale les refus du moteur et libère la ressource sans relancer une ancienne page. Les commandes du micro sont liées au message choisi ; l'annulation conserve l'enregistrement antérieur. Le changement de parent est bloqué pendant la capture et la mise en veille invalide aussi une autorisation microphone en attente. L'alternance des voix ne compte comme réussie qu'une lecture effectivement démarrée. Aucun format de données n'a changé.
+
+## rc-prep.36 — reconnexion Arthur et Giulia
+Le parcours sauvegardé indique son étape avant et après une coupure. Une déconnexion explicite efface les anciens codes et préserve le checkpoint ; le nouvel échange ouvre les champs de jumelage et exige une nouvelle confirmation parentale. Une écriture locale en attente doit être réessayée avant un nouveau lien. La recette Chromium effectue un second jumelage WebRTC réel après une étape sauvegardée et contrôle l'absence de doublons. Pas de service de signalisation ou de relais externe ajouté.

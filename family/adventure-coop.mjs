@@ -21,14 +21,16 @@ export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>n
  const persist=s=>{if(!valid()||dead)throw Error('Profil indisponible');const next=collectAdventure(load(),s);if(profile==='older'&&commitHost)commitHost(next,s);else{save(next);if(profile==='older')saveCheckpoint(s)}};
  const world=el('select',undefined,setup);for(const [k,v] of Object.entries(WORLDS)){const o=el('option',v,world);o.value=k}
  const codes=el('details',undefined,setup);el('summary','Codes de connexion (avec un adulte)',codes);const input=el('textarea',undefined,codes),output=el('textarea',undefined,codes);input.placeholder='Code reçu';output.readOnly=true;output.placeholder='Code à transmettre';
- const verification=el('p','',setup);
+ const verification=el('p','',setup);verification.setAttribute('role','status');const connection=el('p','Pas encore connecté',setup);connection.setAttribute('role','status');connection.dataset.coopConnection='idle';const checkpointInfo=el('p','',setup);checkpointInfo.dataset.coopCheckpoint='';let resumeButton=null;
+ function showCheckpoint(){if(profile!=='older')return;const c=loadCheckpoint();checkpointInfo.textContent=c?(c.done?'Parcours sauvegardé · terminé':'Parcours sauvegardé · '+WORLDS[c.world]+' · étape '+(c.index+1)+' / '+ROUTES[c.world].length):'Aucun parcours sauvegardé';if(resumeButton)resumeButton.disabled=!c}
+ function connectionState(kind,message){connection.dataset.coopConnection=kind;connection.textContent=message}
  function clearAnswerWait(){clearTimeout(answerTimer);answerTimer=null;pendingAnswer=null}
  function speakTurn(prompt,revision){speakLocal(prompt,{valid:()=>!dead&&valid()&&ready&&state?.revision===revision&&root.isConnected})}
- function publish(){if(role===0&&ready){state=host.state();render();link.send({type:'adventure-state',state})}}
+ function publish(){if(role===0&&ready){state=host.state();showCheckpoint();render();link.send({type:'adventure-state',state})}}
  function render(){
   board.replaceChildren();
   if(pending){cancelLocalSpeech();el('p','Sauvegarde locale interrompue. Reprends-la avant de répondre.',board);btn(board,'Réessayer la sauvegarde',()=>{persist(pending);state=pending;pending=null;render();if(ready)link.send({type:'adventure-request'})});return}
-  if(!ready||!state){cancelLocalSpeech();el('p','En attente du jumelage.',board);return}
+  if(!ready||!state){cancelLocalSpeech();el('p',state?'Parcours conservé · il faut rétablir la connexion.':'En attente du jumelage.',board);return}
   adventureScene(board,state,graphics,names);
   if(state.done){cancelLocalSpeech();el('h2','Aventure terminée ensemble !',board);el('p',ROUTES[state.world].length+' découvertes partagées.',board);return}
   const c=adventureCard(state),revision=state.revision,prompt=state.turn===0?c.a:c.j;
@@ -48,10 +50,10 @@ export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>n
   if(pendingAnswer!==null)el('p','Envoi de la réponse…',board).setAttribute('role','status')
  }
  function fresh(r){
-  const previousLink=link;link=null;previousLink?.close();ready=false;role=r;state=null;pending=null;clearAnswerWait();lastSpoken=null;
+  if(pending)throw Error('Réessaye d’abord la sauvegarde en attente.');const previousLink=link;link=null;previousLink?.close();ready=false;role=r;state=null;clearAnswerWait();lastSpoken=null;output.value='';input.value='';verification.textContent='';codes.open=true;connectionState('pairing','Nouveau jumelage · confirmation parentale requise.');
   const l=createDirectLink({onState:s=>{if(dead||!valid()||link!==l)return;verification.textContent=s.code?'Comparer les codes : '+s.code:'';const was=ready;ready=s.ready;
    if(ready&&!was){if(role===0&&host)publish();else if(role===1)l.send({type:'adventure-request'})}
-   if(!ready){clearAnswerWait();lastSpoken=null}if(was!==ready||!ready)render()
+   if(!ready){clearAnswerWait();lastSpoken=null;const lost=['disconnected','failed','closed'].includes(s.transport)||s.channel==='closed';connectionState(lost?'interrupted':'pairing',lost?'Connexion interrompue. Le parcours est sauvegardé : créez un nouveau jumelage.':'Jumelage en cours · comparez les codes sur les deux appareils.')}else connectionState('connected','Appareils jumelés · vous pouvez jouer.');if(was!==ready||!ready)render()
   },onMessage:m=>{if(dead||link!==l||!valid()||!ready||!m)return;try{
    if(role===0&&m.type==='adventure-request')publish();
    else if(role===0&&m.type==='adventure-answer'){const result=host.submit(1,m.index,m.revision);publish();if(result==='wrong')l.send({type:'adventure-retry',revision:m.revision})}
@@ -60,13 +62,14 @@ export function mountCoop(root,{load,save,authorize,profile,loadCheckpoint=()=>n
    else if(role===1&&m.type==='adventure-retry'&&pendingAnswer!==null&&state?.revision===pendingAnswer&&(m.revision===undefined||m.revision===pendingAnswer)){clearAnswerWait();status.textContent='Essaie encore';render()}
   }catch(e){status.textContent=e.message}}});link=l;return l
  }
- if(profile==='older')btn(setup,'Créer une aventure (grand frère)',async()=>{if(!await authorize()||dead||!valid())return;const w=world.value;const previous=loadCheckpoint();if(previous&&!previous.done&&!confirm('Commencer un nouveau parcours à la place du parcours en cours ?'))return;host=createAdventureHost(w,{save:persist});persist(host.state());const l=fresh(0);const code=await l.makeOffer();if(!dead&&valid()&&link===l)output.value=code});
- if(profile==='younger')btn(setup,'Rejoindre (petite sœur)',async()=>{if(!await authorize()||dead||!valid())return;const l=fresh(1);const code=await l.acceptOffer(input.value);if(!dead&&valid()&&link===l)output.value=code});
- if(profile==='older')btn(setup,'Reprendre une aventure sauvegardée',async()=>{if(!await authorize()||dead||!valid())return;const initial=loadCheckpoint();if(!initial)throw Error('Aucun parcours sauvegardé');host=createAdventureHost(initial.world,{initial,save:persist});const l=fresh(0);const code=await l.makeOffer();if(!dead&&valid()&&link===l)output.value=code});
+ if(profile==='older')btn(setup,'Créer une aventure (grand frère)',async()=>{if(!await authorize()||dead||!valid())return;const w=world.value;const previous=loadCheckpoint();if(previous&&!previous.done&&!confirm('Commencer un nouveau parcours à la place du parcours en cours ?'))return;host=createAdventureHost(w,{save:persist});persist(host.state());showCheckpoint();const l=fresh(0);const code=await l.makeOffer();if(!dead&&valid()&&link===l)output.value=code});
+ if(profile==='younger')btn(setup,'Rejoindre (petite sœur)',async()=>{if(!await authorize()||dead||!valid())return;const offer=input.value;const l=fresh(1);const code=await l.acceptOffer(offer);if(!dead&&valid()&&link===l)output.value=code});
+ if(profile==='older')resumeButton=btn(setup,'Reprendre une aventure sauvegardée',async()=>{if(!await authorize()||dead||!valid())return;const initial=loadCheckpoint();if(!initial)throw Error('Aucun parcours sauvegardé');host=createAdventureHost(initial.world,{initial,save:persist});const l=fresh(0);const code=await l.makeOffer();if(!dead&&valid()&&link===l)output.value=code});
  if(profile==='older')btn(setup,'Lire la réponse',async()=>{if(!link||role!==0)throw Error('Invitation absente');await link.acceptAnswer(input.value)});
  btn(setup,'Les codes sont identiques',async()=>{const l=link;if(!l||!await authorize()||dead||!valid()||link!==l)return;l.approve()});
- qrStop=mountQR(setup,{output,input,notice:status});render();
- const hide=()=>{if(document.hidden){const l=link;link=null;l?.close();ready=false;clearAnswerWait();lastSpoken=null;output.value='';input.value='';verification.textContent='';render();status.textContent='Aventure interrompue. Reprends le parcours puis confirme un nouveau jumelage.'}};document.addEventListener('visibilitychange',hide);
+ btn(setup,'Déconnecter les appareils',()=>{const l=link;link=null;l?.close();ready=false;clearAnswerWait();lastSpoken=null;output.value='';input.value='';verification.textContent='';connectionState('interrupted','Connexion fermée. Reprenez le parcours sauvegardé avec un nouveau jumelage.');showCheckpoint();render()});
+ qrStop=mountQR(setup,{output,input,notice:status});showCheckpoint();render();
+ const hide=()=>{if(document.hidden){const l=link;link=null;l?.close();ready=false;clearAnswerWait();lastSpoken=null;output.value='';input.value='';verification.textContent='';connectionState('interrupted','Appareil en veille · nouveau jumelage nécessaire.');showCheckpoint();render();status.textContent='Aventure interrompue. Reprends le parcours puis confirme un nouveau jumelage.'}};document.addEventListener('visibilitychange',hide);
  return ()=>{dead=true;clearAnswerWait();cancelLocalSpeech();graphics.close();document.removeEventListener('visibilitychange',hide);qrStop();link?.close()}
 }
 
