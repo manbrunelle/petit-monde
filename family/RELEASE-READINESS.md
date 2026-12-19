@@ -182,3 +182,8 @@ rc-prep.13 : le comptage junior conserve le prochain animal entre les sessions ;
 
 ## rc-prep.20 — laboratoire par manipulations
 Les hypothèses sont mémorisées durant l'atelier sans donner la solution. Le résultat est confronté à la manipulation effective du dispositif virtuel ; une hypothèse révisée n'est pas pénalisée. Les six observations de la mission proviennent de la température, des objets du bac et du faisceau lumineux, et non de six boutons détachés de l'expérience. La rejouer réinitialise les essais et l'affichage, sans supprimer une réussite familiale déjà sauvegardée. Les explications passent par la voix locale avec animation de Rex et peuvent être réécoutées. Tests physiques et validation finale restent nécessaires.
+
+## rc-prep.21 — carte pour les quatre profils dans l'entrée principale
+Le portail principal ouvre maintenant la carte immersive depuis l'accueil des deux adultes authentifiés et de Giulia, sans imposer un détour par l'interface expérimentale. Le retour rejoint leur propre accueil. Les positions restent distinctes et les ateliers scolaires restent réservés au profil d'Arthur ; le couplage multijoueur conserve la validation parentale.
+
+La première recette Chromium rc-prep.20 contenait encore une séquence de clics sur les anciens boutons de constat. La recette hors connexion reproduit désormais les véritables manipulations (chauffage, bac et éclairage), avec conservation du contrôle des six observations.
