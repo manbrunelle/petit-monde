@@ -146,6 +146,15 @@ try{
    assert.deepEqual((await saved()).older,entrance);
    await frame.locator('#enter').click();
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
+   if(screens[i]==='labs'){
+    for(const [width,height] of [[1024,600],[1024,768]]){
+     await page.setViewportSize({width,height});
+     const result=await page.evaluate(()=>{const root=document.querySelector('.lab-task.tactile-experience');const selectors='button,input[type=range],.workshop-board,.route-board,.workshop-dig canvas,.science-device';const controls=[...root.querySelectorAll(selectors)].filter(b=>b.getClientRects().length&&!b.closest('[hidden]'));const bad=controls.filter(b=>{const r=b.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2||r.bottom>innerHeight+2||r.top<0||b.matches('button')&&r.height<43}).map(b=>({label:b.textContent.slice(0,40),box:b.getBoundingClientRect().toJSON()}));return {workshop:root.dataset.workshop,bad,scroll:document.documentElement.scrollHeight,viewport:innerHeight}});
+     assert.deepEqual(result.bad,[],JSON.stringify(result));assert.ok(result.scroll<=result.viewport+3,JSON.stringify(result));
+    }
+    await page.setViewportSize({width:1000,height:700});
+    console.log('Whole workshop viewport available without mandatory scroll:',destinations[i]);
+   }
    const before=await saved();
    await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
    await page.frameLocator('iframe').locator('canvas').waitFor();

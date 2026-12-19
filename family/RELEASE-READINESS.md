@@ -211,3 +211,6 @@ Après deux erreurs distinctes, Rex ouvre l'aide et propose, si possible, un aut
 
 ## rc-prep.29 — présence multijoueur animée
 Les positions distantes validées sont interpolées visuellement le long d'un chemin autorisé, même en cas de changement de destination. La disparition d'un pair efface immédiatement son avatar distant. Les fantômes des profils locaux restent statiques, et la préférence de mouvement réduit est respectée. Les messages, le verrou parental et les sauvegardes ne sont pas modifiés.
+
+## rc-prep.30 — ateliers plein écran paysage
+Les six ateliers utilisent la largeur du viewport, avec en-tête compact et pied de page masqué uniquement pendant la manipulation. Les trois postes de science sont accessibles par onglets, conservent leurs objets, hypothèses et observations, et cessent d'animer les postes masqués. Rex lit la consigne du poste sélectionné. Décors existants ajoutés au système solaire et à l'anatomie, sans nouvelles illustrations. Recette des commandes visibles dans la vraie interface aux deux résolutions paysage.

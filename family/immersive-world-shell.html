@@ -376,4 +376,44 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
 .workshop-rex.sprite-ready{font-size:0}
 .workshop-rex.sprite-ready>img{visibility:hidden}
 .workshop-rex.sprite-ready>canvas{display:block}
+
+/* Full-width workshop focus; navigation and safety controls stay accessible. */
+.science-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 6px}
+.science-navigation button{min-width:0;min-height:44px;font-size:14px;padding:5px}
+.science-navigation button[aria-pressed=true]{background:#225e51;color:white}
+.science-navigation button[data-complete=true]::after{content:" ✓"}
+.science-focused .science-stations{display:block}
+.science-focused .science-station{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;isolation:isolate}
+.science-focused .science-controls{display:flex;flex-direction:column;gap:6px;min-width:0;justify-content:center}
+.science-focused .science-device{min-height:175px!important;position:relative;overflow:hidden;background:linear-gradient(180deg,#d9e8e4,#a6c2b9)!important}
+.science-focused .science-device>div:first-child{width:min(90%,290px)!important;height:155px!important}
+.science-focused .science-controls>p:has(.family-graphic){display:flex;align-items:center;gap:5px}
+.science-focused .science-controls>p>.family-graphic{width:37px;height:37px;margin:0;flex:none}
+.science-focused .science-feedback-bar{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.science-focused .science-feedback-bar p{flex:1;margin:0;min-width:160px;font-size:14px}
+.science-focused .science-feedback-bar button{min-height:44px;padding:5px;font-size:14px}
+.workshop-board[data-assembly=space] .assembly-landscape>.family-graphic{opacity:.16}
+.workshop-board[data-assembly=body] .assembly-landscape>.family-graphic{opacity:.24}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header{padding:4px 10px;gap:6px;flex-wrap:nowrap}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header strong{font-size:19px;white-space:nowrap}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header nav{gap:4px;justify-content:flex-end}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) header button{min-height:44px;padding:5px 8px;font-size:14px}
+ body[data-screen=labs]:has(.lab-task.tactile-experience) footer{display:none}
+ #main[data-screen=labs]:has(.lab-task.tactile-experience){width:100%;max-width:1280px;padding:3px 8px}
+ .immersive-labs>.lab-task.tactile-experience{padding:4px}
+ .tactile-experience[data-workshop]{grid-template-areas:"title voice back" "hint hint scene" "progress progress scene" "message message scene" "stage stage stage";gap:4px}
+ .tactile-experience .activity-scene{height:66px}
+ .tactile-experience .workshop-board{margin:0 auto;min-height:245px;height:clamp(245px,44dvh,350px)}
+ .workshop-tray{align-content:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ .tactile-experience .workshop-tray [data-piece]{min-height:55px;gap:1px;padding:2px}
+ .tactile-experience .workshop-tray [data-piece]>.family-graphic{width:34px;height:34px}
+ .tactile-experience .workshop-tray .piece-icon{font-size:26px}
+ .science-focused .science-station{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:7px;padding:5px}
+ .science-focused .science-device{min-height:175px!important}
+ .science-focused .science-device>div:first-child{width:min(94%,330px)!important;height:155px!important}
+ .tactile-experience[data-workshop=experiments] .science-observations{display:flex;flex-wrap:wrap;gap:4px;margin:0;font-size:12px}
+ .tactile-experience[data-workshop=experiments] .science-observations>span{padding:2px 6px}
+ .tactile-experience[data-workshop=experiments] .workshop-science{margin:0}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Recette immersive locale uniquement · Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./immersive-world-shell.mjs"></script></body></html>

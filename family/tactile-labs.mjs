@@ -92,7 +92,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('orbit-rings');support.prepend(svg);
    for(const r of ORBITS){const ring=document.createElementNS(svg.namespaceURI,'ellipse');for(const [k,v] of Object.entries({cx:50,cy:50,rx:r.rx,ry:r.ry,fill:'none',stroke:'#9baac7','stroke-opacity':'.65','stroke-width':'.26'}))ring.setAttribute(k,v);svg.append(ring)}
   }else graphics.attach(support,'tactile.scene.'+id);
-  if(id==='fossils'||id==='mechanic'){
+  if(['fossils','mechanic','space','body'].includes(id)){
    const decor=el('div',undefined,board);decor.className='assembly-landscape';decor.setAttribute('aria-hidden','true');graphics.attach(decor,'lab.heading.'+id)
   }
   const slots=t.parts.map((name,i)=>{
