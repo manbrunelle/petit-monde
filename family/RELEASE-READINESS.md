@@ -208,3 +208,6 @@ Les cibles passent de noms explicites à des zones puis à des repères sans ré
 
 ## rc-prep.28 — reprise pédagogique guidée
 Après deux erreurs distinctes, Rex ouvre l'aide et propose, si possible, un autre exercice de la même compétence à un niveau inférieur. Une reprise ne modifie ni la maîtrise long terme ni les compteurs avant la validation ; le résultat est enregistré une seule fois comme aidé. Les réponses déjà essayées sont neutralisées pour faciliter la recherche.
+
+## rc-prep.29 — présence multijoueur animée
+Les positions distantes validées sont interpolées visuellement le long d'un chemin autorisé, même en cas de changement de destination. La disparition d'un pair efface immédiatement son avatar distant. Les fantômes des profils locaux restent statiques, et la préférence de mouvement réduit est respectée. Les messages, le verrou parental et les sauvegardes ne sont pas modifiés.

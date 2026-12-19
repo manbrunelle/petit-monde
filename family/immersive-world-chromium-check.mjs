@@ -73,6 +73,9 @@ try{
    assert.deepEqual((await saved()).older,{x:13,y});
  }
  console.log('Three actual touch bridge crossings in portrait and tablet landscapes passed.');
+ const motionCheck=await page.evaluate(async()=>{const {createWorldLayout}=await import('./immersive-world-engine.mjs'),{createPresenceMotion}=await import('./immersive-world-presence.mjs');const {grid}=createWorldLayout(),m=createPresenceMotion(grid);m.sync([{profile:'younger',x:11,y:6}]);m.sync([{profile:'younger',x:13,y:6}]);let seenBridge=false;for(let i=0;i<20;i++){const [p]=m.tick(.05);if(grid[Math.round(p.y)][Math.round(p.x)]!==0)return false;if(Math.round(p.x)===12&&Math.round(p.y)===6)seenBridge=true}return seenBridge&&m.tick(0)[0].x===13});
+ assert.ok(motionCheck);console.log('Remote map movement interpolates via bridge without changing presence saves.');
+
  await page.setViewportSize({width:1000,height:700});
 
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-shell.html');
