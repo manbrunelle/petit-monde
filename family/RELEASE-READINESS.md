@@ -179,3 +179,6 @@ rc-prep.13 : le comptage junior conserve le prochain animal entre les sessions ;
 - Carte : cadrage borné sur le terrain, inertie du glissement, pinch sans inertie résiduelle, iframe dimensionnée à la place disponible, étoiles des manipulations réellement terminées pour Arthur via message de l'interface propriétaire.
 - Conservation des positions : évite une écriture tardive au départ de la carte si une autre page a déjà modifié la position.
 - Aucune mise en production, aucune modification du stockage historique ni des ressources graphiques. Le diagnostic ne confirme jamais le son matériel : volume, haut-parleur, moteur vocal Android et rendu physique restent à essayer sur la tablette.
+
+## rc-prep.20 — laboratoire par manipulations
+Les hypothèses sont mémorisées durant l'atelier sans donner la solution. Le résultat est confronté à la manipulation effective du dispositif virtuel ; une hypothèse révisée n'est pas pénalisée. Les six observations de la mission proviennent de la température, des objets du bac et du faisceau lumineux, et non de six boutons détachés de l'expérience. La rejouer réinitialise les essais et l'affichage, sans supprimer une réussite familiale déjà sauvegardée. Les explications passent par la voix locale avec animation de Rex et peuvent être réécoutées. Tests physiques et validation finale restent nécessaires.
