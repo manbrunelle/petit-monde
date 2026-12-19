@@ -1,3 +1,4 @@
+import {playRexSound,stopRexSound} from './rex-sounds.mjs';
 import {mountMapPairing} from './immersive-world-pairing.mjs';
 import {PROFILES,STORAGE_KEY,parsePositions,restorePosition as restoreSaved,savePosition as saveSaved,isTap,decodeGraphic} from './immersive-world-contract.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
@@ -53,7 +54,10 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();stopMomentum();camera=bou
 document.querySelector('#follow').onclick=e=>{following=!following;e.target.setAttribute('aria-pressed',String(following));stopMomentum();if(following)camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)};
 document.querySelector('#center').onclick=()=>{stopMomentum();camera=recenter(pos,canvas.clientWidth,canvas.clientHeight,camera.zoom)};
 document.querySelector('#profile').onchange=e=>{stopMomentum();savePosition();profile=profiles.includes(e.target.value)?e.target.value:'older';restorePosition();document.querySelector('#enter').hidden=true;document.querySelector('#interior').hidden=true};
-document.querySelector('#rex').onclick=e=>{withRex=!withRex;e.target.setAttribute('aria-pressed',String(withRex))};
+document.querySelector('#rex').onclick=e=>{withRex=!withRex;e.target.setAttribute('aria-pressed',String(withRex));document.querySelector('#rex-sound').disabled=!withRex;if(!withRex)stopRexSound()};
+document.querySelector('#rex-sound').onclick=()=>{if(withRex)void playRexSound('roar',{valid:()=>withRex&&!disposed&&!document.hidden})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRexSound()});
+addEventListener('pagehide',stopRexSound);
 document.querySelector('#enter').onclick=()=>{if(path.length||!selected)return;if(embedded&&profile!=='older'){status.textContent='Exploration libre : cette activité est réservée au grand frère.';return}if(!savePosition())return;inside=selected;if(parent!==window&&new URLSearchParams(location.search).get('embedded')==='1'){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return;}document.querySelector('#room-name').textContent=labels[places.indexOf(inside)];document.querySelector('#interior').hidden=false;document.querySelector('#enter').hidden=true};
 document.querySelector('#exit').onclick=()=>{inside=null;document.querySelector('#interior').hidden=true;document.querySelector('#enter').hidden=false};
 function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
@@ -94,4 +98,5 @@ if(embedded){document.querySelector('#profile').hidden=true;
  const stop=mountMapPairing(controls,{grid,profile:()=>profile,position:()=>({x:Math.round(pos.x),y:Math.round(pos.y)}),authorize,onPeers:p=>{remotePeers=p;presenceMotion.sync(p)}});addEventListener('pagehide',stop,{once:true});
 }
 document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){stopMomentum();if(path.length&&JSON.stringify(readPositions()[profile]??null)===JSON.stringify(lastSavedPosition))savePosition()}});addEventListener('pagehide',stopMomentum);addEventListener('resize',resize);resize();restorePosition();requestAnimationFrame(frame);
+
 
