@@ -54,7 +54,16 @@ jobs:
         run: |
           git fetch --no-tags origin publication-famille
           base=$(git rev-parse FETCH_HEAD)
-          test "$base" = a56af8269ad0bb82b05359fa47448f685874b1ef
+          # Allow successive family-only releases, while protecting every root
+          # file of the historical Giulia application against baseline RC37.
+          baseline=a56af8269ad0bb82b05359fa47448f685874b1ef
+          git fetch --no-tags origin "$baseline"
+          git ls-tree -r "$baseline" | awk -F '\t' '$2 !~ /^family\//' > "${RUNNER_TEMP}/nu-baseline-root"
+          git ls-tree -r "$base" | awk -F '\t' '$2 !~ /^family\//' > "${RUNNER_TEMP}/nu-current-root"
+          cmp "${RUNNER_TEMP}/nu-baseline-root" "${RUNNER_TEMP}/nu-current-root"
+          # The runtime check below uses FETCH_HEAD as the publication base.
+          git fetch --no-tags origin publication-famille
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
           export GIT_INDEX_FILE="${RUNNER_TEMP}/nu-pages-index"
           git read-tree "$base"
           node --input-type=module <<'JS'
