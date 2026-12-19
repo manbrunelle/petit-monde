@@ -31,7 +31,7 @@ async function loadRexSprite(){try{const r=await graphics.resource('animation.00
 loadRexSprite();
 const scenerySprites=new Map();
 for(const [kind,slot] of Object.entries({bird:'animation.06-animaux.oiseau-vole',car:'animation.04-vehicules.voiture-avance',dino:'animation.03-dinos.dino-marche'})){(async()=>{try{const r=await graphics.resource(slot),image=await decodeGraphic(r,createImageBitmap);if(!image)return;if(disposed){image.close();return}scenerySprites.set(kind,{image,animation:r.asset.animation});canvas.dataset.scenerySprites=JSON.stringify([...scenerySprites.keys()].sort())}catch{}})()}
-function drawScenerySprite(kind,x,y,width,height){const s=scenerySprites.get(kind);if(!s?.animation)return false;const {image,animation:a}=s,w=image.width/a.columns,h=image.height/a.rows,i=reduced?0:Math.floor(clock*a.fps)%a.frames;ctx.drawImage(image,(i%a.columns)*w,Math.floor(i/a.columns)*h,w,h,x-width/2,y-height,width,height);return true}
+function drawScenerySprite(kind,x,y,width,height,face=1){const s=scenerySprites.get(kind);if(!s?.animation)return false;const {image,animation:a}=s,w=image.width/a.columns,h=image.height/a.rows,i=reduced?0:Math.floor(clock*a.fps)%a.frames;ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(image,(i%a.columns)*w,Math.floor(i/a.columns)*h,w,h,-width/2,-height,width,height);ctx.restore();return true}
 
 function drawRexWalk(p){if(!rexSprite||reduced||(!path.length&&!trail.length))return false;const {image,animation:a}=rexSprite;if(!a)return false;const w=image.width/a.columns,h=image.height/a.rows,i=Math.floor(clock*a.fps)%a.frames;ctx.save();ctx.translate(p.x,p.y);ctx.scale(rexFacing,1);ctx.drawImage(image,(i%a.columns)*w,Math.floor(i/a.columns)*h,w,h,-23,-55,46,58);ctx.restore();return true}
 
@@ -69,10 +69,10 @@ ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(labels[i],0,-
 const season=['winter','spring','summer','autumn'][Math.floor(((new Date().getMonth()+1)%12)/3)];const seasonGround={winter:'#c9dce1',spring:'#a6d185',summer:'#b9cb77',autumn:'#c7ac72'};
 let clock=0;const nightLevel=()=> (1-Math.cos(clock*Math.PI/60))/2;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function scenery(){for(let i=0;i<4;i++){const p=project({x:5+(clock*.7+i*4)%15,y:2+i*3});if(drawScenerySprite('bird',p.x,p.y-80,38,28))continue;ctx.strokeStyle='#405968';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x-9,p.y-95);ctx.quadraticCurveTo(p.x-4,p.y-101,p.x,p.y-95);ctx.quadraticCurveTo(p.x+4,p.y-101,p.x+9,p.y-95);ctx.stroke()}const p=project(places[1]);ctx.fillStyle='rgba(120,100,90,.35)';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(p.x+Math.sin(clock+i)*8,p.y-80-((clock*12+i*13)%35),5+i*2,0,Math.PI*2);ctx.fill()}}
-function scenicActors(){const ground=patrols.map(p=>({...patrolPosition(p.path,clock*p.speed),kind:p.kind,i:-5}));
+function scenicActors(){const ground=patrols.map(p=>{const now=patrolPosition(p.path,clock*p.speed),next=patrolPosition(p.path,clock*p.speed+.02);return {...now,face:project(next).x<project(now).x?-1:1,kind:p.kind,i:-5}});
  const boatY=7+patrolPosition(Array.from({length:9},(_,i)=>({x:12,y:i})),clock*.7).y;
  return [...ground,{x:12,y:boatY,i:-5,kind:'boat'}]}
-function drawPatrol(a){const p=project(a);if((a.kind==='car'||a.kind==='dino')&&drawScenerySprite(a.kind,p.x,p.y, a.kind==='dino'?58:48,a.kind==='dino'?65:38))return;
+function drawPatrol(a){const p=project(a);if((a.kind==='car'||a.kind==='dino')&&drawScenerySprite(a.kind,p.x,p.y, a.kind==='dino'?58:48,a.kind==='dino'?65:38,a.face))return;
  if(a.kind==='boat'&&drawGraphic('collection.card.boat',p.x,p.y,45,38))return;
  ctx.font='25px system-ui';ctx.textAlign='center';ctx.fillText({car:'🚗',boat:'⛵',animal:'🦌',dino:'🦕'}[a.kind],p.x,p.y-8)}
 function tree(a){const p=project(a);if(drawGraphic('village.object.tree',p.x+(!reduced?Math.sin(clock+a.x)*1.5:0),p.y+5,65,90))return;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#77563d';ctx.fillRect(-4,-25,8,27);ctx.fillStyle='#427a4b';ctx.beginPath();ctx.ellipse(Math.sin(clock+a.x)*2,-37,19,25,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#75a75a';ctx.beginPath();ctx.ellipse(-6,-43,12,16,0,0,Math.PI*2);ctx.fill();ctx.restore()}
