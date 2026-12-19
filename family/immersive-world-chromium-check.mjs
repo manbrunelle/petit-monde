@@ -141,7 +141,7 @@ try{
  await page.getByText('Ma carte des aventures',{exact:true}).click();
  assert.equal(await page.locator('.adventure-map').count(),0);
  assert.equal(await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).count(),0);
- const moveArt=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]');
+ const moveArt=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated][data-camera]');
  await moveArt.waitFor({timeout:120000});
  const charSize=JSON.parse(await moveArt.getAttribute('data-character-size'));assert.ok(charSize.arthur.h>=150&&charSize.rex.h>=140);
  const point=await moveArt.evaluate(async cv=>{const {ROAD_NODES}=await import('./adventure-map-layout.mjs');const q=ROAD_NODES.bridgeStart,c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+q.x*d.w/100,y:c.y+q.y*d.h/100}});
@@ -175,6 +175,7 @@ try{
    if(screens[i]==='labs'){
     for(const [width,height] of [[1024,600],[1024,768]]){
      await page.setViewportSize({width,height});
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      const result=await page.evaluate(()=>{const root=document.querySelector('.lab-task.tactile-experience');const selectors='button,input[type=range],.workshop-board,.route-board,.workshop-dig canvas,.science-device';const controls=[...root.querySelectorAll(selectors)].filter(b=>b.getClientRects().length&&!b.closest('[hidden]'));const bad=controls.filter(b=>{const r=b.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2||r.bottom>innerHeight+2||r.top<0||b.matches('button')&&r.height<43}).map(b=>({label:b.textContent.slice(0,40),box:b.getBoundingClientRect().toJSON()}));return {workshop:root.dataset.workshop,bad,scroll:document.documentElement.scrollHeight,viewport:innerHeight}});
      assert.deepEqual(result.bad,[],JSON.stringify(result));assert.ok(result.scroll<=result.viewport+3,JSON.stringify(result));
     }
