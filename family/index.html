@@ -566,5 +566,25 @@ body[data-role=older] .collection-reward>p{display:table;margin:8px auto;padding
  body[data-role=older] .collection-stage[data-stage=explore] .collection-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;gap:10px}
  body[data-role=older] .collection-discovery .discovery-art{height:clamp(68px,23dvh,180px)}
 }
+.collection-stage[data-stage=experiment]{display:grid;gap:12px;align-items:stretch}
+.bench-scene{position:relative;isolation:isolate;border-radius:22px;overflow:hidden;padding:12px;display:grid;justify-items:center;align-content:center;gap:10px;background:#a5d8d2}
+.bench-scene>.family-graphic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;z-index:-1}
+.bench-title{margin:0;padding:4px 18px;font-size:clamp(20px,3vw,30px);color:#163d34;background:#fff9e8;border-radius:14px}
+.bench-model{width:min(94%,92dvh,640px);border:5px solid #fff9e8;border-radius:24px;overflow:hidden;background:#fff9e8;box-shadow:0 6px 12px #163c3855}
+.bench-model svg{width:100%;display:block}
+.bench-panel{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px;border-radius:22px;background:#fff9e8;color:#183d35}
+.bench-guide{display:flex;align-items:center;justify-content:center;gap:10px}
+.bench-guide>.family-graphic{width:clamp(60px,14dvh,124px);height:clamp(60px,14dvh,124px);object-fit:contain;margin:0}
+.bench-fact{margin:4px 0;font-size:clamp(18px,2.1vw,25px);line-height:1.28;font-weight:650;text-align:center}
+.bench-slider{width:100%;margin:0;min-height:44px;padding:0;accent-color:#16594c;touch-action:pan-y}
+.bench-panel button{min-height:48px;touch-action:manipulation;color:#183d35}
+.bench-panel .bench-action{font-size:clamp(17px,2vw,22px);font-weight:bold;background:#16594c;color:white}
+.bench-panel .bench-next{background:#ffdf80;color:#163d34}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-screen=collection]:has(.bench-panel){display:flex;flex-direction:column;height:100dvh}
+ body[data-screen=collection]:has(.bench-panel) header{padding:4px 10px;flex:none}
+ body[data-role=older] #main[data-screen=collection]:has(.bench-panel){display:grid;flex:1;min-height:0;margin:0;padding:8px;width:100%;max-width:none}
+ .collection-stage[data-stage=experiment]{grid-template-columns:minmax(0,1.45fr) minmax(285px,1fr)}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
