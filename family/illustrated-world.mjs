@@ -1,4 +1,4 @@
-import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,groundRoute,roadPathFrom,closestRoad,roadDistance,pointAlong,birdFlight,walkable,destinationByPoint} from './adventure-map-layout.mjs';
+import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,groundRoute,roadPathFrom,closestRoad,roadDistance,pointAlong,birdFlight,walkable,destinationByPoint,onFerry} from './adventure-map-layout.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {mountMapPairing} from './immersive-world-pairing.mjs';
 const PROFILES=['adult1','adult2','older','younger'];
@@ -56,6 +56,8 @@ export function mountIllustratedWorld({background,graphics,embedded,initialProfi
  else {if(!rexPath.length){const targets=Object.values(ROAD_NODES),goal=targets[Math.floor(Math.random()*targets.length)];rexPath=roadPathFrom(rex,goal)}const a=advanceMap(rex,rexPath,dt*6);if(Math.abs(a.position.x-rex.x)>.001)rexFace=a.position.x<rex.x?-1:1;rex=a.position;rexPath=a.path}
  if(following&&!pointer.size)center();const {w,h}=size(),d=dims();ctx.clearRect(0,0,w,h);ctx.fillStyle='#78b7cb';ctx.fillRect(0,0,w,h);ctx.drawImage(background,ox,oy,d.w,d.h);
  for(const [id,q] of Object.entries(DESTINATION_LAYOUT))sign(id,q);
+ // The only water crossing is the little ferry between the two pre-existing shores.
+ if(onFerry(pos)){const a=screen(pos),scale=d.w/background.width;ctx.font=Math.max(22,70*scale)+'px system-ui';ctx.textAlign='center';ctx.fillText('⛵',a.x,a.y+12*scale)}
  const actors=CAR_ROUTES.map((route,i)=>({kind:'car',...pointAlong(route,clock*(4+i*.7)+i*16)}));actors.push({kind:profile,...pos,face,animate:!!path.length},{kind:'rex',...rex,face:rexFace,animate:!!path.length||!withRex});for(const peer of peers)actors.push({...peer,kind:peer.profile,face:1});actors.sort((a,b)=>a.y-b.y);
  for(const a of actors)sprite(a.kind,a,a.kind==='car'?58:68,a.kind==='car'?38:90,a.face,a.animate);
  birds.forEach(b=>sprite('bird',b(reduced?0:dt),48,38));
