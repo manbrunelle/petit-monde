@@ -1,11 +1,11 @@
 // Experimental map presence protocol; never writes remote positions to family saves.
 import {PROFILES,validPosition} from './immersive-world-contract.mjs';
 import {worldRoute,advance} from './immersive-world-engine.mjs';
-export function createMapPresence(grid,{now=()=>Date.now(),ttl=10000}={}){
+export function createMapPresence(grid,{now=()=>Date.now(),ttl=10000,map=null}={}){
  const peers=new Map();
  return {
  receive(message,expectedProfile){
-  if(message?.type!=='map-presence'||!PROFILES.includes(expectedProfile)||message.profile!==expectedProfile||!validPosition(grid,message.position)||!Number.isSafeInteger(message.sequence)||message.sequence<0)return false;
+  if(message?.type!=='map-presence'||(message.map??null)!==map||!PROFILES.includes(expectedProfile)||message.profile!==expectedProfile||!validPosition(grid,message.position)||!Number.isSafeInteger(message.sequence)||message.sequence<0)return false;
   const old=peers.get(expectedProfile);if(old&&message.sequence<=old.sequence)return false;
   peers.set(expectedProfile,{position:{...message.position},sequence:message.sequence,seen:now()});return true
  },
@@ -13,9 +13,9 @@ export function createMapPresence(grid,{now=()=>Date.now(),ttl=10000}={}){
  clear(){peers.clear()}
  }
 }
-export function publishPresence(link,profile,position,sequence,grid){
+export function publishPresence(link,profile,position,sequence,grid,map=null){
  if(!PROFILES.includes(profile)||!validPosition(grid,position)||!Number.isSafeInteger(sequence)||sequence<0)return false;
- link.send({type:'map-presence',profile,position:{x:position.x,y:position.y},sequence});return true
+ link.send({type:'map-presence',profile,position:{x:position.x,y:position.y},sequence,...(map?{map}:{})});return true
 }
 
 

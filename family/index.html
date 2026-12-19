@@ -510,5 +510,9 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  .school-room-card,.school-activity-card{min-height:72px!important;padding:6px!important}
  .school-room-art{height:56px}
 }
+/* Original adventure artwork: destination names sit on the depicted places, not over thumbnails. */
+#main .pan-map.original-adventure-art .map-destination .portal-art{display:none!important}
+#main .pan-map.original-adventure-art .map-destination{width:auto;max-width:16%;padding:0;min-height:44px;justify-content:center;overflow:visible}
+#main .pan-map.original-adventure-art .map-destination .portal-label{background:#fffcefdf;box-shadow:0 2px 6px #193b3c44;border:1px solid #fff9e0;font-size:clamp(10px,1.3vw,15px);padding:4px 6px}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 

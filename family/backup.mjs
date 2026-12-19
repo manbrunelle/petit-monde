@@ -1,3 +1,4 @@
+import {validateIllustratedPositions} from './adventure-map-layout.mjs';
 import {validateJuniorCounting,newJuniorCounting} from './core.mjs';
 import {validateVisits} from './visits.mjs';
 import {validateBookmarks} from './bookmarks.mjs';
@@ -52,6 +53,7 @@ export function validateData(input){
   else if(k==='village'){validateVillage(v)}
   else if(k==='discovery-labs'){validateLabProgress(v)}
   else if(k==='map-positions'){validateMapPositions(v)}
+  else if(k==='illustrated-map-positions'){validateIllustratedPositions(v)}
   else if(k==='arcades'){validateArcades(v)}
   else if(k==='tournaments'){validateTournaments(v);if(v.some(t=>!GAMES.includes(t.game)))fail('Jeu de tournoi inconnu')}
   else fail('Clé non autorisée : '+k);
@@ -97,7 +99,7 @@ export function createBackup(storage,digest){
   if(!Object.hasOwn(data,'games'))data.games={};
   if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(RESCUE_KEY)!==null)fail('Une copie de secours existe déjà');
-  const before=snapshot(storage),beforeJSON=JSON.stringify(before);const old=await pack({...before,...(Object.hasOwn(data,'map-positions')?{'map-positions':before['map-positions']||{}}:{}),...(Object.hasOwn(data,'junior-counting')?{'junior-counting':before['junior-counting']||newJuniorCounting()}:{}),...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
+  const before=snapshot(storage),beforeJSON=JSON.stringify(before);const old=await pack({...before,...(Object.hasOwn(data,'illustrated-map-positions')?{'illustrated-map-positions':before['illustrated-map-positions']||{}}:{}),...(Object.hasOwn(data,'map-positions')?{'map-positions':before['map-positions']||{}}:{}),...(Object.hasOwn(data,'junior-counting')?{'junior-counting':before['junior-counting']||newJuniorCounting()}:{}),...(Object.hasOwn(data,'visit-progress')?{'visit-progress':before['visit-progress']||{}}:{}),...(Object.hasOwn(data,'reading-bookmarks')?{'reading-bookmarks':before['reading-bookmarks']||{}}:{}),...(Object.hasOwn(data,'local-coop-checkpoint')?{'local-coop-checkpoint':before['local-coop-checkpoint']||null}:{}),...(Object.hasOwn(data,'coop-checkpoint')?{'coop-checkpoint':before['coop-checkpoint']||null}:{}),...(before.village||data.village?{village:before.village||newVillage()}:{}),...(before['discovery-labs']||data['discovery-labs']?{'discovery-labs':before['discovery-labs']||newLabProgress()}:{}),games:before.games||{},...(before.tournaments||data.tournaments?{tournaments:before.tournaments||[]}:{}),...(before['explorer-home']||data['explorer-home']?{'explorer-home':before['explorer-home']||newHome()}:{}),...(before.collection||data.collection?{collection:before.collection||newCollection()}:{}),...(before.arcades||data.arcades?{arcades:before.arcades||{}}:{}),...(before['school:older']||data['school:older']?{'school:older':before['school:older']||newSchool()}:{})});if(!authorize())fail('Accès parent verrouillé');
   if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==beforeJSON||storage.getItem(RESCUE_KEY)!==null)fail('Les données ont changé dans un autre onglet. Recommencez la restauration.');
   storage.setItem(RESCUE_KEY,old);
   // One atomic setItem; if quota is exceeded the previous snapshot stays intact.
@@ -107,7 +109,7 @@ export function createBackup(storage,digest){
  async function recover(authorize){
   const raw=storage.getItem(RESCUE_KEY);if(raw===null)fail('Aucune copie de secours');
   const original=storage.getItem(DATA_KEY),before=JSON.stringify(snapshot(storage));const old=await inspect(raw);if(storage.getItem(DATA_KEY)!==original||JSON.stringify(snapshot(storage))!==before||storage.getItem(RESCUE_KEY)!==raw)fail('Les données ont changé dans un autre onglet. Recommencez la récupération.');if(!authorize())fail('Accès parent verrouillé');
-  const current=snapshot(storage);storage.setItem(DATA_KEY,JSON.stringify({...old,...(!Object.hasOwn(old,'map-positions')&&Object.hasOwn(current,'map-positions')?{'map-positions':current['map-positions']}:{}),games:old.games||current.games||{}}));return old;
+  const current=snapshot(storage);storage.setItem(DATA_KEY,JSON.stringify({...old,...(!Object.hasOwn(old,'illustrated-map-positions')&&Object.hasOwn(current,'illustrated-map-positions')?{'illustrated-map-positions':current['illustrated-map-positions']}:{}),...(!Object.hasOwn(old,'map-positions')&&Object.hasOwn(current,'map-positions')?{'map-positions':current['map-positions']}:{}),games:old.games||current.games||{}}));return old;
  }
  function release(authorize){if(!authorize())fail('Accès parent verrouillé');storage.removeItem(RESCUE_KEY)}
  return {pack,inspect,restore,recover,release,rescue:()=>storage.getItem(RESCUE_KEY)};
@@ -116,4 +118,5 @@ export async function sha256(text){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
+
 
