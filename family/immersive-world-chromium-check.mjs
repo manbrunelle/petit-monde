@@ -70,7 +70,8 @@ try{
    await page.reload();await page.locator('#center').tap();
    await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x===11&&p.y===y},y);
    const bounds=await page.locator('canvas').boundingBox();
-   await tap(bounds.x+bounds.width/2+96,bounds.y+bounds.height/2+48);
+   const camera=await page.evaluate(()=>JSON.parse(document.querySelector('canvas').dataset.camera));
+    await tap(bounds.x+camera.x+(13-y)*48*camera.zoom,bounds.y+camera.y+(13+y)*24*camera.zoom);
    await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x>11&&p.x<13&&p.y===y},y,{timeout:5000});
    await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x===13&&p.y===y},y,{timeout:5000});
    assert.deepEqual((await saved()).older,{x:13,y});
