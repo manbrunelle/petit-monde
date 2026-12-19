@@ -57,3 +57,19 @@ test('science progression verifies an opposite hypothesis with the appropriate o
 });
 
 test('front wheel is on the headlight side and rear wheel is opposite',async()=>{const {assemblyPosition}=await import('./assembly-layout.mjs');const front=assemblyPosition('mechanic',1),rear=assemblyPosition('mechanic',2),light=assemblyPosition('mechanic',3);assert.ok(Math.abs(front.x-light.x)<Math.abs(rear.x-light.x));assert.equal(front.y,rear.y)});
+
+ test('every workshop replay preserves all pieces and changes the previous tray',()=>{
+ for(const id of ['space','body','mechanic','fossils']){
+  const n=TASKS[id].parts.length, expected=Array.from({length:n},(_,i)=>i);
+  for(const random of [()=>0,()=>.999]){
+   let previous=shuffledParts(n,random);
+   for(let replay=0;replay<4;replay++){
+    const next=shuffledParts(n,random,previous);
+    assert.notDeepEqual(next,previous,id);
+    assert.notDeepEqual(next,expected,id);
+    assert.deepEqual([...next].sort((a,b)=>a-b),expected,id);
+    previous=next;
+   }
+  }
+ }
+});
