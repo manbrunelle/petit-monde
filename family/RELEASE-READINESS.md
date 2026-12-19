@@ -205,3 +205,6 @@ La géométrie d'origine (13 entrées et positions sauvegardées) est partagée 
 ## rc-prep.27 — apprentissage adaptatif et décors des ateliers
 Les cibles passent de noms explicites à des zones puis à des repères sans réponse. Rex propose un indice fonctionnel et met en évidence la cible après deux erreurs sur la même pièce ou à la demande ; une aide ne valide pas la pièce, et les réussites aidées ne sont pas comptées comme autonomes dans l'adaptation. Les décors de fouilles et de garage restent visibles sous le plateau ; Rex célèbre la réussite avec le sprite existant. Les hypothèses de science changent avec la difficulté sans sanctionner une prédiction révisée ; seuls les dispositifs manipulés valident les observations. Les images des résultats scientifiques ne sont plus recréées à chaque mouvement du curseur.
  La roue avant se place désormais du côté du phare, la roue arrière du côté opposé.
+
+## rc-prep.28 — reprise pédagogique guidée
+Après deux erreurs distinctes, Rex ouvre l'aide et propose, si possible, un autre exercice de la même compétence à un niveau inférieur. Une reprise ne modifie ni la maîtrise long terme ni les compteurs avant la validation ; le résultat est enregistré une seule fois comme aidé. Les réponses déjà essayées sont neutralisées pour faciliter la recherche.

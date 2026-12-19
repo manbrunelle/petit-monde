@@ -56,3 +56,12 @@ console.log(n+' tests compétences étendues, révisions et Memory réussis');
  for(const stage of ['GS','CP','CE1','CE2']){let state=configure(newSchool(),{stage},true);const groups={};for(const k of DAILY_SKILLS[stage]){(groups[SKILLS[k].area]??=[]).push(k)}const keys=Object.values(groups).find(a=>a.length>=2);if(!keys)continue;for(const k of keys.slice(0,2))state=record(state,k,{correct:false,assisted:true,day:start});const before=JSON.stringify(state),plan=personalizedPlan(state,day);assert.ok(plan.slice(0,2).every(k=>keys.slice(0,2).includes(k)));n++;assert.equal(new Set(plan).size,plan.length);n++;assert.equal(JSON.stringify(state),before);n++;assert.equal(state.daily.done,0);n++}
  console.log(n+' contrôles des révisions prioritaires dans les séances réussis');
 }
+
+
+{
+ const {freshExercise,practiceLevel,configure,questionSignature}=await import('./school.mjs');let s=configure(newSchool(),{stage:'CP'},true);const day='2026-12-16';
+ for(let i=0;i<20;i++)s=record(s,'number',{correct:true,assisted:false,day});
+ const old=JSON.stringify(s),normal=freshExercise(s,'number',7),retry=freshExercise(s,'number',7,questionSignature(normal),normal.level-1);
+ assert.ok(normal.level>=2);assert.equal(retry.level,normal.level-1);assert.notEqual(questionSignature(normal),questionSignature(retry));assert.equal(JSON.stringify(s),old);assert.equal(practiceLevel(s,'number'),normal.level);
+ assert.throws(()=>freshExercise(s,'number',7,'',-1));console.log('6 contrôles de reprise pédagogique simplifiée sans écriture de progression réussis');
+}
