@@ -167,11 +167,21 @@ try{
    await canvas.waitFor({timeout:120000});
    await frame.locator('canvas[data-rewards]').waitFor();assert.deepEqual(JSON.parse(await canvas.getAttribute('data-rewards')),['fossils']);
    const click=await canvas.evaluate(async (cv,id)=>{const {DESTINATION_LAYOUT}=await import('./adventure-map-layout.mjs');const {x,y}=DESTINATION_LAYOUT[id].anchor;const c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+x*d.w/100,y:c.y+y*d.h/100}},destinations[i]);
-   await canvas.click({position:click});
-   await frame.locator('#enter').waitFor({state:'visible',timeout:15000});
+   await canvas.tap({position:click});
+   const action=frame.locator('#enter');
+   await action.waitFor({state:'visible',timeout:15000});
+   const check=await action.evaluate((b,{x,y})=>{
+    const r=b.getBoundingClientRect(),bar=document.querySelector('aside').getBoundingClientRect();
+    const distance=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);
+    return {visible:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<bar.top&&r.height>=44,
+     near:distance<160,clear:document.elementFromPoint(x,y).tagName==='CANVAS',
+     usable:document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b};
+   },click);
+   assert.deepEqual(check,{visible:true,near:true,clear:true,usable:true},destinations[i]+' '+JSON.stringify(check));
    await page.waitForTimeout(600);assert.equal(await page.locator('#main').getAttribute('data-screen'),'world-map');
    assert.deepEqual((await saved()).older,entrance);
-   await frame.locator('#enter').click();
+   if(i%2)await canvas.tap({position:click});
+   else await action.tap();
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
    if(screens[i]==='labs'){
     for(const [width,height] of [[1024,600],[1024,768]]){
