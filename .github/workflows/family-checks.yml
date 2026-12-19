@@ -54,7 +54,7 @@ jobs:
         run: |
           git fetch --no-tags origin publication-famille
           base=$(git rev-parse FETCH_HEAD)
-          test "$base" = d4f064a1ee171e54e9bbd001abe087f0938b157c
+          test "$base" = a56af8269ad0bb82b05359fa47448f685874b1ef
           export GIT_INDEX_FILE="${RUNNER_TEMP}/nu-pages-index"
           git read-tree "$base"
           node --input-type=module <<'JS'
