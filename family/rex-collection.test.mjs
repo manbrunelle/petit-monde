@@ -51,3 +51,18 @@ check(rexTopic('geometry').answer.includes('quatre angles droits'));check(rexTop
  for(const q of ['Mon adresse et le premier son','danger ombre et lumière','Le premier son du dinosaure et les bateaux','Ombre et lumière et le personnage principal','mon code PIN et les dizaines et unités']){assert.equal(rexAnswer(q).kind,'adult');n++}
  console.log(n+' contrôles des formulations pédagogiques précises de Rex réussis');
 }
+
+import {introductions,expeditions} from './dino-museum.mjs';
+import {catalog} from './dino-catalog.mjs';
+const museum=[...Object.values(introductions).flat(),...expeditions];
+assert.ok(museum.length>=500);
+assert.equal(new Set(museum.map(row=>row[0])).size,museum.length);
+assert.equal(new Set(museum.map(row=>row[4])).size,museum.length);
+for(const [q,a,b,c,detail,url] of museum){
+ assert.equal(new Set([a,b,c]).size,3,q);
+ assert.ok([q,a,b,c,detail,url].every(v=>v&&!v.includes('undefined')),q);
+ assert.ok(!q.toLowerCase().includes(a.toLowerCase()),q);
+ assert.match(url,/^https:\/\//);
+}
+for(const [name] of catalog)assert.equal(expeditions.filter(([q])=>q.includes(' '+name+' ?')||q.includes(' '+name+',')).length,4,name);
+console.log(museum.length+' enquêtes distinctes du musée');

@@ -234,6 +234,24 @@ try{
      assert.ok(report.total>=4&&!report.bad.length&&report.overflow<=2,JSON.stringify(report));
     }
     await page.setViewportSize({width:1000,height:700});
+    if(destinations[i]==='dinos'){
+     await page.setViewportSize({width:1024,height:600});
+     await room.getByRole('button',{name:/Œuf/}).tap();
+     const mystery=page.locator('.collection-stage[data-stage=mystery]');
+     await mystery.waitFor();
+     assert.equal(await mystery.locator('img,canvas,video,.collection-figure').count(),0);
+     assert.doesNotMatch(await mystery.innerText(),/œuf de dinosaure|dans un œuf|animer|indice/i);
+     assert.equal(await mystery.locator('.dino-choices button').count(),3);
+     const first=await mystery.locator('h2').innerText();
+     await mystery.getByText('Pour chasser',{exact:true}).tap();
+     assert.equal(await mystery.locator('h2').innerText(),first);
+     await mystery.getByText('Pour couver',{exact:true}).tap();
+     await page.locator('.dino-enquiry').getByText('Continuer').tap();
+     assert.notEqual(await mystery.locator('h2').innerText(),first);
+     await mystery.getByText('Retour').tap();
+     await room.waitFor();
+     await page.setViewportSize({width:1000,height:700});
+    }
     if(destinations[i]==='science'){
      await page.setViewportSize({width:1024,height:600});
      await room.getByRole('button',{name:/Glace/}).tap();

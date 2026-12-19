@@ -1,3 +1,4 @@
+import {mountMuseum} from './dino-museum.mjs';
 import {mountExperiment} from './discovery-lab.mjs';
 import {mountAtlas} from './atlas.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
@@ -93,6 +94,14 @@ export function mountCollection(root,{load,save,valid=()=>true,profile,initialWo
   schedule();
  }
  function openCard(c,shared){
+  if(c.world==='dinos'&&(shared||profile==='older')){
+   stopExperiment=mountMuseum(root,c.id,{
+    graphics,valid:()=>!dead&&valid(),back:()=>worldMenu(c.world,shared),
+    partner:shared?()=>{stopFlow();question(c,true,1)}:null,
+    earn:()=>{const current=load()||newCollection();if(!current.solo.includes(c.id)){s=earn(current,c.id);save(s)}}
+   });
+   return;
+  }
   if(shared||profile!=='older'||c.world!=='science'){question(c,shared,0);return}
   stopExperiment=mountExperiment(root,c,{
    graphics,valid:()=>!dead&&valid(),
