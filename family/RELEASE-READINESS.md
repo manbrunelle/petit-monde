@@ -214,3 +214,6 @@ Les positions distantes validées sont interpolées visuellement le long d'un ch
 
 ## rc-prep.30 — ateliers plein écran paysage
 Les six ateliers utilisent la largeur du viewport, avec en-tête compact et pied de page masqué uniquement pendant la manipulation. Les trois postes de science sont accessibles par onglets, conservent leurs objets, hypothèses et observations, et cessent d'animer les postes masqués. Rex lit la consigne du poste sélectionné. Décors existants ajoutés au système solaire et à l'anatomie, sans nouvelles illustrations. Recette des commandes visibles dans la vraie interface aux deux résolutions paysage.
+
+## rc-prep.31 — voix locale Android tardive
+Une liste initiale de voix distantes n'interrompt plus l'attente de la voix locale. Une interrogation bornée couvre les moteurs ne signalant pas voiceschanged ; aucune voix réseau n'est utilisée. Un délai de fin généreux, proportionnel à la longueur, arrête une animation restée bloquée. Le bouton de Rex indique attente, lecture et nouvelle tentative. Tests simulés, aucun son matériel déclaré vérifié.

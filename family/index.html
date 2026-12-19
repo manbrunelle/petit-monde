@@ -434,4 +434,9 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  .tactile-experience[data-workshop=experiments] .science-observations>span{padding:2px 6px}
  .tactile-experience[data-workshop=experiments] .workshop-science{margin:0}
 }
+
+.workshop-voice[data-audio-status=waiting]::after{content:" · attente";font-size:11px}
+.workshop-voice[data-audio-status=error]::after{content:" · réessayer";font-size:11px;font-weight:bold}
+.workshop-voice[data-audio-status=error]{border-color:#b98238;background:#fff2dc}
+.workshop-voice[data-audio-status=speaking]{border-color:#2b7c65;background:#e4f2df}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
