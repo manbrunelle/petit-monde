@@ -14,3 +14,9 @@ const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),r
 const cache=new Map(),caches={open:async()=>({match:async u=>cache.get(u),put:async(u,r)=>cache.set(u,r)})};let requests=0;const fetch=async u=>{requests++;assert.ok(ocrURLs().includes(u));return new Response('asset',{headers:{'content-type':'application/octet-stream'}})};
 await rejects(()=>installOCR({caches,fetch,authorize:()=>false}));check(requests===0);check(!await ocrReady(caches));await installOCR({caches,fetch,authorize:()=>true});check(requests===5);check(await ocrReady(caches));cache.delete(ocrURLs()[0]);check(!await ocrReady(caches));await rejects(()=>installOCR({caches,fetch:async()=>new Response('error',{status:404}),authorize:()=>true}));
 console.log(n+' tests ciblés village, aventures coopératives et préparation OCR réussis');
+
+
+{
+ const writes=[];const host=createAdventureHost('dinos',{save:s=>writes.push(s.revision)}),card=adventureCard(host.state());
+ assert.equal(host.submit(0,(card.answer+1)%3,0),'wrong');assert.equal(host.submit(1,card.janswer,0),'stale');assert.equal(host.submit(0,card.answer,0),'accepted');assert.equal(host.submit(0,card.answer,0),'stale');assert.equal(host.submit(1,card.janswer,1),'accepted');assert.equal(host.submit(1,card.janswer,1),'stale');assert.deepEqual(writes,[1,2]);console.log('7 contrôles de réponses coopératives obsolètes, erronées et idempotentes réussis');
+}

@@ -439,4 +439,14 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
 .workshop-voice[data-audio-status=error]::after{content:" · réessayer";font-size:11px;font-weight:bold}
 .workshop-voice[data-audio-status=error]{border-color:#b98238;background:#fff2dc}
 .workshop-voice[data-audio-status=speaking]{border-color:#2b7c65;background:#e4f2df}
+
+.adventure-turns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0}
+.adventure-child{display:flex;align-items:center;gap:7px;background:#e6ede7;border:2px solid transparent;border-radius:14px;padding:6px;min-width:0}
+.adventure-child[data-turn=true]{border-color:#397e65;background:#d7f0d7}
+.adventure-child>span:first-child{width:50px;height:53px;display:grid;place-items:center;font-size:32px;position:relative;flex:none}
+.adventure-child>span:first-child>.family-graphic{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.adventure-child>span:first-child:has(img){font-size:0}
+.adventure-active{font-weight:bold;font-size:14px;color:#24563f}
+.coop-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px}
+.coop-answers button{min-height:48px}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>

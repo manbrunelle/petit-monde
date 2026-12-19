@@ -217,3 +217,6 @@ Les six ateliers utilisent la largeur du viewport, avec en-tête compact et pied
 
 ## rc-prep.31 — voix locale Android tardive
 Une liste initiale de voix distantes n'interrompt plus l'attente de la voix locale. Une interrogation bornée couvre les moteurs ne signalant pas voiceschanged ; aucune voix réseau n'est utilisée. Un délai de fin généreux, proportionnel à la longueur, arrête une animation restée bloquée. Le bouton de Rex indique attente, lecture et nouvelle tentative. Tests simulés, aucun son matériel déclaré vérifié.
+
+## rc-prep.32 — coopération des enfants
+Tours illustrés avec les avatars, progression commune et consigne locale au changement de tour. Le dispositif distant verrouille les réponses en attente, permet une vérification bornée, distingue une mauvaise réponse d'une réponse obsolète et évite les écritures redondantes. Les deux modes conservent leurs checkpoints séparés et la validation parentale. La recette Chromium utilise deux connexions WebRTC réelles dans le navigateur, sans données de la famille.
