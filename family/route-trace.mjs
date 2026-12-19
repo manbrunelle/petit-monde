@@ -3,10 +3,11 @@ import {brushSegment} from './sand-dig.mjs';
 export const ROUTE_POINTS=Object.freeze([[65,340],[155,340],[155,235],[278,235],[278,125],[405,125],[560,60]].map(Object.freeze));
 export const ROUTE_LAYOUTS=Object.freeze([ROUTE_POINTS,[[65,340],[65,220],[205,220],[205,110],[390,110],[390,60],[560,60]],[[65,340],[240,340],[240,260],[440,260],[440,160],[560,160],[560,60]]].map(a=>Object.freeze(a.map(Object.freeze))));
 export const ROUTE_SCENERY=Object.freeze([
- {name:'Le village',slot:'lab.heading.geography',color:'#b9d1ad',landmark:'Jardin'},
- {name:'La forêt',slot:'lab.option.geography.0.1',color:'#a7c7a1',landmark:'Forêt'},
- {name:'La montagne',slot:'lab.option.geography.0.2',color:'#cac7ac',landmark:'Montagne'}
+ {name:'Le village',slot:'lab.heading.geography',color:'#b9d1ad',landmark:'Jardin',icon:'🌳',marker:'tactile.geography.forest'},
+ {name:'La forêt',slot:'lab.option.geography.0.1',color:'#a7c7a1',landmark:'Forêt',icon:'🌲',marker:'tactile.geography.forest'},
+ {name:'La montagne',slot:'lab.option.geography.0.2',color:'#cac7ac',landmark:'Montagne',icon:'⛰️',marker:'lab.option.geography.0.2'}
 ].map(Object.freeze));
+export const ROUTE_LANDMARKS=Object.freeze({0:'atlas.10-geographie.maison',4:'atlas.10-geographie.pont',6:'tactile.geography.school'});
 export const routeRadius=level=>[32,27,23][Math.max(0,Math.min(2,Math.trunc(level)||0))];
 export function distanceToSegment(p,a,b){
  const dx=b[0]-a[0],dy=b[1]-a[1],den=dx*dx+dy*dy;
@@ -41,11 +42,11 @@ export function mountRoute(root,{path,variant=0,level=0,progress,advance,graphic
  const compass=document.createElement('div');compass.className='route-compass';compass.textContent='N ↑ · E → · S ↓ · O ←';compass.setAttribute('aria-label','Nord en haut, est à droite, sud en bas, ouest à gauche');controls.append(compass);
  const next=document.createElement('button');next.type='button';next.textContent='Avancer sur le chemin';controls.append(next);
  const choice=document.createElement('div');choice.className='route-choices';controls.append(choice);
- const labels={0:'Maison',2:scenery.landmark,4:'Pont',6:'École'},icons={0:'🏠',2:'🌳',4:'🌉',6:'🏫'};
- const markerSlots={0:'atlas.10-geographie.maison',2:'tactile.geographie.forest',4:'atlas.10-geographie.pont',6:'tactile.geographie.school'};
- const markers=points.map(([x,y],i)=>{const b=document.createElement('button');b.type='button';b.dataset.route=String(path[i]);b.style.cssText='position:absolute;left:'+x/640*100+'%;top:'+y/420*100+'%;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:2px;border-radius:50%;font-size:20px;touch-action:none';b.textContent=icons[i]||'•';b.setAttribute('aria-label',labels[i]||'Repère '+(i+1));b.onclick=e=>{if(live()&&(!ignoreClick||e.detail===0)&&progress()===i)advance(path[i])};board.append(b);if(markerSlots[i])graphics.attach(b,markerSlots[i]);return b});
+ const labels={0:'Maison',2:scenery.landmark,4:'Pont',6:'École'},icons={0:'🏠',2:scenery.icon,4:'🌉',6:'🏫'};
+ const markerSlots={...ROUTE_LANDMARKS,2:scenery.marker};
+ const markers=points.map(([x,y],i)=>{const b=document.createElement('button');b.type='button';b.dataset.route=String(path[i]);b.style.cssText='position:absolute;left:'+x/640*100+'%;top:'+y/420*100+'%;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:2px;border-radius:50%;font-size:20px;touch-action:none';b.textContent=icons[i]||'•';b.setAttribute('aria-label',labels[i]||'Repère '+(i+1));b.onclick=e=>{if(live()&&(!ignoreClick||e.detail===0)&&progress()===i)advance(path[i])};board.append(b);if(markerSlots[i])graphics.attach(b,markerSlots[i]).then(ok=>{if(ok&&b.isConnected)b.classList.add('route-marker-ready')});return b});
  const explorer=document.createElement('span');explorer.className='route-explorer';explorer.textContent='🚶';explorer.setAttribute('aria-hidden','true');board.append(explorer);
- graphics.attachAnimation(explorer,'animation.10-geographie.explorateur-marche').then(ok=>{if(ok&&explorer.isConnected)explorer.classList.add('sprite-ready')});
+ graphics.attachAnimation(explorer,'animation.10-geographie.explorateur-marche').then(ok=>{if(ok&&live()&&explorer.isConnected)explorer.classList.add('sprite-ready')});
  function paint(){
   const count=progress();ctx.clearRect(0,0,640,420);ctx.fillStyle='rgba(234,240,217,.42)';ctx.fillRect(0,0,640,420);
   ctx.fillStyle=variant===2?'#b3b0a1':'rgba(75,130,67,.4)';
@@ -69,5 +70,5 @@ export function mountRoute(root,{path,variant=0,level=0,progress,advance,graphic
  board.onpointerdown=e=>{if(!live()||active!==null||e.button!==0)return;const p=coord(e),i=progress()-1;if(i<0||!closeTo(p,points[i]))return;ignoreClick=false;clearTimeout(ignoreTimer);active=e.pointerId;last=p;try{board.setPointerCapture(e.pointerId)}catch{}};
  board.onpointermove=e=>{if(!live()||active!==e.pointerId||!last)return;if(e.pointerType==='mouse'&&!e.buttons){clear();return}const p=coord(e);e.preventDefault();const count=progress(),result=traceRouteSegment(points,count,last,p,radius);if(Math.hypot(p.x-last.x,p.y-last.y)>2)preventResidualClick();for(let i=count;i<result.count&&live();i++)advance(path[i]);if(result.blocked&&live()){onMistake();instruction.textContent='Reste sur le chemin. Repars du dernier repère.';preventResidualClick();clear();return}last=p};
  board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(active===e.pointerId)clear()};
- next.onclick=()=>{if(live()&&progress()<path.length)advance(path[progress()])};paint();return {refresh:paint,close(){dead=true;clear();clearTimeout(ignoreTimer);next.disabled=true;choice.replaceChildren();for(const b of markers)b.disabled=true;graphics.attachAnimation(explorer,null)}}
+ next.onclick=()=>{if(live()&&progress()<path.length)advance(path[progress()])};paint();return {refresh:paint,close(){dead=true;clear();clearTimeout(ignoreTimer);next.disabled=true;choice.replaceChildren();for(const b of markers)b.disabled=true;graphics.attachAnimation(explorer,null);explorer.classList.remove('sprite-ready')}}
 }

@@ -30,3 +30,9 @@ test('continuous route cannot cross the scenery to a later checkpoint',()=>{
  const [x,y]=route[0],[tx,ty]=route[2];const shortcut=traceRouteSegment(route,1,{x,y},{x:tx,y:ty});assert.equal(shortcut.blocked,true);assert.ok(shortcut.count<3)}
  assert.ok(routeRadius(2)<routeRadius(0));assert.equal(routeDirection([0,0],[20,0],1),'Va vers l’est.');assert.equal(routeDirection([0,20],[0,0],2),'Va vers le nord.')
 });
+
+test('geography reuses valid scenery and landmark assets from the existing inventory',async()=>{
+ const {readFile}=await import('node:fs/promises'),{ROUTE_SCENERY,ROUTE_LANDMARKS}=await import('./route-trace.mjs');
+ const inventory=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8'));
+ for(const key of [...ROUTE_SCENERY.flatMap(s=>[s.slot,s.marker]),...Object.values(ROUTE_LANDMARKS),'animation.10-geographie.explorateur-marche'])assert.ok(inventory.slots[key],key);
+})
