@@ -272,4 +272,9 @@ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission h2{font-si
  body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{padding:6px;gap:6px}
  body[data-role=older] #main[data-screen=home]>#status:empty{display:none}
 }
+body[data-screen=world-map]:has(.immersive-map-frame){display:flex;flex-direction:column;height:100dvh;min-height:0}
+body[data-screen=world-map]:has(.immersive-map-frame) header{flex:0 0 auto}
+body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
+#main[data-screen=world-map]:has(>.immersive-map-frame){padding:0;margin:0;max-width:none;min-height:0;width:100%;flex:1}
+.immersive-map-frame{height:100%}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Recette immersive locale uniquement · Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./immersive-world-shell.mjs"></script></body></html>

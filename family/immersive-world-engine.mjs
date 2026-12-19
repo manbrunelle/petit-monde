@@ -19,3 +19,20 @@ export function advance(position,path,distance){
  return {position:p,path:path.slice(i)}
 }
 export const DESTINATIONS=Object.freeze(['school','dinos','vehicles','fishing','animals','science','fossils','mechanic','space','body','geography','experiments','village']);
+
+
+// Keep the viewport centre over the world diamond rather than an arbitrary
+// rectangular screen-space box. Recentring on every walkable tile stays exact.
+export function constrainCamera(camera,width,height,size=24){
+ const focus=screenToWorld({x:width/2,y:height/2},camera),limit=size-1;
+ const clamp=v=>Math.max(0,Math.min(limit,v));
+ if(focus.x>=0&&focus.x<=limit&&focus.y>=0&&focus.y<=limit)return camera;
+ return recenter({x:clamp(focus.x),y:clamp(focus.y)},width,height,camera.zoom);
+}
+export function cameraMomentum(camera,velocity,dt,width,height,size=24){
+ const seconds=Math.max(0,Math.min(.05,dt)),decay=Math.exp(-7*seconds);
+ const next=constrainCamera(pan(camera,velocity.x*seconds,velocity.y*seconds),width,height,size);
+ const constrained=next.x!==camera.x+velocity.x*seconds||next.y!==camera.y+velocity.y*seconds;
+ const v=constrained?{x:0,y:0}:{x:velocity.x*decay,y:velocity.y*decay};
+ return {camera:next,velocity:Math.hypot(v.x,v.y)<12?{x:0,y:0}:v};
+}

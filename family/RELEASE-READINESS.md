@@ -171,3 +171,11 @@ rc-prep.12 : comptage junior adaptatif limité à trois niveaux (1 à 5 animaux)
 
 
 rc-prep.13 : le comptage junior conserve le prochain animal entre les sessions ; une erreur est enregistrée une seule fois dès la première mauvaise réponse, sans compter une activité terminée. L'enfant peut changer d'animal après une erreur. La réussite ultérieure ne compte pas une seconde fois pour la difficulté. Compatibilité des anciens enregistrements à trois champs et refus d'une progression devenue obsolète dans un autre onglet. La récupération contrôle également les données issues d'anciennes clés durant la vérification asynchrone. Aucun accès aux données historiques.
+
+
+## rc-prep.18–19 — correctifs tablette et carte immersive
+- Synthèse vocale locale uniquement : attente bornée de l'initialisation des voix, priorité à la consigne actuelle, arrêt au changement de page, diagnostic vocal et signal WAV dans le studio parental, animation visuelle de Rex pendant la consigne.
+- Accueil Arthur en paysage et interface immersive : grille explicite, six portails et mission, commande native de plein écran sans rotation imposée.
+- Carte : cadrage borné sur le terrain, inertie du glissement, pinch sans inertie résiduelle, iframe dimensionnée à la place disponible, étoiles des manipulations réellement terminées pour Arthur via message de l'interface propriétaire.
+- Conservation des positions : évite une écriture tardive au départ de la carte si une autre page a déjà modifié la position.
+- Aucune mise en production, aucune modification du stockage historique ni des ressources graphiques. Le diagnostic ne confirme jamais le son matériel : volume, haut-parleur, moteur vocal Android et rendu physique restent à essayer sur la tablette.

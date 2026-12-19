@@ -23,9 +23,18 @@ try{
  await page.locator('#profile').selectOption('younger');
  assert.deepEqual((await saved()).older,{x:2,y:2});
  await page.locator('#profile').selectOption('older');
+ const readCamera=()=>page.locator('canvas').getAttribute('data-camera').then(JSON.parse);
+ const beforeZoom=await readCamera();
  await touch('touchStart',[{x:400,y:400,id:1},{x:600,y:400,id:2}]);
  await touch('touchMove',[{x:350,y:400,id:1},{x:650,y:400,id:2}]);
  await touch('touchEnd',[]);
+ await page.waitForFunction(z=>JSON.parse(document.querySelector('canvas').dataset.camera).zoom>z,beforeZoom.zoom);
+ await page.locator('#center').tap();
+ for(let i=0;i<4;i++){await touch('touchStart',[{x:200,y:200,id:1}]);await touch('touchMove',[{x:900,y:550,id:1}]);await touch('touchEnd',[])}
+ await page.waitForTimeout(100);
+ const bounded=await readCamera(),focus=await page.evaluate(async c=>{const {screenToWorld}=await import('./immersive-world-engine.mjs');const cv=document.querySelector('canvas');return screenToWorld({x:cv.clientWidth/2,y:cv.clientHeight/2},c)},bounded);
+ assert.ok(focus.x>=-1e-8&&focus.x<=23+1e-8&&focus.y>=-1e-8&&focus.y<=23+1e-8);
+ assert.deepEqual((await saved()).older,{x:2,y:2});
  await page.locator('#center').tap();
  await page.reload();
  await page.locator('#center').tap();
@@ -100,6 +109,7 @@ try{
  await page.locator('#main[data-screen]').waitFor();
  if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
  await page.locator('[data-profile=older]').click();
+ await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']})});
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
    await page.evaluate(({key,entrance})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all.older=entrance;localStorage.setItem(key,JSON.stringify(all))},{key,entrance});
@@ -107,6 +117,7 @@ try{
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
    const frame=page.frameLocator('iframe');
+   await frame.locator('canvas[data-rewards]').waitFor();assert.deepEqual(JSON.parse(await frame.locator('canvas').getAttribute('data-rewards')),['fossils']);
    await frame.locator('#center').click();
    const canvas=frame.locator('canvas'),bounds=await canvas.boundingBox();
    await canvas.click({position:{x:bounds.width/2+48,y:bounds.height/2-24}});
@@ -168,3 +179,4 @@ try{
  console.log('Two isolated browser contexts: real WebRTC presence, movement, disconnect and local save protection passed.');
  }finally{await other.close()}
 }finally{await browser.close()}
+

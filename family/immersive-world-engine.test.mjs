@@ -9,3 +9,25 @@ test('movement respects distance and waypoints',()=>{const a=advance({x:0,y:0},[
 test('all current destinations unique',()=>{assert.equal(DESTINATIONS.length,13);assert.equal(new Set(DESTINATIONS).size,13)});
 
 test('all prototype entrances reachable from spawn',()=>{const places=DESTINATIONS.map((id,i)=>({id,x:3+(i%4)*5,y:3+Math.floor(i/4)*5}));const trees=Array.from({length:24},(_,i)=>({x:1+(i*7)%22,y:1+(i*11)%22})).filter(p=>p.x!==12&&!places.some(a=>a.x===p.x&&Math.abs(a.y-p.y)<=1)&&!(p.x===2&&p.y===2)&&p.x%5!==2&&p.y%5!==4);const grid=Array.from({length:24},(_,y)=>Array.from({length:24},(_,x)=>+(x===0||y===0||x===23||y===23||(x===12&&y!==6&&y!==16)||trees.some(p=>p.x===x&&p.y===y)||places.some(p=>p.x===x&&p.y===y))));for(const p of places)assert.ok(route(grid,{x:2,y:2},{x:p.x,y:p.y+1}),p.id)});
+
+
+import {constrainCamera,cameraMomentum} from './immersive-world-engine.mjs';
+test('camera cannot leave the diamond even on an extreme pan',()=>{
+ for(const z of [.45,1,2.5])for(const [width,height] of [[1024,600],[1024,768],[600,1024]]){
+  const c=recenter({x:2,y:2},width,height,z);
+  assert.deepEqual(constrainCamera(c,width,height),c);
+  for(const [x,y] of [[1e5,1e5],[-1e5,1e5],[1e5,-1e5],[-1e5,-1e5]]){
+   const q=screenToWorld({x:width/2,y:height/2},constrainCamera(pan(c,x,y),width,height));
+   assert.ok(q.x>=-1e-8&&q.x<=23+1e-8&&q.y>=-1e-8&&q.y<=23+1e-8);
+  }
+ }
+});
+test('inertia decays, respects bounded timestep and halts at a boundary',()=>{
+ let camera=recenter({x:10,y:10},1024,600),velocity={x:300,y:-100};
+ const result=cameraMomentum(camera,velocity,1,1024,600);
+ assert.deepEqual(result.camera,pan(camera,15,-5));
+ assert.ok(Math.hypot(result.velocity.x,result.velocity.y)<Math.hypot(velocity.x,velocity.y));
+ for(let i=0;i<100;i++)({camera,velocity}=cameraMomentum(camera,velocity,.016,1024,600));
+ assert.deepEqual(velocity,{x:0,y:0});
+ assert.deepEqual(cameraMomentum(recenter({x:0,y:0},1024,600),{x:0,y:1000},.05,1024,600).velocity,{x:0,y:0});
+});
