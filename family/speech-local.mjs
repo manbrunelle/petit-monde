@@ -1,11 +1,13 @@
+import {prepareRexSound,playRexSound,stopRexSound,readRexSounds} from './rex-sounds.mjs';
 // Device-only speech. Some Android engines populate getVoices asynchronously.
 // Never submit private story text or Rex questions to a non-local voice.
 export const REX_VOICE_KEY='notre-univers:v1:rex-voice-preference';
+export const YOUNG_REX_VOICE=Object.freeze({rate:1.05,pitch:1.65});
 export const DEFAULT_REX_VOICE=Object.freeze({voiceId:'',rate:.85,pitch:1});
 export function voiceId(voice){return JSON.stringify([String(voice.voiceURI||voice.name||''),String(voice.lang||'')])}
 export function normalizeRexVoice(value){
  const bounded=(n,min,max,fallback)=>typeof n==='number'&&Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback;
- return {voiceId:typeof value?.voiceId==='string'&&value.voiceId.length<=1024?value.voiceId:'',rate:bounded(value?.rate,.65,1.2,.85),pitch:bounded(value?.pitch,.75,1.25,1)};
+ return {voiceId:typeof value?.voiceId==='string'&&value.voiceId.length<=1024?value.voiceId:'',rate:bounded(value?.rate,.65,1.2,.85),pitch:bounded(value?.pitch,.75,1.8,1)};
 }
 export function readRexVoice(env=globalThis){try{return normalizeRexVoice(JSON.parse(env.localStorage.getItem(REX_VOICE_KEY)||'null'))}catch{return {...DEFAULT_REX_VOICE}}}
 export function saveRexVoice(value,env=globalThis){const preference=normalizeRexVoice(value);env.localStorage.setItem(REX_VOICE_KEY,JSON.stringify(preference));return preference}
@@ -49,9 +51,14 @@ export function createLocalSpeaker(env=globalThis,{schedule=setTimeout,cancel=cl
  return {speak,stop};
 }
 const deviceSpeaker=createLocalSpeaker();
-export const speakLocal=(text,options)=>deviceSpeaker.speak(text,options);
+export const speakLocal=(text,options)=>{stopRexSound();return deviceSpeaker.speak(text,options)};
 // Only Rex-designated narration uses these device-local preferences. Stories and
 // prerecorded parent voices continue to use their existing playback settings.
-export function speakRex(text,options={}){return speakLocal(text,{...readRexVoice(),...options})}
-export const cancelLocalSpeech=()=>deviceSpeaker.stop();
+export function speakRex(text,options={}){
+ const {reaction,onReactionStart,onReactionEnd,onEnd,onError,valid=()=>true,...rest}=options;
+ const effects=readRexSounds();if(reaction&&effects.enabled&&effects.volume&&valid())prepareRexSound();
+ const react=()=>{if(reaction&&valid())void playRexSound(reaction,{settings:effects,valid,onStart:onReactionStart,onEnd:onReactionEnd,onCancel:onReactionEnd})};
+ return speakLocal(text,{...readRexVoice(),...rest,valid,onEnd:()=>{onEnd?.();react()},onError:reason=>{onError?.(reason);react()}});
+}
+export const cancelLocalSpeech=()=>{deviceSpeaker.stop();stopRexSound()};
 export function speechErrorMessage(reason){return reason==='speech-unavailable'?'La synthèse vocale est indisponible dans ce navigateur. Vérifie le moteur vocal Android.':reason==='no-local-voice'?'Aucune voix locale compatible. Active une voix hors connexion dans les paramètres de synthèse vocale Android.':reason==='end-timeout'?'La lecture locale a été interrompue. Touche Écouter pour recommencer.':reason==='not-allowed'||reason==='start-timeout'?'La lecture ne démarre pas. Touche Écouter pour réessayer et vérifie le volume multimédia.':'La voix locale est indisponible. Réessaie ou demande de l’aide à un adulte.'}
