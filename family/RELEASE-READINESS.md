@@ -201,3 +201,7 @@ Rex lit automatiquement la direction du prochain repère, et Écouter Rex répè
 
 ## rc-prep.26 — déplacements et collisions de la carte
 La géométrie d'origine (13 entrées et positions sauvegardées) est partagée avec les tests. Les chemins sont préférés par le calcul d'itinéraire, sans interdire de marcher sur l'herbe ; ponts visibles et accès cohérents, sélection suivant la profondeur visuelle. Voiture, dinosaure et animal suivent des patrouilles sans traverser les cases bloquées ; bateau limité à la portion de rivière entre ponts. Suivi de caméra optionnel. Aucune migration des positions.
+
+## rc-prep.27 — apprentissage adaptatif et décors des ateliers
+Les cibles passent de noms explicites à des zones puis à des repères sans réponse. Rex propose un indice fonctionnel et met en évidence la cible après deux erreurs sur la même pièce ou à la demande ; une aide ne valide pas la pièce, et les réussites aidées ne sont pas comptées comme autonomes dans l'adaptation. Les décors de fouilles et de garage restent visibles sous le plateau ; Rex célèbre la réussite avec le sprite existant. Les hypothèses de science changent avec la difficulté sans sanctionner une prédiction révisée ; seuls les dispositifs manipulés valident les observations. Les images des résultats scientifiques ne sont plus recréées à chaque mouvement du curseur.
+ La roue avant se place désormais du côté du phare, la roue arrière du côté opposé.

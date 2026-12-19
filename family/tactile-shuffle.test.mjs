@@ -43,3 +43,17 @@ test('Rex repeats the current route direction and announces the destination',asy
  assert.equal(routeInstruction(1,1,1),'Va vers le nord.');assert.equal(routeInstruction(2,2,2),'Va vers le nord.');
  assert.equal(routeInstruction(2,7,2),'Tu es arrivé à l’école !');
 })
+
+test('adaptive clues become less explicit, and assistance prevents falsely autonomous advancement',async()=>{
+ const {pieceClue,assemblyLabel}=await import('./tactile-labs.mjs'),{newLabProgress,recordLabAttempt,labDifficulty}=await import('./discovery-labs.mjs');
+ for(const id of ['fossils','mechanic','space','body'])for(let i=0;i<TASKS[id].parts.length;i++){assert.ok(pieceClue(id,i).length>10);assert.notEqual(assemblyLabel(id,i,0),'?');assert.equal(assemblyLabel(id,i,2),'?')}
+ let s=newLabProgress();for(let i=0;i<2;i++)s=recordLabAttempt(s,'older','body',0,1);assert.equal(labDifficulty(s,'older','body').level,0);
+ for(let i=0;i<4;i++)s=recordLabAttempt(s,'older','body',0,0);assert.equal(labDifficulty(s,'older','body').level,2);
+ for(let i=0;i<2;i++)s=recordLabAttempt(s,'older','body',0,2);assert.equal(labDifficulty(s,'older','body').level,1);
+ assert.equal(labDifficulty(s,'younger','body').level,0);assert.throws(()=>recordLabAttempt(s,'older','body',0,-1));
+});
+test('science progression verifies an opposite hypothesis with the appropriate object',async()=>{
+ const {scienceMission}=await import('./science-lab.mjs');assert.equal(scienceMission(0)[1].target,'stone');assert.equal(scienceMission(1)[1].target,'cork');assert.equal(scienceMission(2)[2].target,'cardboard');assert.equal(scienceMission(2)[2].correct,1);
+});
+
+test('front wheel is on the headlight side and rear wheel is opposite',async()=>{const {assemblyPosition}=await import('./assembly-layout.mjs');const front=assemblyPosition('mechanic',1),rear=assemblyPosition('mechanic',2),light=assemblyPosition('mechanic',3);assert.ok(Math.abs(front.x-light.x)<Math.abs(rear.x-light.x));assert.equal(front.y,rear.y)});

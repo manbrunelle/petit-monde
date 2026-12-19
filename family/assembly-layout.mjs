@@ -2,7 +2,7 @@
 // Planet orbits and anatomical proportions are educational, not to scale.
 const table=Object.freeze({
  fossils:Object.freeze([{x:20,y:31,w:25,h:40},{x:49,y:35,w:43,h:34},{x:80,y:39,w:35,h:35},{x:39,y:69,w:22,h:40},{x:65,y:72,w:25,h:39}].map(Object.freeze)),
- mechanic:Object.freeze([{x:50,y:43,w:70,h:56},{x:28,y:74,w:22,h:36},{x:72,y:74,w:22,h:36},{x:83,y:44,w:15,h:24},{x:59,y:29,w:16,h:26}].map(Object.freeze)),
+ mechanic:Object.freeze([{x:50,y:43,w:70,h:56},{x:72,y:74,w:22,h:36},{x:28,y:74,w:22,h:36},{x:83,y:44,w:15,h:24},{x:59,y:29,w:16,h:26}].map(Object.freeze)),
  body:Object.freeze([{x:50,y:14,w:14,h:19},{x:43,y:34,w:20,h:23},{x:60,y:43,w:12,h:17},{x:43,y:57,w:14,h:20},{x:56,y:76,w:19,h:25}].map(Object.freeze))
 });
 const angles=[315,180,75,0,225,315,150,120];

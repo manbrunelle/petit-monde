@@ -386,4 +386,12 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  .route-controls{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.route-explorer{transition:none}}
+
+.assembly-landscape{position:absolute;inset:0;pointer-events:none;z-index:-2}
+.assembly-landscape>.family-graphic{width:100%;height:100%;object-fit:cover;opacity:.46;margin:0}
+.tactile-experience .workshop-board [data-slot][data-hint=true]{outline:3px solid #e8ab26;outline-offset:3px;box-shadow:0 0 0 6px #fff3a777}
+.workshop-help{min-height:44px}
+.workshop-rex.sprite-ready{font-size:0}
+.workshop-rex.sprite-ready>img{visibility:hidden}
+.workshop-rex.sprite-ready>canvas{display:block}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
