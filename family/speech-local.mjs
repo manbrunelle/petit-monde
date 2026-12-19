@@ -4,7 +4,9 @@ export function speechInfo(env=globalThis,lang='fr'){
  const synth=env.speechSynthesis;let voices=[];
  try{voices=synth?.getVoices?.()||[]}catch{}
  const language=String(lang).toLowerCase().split(/[-_]/)[0];const matching=voices.filter(v=>v.localService===true&&String(v.lang).toLowerCase().split(/[-_]/)[0]===language);
- return {available:!!(synth&&env.SpeechSynthesisUtterance),voices:voices.length,local:matching.length,voice:matching.find(v=>v.default)||matching[0]||null,paused:!!synth?.paused};
+ const rank=v=>{const locale=String(v.lang).toLowerCase().replace('_','-');const male=/\b(male|homme|masculin|thomas|henri|paul|nicolas|guillaume)\b/i.test(v.name||'')&&!/female|féminin/i.test(v.name||'');return (locale==='fr-fr'?100:0)+(male?20:0)+(v.default?1:0)};
+ matching.sort((a,b)=>rank(b)-rank(a));
+ return {available:!!(synth&&env.SpeechSynthesisUtterance),voices:voices.length,local:matching.length,voice:matching[0]||null,paused:!!synth?.paused};
 }
 export function createLocalSpeaker(env=globalThis,{schedule=setTimeout,cancel=clearTimeout,waitMs=2200,pollMs=200,startMs=4500}={}){
  let current=null;
