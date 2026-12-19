@@ -74,22 +74,8 @@ jobs:
           }
           JS
           tree=$(git write-tree)
-          git ls-tree -r "$base" | grep -v 
-        with:
-          name: Notre-Univers-rc-prep-13-dossier
-          path: ${{ runner.temp }}/nu-dossier/
-          retention-days: 7
-          if-no-files-found: error
-
-\tfamily/' > "${RUNNER_TEMP}/nu-root-before"
-          git ls-tree -r "$tree" | grep -v 
-        with:
-          name: Notre-Univers-rc-prep-13-dossier
-          path: ${{ runner.temp }}/nu-dossier/
-          retention-days: 7
-          if-no-files-found: error
-
-\tfamily/' > "${RUNNER_TEMP}/nu-root-after"
+          git ls-tree -r "$base" | awk -F '\t' '$2 !~ /^family\//' > "${RUNNER_TEMP}/nu-root-before"
+          git ls-tree -r "$tree" | awk -F '\t' '$2 !~ /^family\//' > "${RUNNER_TEMP}/nu-root-after"
           cmp "${RUNNER_TEMP}/nu-root-before" "${RUNNER_TEMP}/nu-root-after"
           git diff --name-status "$base" "$tree" > "${RUNNER_TEMP}/nu-dossier/pages-changes.txt"
           git archive --format=zip --output="${RUNNER_TEMP}/nu-dossier/pages-family.zip" "$tree" family
