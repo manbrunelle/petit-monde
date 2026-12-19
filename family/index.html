@@ -470,4 +470,16 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
  .tactile-experience .activity-scene{height:58px}
  .tactile-experience .workshop-board{height:clamp(230px,42dvh,280px);min-height:230px}
 }
+
+/* RC38 physical tablet feedback: reserve real space for the guide and content. */
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older] #main[data-screen=home]{min-height:calc(100dvh - 60px);align-content:stretch;grid-template-rows:auto minmax(0,1fr) auto}
+ body[data-role=older] #main[data-screen=home]>.portal-intro{background:#fff9e8e8;gap:8px;overflow:hidden}
+ body[data-role=older] #main[data-screen=home]>.world-grid{align-self:stretch;grid-template-rows:repeat(2,minmax(0,1fr))}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{height:clamp(60px,19dvh,150px)}
+ body[data-role=older] .school-experience .school-rex-figure{position:relative;display:grid;place-items:center;width:100%;height:clamp(90px,20dvh,150px);overflow:hidden}
+ body[data-role=older] .school-experience .school-rex-figure>img,body[data-role=older] .school-experience .school-rex-figure>canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain;transform:none!important}
+ body[data-role=older] .school-rex{min-width:0;overflow:hidden}
+ body[data-role=older] .school-experience button{overflow-wrap:normal;word-break:normal;hyphens:auto}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
