@@ -195,3 +195,6 @@ La première recette Chromium rc-prep.20 contenait encore une séquence de clics
 
 ## rc-prep.24 — repères graphiques de géographie
 Les repères réutilisent les vrais identifiants de la forêt, de l'école et du paysage montagneux ; test exhaustif des associations de ce parcours dans l’inventaire. Les symboles de secours restent visibles sans les packs, et le personnage reste visible à l'arrivée, après arrêt de son animation.
+
+## rc-prep.25 — Rex guide la route
+Rex lit automatiquement la direction du prochain repère, et Écouter Rex répète la consigne actuelle plutôt que la consigne d'introduction. Le texte de la version candidate est lié au numéro réel, sans étiquette d'interface obsolète.

@@ -28,6 +28,11 @@ export function routeDirection(from,to,level=0){
  if(level===0)return horizontal?(dx>0?'Va vers la droite.':'Va vers la gauche.'):(dy<0?'Remonte.':'Descends.');
  return horizontal?(dx>0?'Va vers l’est.':'Va vers l’ouest.'):(dy<0?'Va vers le nord.':'Va vers le sud.')
 }
+export function routeInstruction(variant,count,level=0){
+ const points=ROUTE_LAYOUTS[variant]||ROUTE_POINTS;
+ const i=Math.max(1,Math.min(points.length,Math.trunc(count)||1));
+ return routeDirection(points[i-1],points[i],level)
+}
 export function mountRoute(root,{path,variant=0,level=0,progress,advance,graphics,onMistake=()=>{},valid=()=>true}){
  let dead=false,active=null,last=null,ignoreClick=false,ignoreTimer=null;const points=ROUTE_LAYOUTS[variant]||ROUTE_POINTS,scenery=ROUTE_SCENERY[variant]||ROUTE_SCENERY[0],radius=routeRadius(level);
  root.classList.add('route-workspace');root.dataset.routeLandscape=scenery.name;
@@ -60,7 +65,7 @@ export function mountRoute(root,{path,variant=0,level=0,progress,advance,graphic
   ctx.save();ctx.translate(bridgeX,bridgeY);ctx.fillStyle='#95633a';ctx.fillRect(-18,-12,36,24);ctx.strokeStyle='#d9b685';ctx.lineWidth=2;for(let x=-15;x<=15;x+=6){ctx.beginPath();ctx.moveTo(x,-12);ctx.lineTo(x,12);ctx.stroke()}ctx.restore();
   markers.forEach((b,i)=>{b.disabled=i!==count;b.style.pointerEvents=i===count?'auto':'none';b.style.background=i<count?'#d1ebd0':i===count?'#fff5ce':'#f4f3e8';b.style.opacity=i>count?'.75':'1';b.setAttribute('aria-current',i===count?'step':'false')});
   const [x,y]=points[Math.max(0,Math.min(points.length-1,count-1))];explorer.style.left=x/640*100+'%';explorer.style.top=y/420*100+'%';
-  status.textContent=count+' / '+path.length+' repères parcourus';const from=points[count-1],to=points[count];instruction.textContent=routeDirection(from,to,level);next.disabled=count>=path.length;choice.replaceChildren();
+  status.textContent=count+' / '+path.length+' repères parcourus';const to=points[count];instruction.textContent=routeInstruction(variant,count,level);next.disabled=count>=path.length;choice.replaceChildren();
   if(to&&count>1&&count<path.length-1){const wrong=document.createElement('button');wrong.type='button';wrong.textContent='🚧 Chemin barré';wrong.onclick=()=>{if(live()){onMistake();instruction.textContent='Ce chemin est bloqué. Observe la direction indiquée.'}};const right=document.createElement('button');right.type='button';right.textContent=instruction.textContent;right.onclick=()=>{if(live()&&progress()===count)advance(path[count])};choice.append(...(count%2?[wrong,right]:[right,wrong]))}
  }
  const coord=e=>{const r=board.getBoundingClientRect();return {x:(e.clientX-r.left)*640/r.width,y:(e.clientY-r.top)*420/r.height}};

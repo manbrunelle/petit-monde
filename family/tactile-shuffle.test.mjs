@@ -36,3 +36,10 @@ test('geography reuses valid scenery and landmark assets from the existing inven
  const inventory=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8'));
  for(const key of [...ROUTE_SCENERY.flatMap(s=>[s.slot,s.marker]),...Object.values(ROUTE_LANDMARKS),'animation.10-geographie.explorateur-marche'])assert.ok(inventory.slots[key],key);
 })
+
+test('Rex repeats the current route direction and announces the destination',async()=>{
+ const {routeInstruction}=await import('./route-trace.mjs');
+ assert.equal(routeInstruction(0,1,0),'Va vers la droite.');assert.equal(routeInstruction(0,2,0),'Remonte.');
+ assert.equal(routeInstruction(1,1,1),'Va vers le nord.');assert.equal(routeInstruction(2,2,2),'Va vers le nord.');
+ assert.equal(routeInstruction(2,7,2),'Tu es arrivé à l’école !');
+})
