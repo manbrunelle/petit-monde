@@ -151,6 +151,7 @@ try{
  assert.equal(await page.locator('#main').getAttribute('data-screen'),'world-map');
  assert.equal(await page.locator('iframe').count(),1);
  assert.equal(await page.locator('.profile-grid').count(),0);
+ assert.equal(await page.locator('body').getAttribute('data-role'),'older');
  await moveArt.waitFor();
  console.log('Real tablet touch: position changed and saved, illustrated world and Arthur profile stayed open.');
  await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
@@ -176,7 +177,7 @@ try{
     for(const [width,height] of [[1024,600],[1024,768]]){
      await page.setViewportSize({width,height});
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-     const result=await page.evaluate(()=>{const root=document.querySelector('.lab-task.tactile-experience');const selectors='button,input[type=range],.workshop-board,.route-board,.workshop-dig canvas,.science-device';const controls=[...root.querySelectorAll(selectors)].filter(b=>b.getClientRects().length&&!b.closest('[hidden]'));const bad=controls.filter(b=>{const r=b.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2||r.bottom>innerHeight+2||r.top<0||b.matches('button')&&r.height<43}).map(b=>({label:b.textContent.slice(0,40),box:b.getBoundingClientRect().toJSON()}));return {workshop:root.dataset.workshop,bad,scroll:document.documentElement.scrollHeight,viewport:innerHeight}});
+     const result=await page.evaluate(()=>{const root=document.querySelector('.lab-task.tactile-experience');const selectors='button,input[type=range],.workshop-board,.route-board,.workshop-dig canvas,.science-device';const controls=[...root.querySelectorAll(selectors)].filter(b=>b.getClientRects().length&&!b.closest('[hidden]'));const bad=controls.filter(b=>{const r=b.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2||r.bottom>innerHeight+2||r.top<0||b.matches('button')&&r.height<43}).map(b=>({label:b.textContent.slice(0,40),box:b.getBoundingClientRect().toJSON()}));const overflow=[...document.body.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+3).slice(0,8).map(e=>[e.id||e.className||e.tagName,Math.round(e.getBoundingClientRect().bottom)]);return {workshop:root.dataset.workshop,overflow,bad,scroll:document.documentElement.scrollHeight,viewport:innerHeight}});
      assert.deepEqual(result.bad,[],JSON.stringify(result));assert.ok(result.scroll<=result.viewport+3,JSON.stringify(result));
     }
     await page.setViewportSize({width:1000,height:700});
