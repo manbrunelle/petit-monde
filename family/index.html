@@ -449,4 +449,25 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
 .adventure-active{font-weight:bold;font-size:14px;color:#24563f}
 .coop-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px}
 .coop-answers button{min-height:48px}
+
+/* Tablet landscape: compact chrome and proportional portal artwork without clipping content. */
+@media (orientation:landscape) and (min-width:650px) and (max-height:800px){
+ body[data-role=older]:has(#main[data-screen=home]) header{padding:4px 10px;gap:6px}
+ body[data-role=older]:has(#main[data-screen=home]) header nav{gap:4px}
+ body[data-role=older]:has(#main[data-screen=home]) header button{min-height:44px;padding:4px 8px}
+ body[data-role=older] #main[data-screen=home]{width:100%;max-width:1280px;box-sizing:border-box;align-content:start;grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+ body[data-role=older] #main[data-screen=home]>.world-grid>*{min-width:0}
+ body[data-role=older] #main[data-screen=home] .portal-label{overflow-wrap:anywhere;line-height:1.15}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(90px,24dvh,185px);object-fit:contain}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{height:clamp(48px,10dvh,80px);object-fit:contain}
+ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{min-width:0;overflow-wrap:anywhere}
+ .tactile-experience .workshop-stage,.tactile-experience .workshop-assembly,.route-workspace,.science-focused .science-station{min-width:0;max-width:100%;box-sizing:border-box}
+ .tactile-experience .workshop-board{max-width:100%}
+}
+@media (orientation:landscape) and (min-width:650px) and (max-height:650px){
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{padding:3px;gap:2px}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(80px,20dvh,130px)}
+ .tactile-experience .activity-scene{height:58px}
+ .tactile-experience .workshop-board{height:clamp(230px,42dvh,280px);min-height:230px}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
