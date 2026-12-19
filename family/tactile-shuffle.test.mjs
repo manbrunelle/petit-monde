@@ -13,3 +13,13 @@ import replayAssert from 'node:assert/strict';
 replayTest('workshop replay changes the tray even with identical random draws',()=>{
  for(const n of [5,8]){const first=shuffledParts(n,()=>0);const second=shuffledParts(n,()=>0,first);replayAssert.notDeepEqual(second,first);replayAssert.notDeepEqual(second,Array.from({length:n},(_,i)=>i));replayAssert.deepEqual([...second].sort((a,b)=>a-b),Array.from({length:n},(_,i)=>i));}
 });
+
+import {assemblyPosition,ORBITS,orbitPoint,orbitFrames,nearestDrop} from './assembly-layout.mjs';
+test('all eight planetary targets belong to distinct concentric orbits from the start',()=>{
+ for(let i=0;i<8;i++){const p=assemblyPosition('space',i),r=ORBITS[i];assert.ok(Math.abs(((p.x-50)/r.rx)**2+((p.y-50)/r.ry)**2-1)<1e-8);const frames=orbitFrames(i);assert.deepEqual(frames[0],{left:p.x+'%',top:p.y+'%',transform:'translate(-50%,-50%)'});for(const q of frames){assert.ok(parseFloat(q.left)>0&&parseFloat(q.left)<100);assert.ok(parseFloat(q.top)>0&&parseFloat(q.top)<100)}}
+ for(let i=1;i<ORBITS.length;i++){assert.ok(ORBITS[i].rx>ORBITS[i-1].rx);assert.ok(ORBITS[i].ry>ORBITS[i-1].ry)}
+});
+test('assembly positions stay inside their scene and ambiguous drops pick the nearest center',()=>{
+ for(const id of ['body','mechanic','fossils'])for(let i=0;i<TASKS[id].parts.length;i++){const p=assemblyPosition(id,i);assert.ok(p.x-p.w/2>=0&&p.x+p.w/2<=100&&p.y-p.h/2>=0&&p.y+p.h/2<=100)}
+ const a={id:1,left:0,right:60,top:0,bottom:60},b={id:2,left:30,right:90,top:0,bottom:60};assert.equal(nearestDrop({x:52,y:30},[a,b]),b);assert.equal(nearestDrop({x:38,y:30},[b,a]),a);assert.equal(nearestDrop({x:200,y:30},[a,b]),null);assert.equal(nearestDrop({x:52,y:30},[{...b,disabled:true},a]),a)
+});

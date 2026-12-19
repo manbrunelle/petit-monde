@@ -1,5 +1,5 @@
 // Candidate preparation: this register never changes family saves or authorizes release.
-export const CANDIDATE='1.0.0-rc-prep.21';
+export const CANDIDATE='1.0.0-rc-prep.22';
 export const DEVICE_CHECKS=Object.freeze([
  ['profiles','Quatre profils, verrou parental et séparation des progrès'],
  ['graphics','13 packs V3 réels : 649 illustrations, 686 associations'],
