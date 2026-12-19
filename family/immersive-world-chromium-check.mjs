@@ -139,14 +139,15 @@ try{
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
    await seedPosition(entrance);
+   await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
    await page.reload();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
-   const frame=page.frameLocator('iframe');
-   await frame.locator('canvas[data-rewards]').waitFor();assert.deepEqual(JSON.parse(await frame.locator('canvas').getAttribute('data-rewards')),['fossils']);
-   await frame.locator('#center').click();
-   const canvas=frame.locator('canvas'),bounds=await canvas.boundingBox();
-   await canvas.click({position:{x:bounds.width/2+48,y:bounds.height/2-24}});
+   const frame=page.frameLocator('iframe'),canvas=frame.locator('canvas[data-map-mode=illustrated]');
+   await canvas.waitFor({timeout:120000});
+   await frame.locator('canvas[data-rewards]').waitFor();assert.deepEqual(JSON.parse(await canvas.getAttribute('data-rewards')),['fossils']);
+   const click=await canvas.evaluate(async (cv,id)=>{const {DESTINATION_LAYOUT}=await import('./adventure-map-layout.mjs');const {x,y}=DESTINATION_LAYOUT[id].anchor;const c=JSON.parse(cv.dataset.camera),d=JSON.parse(cv.dataset.artSize);return {x:c.x+x*d.w/100,y:c.y+y*d.h/100}},destinations[i]);
+   await canvas.click({position:click});
    await frame.locator('#enter').waitFor({state:'visible',timeout:15000});
    assert.deepEqual((await saved()).older,entrance);
    await frame.locator('#enter').click();
@@ -167,7 +168,14 @@ try{
    console.log('Main shell activity round trip:',destinations[i]);
  }
  assert.deepEqual(errors,[]);
- console.log('All thirteen main shell round trips passed.');
+ console.log('All thirteen illustrated main shell round trips passed.');
+ const art=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]');await art.waitFor({timeout:120000});
+ await page.frameLocator('iframe').locator('#rex').click();
+ await art.waitFor({state:'visible'});
+ assert.equal(await art.getAttribute('data-rex-mode'),'road');
+ await page.waitForTimeout(1000);
+ assert.ok(await art.evaluate(async cv=>{const {roadDistance}=await import('./adventure-map-layout.mjs');return roadDistance(JSON.parse(cv.dataset.rexPosition))<.1}));
+ await page.frameLocator('iframe').locator('#rex').click();
  const savedBeforeSwitch=await saved();
  await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
  await page.locator('[data-profile=adult1]').click();
@@ -217,4 +225,5 @@ try{
  console.log('Two isolated browser contexts: real WebRTC presence, movement, disconnect and local save protection passed.');
  }finally{await other.close()}
 }finally{await browser.close()}
+
 

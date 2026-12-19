@@ -67,3 +67,5 @@ test('terrain zones and connecting roads are cosmetic and keep the original layo
  for(const [x,y] of [[12,5],[12,6],[2,4],[8,5],[20,20]])drawTerrainTile(ctx,x,y,'winter',0,true);
  assert.ok(calls.length>30);
 });
+
+await import('./adventure-map-layout.test.mjs');

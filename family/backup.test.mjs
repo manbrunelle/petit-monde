@@ -144,3 +144,15 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
  const {readMapPositions,RESCUE_KEY}=await import('./backup.mjs');const m=new Map(),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash),map={older:{x:13,y:6}};
  writeData(st,'map-positions',map);st.setItem(RESCUE_KEY,await bk.pack({'name:older':'Ancienne copie'}));await bk.recover(()=>true);assert.deepEqual(readMapPositions(st),map);console.log('Ancien secours sans carte : position actuelle conservée');
 }
+
+{
+ const m=new Map(),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash);
+ const illustrated={older:{x:13,y:64},younger:{x:17,y:17}};
+ writeData(st,'map-positions',{older:{x:2,y:2}});writeData(st,'illustrated-map-positions',illustrated);
+ const archive=await bk.inspect(await bk.pack());
+ assert.deepEqual(archive['illustrated-map-positions'],illustrated);assert.deepEqual(archive['map-positions'],{older:{x:2,y:2}});
+ await bk.restore(await bk.pack({'illustrated-map-positions':{}}),()=>true);assert.deepEqual(snapshot(st)['illustrated-map-positions'],{});
+ await bk.recover(()=>true);assert.deepEqual(snapshot(st)['illustrated-map-positions'],illustrated);
+ assert.deepEqual(snapshot(st)['map-positions'],{older:{x:2,y:2}});
+ console.log('Illustrated coordinate saves coexist with and preserve the original map; backup and recovery OK.');
+}
