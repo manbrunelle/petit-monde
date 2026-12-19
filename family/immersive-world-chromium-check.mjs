@@ -204,7 +204,8 @@ try{
  console.log('All thirteen illustrated main shell round trips passed.');
  const art=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]');await art.waitFor({timeout:120000});
  await page.frameLocator('iframe').locator('#rex').click();
- await art.waitFor({state:'visible'});
+ // The canvas publishes Rex's mode on the next animation frame.
+ await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated][data-rex-mode=road]').waitFor({timeout:5000});
  assert.equal(await art.getAttribute('data-rex-mode'),'road');
  await page.waitForTimeout(1600);
  assert.ok(await art.evaluate(async cv=>{const {roadDistance}=await import('./adventure-map-layout.mjs');return roadDistance(JSON.parse(cv.dataset.rexPosition))<.1}));
