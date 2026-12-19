@@ -187,3 +187,8 @@ Les hypothèses sont mémorisées durant l'atelier sans donner la solution. Le r
 Le portail principal ouvre maintenant la carte immersive depuis l'accueil des deux adultes authentifiés et de Giulia, sans imposer un détour par l'interface expérimentale. Le retour rejoint leur propre accueil. Les positions restent distinctes et les ateliers scolaires restent réservés au profil d'Arthur ; le couplage multijoueur conserve la validation parentale.
 
 La première recette Chromium rc-prep.20 contenait encore une séquence de clics sur les anciens boutons de constat. La recette hors connexion reproduit désormais les véritables manipulations (chauffage, bac et éclairage), avec conservation du contrôle des six observations.
+
+## rc-prep.22–23 — ateliers par manipulation
+- Fouilles continues puis assemblage : sable et os conservés entre les deux phases. Les pièces ne sont plus recréées à chaque sélection. Les cibles des huit planètes sont visibles avant le placement ; la voiture, les articulations du squelette et les organes reçoivent des animations finales rejouables, respectant la préférence de mouvement réduit.
+- Trois paysages géographiques issus des ressources présentes, repères ancrés, personnage mobile et pont schématique. Le tracé par doigt reste dans le corridor du chemin ; un raccourci ne valide pas les repères éloignés. La difficulté réduit la tolérance du tracé, puis introduit les directions cardinales et une portion de chemin à la fois. Le décor reste visible à l'arrivée, un nouveau parcours est proposé au rejeu.
+- Les cartes et assemblages sont schématiques, pas à l'échelle. Aucun nouveau dessin ni modification des archives, protections et sauvegardes. Rendu et audio sur tablette physique toujours à valider.

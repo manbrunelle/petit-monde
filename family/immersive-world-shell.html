@@ -346,4 +346,25 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
 
 .workshop-dinosaur{position:absolute;left:8%;bottom:4%;width:clamp(60px,12vw,125px);height:clamp(60px,12vw,125px);z-index:2;display:grid;place-items:center;pointer-events:none;font-size:38px;opacity:1}.workshop-dinosaur>.family-graphic{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;opacity:1}.workshop-dinosaur:has(img),.workshop-dinosaur.sprite-ready{font-size:0}.workshop-dinosaur.sprite-ready>img{display:none}
 @media(orientation:landscape) and (min-width:650px){.tactile-experience .activity-scene .workshop-dinosaur{width:63px;height:63px;bottom:1px}}
+
+/* Geography: continuous touch route and a distinct landscape for each mission. */
+.route-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center}
+.route-backdrop{position:absolute;inset:0;pointer-events:none}
+.route-backdrop .family-graphic{width:100%;height:100%;object-fit:cover;display:block}
+.route-board [data-route]{z-index:1;display:grid;place-items:center;overflow:hidden}
+.route-board [data-route] .family-graphic{width:100%;height:100%;max-width:38px;max-height:38px;object-fit:contain}
+.route-explorer{position:absolute;width:44px;height:50px;transform:translate(-50%,-95%);font-size:30px;display:grid;place-items:center;pointer-events:none;z-index:2;transition:left .2s ease-out,top .2s ease-out}
+.route-explorer.sprite-ready{font-size:0}
+.route-explorer canvas{width:100%;height:100%;object-fit:contain}
+.route-controls{display:flex;flex-direction:column;gap:6px;min-width:0}
+.route-controls h3,.route-controls p{margin:0}
+.route-compass{font-weight:700;text-align:center;padding:5px;border:1px solid #a7b49c;border-radius:10px;background:#edf3df;color:#244a33}
+.route-choices{display:flex;flex-wrap:wrap;gap:6px}
+.route-choices button{flex:1;min-height:44px}
+@media(orientation:landscape) and (min-width:650px){
+ .route-workspace{grid-template-columns:minmax(0,1fr) minmax(150px,26%);gap:8px}
+ .route-workspace .route-board{height:clamp(245px,44vh,360px);width:auto!important;max-width:100%;aspect-ratio:640/420}
+ .route-controls{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.route-explorer{transition:none}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Recette immersive locale uniquement · Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./immersive-world-shell.mjs"></script></body></html>

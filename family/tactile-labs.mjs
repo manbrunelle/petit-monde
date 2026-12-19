@@ -85,7 +85,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   assembly={wrap,tray,pieces,board,slots,replay,animate,animations:[],completed:false};
  }
  function resetRound(){
-  stopAssembly();s=newTask(id,id==='geography'?((s.routeVariant||0)+1)%3:0);errors=0;order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(t.hint)
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?((s.routeVariant||0)+1)%3:0);errors=0;order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(t.hint)
  }
  function refreshAssembly(){
   if(!assembly)return;const {wrap,tray,pieces,board,slots,replay,animate}=assembly;
@@ -98,13 +98,13 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   cancelDrag();const total=t.kind==='route'?ROUTE_VARIANTS[s.routeVariant||0].length:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.path.length:t.kind==='experiment'?s.observed.length:s.placed.length;
   progressBar.max=total;progressBar.value=count;progressText.textContent=count+' / '+total+(t.kind==='route'?' repères':t.kind==='experiment'?' observations':' pièces assemblées');
   for(const child of [...stage.children])if(child!==sand&&child!==route&&child!==assembly?.wrap)child.remove();
-  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative'}routeUI?.close();routeUI=null;route?.remove();route=null;dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
+  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative'}if(t.kind==='route'){routeUI?.refresh();routeUI?.close()}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
   if(t.kind==='dig'&&!done){
    if(!sand){sand=el('section',undefined,stage);sand.className='workshop-dig';dig=mountSand(sand,{graphics,valid:()=>!dead&&valid()&&!done&&phase==='dig',found:i=>s.dug.includes(t.buried[i]),discover:i=>update({type:'dig',index:t.buried[i]})});const switchTo=btn(sand,'Assembler les os dégagés',()=>{phase='assemble';render()});switchTo.className='dig-switch'}
    sand.hidden=phase!=='dig';sand.querySelector('.dig-switch').disabled=s.dug.length===0;dig.refresh()
   }
   if(['dig','assemble'].includes(t.kind)){if(!assembly)buildAssembly();if(id==='fossils'&&!done){let backTo=assembly.wrap.querySelector('.dig-back');if(!backTo){backTo=btn(assembly.wrap,'Retour à la fouille',()=>{phase='dig';render()});backTo.className='dig-back'}backTo.hidden=phase==='dig'||t.buried.every(i=>s.dug.includes(i))}refreshAssembly();return}
- if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:ROUTE_VARIANTS[s.routeVariant||0],variant:s.routeVariant||0,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
+ if(t.kind==='route'){if(!route){route=el('section',undefined,stage);routeUI=mountRoute(route,{path:ROUTE_VARIANTS[s.routeVariant||0],variant:s.routeVariant||0,level,progress:()=>s.path.length,advance:index=>update({type:'walk',index}),graphics,onMistake:()=>{errors++;msg.textContent='Observe le chemin avec Rex.';speak(msg.textContent)},valid:()=>!dead&&valid()&&!done})}else routeUI.refresh()}
  if(t.kind==='experiment'){const box=el('div',undefined,stage);box.className='science-observations';t.parts.forEach((name,i)=>{const item=el('span',(s.observed.includes(i)?'✓ ':'○ ')+name,box);item.dataset.observed=String(s.observed.includes(i));if(s.observed.includes(i))item.title=experiments[i]})}
  }
  render();speak(t.hint);return ()=>{dead=true;cancelLocalSpeech();root.classList.remove('tactile-experience');delete root.dataset.workshop;cancelDrag();routeUI?.close();dig?.close();stopAssembly();stopScience();graphics.close()}

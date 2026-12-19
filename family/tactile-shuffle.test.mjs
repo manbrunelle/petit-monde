@@ -23,3 +23,10 @@ test('assembly positions stay inside their scene and ambiguous drops pick the ne
  for(const id of ['body','mechanic','fossils'])for(let i=0;i<TASKS[id].parts.length;i++){const p=assemblyPosition(id,i);assert.ok(p.x-p.w/2>=0&&p.x+p.w/2<=100&&p.y-p.h/2>=0&&p.y+p.h/2<=100)}
  const a={id:1,left:0,right:60,top:0,bottom:60},b={id:2,left:30,right:90,top:0,bottom:60};assert.equal(nearestDrop({x:52,y:30},[a,b]),b);assert.equal(nearestDrop({x:38,y:30},[b,a]),a);assert.equal(nearestDrop({x:200,y:30},[a,b]),null);assert.equal(nearestDrop({x:52,y:30},[{...b,disabled:true},a]),a)
 });
+
+import {traceRouteSegment,ROUTE_LAYOUTS,routeDirection,routeRadius} from './route-trace.mjs';
+test('continuous route cannot cross the scenery to a later checkpoint',()=>{
+ for(const route of ROUTE_LAYOUTS){let count=1;for(let i=1;i<route.length;i++){const [x,y]=route[i-1],[tx,ty]=route[i];const result=traceRouteSegment(route,count,{x,y},{x:tx,y:ty});assert.equal(result.blocked,false);assert.equal(result.count,i+1);count=result.count}
+ const [x,y]=route[0],[tx,ty]=route[2];const shortcut=traceRouteSegment(route,1,{x,y},{x:tx,y:ty});assert.equal(shortcut.blocked,true);assert.ok(shortcut.count<3)}
+ assert.ok(routeRadius(2)<routeRadius(0));assert.equal(routeDirection([0,0],[20,0],1),'Va vers l’est.');assert.equal(routeDirection([0,20],[0,0],2),'Va vers le nord.')
+});
