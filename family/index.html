@@ -606,5 +606,17 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
  body header:has(.profiles-switch){gap:4px;padding:4px;flex-wrap:wrap}
  header nav button.profiles-switch{font-size:0;gap:0;padding:4px 8px}
 }
+
+.dino-enquiry{background:linear-gradient(155deg,#fff9df,#d3f5e8);color:#103b3b;border-radius:22px;text-align:center;padding:clamp(10px,2vh,22px);display:grid;justify-items:center;gap:10px;align-content:center;min-height:64dvh}
+.dino-enquiry :is(h2,p){margin:0;max-width:48ch;text-wrap:balance;font-size:clamp(20px,2.5vw,32px)}
+.dino-enquiry p{font-size:clamp(17px,2vw,24px)}
+.dino-actions,.dino-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
+.dino-enquiry button{background:#fff;color:#103b3b;border:2px solid #24675c;min-height:50px;margin:0;font-weight:700}
+.dino-choices button,.dino-actions button:last-child{background:#09544e;color:white}
+.dino-choices button{flex:1;max-width:28vw;min-height:76px;font-size:clamp(17px,2vw,25px)}
+.dino-secret{font:bold clamp(44px,9vh,90px) Georgia;background:#ffdb70;border-radius:50%;width:1.2em}
+.dino-art{position:relative;width:22vw;height:18dvh}
+.dino-art :is(img,canvas,.family-graphic){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
+@media(max-width:600px){.dino-choices{display:grid}.dino-choices button{max-width:none;min-height:48px}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
