@@ -50,6 +50,52 @@ jobs:
           cp -a "${RUNNER_TEMP}/nu-example" "${RUNNER_TEMP}/nu-dossier/exemple-non-deployable"
           cp family/CANDIDATE-DELIVERY.md family/DEVICE-VALIDATION.md family/RELEASE-READINESS.md "${RUNNER_TEMP}/nu-dossier/"
           git archive --format=zip --output="${RUNNER_TEMP}/nu-dossier/source-famille.zip" HEAD family graphic-library.js icon.svg
+      - name: Préparer transfert Pages sans publication
+        run: |
+          git fetch --no-tags origin publication-famille
+          base=$(git rev-parse FETCH_HEAD)
+          test "$base" = d4f064a1ee171e54e9bbd001abe087f0938b157c
+          export GIT_INDEX_FILE="${RUNNER_TEMP}/nu-pages-index"
+          git read-tree "$base"
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import {readFileSync} from 'node:fs';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const sw=readFileSync('family/sw.js','utf8');
+          const assets=sw.match(/const assets=\[(.*?)\]\.map/s)[1].match(/'[^']+'/g).map(s=>s.slice(1,-1));
+          for(const p of ['graphic-library.js','icon.svg']) {
+            if(git('rev-parse','FETCH_HEAD:'+p)!==git('rev-parse','HEAD:'+p))throw Error('Shared root resource differs: '+p);
+          }
+          for(const p of [...new Set([...assets.filter(p=>!p.startsWith('../')),'sw.js'])]){
+            const path='family/'+p;
+            const entry=git('ls-tree','HEAD','--',path).split(/\s+/);
+            if(entry.length<4||entry[1]!=='blob')throw Error('Missing runtime '+path);
+            git('update-index','--add','--cacheinfo',entry[0]+','+entry[2]+','+path);
+          }
+          JS
+          tree=$(git write-tree)
+          git ls-tree -r "$base" | grep -v 
+        with:
+          name: Notre-Univers-rc-prep-13-dossier
+          path: ${{ runner.temp }}/nu-dossier/
+          retention-days: 7
+          if-no-files-found: error
+
+\tfamily/' > "${RUNNER_TEMP}/nu-root-before"
+          git ls-tree -r "$tree" | grep -v 
+        with:
+          name: Notre-Univers-rc-prep-13-dossier
+          path: ${{ runner.temp }}/nu-dossier/
+          retention-days: 7
+          if-no-files-found: error
+
+\tfamily/' > "${RUNNER_TEMP}/nu-root-after"
+          cmp "${RUNNER_TEMP}/nu-root-before" "${RUNNER_TEMP}/nu-root-after"
+          git diff --name-status "$base" "$tree" > "${RUNNER_TEMP}/nu-dossier/pages-changes.txt"
+          git archive --format=zip --output="${RUNNER_TEMP}/nu-dossier/pages-family.zip" "$tree" family
+          printf '%s\n' "$base" "$tree" > "${RUNNER_TEMP}/nu-dossier/pages-base-tree.txt"
+          sha256sum "${RUNNER_TEMP}/nu-dossier/pages-family.zip" > "${RUNNER_TEMP}/nu-dossier/pages-family.sha256"
+          echo "All paths outside family are identical (mode and blob SHA). No publication."
       - uses: actions/upload-artifact@v4
         with:
           name: Notre-Univers-rc-prep-13-dossier
