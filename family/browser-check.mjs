@@ -503,6 +503,8 @@ console.log('Five Chromium science hypothesis and manipulation progress checks p
  const mapTap=async(x,y)=>{const p=await evaluate(`(()=>{const c=JSON.parse(document.querySelector('canvas').dataset.camera);return {x:c.x+(${x}-${y})*48*c.zoom,y:c.y+(${x}+${y})*24*c.zoom}})()`);await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1})};
  await mapTap(4,1);
  await wait(()=>evaluate('Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).x-4)<.01 && Math.abs(JSON.parse(document.querySelector("canvas").dataset.position).y-1)<.01 && document.querySelector("canvas").dataset.facing==="1"'));
+ // The last interpolated frame can be within 0.01 before arrival is saved.
+ await wait(()=>evaluate('JSON.parse(localStorage.getItem("notre-univers-immersive-preview-v1"))?.older?.x===4'));
  await mapTap(2,1);
  await wait(()=>evaluate('document.querySelector("canvas").dataset.facing==="-1" && JSON.parse(document.querySelector("canvas").dataset.position).x<3.4 && JSON.parse(document.querySelector("canvas").dataset.position).x>2.6'));
  const checkpoint=await evaluate(`(()=>{const p=JSON.parse(document.querySelector('canvas').dataset.position),expected={x:Math.round(p.x),y:Math.round(p.y)};const before=JSON.parse(localStorage.getItem('notre-univers-immersive-preview-v1')).older;Object.defineProperty(document,'hidden',{configurable:true,value:true});try{document.dispatchEvent(new Event('visibilitychange'))}finally{delete document.hidden}const saved=JSON.parse(localStorage.getItem('notre-univers-immersive-preview-v1')).older;return {expected,before,saved}})()`);
