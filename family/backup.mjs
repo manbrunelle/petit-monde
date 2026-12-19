@@ -61,6 +61,25 @@ export function validateData(input){
  }
  return out;
 }
+// A same-origin embedded map may update only the currently active profile's
+// map position. Never exempt PINs, names, progression, other profiles or resets.
+export function isOwnMapPositionEvent(event,owner,mapURL){
+ if(event?.key!==DATA_KEY||!ids.includes(owner)||typeof event.newValue!=='string')return false;
+ try{
+  const source=new URL(event.url),expected=new URL(mapURL);
+  if(source.origin!==expected.origin||source.pathname!==expected.pathname||source.searchParams.get('embedded')!=='1'||source.searchParams.get('profile')!==owner)return false;
+  const before=validateData(event.oldValue===null?{}:JSON.parse(event.oldValue)),after=validateData(JSON.parse(event.newValue));
+  const mapKeys=new Set(['map-positions','illustrated-map-positions']),keys=new Set([...Object.keys(before),...Object.keys(after)]);
+  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);let changed=false;
+  for(const key of keys){
+   if(equal(before[key],after[key]))continue;
+   if(!mapKeys.has(key)||!after[key]||!Object.hasOwn(after[key],owner))return false;
+   for(const id of ids)if(id!==owner&&!equal(before[key]?.[id],after[key]?.[id]))return false;
+   if(!equal(before[key]?.[owner],after[key][owner]))changed=true;
+  }
+  return changed;
+ }catch{return false}
+}
 function vCheckGames(v){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).length>ids.length*SESSION_GAMES.length)fail('Parties invalides');for(const [key,session] of Object.entries(v)){const [id,game,...rest]=key.split(':');if(rest.length||!ids.includes(id)||!SESSION_GAMES.includes(game)||validateSession(session).game!==game)fail('Partie non autorisée')}}
 export function snapshot(storage){
  const raw=storage.getItem(DATA_KEY);
