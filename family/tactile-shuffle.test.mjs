@@ -49,12 +49,13 @@ test('every maze has real forks, dead ends, reciprocal passages and a longer sol
   }
   assert.equal(distance.size,cells.length);
   assert.ok(forks>=2&&deadEnds>0);
-  assert.equal(distance.get(goal),[6,11,18][level]);
+  assert.equal(distance.get(goal),[6,11,18,25,34,45][level]);
+  assert.equal(maze.minimum,distance.get(goal));
 
  }
 });
 test('each tier deals 15 distinct mazes and solutions before repeating',()=>{
- for(const level of [0,1,2]){
+ for(const level of seeds.keys()){
   let last;
   for(let round=0;round<2;round++){
    const designs=new Set(),routes=new Set();
@@ -78,19 +79,30 @@ test('each tier deals 15 distinct mazes and solutions before repeating',()=>{
   }
  }
 });
-test('a successful exit advances only Arthur, even with wall collisions',async()=>{
- const {recordLabAttempt,labDifficulty,newLabProgress}=await import('./discovery-labs.mjs');
+test('three qualifying exits advance, only strictly over double demotes, levels persist per child',async()=>{
+ const {recordLabAttempt,labDifficulty,newLabProgress,validateLabProgress}=await import('./discovery-labs.mjs');
  let s=newLabProgress();
- for(const target of [1,2,2]){
-  s=recordLabAttempt(s,'older','geography',5);
-  assert.equal(labDifficulty(s,'older','geography').level,target);
-  assert.equal(labDifficulty(s,'younger','geography').level,0);
+ function play(errors,moves=6){
+  s=validateLabProgress(JSON.parse(JSON.stringify(recordLabAttempt(s,'older','geography',errors,0,{minimum:6,moves}))));
+  return labDifficulty(s,'older','geography');
  }
+ assert.deepEqual(play(2),{level:0,streak:1});
+ assert.deepEqual(play(3),{level:0,streak:1});
+ assert.deepEqual(play(0),{level:0,streak:2});
+ assert.deepEqual(play(2),{level:1,streak:0});
+ assert.deepEqual(play(4,12),{level:1,streak:0});
+ assert.deepEqual(play(0,13),{level:0,streak:0});
+ assert.equal(play(5,14).level,0);
+ for(let i=1;i<=18;i++)assert.equal(play(1).level,Math.min(5,Math.floor(i/3)));
+ assert.equal(labDifficulty(s,'younger','geography').level,0);
+ assert.equal(play(6,14).level,4);
+ assert.throws(()=>validateLabProgress({...s,adaptive:{older:{body:{level:3,streak:0}}}}));
+ assert.throws(()=>validateLabProgress({...s,adaptive:{older:{geography:{level:6,streak:0}}}}));
 });
 test('maze landscapes and walker exist offline',async()=>{
  const {readFile}=await import('node:fs/promises');
  const inventory=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8'));
- for(const key of [...ROUTE_SCENERY.map(s=>s.slot),'animation.10-geographie.explorateur-marche'])assert.ok(inventory.slots[key],key);
+ for(const key of [...ROUTE_SCENERY.map(s=>s.slot),'village.avatar.older'])assert.ok(inventory.slots[key],key);
 });
 
 test('adaptive clues become less explicit, and assistance prevents falsely autonomous advancement',async()=>{

@@ -1,7 +1,10 @@
 export const ROUTE_SCENERY=Object.freeze([
  {name:'Le village',slot:'lab.heading.geography',color:'#b9d1ad'},
  {name:'La forêt',slot:'lab.option.geography.0.1',color:'#a7c7a1'},
- {name:'La montagne',slot:'lab.option.geography.0.2',color:'#cac7ac'}
+ {name:'La montagne',slot:'lab.option.geography.0.2',color:'#cac7ac'},
+ {name:'La plaine',slot:'lab.option.geography.1.2',color:'#9ab686'},
+ {name:'Le littoral',slot:'lab.option.geography.0.0',color:'#92bcc7'},
+ {name:'La ville',slot:'atlas.10-geographie.ville',color:'#d7b486'}
 ].map(Object.freeze));
 export const directions=[
  ['up','↑','Haut',0,-1],['left','←','Gauche',-1,0],
@@ -22,22 +25,36 @@ export function carve(level,seed){
  const opposite={up:'down',down:'up',left:'right',right:'left'};
  while(edges.length){
   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-  const [[from,key,to]]=edges.splice(Math.floor(seed/4294967296*edges.length),1);
+  // Prefer newer frontiers on larger boards to carve longer corridors.
+  const span=level<3?edges.length:Math.min(10,edges.length);
+  const [[from,key,to]]=edges.splice(edges.length-span+Math.floor(seed/4294967296*span),1);
   if(seen.has(to))continue;
   cells[from][key]=to;
   cells[to][opposite[key]]=from;
   seen.add(to);
   expand(to);
  }
- return {cols,rows,start,goal,cells,level};
+ // Distances from the school let us detect wrong turns without showing a hint.
+ const distances=Array(cells.length).fill(Infinity),queue=[goal];
+ distances[goal]=0;
+ for(const i of queue)for(const next of Object.values(cells[i])){
+  if(distances[next]!==Infinity)continue;
+  distances[next]=distances[i]+1;
+  queue.push(next);
+ }
+ return {cols,rows,start,goal,cells,level,distances,minimum:distances[start]};
 }
 
-// Curated layouts with 6, 11 and 18 steps respectively and increasing forks.
+// Curated layouts with 6, 11, 18, 25, 34 and 45 steps respectively and increasing forks.
 export const seeds=[
  [7919, 15838, 23757, 31676, 39595, 47514, 63352, 79190, 110866, 142542, 285084, 356355, 364274, 372193, 395950],
  [55433, 71271, 95028, 102947, 197975, 229651, 269246, 285084, 395950, 593925, 609763, 673115, 728548, 760224, 776062],
- [134623, 5369082, 9970021, 10872787, 11728039, 11815148, 16083489, 17390124, 18522541, 18585893, 19797500, 20114260, 23891623, 25910968, 28991459]
+ [134623, 5369082, 9970021, 10872787, 11728039, 11815148, 16083489, 17390124, 18522541, 18585893, 19797500, 20114260, 23891623, 25910968, 28991459],
+ [31676,39595,87109,95028,300922,340517,554330,578087,688953,839414,879009,918604,1053227,1124498,1132417],
+ [530573,1021551,1100741,1195769,1211607,1346230,1662990,1734261,2058940,2074778,2518242,2708298,2811245,3017139,3183438],
+ [459302,681034,1338311,1377906,2811245,3230952,3595226,3698173,4434640,4474235,4624696,4798914,4981051,5733356,6834097]
 ];
+export const MAX_MAZE_LEVEL=seeds.length-1;
 // A full deck per landscape, reset only after fifteen different games.
 const decks=seeds.map(()=>({remaining:[],last:null}));
 export function newMaze(level){
@@ -76,10 +93,11 @@ export function mountRoute(root,{maze,graphics,move,valid}){
   for(const key of Object.keys(links))add(cell,'span','maze-link '+key);
   if(i===goal)add(cell,'span','maze-goal','🏫');
  }
- const explorer=add(layer,'span','route-explorer','🚶');
+ const explorer=add(layer,'span','route-explorer','👦');
+ explorer.setAttribute('role','img');explorer.setAttribute('aria-label','Arthur');
  explorer.style.width=100/cols+'%';
  explorer.style.height=100/rows+'%';
- graphics.attachAnimation(explorer,'animation.10-geographie.explorateur-marche').then(ok=>{
+ graphics.attach(explorer,'village.avatar.older').then(ok=>{
   if(ok&&explorer.isConnected)explorer.classList.add('sprite-ready');
  });
  const controls=add(root,'div','route-controls');
@@ -94,6 +112,7 @@ export function mountRoute(root,{maze,graphics,move,valid}){
  function refresh({position,moves}){
   board.dataset.position=position;
   board.dataset.moves=moves;
+
   explorer.style.left=(position%cols+.5)*100/cols+'%';
   explorer.style.top=(Math.floor(position/cols)+.5)*100/rows+'%';
   if(position===goal){
@@ -103,7 +122,7 @@ export function mountRoute(root,{maze,graphics,move,valid}){
  }
  refresh(maze);
  return {controls,refresh,close(){
-  graphics.attachAnimation(explorer,null);
+
   for(const b of controls.querySelectorAll('button'))b.onclick=null;
  }};
 }

@@ -1,6 +1,6 @@
 import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
 import {speakRex,cancelLocalSpeech,speechErrorMessage} from './speech-local.mjs';
-import {mountRoute,newMaze} from './route-trace.mjs';
+import {mountRoute,newMaze,MAX_MAZE_LEVEL} from './route-trace.mjs';
 import {mountSand} from './sand-dig.mjs';
 import {graphicsSession} from './graphics-binding.mjs';
 import {mountScience} from './science-lab.mjs';
@@ -15,7 +15,7 @@ export const TASKS={
 };
 export function shuffledParts(n,random=Math.random,previous=null){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());if(n>2&&previous?.length===n&&a.every((v,i)=>v===previous[i])){a.push(a.shift());if(a.every((v,i)=>v===i))a.push(a.shift())}return a}
 
-export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],observed:[],...(id==='geography'?{maze:newMaze(Math.max(0,Math.min(2,Math.trunc(variant)||0)))}:{})}}
+export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],observed:[],...(id==='geography'?{maze:newMaze(Math.max(0,Math.min(MAX_MAZE_LEVEL,Math.trunc(variant)||0)))}:{})}}
 export function taskDone(s){const t=TASKS[s.id];return t.kind==='route'?s.maze.position===s.maze.goal:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
 export function actTask(s,a){
  const t=TASKS[s.id];if(!t||taskDone(s)||!a)return s;
@@ -44,8 +44,8 @@ export function assemblyLabel(id,index,level){
  if(level===0)return TASKS[id].parts[index];
  return ({fossils:['Tête','Dos','Arrière','Avant','Arrière-bas'],mechanic:['Centre','Avant-bas','Arrière-bas','Avant','Habitacle'],body:['Tête','Poitrine','Poitrine','Sous la poitrine','Abdomen']})[id]?.[index]||'?'
 }
-export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
- let level=Math.max(0,Math.min(2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,id==='geography'?level:0),selected=null,dead=false,order=shuffledParts(TASKS[id].parts.length);const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
+export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()=>true}){
+ let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,id==='geography'?level:0),selected=null,dead=false,order=shuffledParts(TASKS[id].parts.length);const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
  let rex=null,voiceButton=null;
@@ -58,7 +58,16 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
  };
 
  const heading=el('h2',t.title),nav=btn(root,'Retour aux ateliers',back);heading.className='workshop-title';nav.className='workshop-back';const scene=el('section');scene.className='activity-scene';scene.dataset.world=id;scene.setAttribute('aria-hidden','true');el('span',({fossils:'🦴',mechanic:'🔧',space:'🚀',body:'🫀',geography:'🌍',experiments:'🧪'})[id],scene).className='scene-fallback';graphics.attach(scene,'lab.heading.'+id);el('p',t.hint).className='workshop-hint';rex=el('span','🦖',scene);rex.className='workshop-rex';rex.setAttribute('aria-hidden','true');graphics.attach(rex,'rex.neutral');if(id==='fossils'){const visitor=el('span','🦕',scene);visitor.className='workshop-dinosaur';visitor.setAttribute('aria-hidden','true');graphics.attach(visitor,'collection.card.trex');graphics.attachAnimation(visitor,'animation.03-dinos.dino-marche').then(ok=>{if(ok&&visitor.isConnected)visitor.classList.add('sprite-ready')})}voiceButton=btn(root,'Écouter Rex',()=>speak(instruction()));voiceButton.className='workshop-voice';const msg=el('p','');msg.className='workshop-message';msg.setAttribute('aria-live','polite');const progressBox=el('div');progressBox.className='activity-progress';const progressBar=el('progress',undefined,progressBox);progressBar.setAttribute('aria-label','Progression de l’atelier');const progressText=el('span','',progressBox);const stage=el('div');stage.className='workshop-stage';let done=false,sand=null,dig=null,drag=null,route=null,routeUI=null,assembly=null,phase='dig'; const sciencePanel=id==='experiments'?el('section',undefined,root):null;if(sciencePanel)sciencePanel.className='workshop-science';let stopScience=()=>{};function resetScience(){stopScience();if(!sciencePanel)return;sciencePanel.replaceChildren();stopScience=mountScience(sciencePanel,{difficulty:level,onObservation:i=>{if(!s.observed.includes(i))update({type:'observe',index:i})},onSpeaking:active=>{if(rex)rex.dataset.speaking=String(active)}})}resetScience();
- function update(a){if(dead||!valid()||done)return;const previous=s,next=actTask(s,a);if(next===s){errors++;if(a.type==='walk'){msg.textContent='Passage bloqué. Essaie une autre flèche.';return}if(a.type==='place'&&Number.isInteger(a.part)){const n=(failures.get(a.part)||0)+1;failures.set(a.part,n);if(n>=2){showHint(a.part);return}}msg.textContent='Essaie un autre emplacement.';speak(msg.textContent,'think');refreshAssembly();return}if(a.type==='place'){failures.delete(a.part);if(hintPart===a.part)hintPart=null}s=next;msg.textContent=a.type==='walk'?'':a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s=previous;msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe'&&a.type!=='walk')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
+ function update(a){if(dead||!valid()||done)return;const previous=s,next=actTask(s,a);if(next===s){errors++;if(a.type==='walk'){msg.textContent='Passage bloqué. Essaie une autre flèche.';return}if(a.type==='place'&&Number.isInteger(a.part)){const n=(failures.get(a.part)||0)+1;failures.set(a.part,n);if(n>=2){showHint(a.part);return}}msg.textContent='Essaie un autre emplacement.';speak(msg.textContent,'think');refreshAssembly();return}if(a.type==='place'){failures.delete(a.part);if(hintPart===a.part)hintPart=null}if(a.type==='walk'){
+  const m=next.maze;
+  // A return from a dead end is a recovery, not another mistake.
+  if(m.distances[m.position]>m.distances[s.maze.position])errors++;
+  if(!m.limitRecorded&&m.moves>2*m.minimum&&onMazeLimit){
+   try{level=onMazeLimit(m);m.limitRecorded=true}
+   catch(e){msg.textContent=e.message;return}
+  }
+ }
+ s=next;msg.textContent=a.type==='walk'?'':a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=finish(id,errors,assistedParts.size,s.maze);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s=previous;msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe'&&a.type!=='walk')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
  function cancelDrag(){for(const x of stage.querySelectorAll('[data-hover]'))delete x.dataset.hover;if(!drag)return;const d=drag;drag=null;d.ghost?.remove();try{if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer)}catch{}}
  function dropTarget(x,y){const slots=[...stage.querySelectorAll('[data-slot]')].filter(b=>!b.disabled&&b.getClientRects().length);const hit=nearestDrop({x,y},slots.map(b=>{const r=b.getBoundingClientRect();return {b,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));return hit?.b||null}
  function bindPiece(b,i){
@@ -116,7 +125,7 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   assembly={wrap,tray,pieces,board,slots,help,replay,animate,animations:[],completed:false};
  }
  function resetRound(){
-  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?Math.min(2,s.maze.level+1):0);msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?level:0);msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
  }
  function refreshAssembly(){
   if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate}=assembly;voiceButton.dataset.instruction=instruction();
@@ -126,11 +135,15 @@ export function mountTask(root,{id,finish,back,difficulty=0,valid=()=>true}){
   help.hidden=done;help.disabled=![...pieces.values()].some(b=>!b.disabled);replay.hidden=!done;animate.hidden=!done||reduced();if(done){const back=wrap.querySelector('.dig-back');if(back)back.hidden=true;if(!assembly.completed){assembly.completed=true;animateAssembly()}}
  }
  function render(){
-  voiceButton.dataset.instruction=instruction();cancelDrag();const total=t.kind==='route'?3:t.kind==='experiment'?6:t.parts.length;const count=t.kind==='route'?s.maze.level+Number(done):t.kind==='experiment'?s.observed.length:s.placed.length;
-  progressBar.max=total;progressBar.value=count;
-  progressText.textContent=t.kind==='route'?'Niveau '+(s.maze.level+1)+' / 3 · '+s.maze.moves+' pas':count+' / '+total+(t.kind==='experiment'?' observations':' pièces assemblées');
+  voiceButton.dataset.instruction=instruction();cancelDrag();progressBox.hidden=t.kind==='route';
+  if(!progressBox.hidden){
+   const total=t.kind==='experiment'?6:t.parts.length;
+   const count=t.kind==='experiment'?s.observed.length:s.placed.length;
+   progressBar.max=total;progressBar.value=count;
+   progressText.textContent=count+' / '+total+(t.kind==='experiment'?' observations':' pièces assemblées');
+  }
   for(const child of [...stage.children])if(child!==sand&&child!==route&&child!==assembly?.wrap)child.remove();
-  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative';if(!reduced()&&typeof reward.animate==='function')reward.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})}if(t.kind==='route'){routeUI.refresh(s.maze);btn(routeUI.controls,s.maze.level<2?'Continuer':'Nouveau labyrinthe',resetRound).className='primary';return}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
+  if(done){scene.dataset.completed='true';if(!scene.querySelector('.scene-reward')){const reward=el('span','⭐',scene);reward.className='scene-reward';reward.style.cssText='position:absolute;right:8%;top:12%;font-size:clamp(28px,6vw,64px);z-index:2;pointer-events:none';scene.style.position='relative';if(!reduced()&&typeof reward.animate==='function')reward.animate([{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:450,easing:'ease-out'})}if(t.kind==='route'){routeUI.refresh(s.maze);btn(routeUI.controls,'Continuer',resetRound).className='primary';return}else{routeUI?.close();routeUI=null;route?.remove();route=null}dig?.close();dig=null;sand?.remove();sand=null;if(!['dig','assemble'].includes(t.kind)){btn(stage,'Rejouer',resetRound);return}}
   if(t.kind==='dig'&&!done){
    if(!sand){sand=el('section',undefined,stage);sand.className='workshop-dig';dig=mountSand(sand,{graphics,valid:()=>!dead&&valid()&&!done&&phase==='dig',found:i=>s.dug.includes(t.buried[i]),discover:i=>update({type:'dig',index:t.buried[i]})});const switchTo=btn(sand,'Assembler les os dégagés',()=>{phase='assemble';render()});switchTo.className='dig-switch'}
    sand.hidden=phase!=='dig';sand.querySelector('.dig-switch').disabled=s.dug.length===0;dig.refresh()

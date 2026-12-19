@@ -382,7 +382,9 @@ body[data-screen=world-map]:has(.immersive-map-frame) footer{display:none}
 .maze-goal{position:absolute;z-index:1;font-size:clamp(23px,8cqw,50px);filter:drop-shadow(0 2px 2px #5336)}
 .route-explorer{position:absolute;transform:translate(-50%,-55%);display:grid;place-items:center;pointer-events:none;z-index:2;transition:left .12s,top .12s;font-size:clamp(24px,8cqw,46px);filter:drop-shadow(0 1px 2px white)}
 .route-explorer.sprite-ready{font-size:0}
-.route-explorer canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+.route-explorer>.family-graphic{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;filter:drop-shadow(0 1px 2px #14382999)}
+.maze-cell{container-type:inline-size}
+.maze-goal{font-size:min(50px,88cqw)}
 .route-controls{display:grid;justify-items:center;gap:6px;text-align:center;min-width:0}
 .maze-pad{display:grid;grid-template-areas:". up ." "left . right" ". down .";gap:4px;width:min(100%,clamp(158px,32dvh,230px))}
 .maze-pad .maze-arrow{width:100%;aspect-ratio:1;min-height:44px;padding:0;border-radius:25%;background:#16594c;color:white;font:bold clamp(28px,5dvh,42px)/1 system-ui;box-shadow:0 3px #0e3933;touch-action:manipulation}

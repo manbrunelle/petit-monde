@@ -148,7 +148,12 @@ try{
   const {mountTask,TASKS}=await import('./tactile-labs.mjs'),{mountSchool}=await import('./school-ui.mjs'),{newSchool}=await import('./school.mjs');
   const root=document.createElement('div');document.body.append(root);let n=0,finished=[];
   const click=t=>{const b=[...root.querySelectorAll('button')].find(x=>x.textContent===t&&!x.disabled);if(!b)throw Error('Commande absente '+t);b.click()};
-  for(const [id,t] of Object.entries(TASKS)){root.replaceChildren();const stop=mountTask(root,{id,finish:x=>finished.push(x),back:()=>{}});
+  for(const [id,t] of Object.entries(TASKS)){root.replaceChildren();let progress={schema:1,done:[]};
+   const {mountLabs}=await import('./discovery-labs.mjs');
+   const stop=t.kind==='route'?mountLabs(root,{initialLab:id,load:()=>progress,save:value=>{
+    progress=JSON.parse(JSON.stringify(value));
+    if(progress.tactile?.includes(id))finished.push(id);
+   }}):mountTask(root,{id,finish:x=>finished.push(x),back:()=>{}});
    if(!root.querySelector('.activity-scene')||!root.classList.contains('tactile-experience'))throw Error('Scène tactile absente '+id);if(t.kind==='dig'){const sand=root.querySelector('canvas[role=img]'),ctx=sand.getContext('2d');if(!sand||root.querySelector('[data-dig]')||ctx.getImageData(318,61,1,1).data[3]!==255)throw Error('Sable non continu');const rect=sand.getBoundingClientRect(),event=(type,x,y,buttons=1)=>sand.dispatchEvent(new PointerEvent(type,{pointerId:1,pointerType:'touch',button:0,buttons,clientX:rect.left+x*rect.width/640,clientY:rect.top+y*rect.height/420,bubbles:true}));event('pointerdown',260,61);event('pointermove',360,61);event('pointerup',360,61,0);if(ctx.getImageData(318,61,1,1).data[3]>10||root.querySelector('[data-piece="0"]').disabled)throw Error('Frottement continu non fonctionnel');if(ctx.getImageData(479,348,1,1).data[3]!==255)throw Error('Fouille dévoile tout');for(let i=0;i<13&&!root.textContent.includes('5 / 5 fossiles dégagés');i++)click('Balayer une bande de sable');if(!root.textContent.includes('5 / 5 fossiles dégagés'))throw Error('Balayage alternatif incomplet')}
    if(['dig','assemble'].includes(t.kind))for(let i=0;i<t.parts.length;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}
    if(['dig','assemble'].includes(t.kind)&&(!root.querySelector('[data-complete=true]')||root.querySelectorAll('[data-placed=true]').length!==t.parts.length))throw Error('Assemblage final absent '+id);
@@ -157,12 +162,14 @@ try{
    if(id==='space'){const board=root.querySelector('[data-assembly=space]');if(board.querySelectorAll('ellipse').length!==8)throw Error('Orbites absentes');const rect=board.getBoundingClientRect();if(rect.width<=0||rect.height<=0)throw Error('Système solaire invisible');if(board.querySelectorAll('[data-placed=true]').length!==8)throw Error('Planètes manquantes');}
    if(t.kind==='route'){
     if(root.textContent.includes('Avancer sur le chemin'))throw Error('Pilotage automatique');
-    for(const [level,cols] of [5,7,9].entries()){
+    for(let round=0;round<19;round++){
+     const level=Math.min(5,Math.floor(round/3)),cols=5+level*2;
+     if(/niveau|erreur|minimum|[0-9]+ pas/i.test(root.textContent)||!root.querySelector('.activity-progress').hidden)throw Error('Indicateurs visibles');
      const board=root.querySelector('.route-board'),cells=[...board.querySelectorAll('.maze-cell')];
      const start=Number(board.dataset.position),goal=cells.findIndex(c=>c.querySelector('.maze-goal'));
      const press=dir=>root.querySelector('[data-direction='+dir+']').click();
      if(cells.length!==cols*(3+level)||root.querySelectorAll('.maze-arrow').length!==4)throw Error('Taille du labyrinthe');
-     press('left');press('down');cells[goal].click();
+     press('left');cells[goal].click();
      if(Number(board.dataset.position)!==start||board.dataset.moves!=='0')throw Error('Mur traversé');
      const queue=[[start,[]]],seen=new Set();
      let solution;
@@ -173,12 +180,20 @@ try{
       for(const [dir,delta] of Object.entries({up:-cols,left:-1,right:1,down:cols}))
        if(cells[i].querySelector('.maze-link.'+dir))queue.push([i+delta,[...path,dir]]);
      }
-     if(solution?.length!==[6,11,18][level])throw Error('Sortie inaccessible');
+     if(solution?.length!==[6,11,18,25,34,45][level])throw Error('Sortie inaccessible');
      press(solution[0]);press(solution[0]==='up'?'down':'left');
      if(Number(board.dataset.position)!==start||board.dataset.moves!=='2')throw Error('Demi-tour impossible');
+     if(round===18){
+      for(let i=1;i<solution.length;i++){press(solution[0]);press(solution[0]==='up'?'down':'left')}
+      if(progress.adaptive.older.geography.level!==5)throw Error('Baisse prématurée');
+      press(solution[0]);
+      if(progress.adaptive.older.geography.level!==4)throw Error('Baisse non enregistrée');
+      press(solution[0]==='up'?'down':'left');
+     }
      for(const dir of solution)press(dir);
-     if(Number(board.dataset.position)!==goal||finished.filter(x=>x===id).length!==level+1)throw Error('Sortie non validée');
-     click(level<2?'Continuer':'Nouveau labyrinthe');
+     if(Number(board.dataset.position)!==goal||!progress.tactile?.includes(id))throw Error('Sortie non validée');
+     click('Continuer');
+     if(round===18&&root.querySelectorAll('.maze-cell').length!==91)throw Error('Double baisse');
     }
    }
    if(t.kind==='experiment'){const slider=root.querySelector('input[type=range]');slider.value=20;slider.dispatchEvent(new Event('input'));click('🟫 Liège');click('🪨 Pierre');click('Allumer la lampe');click('▪️ Carton');if(root.querySelector('progress').value!==6)throw Error('Six observations manipulées attendues')}
@@ -398,7 +413,7 @@ console.log('Five Chromium science hypothesis and manipulation progress checks p
  await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
  const count=await evaluate(`(async()=>{const {mountTask}=await import('./tactile-labs.mjs');let n=0;for(const id of ['mechanic','space','body']){const root=document.createElement('div');root.style.cssText='position:fixed;z-index:9999;inset:56px 8px 8px;background:white;overflow:auto';document.body.append(root);let complete=0;const stop=mountTask(root,{id,finish:()=>{complete++;return 1},back:()=>{}});try{const board=root.querySelector('[data-assembly]'),first=root.querySelector('[data-piece="0"]'),target=root.querySelector('[data-slot="0"]'),wrong=root.querySelector('[data-slot="1"]');if(id==='space'&&board.querySelectorAll('ellipse').length!==8)throw Error('Orbites absentes avant assemblage');const r=board.getBoundingClientRect();if(r.width<260||r.right>innerWidth+2||r.left<0||innerWidth>innerHeight&&r.bottom>innerHeight+2)throw Error('Plateau hors écran '+id+' '+JSON.stringify(r.toJSON()));for(const b of board.querySelectorAll('[data-slot]')){const a=b.getBoundingClientRect();if(a.width<44||a.height<44||a.left<r.left-2||a.right>r.right+2||a.top<r.top-2||a.bottom>r.bottom+2)throw Error('Cible trop petite ou hors plateau '+id)}first.click();wrong.click();if(first!==root.querySelector('[data-piece="0"]')||board!==root.querySelector('[data-assembly]')||root.querySelector('progress').value!==0||first.getAttribute('aria-pressed')!=='false')throw Error('Sélection destructrice '+id);const a=first.getBoundingClientRect(),b=target.getBoundingClientRect(),ev=(type,x,y)=>first.dispatchEvent(new PointerEvent(type,{pointerId:8,pointerType:'touch',button:0,buttons:type==='pointerup'?0:1,clientX:x,clientY:y,bubbles:true,cancelable:true}));ev('pointerdown',a.left+a.width/2,a.top+a.height/2);ev('pointermove',b.left+b.width/2,b.top+b.height/2);ev('pointerup',b.left+b.width/2,b.top+b.height/2);if(root.querySelector('progress').value!==1||target.dataset.placed!=='true'||board!==root.querySelector('[data-assembly]'))throw Error('Glisser tactile incorrect '+id);for(let i=1;i<board.querySelectorAll('[data-slot]').length;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}if(complete!==1||board.dataset.complete!=='true')throw Error('Assemblage non terminé '+id);if(id==='space'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!target.getAnimations().some(a=>a.effect.getTiming().iterations===Infinity))throw Error('Orbite sans animation');if(id==='body'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!board.querySelector('[data-slot="2"]').getAnimations().some(a=>a.effect.getTiming().iterations===3))throw Error('Battement du cœur absent');[...root.querySelectorAll('button')].find(b=>b.textContent==='Rejouer').click();if(root.querySelector('progress').value!==0||root.querySelector('[data-assembly]')===board||root.querySelector('.scene-reward')||board.getAnimations().length)throw Error('Rejeu ou animation résiduelle '+id);n++}finally{stop();root.remove()}}return n})()`,true);
  if(count!==3)throw Error('Recette tailles des ateliers incomplète');workshopSizes+=count;
- const geographic=await evaluate(`(async()=>{const {mountTask}=await import('./tactile-labs.mjs');const root=document.createElement('div');root.style.cssText='position:fixed;z-index:9999;inset:56px 8px 8px;background:white;overflow:auto';document.body.append(root);let complete=0;const stop=mountTask(root,{id:'geography',difficulty:2,finish:()=>{complete++;return 2},back:()=>{}});try{const board=root.querySelector('.route-board'),r=board.getBoundingClientRect();if(r.width<260||r.right>innerWidth+2||r.left<0||innerWidth>innerHeight&&r.bottom>innerHeight+2)throw Error('Carte géographique hors écran '+JSON.stringify(r.toJSON()));if(root.querySelector('.route-workspace').dataset.routeLandscape!=='La montagne'||root.querySelectorAll('.maze-arrow').length!==4||!root.textContent.includes('Niveau 3'))throw Error('Labyrinthe avancé absent');return 1}finally{stop();root.remove()}})()`,true);
+ const geographic=await evaluate(`(async()=>{const {mountTask}=await import('./tactile-labs.mjs');const root=document.createElement('div');root.style.cssText='position:fixed;z-index:9999;inset:56px 8px 8px;background:white;overflow:auto';document.body.append(root);let complete=0;const stop=mountTask(root,{id:'geography',difficulty:2,finish:()=>{complete++;return 2},back:()=>{}});try{const board=root.querySelector('.route-board'),r=board.getBoundingClientRect();if(r.width<260||r.right>innerWidth+2||r.left<0||innerWidth>innerHeight&&r.bottom>innerHeight+2)throw Error('Carte géographique hors écran '+JSON.stringify(r.toJSON()));if(root.querySelector('.route-workspace').dataset.routeLandscape!=='La montagne'||root.querySelectorAll('.maze-arrow').length!==4||root.textContent.includes('Niveau'))throw Error('Labyrinthe avancé absent');return 1}finally{stop();root.remove()}})()`,true);
  if(geographic!==1)throw Error('Recette carte de géographie incomplète');
 
  }
