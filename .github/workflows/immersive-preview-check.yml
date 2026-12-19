@@ -4,6 +4,11 @@ on:
     branches: [notre-univers-socle]
     paths:
       - 'family/immersive-world-*'
+      - 'family/adventure-map-layout*'
+      - 'family/illustrated-world.mjs'
+      - 'family/shell.mjs'
+      - 'family/index.html'
+      - 'family/backup.mjs'
       - '.github/workflows/immersive-preview-check.yml'
 permissions:
   contents: read
