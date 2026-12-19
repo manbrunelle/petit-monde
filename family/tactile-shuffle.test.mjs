@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {shuffledParts,TASKS,newTask,actTask,taskDone} from './tactile-labs.mjs';
 test('pieces are permuted without changing semantic slots',()=>{for(const id of ['space','body','mechanic','fossils']){const n=TASKS[id].parts.length;for(const random of [()=>0,()=>.999,Math.random]){const order=shuffledParts(n,random);assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:n},(_,i)=>i));assert.ok(order.some((v,i)=>v!==i));let s=newTask(id);if(id==='fossils')for(const index of TASKS[id].buried)s=actTask(s,{type:'dig',index});for(const part of order)s=actTask(s,{type:'place',part,slot:part});assert.ok(taskDone(s))}}});
 
-test('three geography routes reject shortcuts and accept their own ordered checkpoints',async()=>{const {ROUTE_VARIANTS}=await import('./tactile-labs.mjs');const {ROUTE_LAYOUTS}=await import('./route-trace.mjs');assert.equal(new Set(ROUTE_VARIANTS.map(x=>x.join(','))).size,3);for(let i=0;i<3;i++){let s=newTask('geography',i);assert.equal(ROUTE_LAYOUTS[i].length,7);assert.equal(actTask(s,{type:'walk',index:18}),s);for(const index of ROUTE_VARIANTS[i].slice(1))s=actTask(s,{type:'walk',index});assert.ok(taskDone(s))}});
+
 
 test('workshop difficulty is independent by profile and workshop and preserves historical progress',async()=>{const {newLabProgress,recordLabAttempt,labDifficulty}=await import('./discovery-labs.mjs');let s={...newLabProgress(),done:['space'],tactile:['body']};s=recordLabAttempt(s,'older','space',0);s=recordLabAttempt(s,'older','space',0);assert.equal(labDifficulty(s,'older','space').level,1);assert.equal(labDifficulty(s,'younger','space').level,0);assert.equal(labDifficulty(s,'older','body').level,0);s=recordLabAttempt(s,'older','space',3);s=recordLabAttempt(s,'older','space',4);assert.equal(labDifficulty(s,'older','space').level,0);assert.deepEqual(s.done,['space']);assert.deepEqual(s.tactile,['body'])});
 
@@ -24,25 +24,74 @@ test('assembly positions stay inside their scene and ambiguous drops pick the ne
  const a={id:1,left:0,right:60,top:0,bottom:60},b={id:2,left:30,right:90,top:0,bottom:60};assert.equal(nearestDrop({x:52,y:30},[a,b]),b);assert.equal(nearestDrop({x:38,y:30},[b,a]),a);assert.equal(nearestDrop({x:200,y:30},[a,b]),null);assert.equal(nearestDrop({x:52,y:30},[{...b,disabled:true},a]),a)
 });
 
-import {traceRouteSegment,ROUTE_LAYOUTS,routeDirection,routeRadius} from './route-trace.mjs';
-test('continuous route cannot cross the scenery to a later checkpoint',()=>{
- for(const route of ROUTE_LAYOUTS){let count=1;for(let i=1;i<route.length;i++){const [x,y]=route[i-1],[tx,ty]=route[i];const result=traceRouteSegment(route,count,{x,y},{x:tx,y:ty});assert.equal(result.blocked,false);assert.equal(result.count,i+1);count=result.count}
- const [x,y]=route[0],[tx,ty]=route[2];const shortcut=traceRouteSegment(route,1,{x,y},{x:tx,y:ty});assert.equal(shortcut.blocked,true);assert.ok(shortcut.count<3)}
- assert.ok(routeRadius(2)<routeRadius(0));assert.equal(routeDirection([0,0],[20,0],1),'Va vers l’est.');assert.equal(routeDirection([0,20],[0,0],2),'Va vers le nord.')
+import {carve,seeds,newMaze,ROUTE_SCENERY} from './route-trace.mjs';
+test('every maze has real forks, dead ends, reciprocal passages and a longer solution at each tier',()=>{
+ const reverse={up:'down',down:'up',left:'right',right:'left'};
+ for(const [level,layouts] of seeds.entries())for(const seed of layouts){
+  const maze=carve(level,seed),{cols,cells,start,goal}=maze;
+  const distance=new Map([[start,0]]);
+  let forks=0,deadEnds=0;
+  for(const [position,d] of distance){
+   const links=cells[position];
+   if(Object.keys(links).length>2)forks++;
+   if(Object.keys(links).length===1&&position!==goal&&position!==start)deadEnds++;
+   const s={id:'geography',maze:{...maze,position,moves:d}};
+   for(const direction of [...Object.keys(reverse),'constructor','diagonal']){
+    const next=actTask(s,{type:'walk',direction});
+    if(!Object.hasOwn(links,direction)||position===goal){assert.equal(next,s);continue}
+    const to=links[direction];
+    assert.equal(next.maze.position,to);
+    assert.equal(to-position,{up:-cols,down:cols,left:-1,right:1}[direction]);
+    assert.ok(Math.abs(to%cols-position%cols)<=1);
+    assert.equal(cells[to][reverse[direction]],position);
+    if(!distance.has(to))distance.set(to,d+1);
+   }
+  }
+  assert.equal(distance.size,cells.length);
+  assert.ok(forks>=2&&deadEnds>0);
+  assert.equal(distance.get(goal),[6,11,18][level]);
+
+ }
 });
-
-test('geography reuses valid scenery and landmark assets from the existing inventory',async()=>{
- const {readFile}=await import('node:fs/promises'),{ROUTE_SCENERY,ROUTE_LANDMARKS}=await import('./route-trace.mjs');
+test('each tier deals 15 distinct mazes and solutions before repeating',()=>{
+ for(const level of [0,1,2]){
+  let last;
+  for(let round=0;round<2;round++){
+   const designs=new Set(),routes=new Set();
+   for(let i=0;i<15;i++){
+    const {cells,start,goal,seed}=newMaze(level);
+    assert.notEqual(seed,last);
+    last=seed;
+    designs.add(JSON.stringify(cells));
+    function solve(at,previous){
+     if(at===goal)return [];
+     for(const [key,to] of Object.entries(cells[at])){
+      if(to===previous)continue;
+      const path=solve(to,at);
+      if(path)return [key,...path];
+     }
+    }
+    routes.add(solve(start).join(','));
+   }
+   assert.equal(designs.size,15);
+   assert.equal(routes.size,15);
+  }
+ }
+});
+test('a successful exit advances only Arthur, even with wall collisions',async()=>{
+ const {recordLabAttempt,labDifficulty,newLabProgress}=await import('./discovery-labs.mjs');
+ let s=newLabProgress();
+ for(const target of [1,2,2]){
+  s=recordLabAttempt(s,'older','geography',5);
+  assert.equal(labDifficulty(s,'older','geography').level,target);
+  assert.equal(labDifficulty(s,'younger','geography').level,0);
+ }
+});
+test('maze landscapes and walker exist offline',async()=>{
+ const {readFile}=await import('node:fs/promises');
  const inventory=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8'));
- for(const key of [...ROUTE_SCENERY.flatMap(s=>[s.slot,s.marker]),...Object.values(ROUTE_LANDMARKS),'animation.10-geographie.explorateur-marche'])assert.ok(inventory.slots[key],key);
-})
-
-test('Rex repeats the current route direction and announces the destination',async()=>{
- const {routeInstruction}=await import('./route-trace.mjs');
- assert.equal(routeInstruction(0,1,0),'Va vers la droite.');assert.equal(routeInstruction(0,2,0),'Remonte.');
- assert.equal(routeInstruction(1,1,1),'Va vers le nord.');assert.equal(routeInstruction(2,2,2),'Va vers le nord.');
- assert.equal(routeInstruction(2,7,2),'Tu es arrivé à l’école !');
-})
+ for(const key of [...ROUTE_SCENERY.map(s=>s.slot),'animation.10-geographie.explorateur-marche'])assert.ok(inventory.slots[key],key);
+});
 
 test('adaptive clues become less explicit, and assistance prevents falsely autonomous advancement',async()=>{
  const {pieceClue,assemblyLabel}=await import('./tactile-labs.mjs'),{newLabProgress,recordLabAttempt,labDifficulty}=await import('./discovery-labs.mjs');

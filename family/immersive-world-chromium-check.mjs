@@ -178,6 +178,17 @@ try{
      await page.setViewportSize({width,height});
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      const result=await page.evaluate(()=>{const root=document.querySelector('.lab-task.tactile-experience');const selectors='button,input[type=range],.workshop-board,.route-board,.workshop-dig canvas,.science-device';const controls=[...root.querySelectorAll(selectors)].filter(b=>b.getClientRects().length&&!b.closest('[hidden]'));const bad=controls.filter(b=>{const r=b.getBoundingClientRect();return r.left< -2||r.right>innerWidth+2||r.bottom>innerHeight+2||r.top<0||b.matches('button')&&r.height<43}).map(b=>({label:b.textContent.slice(0,40),box:b.getBoundingClientRect().toJSON()}));const overflow=[...document.body.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().bottom>innerHeight+3).slice(0,8).map(e=>[e.id||e.className||e.tagName,Math.round(e.getBoundingClientRect().bottom)]);return {workshop:root.dataset.workshop,overflow,bad,scroll:document.documentElement.scrollHeight,viewport:innerHeight}});
+     if(destinations[i]==='geography'){
+      const board=page.locator('.route-board'),pad=page.locator('.maze-pad');
+      const start=await board.getAttribute('data-position');
+      await pad.locator('.left').tap();
+      assert.equal(await board.getAttribute('data-position'),start);
+      const up=await board.locator('.maze-cell').nth(Number(start)).locator('.up').count();
+      await pad.locator(up?'.up':'.right').tap();
+      assert.notEqual(await board.getAttribute('data-position'),start);
+      await pad.locator(up?'.down':'.left').tap();
+      assert.equal(await board.getAttribute('data-position'),start);
+     }
      assert.deepEqual(result.bad,[],JSON.stringify(result));assert.ok(result.scroll<=result.viewport+3,JSON.stringify(result));
     }
     await page.setViewportSize({width:1000,height:700});

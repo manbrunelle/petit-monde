@@ -12,7 +12,18 @@ import {rexAnswer} from './rex.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
 for(const [id,t] of Object.entries(TASKS)){let s=newTask(id);check(!taskDone(s));check(actTask(s,{type:'place',part:0,slot:1})===s);if(t.kind==='dig'){check(actTask(s,{type:'place',part:0,slot:0})===s);for(const index of t.buried){s=actTask(s,{type:'dig',index});check(s.dug.includes(index))}check(actTask(s,{type:'dig',index:t.buried[0]})===s)}
  if(['dig','assemble'].includes(t.kind))for(let i=0;i<t.parts.length;i++){s=actTask(s,{type:'place',part:i,slot:i});check(s.placed.includes(i))}
- if(t.kind==='route'){check(actTask(s,{type:'walk',index:24})===s);for(const index of t.path.slice(1)){s=actTask(s,{type:'walk',index});check(s.path.at(-1)===index)}}
+ if(t.kind==='route'){
+  check(actTask(s,{type:'walk',index:s.maze.goal})===s);
+  const seen=new Set(),queue=[s];
+  while(queue.length){
+   s=queue.shift();
+   if(taskDone(s))break;
+   if(seen.has(s.maze.position))continue;
+   seen.add(s.maze.position);
+   for(const direction of Object.keys(s.maze.cells[s.maze.position]))queue.push(actTask(s,{type:'walk',direction}));
+  }
+  check(s.maze.moves===6);
+ }
  if(t.kind==='experiment')for(let index=0;index<6;index++){s=actTask(s,{type:'observe',index});check(s.observed.includes(index))}
  check(taskDone(s));check(actTask(s,{type:'observe',index:0})===s)}
 let p={schema:1,done:[],tactile:['fossils']};check(finishLab(p,'fossils',3).tactile[0]==='fossils');throws(()=>validateLabProgress({...p,tactile:['bad']}));throws(()=>newTask('bad'));
