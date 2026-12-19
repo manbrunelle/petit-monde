@@ -17,7 +17,10 @@ try{
  const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
  const tap=async(x,y)=>{await touch('touchStart',[{x,y}]);await touch('touchEnd',[])};
  const key='notre-univers-immersive-preview-v1';
- const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{}'),key);
+ let familyPositions=false;
+ const saved=()=>page.evaluate(async ({key,familyPositions})=>familyPositions?(await import('./backup.mjs')).readMapPositions(localStorage):JSON.parse(localStorage.getItem(key)||'{}'),{key,familyPositions});
+ const seedPosition=entrance=>page.evaluate(async entrance=>{const {readMapPositions,writeData}=await import('./backup.mjs');writeData(localStorage,'map-positions',{...readMapPositions(localStorage),older:entrance})},entrance);
+
  await page.locator('#center').tap();
  await page.locator('#follow').tap();assert.equal(await page.locator('#follow').getAttribute('aria-pressed'),'true');
  await page.locator('#follow').tap();assert.equal(await page.locator('#follow').getAttribute('aria-pressed'),'false');
@@ -78,7 +81,8 @@ try{
 
  await page.setViewportSize({width:1000,height:700});
 
- await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-shell.html');
+ const legacyBefore=await saved();familyPositions=true;await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-shell.html');
+ assert.deepEqual(await saved(),legacyBefore);
  await page.locator('form input').nth(0).fill('123456');
  await page.locator('form input').nth(1).fill('123456');
  await page.getByRole('button',{name:'Créer le verrou'}).click();
@@ -87,7 +91,7 @@ try{
  const screens=['school','collection','collection','collection','collection','collection','labs','labs','labs','labs','labs','labs','explorer-home'];
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
-   await page.evaluate(({key,entrance})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all.older=entrance;localStorage.setItem(key,JSON.stringify(all))},{key,entrance});
+   await seedPosition(entrance);
    await page.reload();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    const frame=page.frameLocator('iframe');
@@ -133,7 +137,7 @@ try{
  await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']})});
  for(let i=0;i<destinations.length;i++){
    const entrance={x:3+(i%4)*5,y:4+Math.floor(i/4)*5};
-   await page.evaluate(({key,entrance})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all.older=entrance;localStorage.setItem(key,JSON.stringify(all))},{key,entrance});
+   await seedPosition(entrance);
    await page.reload();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).click();
@@ -176,6 +180,9 @@ try{
  await page.frameLocator('iframe').locator('canvas').waitFor();
  assert.deepEqual(await saved(),savedBeforeSwitch);
  console.log('Main shell profile switch preserves positions and requires adult authentication.');
+ const backupMap=await page.evaluate(async()=>{const {createBackup,sha256,readMapPositions}=await import('./backup.mjs');const b=createBackup(localStorage,sha256),archive=await b.inspect(await b.pack());return JSON.stringify(archive['map-positions'])===JSON.stringify(readMapPositions(localStorage))});
+ assert.ok(backupMap);console.log('Main family backup includes the four map profile positions.');
+
  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await context.setOffline(true);

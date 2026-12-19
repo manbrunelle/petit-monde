@@ -220,3 +220,6 @@ Une liste initiale de voix distantes n'interrompt plus l'attente de la voix loca
 
 ## rc-prep.32 — coopération des enfants
 Tours illustrés avec les avatars, progression commune et consigne locale au changement de tour. Le dispositif distant verrouille les réponses en attente, permet une vérification bornée, distingue une mauvaise réponse d'une réponse obsolète et évite les écritures redondantes. Les deux modes conservent leurs checkpoints séparés et la validation parentale. La recette Chromium utilise deux connexions WebRTC réelles dans le navigateur, sans données de la famille.
+
+## rc-prep.33 — positions de carte sauvegardées
+La carte intégrée lit et écrit les quatre positions dans la sauvegarde familiale atomique, avec import non destructif des anciennes positions valides si la clé est absente. La clé de prévisualisation historique n'est jamais supprimée ni modifiée par la carte intégrée. Les archives partielles, la restauration et le secours préservent les positions selon les règles existantes. Une position changée depuis une autre session n'est pas écrasée par une arrivée tardive. Les positions invalides sont refusées.

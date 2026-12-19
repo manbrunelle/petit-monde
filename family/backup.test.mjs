@@ -123,3 +123,24 @@ check(rehearsal.restored===1);check(rehearsal.preserved>0);check(rehearsal.write
 {
  const {newLabProgress,recordLabAttempt}=await import('./discovery-labs.mjs');let p=newLabProgress();p=recordLabAttempt(p,'older','space',0);p=recordLabAttempt(p,'older','space',0);p=recordLabAttempt(p,'younger','body',0);const m=new Map([['drawing','historical']]),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash);const archive=await bk.pack({'discovery-labs':p});assert.deepEqual((await bk.inspect(archive))['discovery-labs'],p);await bk.restore(archive,()=>true);assert.deepEqual(snapshot(st)['discovery-labs'],p);bk.release(()=>true);await bk.restore(await bk.pack({'name:older':'Copie'}),()=>true);assert.deepEqual(snapshot(st)['discovery-labs'],p);assert.equal(m.get('drawing'),'historical');await assert.rejects(()=>bk.pack({'discovery-labs':{...p,adaptive:{older:{space:{level:9,streak:0}}}}}));console.log('5 contrôles de sauvegarde adaptative des ateliers réussis');
 }
+
+
+{
+ const {readMapPositions,validateMapPositions}=await import('./backup.mjs'),{STORAGE_KEY}=await import('./immersive-world-contract.mjs');
+ const legacy={older:{x:2,y:2},younger:{x:3,y:4},adult1:{x:12,y:5},ignored:{x:2,y:2}},legacyRaw=JSON.stringify(legacy),m=new Map([[STORAGE_KEY,legacyRaw],['drawing','historical']]),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash);
+ const before={older:legacy.older,younger:legacy.younger};assert.deepEqual(readMapPositions(st),before);assert.deepEqual(snapshot(st)['map-positions'],before);
+ writeData(st,'name:older','Arthur');assert.deepEqual(snapshot(st)['map-positions'],before);assert.equal(m.get(STORAGE_KEY),legacyRaw);
+ const now={...before,older:{x:13,y:6},adult2:{x:11,y:6}};
+ writeData(st,'map-positions',now);const archive=await bk.pack();assert.deepEqual((await bk.inspect(archive))['map-positions'],now);
+ await bk.restore(await bk.pack({'name:older':'Copie'}),()=>true);assert.deepEqual(readMapPositions(st),now);bk.release(()=>true);
+ await bk.restore(await bk.pack({'map-positions':before}),()=>true);assert.deepEqual(readMapPositions(st),before);await bk.recover(()=>true);assert.deepEqual(readMapPositions(st),now);bk.release(()=>true);
+ await bk.restore(await bk.pack({'map-positions':{}}),()=>true);assert.deepEqual(readMapPositions(st),{});await bk.recover(()=>true);assert.deepEqual(readMapPositions(st),now);
+ assert.equal(m.get(STORAGE_KEY),legacyRaw);assert.equal(m.get('drawing'),'historical');
+ for(const bad of [{older:{x:12,y:5}},{unknown:{x:2,y:2}},{older:{x:1.5,y:2}},{older:{x:2,y:2,secret:'x'}}])assert.throws(()=>validateMapPositions(bad));
+ console.log('16 contrôles de migration non destructive, sauvegarde et récupération des positions de carte réussis');
+}
+
+{
+ const {readMapPositions,RESCUE_KEY}=await import('./backup.mjs');const m=new Map(),st={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},bk=createBackup(st,hash),map={older:{x:13,y:6}};
+ writeData(st,'map-positions',map);st.setItem(RESCUE_KEY,await bk.pack({'name:older':'Ancienne copie'}));await bk.recover(()=>true);assert.deepEqual(readMapPositions(st),map);console.log('Ancien secours sans carte : position actuelle conservée');
+}
