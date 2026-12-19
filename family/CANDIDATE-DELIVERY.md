@@ -37,3 +37,7 @@ La rc-prep.8 relit les tentatives de code parental après le calcul asynchrone d
 
 
 rc-prep.9 : lectures graphiques simultanées mutualisées, URL d'images libérées lorsque plus aucun élément visible ne les utilise ; minuteur de lecture contrôlé au retour de veille et avant les callbacks de fin de narration. Aucun stockage familial modifié par ces optimisations. La consommation réelle de mémoire reste à mesurer sur tablette.
+
+
+## rc-prep.37 — recette tablette
+Le registre et le cache portent la version 1.0.0-rc-prep.37. Vérifier la version dans l'espace adulte avant tout import. Sur Android, tester Rex avec une voix française locale, puis couper Internet et répéter la lecture. Noter le message exact en cas d'échec. En paysage, suivre un trajet dans les deux sens, vérifier le recentrage à l'arrivée, mettre l'application en arrière-plan puis revenir et relancer pour contrôler la position. Utiliser uniquement des profils fictifs avant validation. Le dossier CI exemple reste non déployable : reconstruire pour l'origine HTTPS privée réelle après accord explicite et vérifier son inventaire SHA-256. Aucun déploiement automatique.
