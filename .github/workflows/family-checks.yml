@@ -29,6 +29,7 @@ jobs:
           node family/school.test.mjs
           node family/school-extended.test.mjs
           node family/media.test.mjs
+          node family/speech-local.test.mjs
           node family/rex-collection.test.mjs
           node family/adventures.test.mjs
           node family/village.test.mjs
@@ -55,3 +56,4 @@ jobs:
           path: ${{ runner.temp }}/nu-dossier/
           retention-days: 7
           if-no-files-found: error
+

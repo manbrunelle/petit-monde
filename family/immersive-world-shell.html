@@ -231,4 +231,45 @@ main[data-screen=games] .game-room-grid,main[data-screen=games] .game-room-modes
 .library-book-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:120px;gap:8px}.library-book-cover img{width:100%;max-height:210px;object-fit:contain}.junior-play-scene{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;background:#fff3d6;color:#173530;border-radius:20px}.junior-play-scene .portal-art{width:100px;height:100px;flex:none}.junior-play-scene button{min-height:48px}.junior-play-scene p{flex:1;min-width:100px}.junior-play-scene .portal-art img{width:100%;height:100%;object-fit:contain}
 
 #main[data-screen=profiles]{position:relative;isolation:isolate}.profile-family-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:24px;pointer-events:none}.profile-family-scene img{width:100%;height:100%;object-fit:cover;opacity:.38}.profile-grid .portal-card{min-width:0;background:rgba(255,255,255,.92);color:#173530;border-radius:24px}.profile-grid .portal-art{height:clamp(100px,24vh,240px);width:100%;max-width:none}.profile-grid .portal-art img{height:100%;width:100%;object-fit:contain}.collection-figure[role=button]{cursor:pointer;touch-action:manipulation}.collection-figure[role=button]:focus-visible{outline:3px solid #287c68;outline-offset:4px}.collection-rex-guide,.collection-rex-celebration{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.collection-rex-guide img,.collection-rex-celebration img{width:min(180px,45vw);height:auto;object-fit:contain}.collection-rex-guide button{min-height:44px}.collection-rex-guide canvas,.collection-rex-celebration canvas{max-width:180px!important}@media(prefers-reduced-motion:no-preference){.profile-grid .portal-card{animation:profile-arrive .25s ease-out both}.profile-grid .portal-card:nth-child(2){animation-delay:40ms}.profile-grid .portal-card:nth-child(3){animation-delay:80ms}.profile-grid .portal-card:nth-child(4){animation-delay:120ms}@keyframes profile-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+/* Arthur: explicit layout areas, no implicit grid placement. */
+body[data-role=older] #main[data-screen=home]{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "guide" "portals" "mission" "status";gap:10px;align-content:start}
+body[data-role=older] #main[data-screen=home]>h1{grid-area:heading}
+body[data-role=older] #main[data-screen=home]>.portal-intro{grid-area:guide;min-width:0;background:#fff9e899;border:0;box-shadow:none;margin:0;padding:8px}
+body[data-role=older] #main[data-screen=home]>.world-grid{grid-area:portals;min-width:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{grid-area:mission;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px;background:#fff9e8dd}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission p{margin:0;flex:1 1 180px;font-size:14px}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{min-height:0;padding:6px;background:#fff9e8c9;box-shadow:none}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{background:transparent;height:clamp(64px,12vh,115px);aspect-ratio:auto}
+body[data-role=older] #main[data-screen=home]>.world-grid small{display:none}
+body[data-role=older] #main[data-screen=home]>.home-landscape>.family-graphic{opacity:.85}
+@media(orientation:landscape) and (min-width:650px){
+body[data-role=older] #main[data-screen=home]{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);grid-template-areas:"heading heading" "guide portals" "mission mission" "status status";gap:8px}
+body[data-role=older] #main[data-screen=home]>.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+body[data-role=older] #main[data-screen=home]>.portal-intro{align-self:stretch;justify-content:center;text-align:center;background:transparent}
+body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{height:clamp(110px,32vh,260px)}
+body[data-role=older] #main[data-screen=home]>.world-grid .portal-label{font-size:clamp(13px,1.8vw,20px)}
+body[data-role=older] #main[data-screen=home]>.explorer-daily-mission h2{font-size:15px}
+}
+
+
+/* Compact tablet home: fit the six portals, guide and mission in the landscape viewport. */
+.fullscreen-toggle{min-height:44px;white-space:nowrap;flex:none}
+.school-rex-figure[data-speaking=true],.workshop-rex[data-speaking=true],[data-speaking=true]>.family-graphic{animation:rex-speaking .5s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes rex-speaking{from{transform:translateY(0)}to{transform:translateY(-5px) rotate(-2deg)}}
+.workshop-rex{position:absolute;right:4%;bottom:8%;width:clamp(54px,10vw,112px);height:clamp(54px,10vw,112px);display:grid;place-items:center;z-index:2;pointer-events:none;font-size:36px}
+.workshop-rex>.family-graphic{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.workshop-rex:has(img){font-size:0}
+@media(prefers-reduced-motion:reduce){.school-rex-figure[data-speaking=true],.workshop-rex[data-speaking=true],[data-speaking=true]>.family-graphic{animation:none}}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older] #main[data-screen=home]{padding:8px 14px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2.7fr);grid-template-areas:"heading heading" "guide portals" "mission mission" "status status";gap:6px}
+ body[data-role=older] #main[data-screen=home]>h1{margin:0;line-height:1.15}
+ body[data-role=older] #main[data-screen=home]>.world-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:stretch;min-height:0}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-card{min-height:44px;justify-content:center;gap:4px;padding:5px}
+ body[data-role=older] #main[data-screen=home]>.world-grid .portal-art{height:clamp(48px,12vh,100px)}
+ body[data-role=older] #main[data-screen=home]>.portal-intro{display:flex;flex-direction:column;justify-content:center;min-height:0}
+ body[data-role=older] #main[data-screen=home]>.portal-intro .portal-art{width:100%;height:clamp(100px,28vh,220px);flex:none}
+ body[data-role=older] #main[data-screen=home]>.portal-intro p{margin:0;line-height:1.2}
+ body[data-role=older] #main[data-screen=home]>.explorer-daily-mission{padding:6px;gap:6px}
+ body[data-role=older] #main[data-screen=home]>#status:empty{display:none}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Recette immersive locale uniquement · Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./immersive-world-shell.mjs"></script></body></html>

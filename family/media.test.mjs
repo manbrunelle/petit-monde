@@ -41,3 +41,7 @@ console.log(n+' tests médias, cursive et missions réelles réussis');
 
 const {alternatingParentVoice}=await import('./media.mjs');
 {const listen=alternatingParentVoice(()=>0);assert.equal(await listen(async()=>true),'adult1');assert.equal(await listen(async()=>true),'adult2');assert.equal(await listen(async()=>true),'adult1');const fallback=alternatingParentVoice(()=>.9);assert.equal(await fallback(async id=>id==='adult1'),'adult1');assert.equal(await fallback(async id=>id==='adult1'),'adult1');assert.equal(await fallback(async()=>false),null);assert.equal(await fallback(async()=>{throw Error('must not play')},()=>false),null);let release;const pending=listen(()=>new Promise(r=>release=r));assert.equal(await listen(async()=>true),null);release(true);await pending;console.log('Parent voice alternation: 8 checks passed');}
+
+
+// The diagnostic signal has a valid PCM WAV header and requires no network asset.
+{const {diagnosticTone}=await import('./media-ui.mjs');const wav=diagnosticTone(),data=await wav.arrayBuffer(),v=new DataView(data);const assert=(await import('node:assert/strict')).default;assert.equal(wav.type,'audio/wav');assert.equal(new TextDecoder().decode(data.slice(0,4)),'RIFF');assert.equal(v.getUint32(24,true),16000);assert.equal(v.getUint32(40,true),16000);assert.equal(v.getUint32(4,true),data.byteLength-8);console.log('Five WAV diagnostic assertions passed.');}

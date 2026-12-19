@@ -1,5 +1,5 @@
 // Candidate preparation: this register never changes family saves or authorizes release.
-export const CANDIDATE='1.0.0-rc-prep.17';
+export const CANDIDATE='1.0.0-rc-prep.18';
 export const DEVICE_CHECKS=Object.freeze([
  ['profiles','Quatre profils, verrou parental et séparation des progrès'],
  ['graphics','13 packs V3 réels : 649 illustrations, 686 associations'],
@@ -62,3 +62,4 @@ export function mountCandidate(root,{authorized,download}){
  device.onchange=()=>{for(const s of Object.values(fields))s.value='pending';refresh()};const b=el('button','Exporter le rapport de recette');b.type='button';b.onclick=()=>{if(authorized())download(JSON.stringify(report(),null,2),'notre-univers-recette-'+device.value+'.json')};refresh();
  el('h3','Réunir les rapports des appareils');el('p','Sélectionne les rapports JSON de cette version uniquement. Aucun fichier ne sera conservé.');const input=el('input');input.type='file';input.multiple=true;input.accept='.json';input.setAttribute('aria-label','Rapports de recette à réunir');const summary=el('p','');summary.setAttribute('role','status');let verified=null;input.onchange=()=>{verified=null;summary.textContent=''};const compare=el('button','Comparer les rapports');compare.type='button';compare.onclick=async()=>{if(!authorized())return;verified=null;const files=Array.from(input.files||[]);try{if(!files.length||files.length>3||files.some(f=>f.size>64000))throw Error('Choisis un à trois rapports JSON');const texts=await Promise.all(files.map(f=>f.text()));if(!authorized()||files.some((f,i)=>f!==input.files[i])||files.length!==input.files.length)return;verified=consolidateCandidate(texts,true);summary.textContent=verified.failed+' échecs · '+verified.pending+' contrôles non réalisés · '+verified.missing.length+' types d’appareils absents. Aucune publication autorisée.'}catch(e){if(authorized())summary.textContent=e.message}};const exportSummary=el('button','Exporter le bilan des appareils');exportSummary.type='button';exportSummary.onclick=()=>{if(authorized()&&verified)download(JSON.stringify(verified,null,2),'notre-univers-recette-bilan.json')};
 }
+
