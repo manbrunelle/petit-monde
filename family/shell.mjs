@@ -34,16 +34,35 @@ const main=document.querySelector('#main'),nav=document.querySelector('#nav');
 let model,view='profiles',generation=0,cleanup=()=>{},screenGraphics=graphicsSession();
 const gameStore=createGameStore(localStorage);
  // A real user gesture is required for fullscreen; do not force device rotation.
- const full=document.createElement('button');full.type='button';full.className='fullscreen-toggle';full.textContent='⛶ Plein écran';full.setAttribute('aria-label','Plein écran');
- if(document.documentElement.requestFullscreen){nav.after(full);full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='Plein écran indisponible sur cet appareil'}});document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?'Quitter le plein écran':'⛶ Plein écran';full.setAttribute('aria-label',full.textContent)})}
+ const full=document.createElement('button');full.type='button';full.className='fullscreen-toggle';const fullIcon=node('span',undefined,full);
+ fullIcon.setAttribute('aria-hidden','true');
+ const fullLabel=node('span',undefined,full);
+ function updateFullscreen(){
+  const active=!!document.fullscreenElement;
+  fullIcon.textContent=active?'↙':'⛶';
+  fullLabel.textContent=active?'Quitter le plein écran':'Plein écran';
+  full.setAttribute('aria-label',fullLabel.textContent);
+  full.setAttribute('aria-pressed',String(active));
+ }
+ updateFullscreen();
+ if(document.documentElement.requestFullscreen){nav.after(full);full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='Plein écran indisponible sur cet appareil'}});document.addEventListener('fullscreenchange',updateFullscreen)}
 
 function node(tag,text,parent=main){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el}
-const shellControlSlots={"Verrouiller":"shell.control.0","Jouer sur plusieurs appareils":"shell.control.1","Tournois et statistiques":"shell.control.2","Suivi pédagogique du grand frère":"shell.control.3","Studio vocal familial":"shell.control.4","📚 Ma boîte à histoires":"shell.control.5","Jouer seul":"shell.control.6","Jouer à deux":"shell.control.7","🤝 Aventure sur deux appareils":"shell.control.8","Sauvegardes et migration":"shell.control.9"};
+const shellControlSlots={"Jouer sur plusieurs appareils":"shell.control.1","Tournois et statistiques":"shell.control.2","Suivi pédagogique du grand frère":"shell.control.3","Studio vocal familial":"shell.control.4","📚 Ma boîte à histoires":"shell.control.5","Jouer seul":"shell.control.6","Jouer à deux":"shell.control.7","🤝 Aventure sur deux appareils":"shell.control.8","Sauvegardes et migration":"shell.control.9"};
 function button(parent,label,fn,cls){const b=node('button',label,parent);b.type='button';if(shellControlSlots[label])screenGraphics.attach(b,shellControlSlots[label]);if(cls)b.className=cls;b.onclick=()=>{try{fn()}catch(e){showError(e)}};return b}
 function showError(e){const status=document.querySelector('#status')||node('p',undefined);status.id='status';status.setAttribute('role','alert');status.textContent=e.message||'Action impossible';}
 function status(){const p=node('p','');p.id='status';p.setAttribute('aria-live','polite');return p}
 function title(t){const h=node('h1',t);const slot=({setup:'shell.screen.profiles',auth:'shell.screen.profiles',journal:'atlas.03-dinos.carnet-fouille','world-map':'shell.screen.collection',village:'village.object.house',labs:'school.heading.work','explorer-home':'village.object.house','school-parents':'shell.control.3',exercise:'collection.card.fish',legacy:'village.avatar.younger','arcade-menu':'shell.screen.arcade','extra-setup':'shell.screen.games','memory-setup':'games.card.memory',play:'shell.screen.games'})[view]||'shell.screen.'+view;screenGraphics.attach(h,slot)}
-function clear(next){cancelLocalSpeech();screenGraphics.close();screenGraphics=graphicsSession();cleanup();cleanup=()=>{};generation++;view=next;main.classList.remove('scenic-room');main.dataset.screen=next;document.body.dataset.screen=next;document.body.dataset.role=model?.current()||'guest';main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){button(nav,'Profils',()=>{model.lock();choose()});button(nav,'Verrouiller',()=>{model.lock();choose()})}}
+function clear(next){cancelLocalSpeech();screenGraphics.close();screenGraphics=graphicsSession();cleanup();cleanup=()=>{};generation++;view=next;main.classList.remove('scenic-room');main.dataset.screen=next;document.body.dataset.screen=next;document.body.dataset.role=model?.current()||'guest';main.replaceChildren();nav.replaceChildren();if(model?.hasPin()){const profiles=button(nav,'Profils',()=>{model.lock();choose()},'profiles-switch');
+ profiles.setAttribute('aria-label','Profils');
+ profiles.title='Verrouiller et changer de profil';
+ const family=node('span',undefined,profiles);
+ family.setAttribute('aria-hidden','true');
+ for(const [id,icon] of [['adult1','👨'],['adult2','👩'],['older','👦'],['younger','👧']]){
+  const portrait=node('span',icon,family);
+  screenGraphics.attach(portrait,'village.avatar.'+id);
+ }
+}}
 function input(form,id,labelText,secret=false){const l=node('label',labelText,form);l.htmlFor=id;const x=node('input',undefined,form);x.id=id;x.type=secret?'password':'text';x.required=true;x.maxLength=secret?6:40;if(secret){x.inputMode='numeric';x.pattern='[0-9]{6}';x.autocomplete='off'}return x}
 function formSubmit(form,label,handler){const b=node('button',label,form);b.type='submit';b.className='primary';form.onsubmit=async e=>{e.preventDefault();b.disabled=true;const g=generation;try{await handler(g)}catch(err){if(g===generation)showError(err)}finally{b.disabled=false}}}
 function setup(){clear('setup');title('Configuration par un adulte');node('p','Avant de confier cet appareil à un enfant, choisissez un code parental à six chiffres. Ce verrou local ne remplace pas un compte sécurisé.');const f=node('form');const a=input(f,'pin','Code parental',true),b=input(f,'confirmation','Confirmer le code',true);formSubmit(f,'Créer le verrou',async g=>{await model.setupPin(a.value,b.value);if(g===generation)choose()});status()}

@@ -66,6 +66,15 @@ const carLoops=[
 export const CAR_ROUTES=carLoops.map(loop=>loop.map(n=>ROAD_NODES[n]));
 export function pointAlong(route,t){const lengths=route.slice(1).map((b,i)=>distance(route[i],b)),total=lengths.reduce((a,b)=>a+b,0);let d=((t%total)+total)%total;for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){const a=route[i],b=route[i+1],f=d/lengths[i];return {...p(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f),face:b.x<a.x?-1:1}}d-=lengths[i]}return {...route[0],face:1}}
 export function advanceMap(pos,route,speed){let q={...pos},path=[...route];while(path.length){const n=path[0],d=distance(q,n);if(d<=speed){q={...n};path.shift();speed-=d}else{q=p(q.x+(n.x-q.x)*speed/d,q.y+(n.y-q.y)*speed/d);break}}return {position:q,path}}
+// Keep the bends Arthur has crossed until Rex reaches them. Re-routing to the
+// nearest road node on every frame can repeatedly send Rex back to the same bend.
+export function followTrail(rex,turns,leader,budget,gap){
+ const path=[...turns,leader];
+ let length=0,previous=rex;
+ for(const next of path){length+=distance(previous,next);previous=next}
+ const moved=advanceMap(rex,path,Math.min(budget,Math.max(0,length-gap)));
+ return {position:moved.position,turns:moved.path.slice(0,-1)};
+}
 // Bird destinations are sampled anywhere in the panorama, not from the road graph.
 export function birdFlight(random=Math.random){const waypoint=()=>p(4+random()*92,5+random()*79);let from=waypoint(),to=waypoint(),progress=0;return dt=>{progress+=dt/Math.max(3,distance(from,to)/7);if(progress>=1){from=to;to=waypoint();progress=0}const s=progress*progress*(3-2*progress);return {...p(from.x+(to.x-from.x)*s,from.y+(to.y-from.y)*s+Math.sin(progress*Math.PI)*2),face:to.x<from.x?-1:1}}}
 // Walkable terrain envelopes: grass, paths, plazas and bridges, not open water.
