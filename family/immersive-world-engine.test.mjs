@@ -31,3 +31,21 @@ test('inertia decays, respects bounded timestep and halts at a boundary',()=>{
  assert.deepEqual(velocity,{x:0,y:0});
  assert.deepEqual(cameraMomentum(recenter({x:0,y:0},1024,600),{x:0,y:1000},.05,1024,600).velocity,{x:0,y:0});
 });
+
+import {createWorldLayout,isWater,isBridge,isRoad,worldRoute,createPatrols,patrolPosition,followCamera,buildingAt} from './immersive-world-engine.mjs';
+test('world paths cross the river only by the two existing bridges and preserve entrances',()=>{
+ const {grid,places}=createWorldLayout();
+ for(const {x,y,id} of places){const p=worldRoute(grid,{x:2,y:2},{x,y:y+1});assert.ok(p,id);assert.ok(p.every(a=>grid[a.y][a.x]===0));for(const a of p.filter(a=>a.x===12))assert.ok(isBridge(a.x,a.y))}
+ for(const y of [6,16]){assert.ok(isRoad(12,y));assert.ok(isRoad(11,y)&&isRoad(13,y));assert.equal(grid[y][12],0)}
+ for(let y=1;y<23;y++)if(isWater(12,y))assert.equal(grid[y][12],1)
+});
+test('ground patrols stay on the collision grid and turn back without teleportation',()=>{
+ const {grid}=createWorldLayout(),patrols=createPatrols(grid);assert.equal(patrols.length,3);
+ for(const p of patrols){for(let d=0;d<2*(p.path.length-1);d+=.07){const a=patrolPosition(p.path,d),b=patrolPosition(p.path,d+.07);assert.equal(grid[Math.round(a.y)][Math.round(a.x)],0);assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.071)}assert.deepEqual(patrolPosition(p.path,2*(p.path.length-1)),p.path[0])}
+});
+test('building hit test uses visual depth and camera follows only outside the safe viewing area',()=>{
+ const c=recenter({x:5,y:5},1024,600),p={x:5,y:5};assert.deepEqual(followCamera(c,p,1024,600,.05),c);
+ let camera=c;for(let i=0;i<80;i++)camera=followCamera(camera,{x:14,y:8},1024,600,.05);
+ const screen=project({x:14,y:8});assert.ok(screen.x*camera.zoom+camera.x<=1024*.73);assert.ok(screen.y*camera.zoom+camera.y<=600*.77);
+ const places=[{x:5,y:5,id:'rear'},{x:5,y:6,id:'front'}];assert.equal(buildingAt(places,{x:488,y:280},c).id,'front')
+});

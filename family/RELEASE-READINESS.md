@@ -198,3 +198,6 @@ Les repères réutilisent les vrais identifiants de la forêt, de l'école et du
 
 ## rc-prep.25 — Rex guide la route
 Rex lit automatiquement la direction du prochain repère, et Écouter Rex répète la consigne actuelle plutôt que la consigne d'introduction. Le texte de la version candidate est lié au numéro réel, sans étiquette d'interface obsolète.
+
+## rc-prep.26 — déplacements et collisions de la carte
+La géométrie d'origine (13 entrées et positions sauvegardées) est partagée avec les tests. Les chemins sont préférés par le calcul d'itinéraire, sans interdire de marcher sur l'herbe ; ponts visibles et accès cohérents, sélection suivant la profondeur visuelle. Voiture, dinosaure et animal suivent des patrouilles sans traverser les cases bloquées ; bateau limité à la portion de rivière entre ponts. Suivi de caméra optionnel. Aucune migration des positions.

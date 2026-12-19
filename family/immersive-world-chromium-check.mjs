@@ -19,6 +19,8 @@ try{
  const key='notre-univers-immersive-preview-v1';
  const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{}'),key);
  await page.locator('#center').tap();
+ await page.locator('#follow').tap();assert.equal(await page.locator('#follow').getAttribute('aria-pressed'),'true');
+ await page.locator('#follow').tap();assert.equal(await page.locator('#follow').getAttribute('aria-pressed'),'false');
  await tap(500,350); // spawn, no building
  await page.locator('#profile').selectOption('younger');
  assert.deepEqual((await saved()).older,{x:2,y:2});
@@ -41,6 +43,7 @@ try{
  await tap(500,398); // school facade at spawn-relative y+48
  await page.locator('#enter').waitFor({state:'visible',timeout:10000});
  assert.deepEqual((await saved()).older,{x:3,y:4});
+ assert.deepEqual(JSON.parse(await page.locator('canvas').getAttribute('data-position')),{x:3,y:4});
  await page.locator('#enter').tap();
  await page.locator('#interior').waitFor({state:'visible'});
  const before=await saved();
@@ -57,6 +60,21 @@ try{
  assert.deepEqual(await saved(),prior);
  assert.deepEqual(errors,[]);
  console.log('Chromium navigation smoke checks passed with nine decoded graphics.');
+ // Actual bridge crossing with touch in portrait and both tablet landscapes.
+ for(const [width,height,y] of [[600,1024,6],[1024,600,16],[1024,768,6]]){
+   await page.setViewportSize({width,height});
+   await page.evaluate(({key,y})=>{const data=JSON.parse(localStorage.getItem(key)||'{}');data.older={x:11,y};localStorage.setItem(key,JSON.stringify(data))},{key,y});
+   await page.reload();await page.locator('#center').tap();
+   await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x===11&&p.y===y},y);
+   const bounds=await page.locator('canvas').boundingBox();
+   await tap(bounds.x+bounds.width/2+96,bounds.y+bounds.height/2+48);
+   await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x>11&&p.x<13&&p.y===y},y,{timeout:5000});
+   await page.waitForFunction(y=>{const p=JSON.parse(document.querySelector('canvas').dataset.position||'null');return p?.x===13&&p.y===y},y,{timeout:5000});
+   assert.deepEqual((await saved()).older,{x:13,y});
+ }
+ console.log('Three actual touch bridge crossings in portrait and tablet landscapes passed.');
+ await page.setViewportSize({width:1000,height:700});
+
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/immersive-world-shell.html');
  await page.locator('form input').nth(0).fill('123456');
  await page.locator('form input').nth(1).fill('123456');
