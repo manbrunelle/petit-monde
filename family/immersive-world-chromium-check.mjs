@@ -183,6 +183,35 @@ try{
    if(i%2)await canvas.tap({position:click});
    else await action.tap();
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
+   if(screens[i]==='collection'){
+    const room=page.locator('.collection-stage[data-stage=explore]');
+    await room.locator('.collection-landscape>img').waitFor();
+    await page.waitForFunction(()=>[...document.querySelectorAll('.collection-discovery')].every(b=>b.querySelector('img')?.naturalWidth>0));
+    for(const [width,height] of [[1024,600],[1280,800]]){
+     await page.setViewportSize({width,height});
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+     assert.equal(await page.locator('#main>h1').isVisible(),false);
+     assert.equal(await page.locator('.collection-tools').isVisible(),false);
+     const report=await room.evaluate(root=>{
+      const items=[...root.querySelectorAll('.collection-discovery')];
+      const bad=items.filter(b=>{
+       const img=b.querySelector('img'),r=img.getBoundingClientRect(),box=b.getBoundingClientRect();
+       return getComputedStyle(b).backgroundColor!=='rgb(255, 249, 232)'||getComputedStyle(img).opacity!=='1'||
+        r.height<65||box.bottom>innerHeight||box.left<0||box.right>innerWidth||
+        !b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      });
+      return {total:items.length,bad:bad.map(b=>b.innerText),overflow:Math.max(root.scrollHeight-root.clientHeight,document.documentElement.scrollHeight-innerHeight)};
+     });
+     assert.ok(report.total>=4&&!report.bad.length&&report.overflow<=2,JSON.stringify(report));
+    }
+    await page.setViewportSize({width:1000,height:700});
+    if(destinations[i]==='science'){
+     await room.getByRole('button',{name:/Aimant/}).tap();
+     await page.locator('.collection-stage[data-stage=question]').waitFor();
+     await page.locator('.collection-stage').getByRole('button',{name:'Retour',exact:true}).tap();
+     await room.waitFor();
+    }
+   }
    if(screens[i]==='labs'){
     for(const [width,height] of [[1024,600],[1024,768]]){
      await page.setViewportSize({width,height});
