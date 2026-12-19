@@ -223,3 +223,6 @@ Tours illustrés avec les avatars, progression commune et consigne locale au cha
 
 ## rc-prep.33 — positions de carte sauvegardées
 La carte intégrée lit et écrit les quatre positions dans la sauvegarde familiale atomique, avec import non destructif des anciennes positions valides si la clé est absente. La clé de prévisualisation historique n'est jamais supprimée ni modifiée par la carte intégrée. Les archives partielles, la restauration et le secours préservent les positions selon les règles existantes. Une position changée depuis une autre session n'est pas écrasée par une arrivée tardive. Les positions invalides sont refusées.
+
+## rc-prep.34 — performances des animations
+Le lecteur de planches ne redessine plus une pose identique à chaque rafraîchissement d'écran. Il conserve la cadence réelle de l'animation et force un rendu lors d'un changement de visibilité ou de préférence de mouvement. Test de comptage des dessins dans Chromium ; aucun benchmark matériel revendiqué.

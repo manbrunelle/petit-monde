@@ -4,8 +4,11 @@ export function spriteFrame(a,elapsed,reduced=false){const m=a.animation;if(!m||
 export function spriteClock(asset,once=false){spriteFrame(asset,0);const duration=asset.animation.frames*1000/asset.animation.fps;let elapsed=0,previous=null,complete=false;
  return {pause(){previous=null},step(t){if(!Number.isFinite(t)||t<0)throw Error('Temps invalide');if(!complete){if(previous!==null)elapsed+=Math.max(0,t-previous);previous=t;if(once&&elapsed>=duration){elapsed=duration;complete=true}}return this.state()},state(){return {elapsed:complete?(asset.animation.frames-1)*1000/asset.animation.fps+0.001:elapsed,complete}}}
 }
+// A low-FPS sheet must not repaint the very same pose on every 60Hz refresh.
+export function spriteDrawGate(){let previous=-1;return (index,force=false)=>{if(!force&&previous===index)return false;previous=index;return true}}
 export async function mountSprite(canvas,asset,blob,{valid=()=>true,once=false}={}){const bitmap=await createImageBitmap(blob);if(!valid()||bitmap.width!==asset.width||bitmap.height!==asset.height){bitmap.close();throw Error('Planche indisponible')}let dead=false,frame=0;const media=matchMedia('(prefers-reduced-motion: reduce)'),ctx=canvas.getContext('2d');if(!ctx){bitmap.close();throw Error('Canvas indisponible')}let clock;try{clock=spriteClock(asset,once)}catch(e){bitmap.close();throw e}const first=spriteFrame(asset,0,true);canvas.width=first.w;canvas.height=first.h;
- function draw(t){if(dead||!valid())return;const f=spriteFrame(asset,t,media.matches);ctx.clearRect(0,0,f.w,f.h);ctx.drawImage(bitmap,f.x,f.y,f.w,f.h,0,0,f.w,f.h)}
+ const shouldDraw=spriteDrawGate();function draw(t,force=false){if(dead||!valid())return;const f=spriteFrame(asset,t,media.matches);if(!shouldDraw(f.i,force))return;ctx.clearRect(0,0,f.w,f.h);ctx.drawImage(bitmap,f.x,f.y,f.w,f.h,0,0,f.w,f.h)}
  function tick(t){if(dead||!valid()||document.hidden||media.matches){clock.pause();return}const state=clock.step(t);draw(state.elapsed);if(!state.complete)frame=requestAnimationFrame(tick)}
- function refresh(){cancelAnimationFrame(frame);clock.pause();if(!dead&&valid()){const state=clock.state();draw(state.elapsed);if(!document.hidden&&!media.matches&&!state.complete)frame=requestAnimationFrame(tick)}}
+ function refresh(){cancelAnimationFrame(frame);clock.pause();if(!dead&&valid()){const state=clock.state();draw(state.elapsed,true);if(!document.hidden&&!media.matches&&!state.complete)frame=requestAnimationFrame(tick)}}
  document.addEventListener('visibilitychange',refresh);media.addEventListener('change',refresh);refresh();return ()=>{if(dead)return;dead=true;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',refresh);media.removeEventListener('change',refresh);bitmap.close()}}
+

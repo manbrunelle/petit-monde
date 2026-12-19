@@ -70,3 +70,10 @@ const {ensurePublishedPack}=await import('./family-graphics.mjs');
 {
  const {downloadAllGraphics}=await import('./family-graphics.mjs');const packs=c.packs.slice(0,2),catalog={packs,assets:c.assets.filter(a=>packs.some(p=>p.id===a.pack))};const states=new Map(),calls=[];let active=true;const openStore=async()=>({read:async p=>states.get(p),close(){}});const ensure=async p=>{calls.push(p);states.set(p,{current:{records:catalog.assets.filter(a=>a.pack===p).map(a=>({id:a.id,blob:new Blob(['x'])}))}});active=false};const first=await downloadAllGraphics(catalog,{openStore,ensure,valid:()=>active});check(first.interrupted&&first.complete===1);active=true;const second=await downloadAllGraphics(catalog,{openStore,ensure:async p=>{await ensure(p);active=true}});check(second.complete===2&&second.installed===catalog.assets.length&&calls.length===2);const offline=await downloadAllGraphics(catalog,{openStore,ensure:async()=>{throw Error('offline')}});check(offline.complete===2&&offline.failures.length===0);states.delete(packs[1].id);const failed=await downloadAllGraphics(catalog,{openStore,ensure:async()=>{throw Error('offline')}});check(failed.complete===1&&failed.failures.length===1);console.log('Full pack download, interruption, resume and offline counts passed');
 }
+
+
+{
+ const {spriteDrawGate,spriteFrame}=await import('./sprite-player.mjs');const asset={width:60,height:20,animation:{columns:3,rows:1,frames:3,fps:3}},gate=spriteDrawGate();let draws=0;
+ for(let t=0;t<1000;t+=1000/60)if(gate(spriteFrame(asset,t).i))draws++;
+ assert.equal(draws,3);assert.equal(gate(2),false);assert.equal(gate(2,true),true);assert.equal(gate(0),true);console.log('4 contrôles d’élimination des poses graphiques redondantes réussis');
+}
