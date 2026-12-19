@@ -45,3 +45,15 @@ const {alternatingParentVoice}=await import('./media.mjs');
 
 // The diagnostic signal has a valid PCM WAV header and requires no network asset.
 {const {diagnosticTone}=await import('./media-ui.mjs');const wav=diagnosticTone(),data=await wav.arrayBuffer(),v=new DataView(data);const assert=(await import('node:assert/strict')).default;assert.equal(wav.type,'audio/wav');assert.equal(new TextDecoder().decode(data.slice(0,4)),'RIFF');assert.equal(v.getUint32(24,true),16000);assert.equal(v.getUint32(40,true),16000);assert.equal(v.getUint32(4,true),data.byteLength-8);console.log('Five WAV diagnostic assertions passed.');}
+
+// A cancelled recording/audio view never triggers a stale completion or a new page.
+{
+ const {audioController}=await import('./media-ui.mjs');const objects=[],events=[];
+ const p=audioController({makeAudio:url=>{const a={src:url,fail:false,pause(){},async play(){if(this.fail)throw Object.assign(Error('blocked'),{name:'NotAllowedError'})}};objects.push(a);return a}});
+ const blob=new Blob(['voice'],{type:'audio/webm'});
+ assert.equal(await p.play(blob,()=>events.push('old')),true);const stale=objects[0].onended;
+ assert.equal(await p.play(blob,()=>events.push('new'),r=>events.push(r)),true);stale();assert.deepEqual(events,[]);
+ objects[1].fail=true;assert.equal(await p.resume(),false);assert.deepEqual(events,['not-allowed']);assert.equal(objects[1].src,'');
+ assert.equal(await p.play(blob,()=>events.push('done')),true);objects[2].onended();assert.deepEqual(events,['not-allowed','done']);p.close();
+ assert.equal(await p.play(blob),false);console.log('Audio: stale callbacks, blocked resume and closed controller verified.');
+}

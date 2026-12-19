@@ -226,3 +226,6 @@ La carte intégrée lit et écrit les quatre positions dans la sauvegarde famili
 
 ## rc-prep.34 — performances des animations
 Le lecteur de planches ne redessine plus une pose identique à chaque rafraîchissement d'écran. Il conserve la cadence réelle de l'animation et force un rendu lors d'un changement de visibilité ou de préférence de mouvement. Test de comptage des dessins dans Chromium ; aucun benchmark matériel revendiqué.
+
+## rc-prep.35 — lecture privée et studio vocal
+La reprise audio signale les refus du moteur et libère la ressource sans relancer une ancienne page. Les commandes du micro sont liées au message choisi ; l'annulation conserve l'enregistrement antérieur. Le changement de parent est bloqué pendant la capture et la mise en veille invalide aussi une autorisation microphone en attente. L'alternance des voix ne compte comme réussie qu'une lecture effectivement démarrée. Aucun format de données n'a changé.
