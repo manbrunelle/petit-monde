@@ -239,6 +239,25 @@ try{
      await room.getByText('Découvre les dinosaures',{exact:true}).tap();
      const book=page.locator('.dino-book');
      await book.locator('figure img').waitFor();
+     const decoded=await page.evaluate(async()=>{
+      const {pages,museumPicture}=await import('./dino-museum.mjs');
+      const urls=new Set();
+      for(const {name} of pages){
+       const img=new Image();img.src=await museumPicture(name);await img.decode();
+       if(img.naturalWidth<50||img.naturalHeight<30)throw Error(name);
+       urls.add(img.src);
+      }
+      return urls.size;
+     });
+     assert.equal(decoded,147);
+     for(const label of ['Abelisaurus','Achelousaurus']){
+      await book.locator('select').selectOption({label});
+      await book.locator('figure img').waitFor();
+      assert.ok((await book.locator('figure img').getAttribute('alt')).startsWith(label+' ·'));
+      await book.locator('summary').tap();
+      assert.match(await book.locator('details').innerText(),/Wikimedia Commons/);
+      await book.locator('summary').tap();
+     }
      assert.equal(await book.locator('dd').count(),4);
      assert.equal(await book.locator('option').count(),147);
      assert.ok(await book.evaluate(b=>b.querySelector('figure').getBoundingClientRect().left>b.querySelector('h2').getBoundingClientRect().left&&b.querySelector('button:last-child')&&b.lastElementChild.getBoundingClientRect().bottom<=innerHeight+2));

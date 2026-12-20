@@ -67,15 +67,25 @@ for(const [q,a,b,c,detail,url] of museum){
 for(const [name] of catalog)assert.equal(expeditions.filter(([q])=>q.includes(' '+name+' ?')||q.includes(' '+name+',')).length,4,name);
 console.log(museum.length+' enquêtes distinctes du musée');
 
-import {pages,pool,newRound} from './dino-museum.mjs';
+import {credits} from './paleo-credits.mjs';
+import {pages,pool,newRound,museumPicture} from './dino-museum.mjs';
 assert.equal(pages.length,catalog.length);
 assert.equal(pool.length,museum.length);
 assert.equal(new Set(pool.map(x=>x.row)).size,museum.length);
+const portraitsSeen=new Set();
+assert.equal(Object.keys(credits).length,pages.length);
 for(const page of pages){
  assert.equal(page.facts.length,4);
  assert.doesNotMatch(page.speech,/\?|undefined/);
- assert.ok(page.speech.includes(page.name)&&page.slot);
- assert.ok(pages.some(x=>x.name===page.model&&x.model===x.name&&x.facts[3][1]===page.facts[3][1]));
+ assert.ok(page.speech.includes(page.name)&&credits[page.name]);
+ const credit=credits[page.name];
+ assert.ok(credit.author&&credit.title.toLowerCase().includes(page.name.toLowerCase()));
+ assert.match(credit.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+ if(credit.license!=='Domaine public')assert.ok(credit.link.startsWith('https://creativecommons.org/'));
+ const data=Buffer.from((await museumPicture(page.name)).split(',')[1],'base64');
+ assert.equal(data.toString('ascii',8,12),'WEBP');
+ const hash=createHash('sha256').update(data).digest('hex');
+ assert.ok(!portraitsSeen.has(hash),page.name);portraitsSeen.add(hash);
 }
 const mixed=newRound('Triceratops');
 assert.notEqual(pool[mixed[0]].name,'Triceratops');

@@ -630,11 +630,14 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-book small{font-weight:bold;font-size:16px;color:#396555}
 .dino-book dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:clamp(16px,1.85vw,24px)}
 .dino-book dd{font-weight:bold;margin:0}
-.dino-book figure{margin:0;text-align:center;background:white;border-radius:24px;padding:6px;font-weight:bold}
-.dino-book figure div{position:relative;height:clamp(140px,32dvh,350px);font-size:80px}
+.dino-book figure{min-width:0;margin:0;text-align:center;background:white;border-radius:24px;padding:6px;font-weight:bold}
+.dino-book figure div{position:relative;height:clamp(130px,29dvh,350px);font-size:16px}
+.dino-book summary{cursor:pointer;color:#12534a;padding:8px;font-size:16px}
+.dino-book details[open]{overflow-wrap:anywhere;font-weight:400;font-size:15px;text-align:left;padding:6px}
+.dino-book details p{margin:5px 0;user-select:text}
 .dino-book figure img.family-graphic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 .dino-book>p{margin:0;background:#fff;border-left:6px solid #efae39;padding:10px 16px;border-radius:12px;font-size:clamp(17px,2vw,24px)}
-@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{grid-row:2}.dino-book select{max-width:80vw}}
+@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{min-width:0;grid-row:2}.dino-book select{max-width:80vw}}
 @media(orientation:landscape) and (min-width:701px){body[data-role=older] #main[data-screen=collection]:has(.dino-book){padding:4px;margin:0 auto;width:100%;max-width:none}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
