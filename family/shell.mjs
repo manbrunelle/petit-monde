@@ -268,47 +268,36 @@ function playSession(initial,tournament=null){
 try{model=createFamily({storage:localStorage,...makePinCrypto()});
  // A remembered child is backup metadata, never a choice for the next launch.
  if(!model.hasPin())setup();else choose();
- const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
- let pickingFile=false;
- document.addEventListener('click',e=>{
-  if(!e.target.matches?.('input[type=file]'))return;
-  pickingFile=true;
-  const done=()=>{pickingFile=false;e.target.removeEventListener('change',done);e.target.removeEventListener('cancel',done)};
-  e.target.addEventListener('change',done);e.target.addEventListener('cancel',done);
- },true);
- let graphicsGate=null,closeGraphicsGate=null;
+ let parentGate=null,closeParentGate=null;
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)return;
-  if(graphicsGate){model.lock();return}
+  if(parentGate){model.lock();parentGate.querySelector('input').value='';return}
   const owner=model.current(),was=model.authorized()||view==='auth';
-  if(view==='graphics'&&model.authorized()&&['adult1','adult2'].includes(owner)){
+  if(model.authorized()&&['adult1','adult2'].includes(owner)){
    model.lock();const g=generation;
    main.inert=true;nav.inert=true;main.hidden=true;nav.hidden=true;
-   const gate=document.createElement('section');graphicsGate=gate;document.body.append(gate);
+   const gate=document.createElement('section');parentGate=gate;document.body.append(gate);
    node('h1','Espace parental verrouillé',gate);
    const form=node('form',undefined,gate),pin=input(form,'pin','Code parental à six chiffres',true),message=node('p','',gate);
    const submit=node('button','Déverrouiller',form);submit.type='submit';
-   const finish=()=>{gate.remove();graphicsGate=null;closeGraphicsGate=null;main.inert=false;nav.inert=false;main.hidden=false;nav.hidden=false};
-   closeGraphicsGate=finish;
+   const finish=()=>{gate.remove();parentGate=null;closeParentGate=null;main.inert=false;nav.inert=false;main.hidden=false;nav.hidden=false};
+   closeParentGate=finish;
    button(gate,'Retour aux profils',()=>{model.lock();finish();choose()});
    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const ok=await model.unlock(pin.value);pin.value='';if(!ok||document.hidden||g!==generation){model.lock();message.textContent='Code incorrect ou session interrompue.';return}model.select(owner);finish()}catch(err){message.textContent=err.message}finally{submit.disabled=false}};
    return;
   }
   model.lock();
-  // Android may reuse the installed window without loading index.html again.
-  if(was||(installed&&!pickingFile&&owner&&view!=='profiles'))choose()
- });
- window.addEventListener('pageshow',e=>{
-  if(e.persisted&&model.hasPin()){model.lock();closeGraphicsGate?.();choose()}
+  // Keep the live child activity mounted while the app is in the background.
+  if(was)choose()
  });
  window.addEventListener('storage',e=>{
   // The trusted same-origin map iframe saves its own position in the family snapshot.
   // This is not a profile switch or a parental-settings change. Strictly verify both
   // the source and the actual delta; all other writes keep the original lock behaviour.
   if(e.storageArea===localStorage&&isOwnMapPositionEvent(e,model.current(),new URL('./immersive-world-preview.html',location.href)))return;
-  if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();closeGraphicsGate?.();choose()}
+  if(e.key===null||e.key.startsWith('notre-univers:v1:')){model.lock();closeParentGate?.();choose()}
  });
- setInterval(()=>{if(['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents','arcade-menu','arcade','media','collection','rex','explorer-home','coop','village','labs','graphics','world-map','journal','exercise'].includes(view)&&!model.current())choose()},1000);
+ setInterval(()=>{if(!parentGate&&['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents','arcade-menu','arcade','media','collection','rex','explorer-home','coop','village','labs','graphics','world-map','journal','exercise'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
 
 // Scope limited to /family/; never replace the historical worker.

@@ -138,15 +138,31 @@ try{
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/index.html');
  await page.locator('#main[data-screen]').waitFor();
  assert.equal(await page.locator('#main').getAttribute('data-screen'),'profiles');
- await page.locator('[data-profile=older]').click();
- await page.evaluate(()=>{
+ const backgroundAndResume=()=>page.evaluate(()=>{
    Object.defineProperty(document,'hidden',{configurable:true,value:true});
    document.dispatchEvent(new Event('visibilitychange'));
    delete document.hidden;
    document.dispatchEvent(new Event('visibilitychange'));
+   window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
  });
+ await page.locator('[data-profile=adult1]').click();
+ await page.locator('#main form input').fill('123456');
+ await page.locator('#main form button[type=submit]').click();
+ await page.locator('#main[data-screen=home]').waitFor();
+ await backgroundAndResume();
+ await page.getByText('Espace parental verrouillé',{exact:true}).waitFor();
+ await page.waitForTimeout(1100);
+ await page.locator('section:visible form input:visible').fill('123456');
+ await page.getByRole('button',{name:'Déverrouiller',exact:true}).click();
+ await page.locator('#main[data-screen=home]').waitFor();
+ await page.reload();
+ await page.locator('[data-profile=younger]').click();
+ await backgroundAndResume();
+ assert.equal(await page.locator('body').getAttribute('data-role'),'younger');
+ assert.equal(await page.locator('#main').getAttribute('data-screen'),'home');
+ await page.reload();
+ await page.locator('#main[data-screen=profiles]').waitFor();
  assert.equal(await page.locator('[data-profile]').count(),4);
- console.log('Installed window returns to profiles after backgrounding.');
  await page.locator('[data-profile=older]').click();
  await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');const {MAP_START}=await import('./adventure-map-layout.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']});writeData(localStorage,'illustrated-map-positions',{older:MAP_START})});
  // Real regression: a touch that changes the stored coordinate must not close
@@ -156,6 +172,10 @@ try{
  assert.equal(await page.getByRole('button',{name:'🌍 Explorer la carte immersive'}).count(),0);
  const moveArt=page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated][data-camera]');
  await moveArt.waitFor({timeout:120000});
+ const originalMap=await page.locator('iframe').elementHandle();
+ await backgroundAndResume();
+ assert.ok(await originalMap.evaluate(el=>el.isConnected));
+ console.log('Background preserves both child sessions and locks parent access. Cold launch opens profiles.');
  const profilesButton=page.locator('#nav .profiles-switch');
  assert.equal(await page.getByRole('button',{name:'Verrouiller',exact:true}).count(),0);
  await page.waitForFunction(()=>document.querySelectorAll('.profiles-switch img').length===4);
@@ -445,7 +465,7 @@ try{
      const image=new Image();image.src=icon.src;await image.decode();
      return [icon.src,image.naturalWidth,image.naturalHeight,icon.purpose];
    }));
- }),[['./rex-192.png',192,192,'any'],['./rex-512.png',512,512,'any'],['./rex-512.png',512,512,'maskable']]);
+ }),[['./famille-192.png',192,192,'any'],['./famille-512.png',512,512,'any'],['./famille-512.png',512,512,'maskable']]);
  await page.locator('#main[data-screen=profiles] [data-profile=older]').click();
  await page.getByText('Ma carte des aventures',{exact:true}).click();
  await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
