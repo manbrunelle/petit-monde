@@ -20,14 +20,14 @@ export function advanceTraffic(previous,next,dt){
   const extra=previous.shoulderTolerance||0;const nearby=Math.abs(before.wide)<previous.course.width/2+14+extra&&before.long>-133&&before.long<25;
   const elapsed=old.elapsed===null?(nearby?dt:null):old.elapsed+dt;
   const state={...old,elapsed};
-  const blocked=trafficBlocked(rule,state),zone=Math.abs(after.wide)<=previous.course.width/2+Math.max(5,extra),approaching=before.long< -10&&after.long>=-10&&zone;
+  const blocked=trafficBlocked(rule,state),zone=Math.abs(after.wide)<=previous.course.width/2+Math.max(5,extra),approaching=zone&&(before.long< -10&&after.long>=-10||previous.shoulderTolerance&&before.long>10&&after.long<=10);
   if(!old.passed&&nearby&&blocked){
    if(before.long>-75&&before.long<-8&&Math.abs(previous.speed)<4)state.waited=true;
    if(before.long>-85)feedback=rule.type==='light'?'Feu '+(trafficSignal(rule,state)==='amber'?'orange':'rouge')+' : attends le vert.':'Passage piéton : laisse traverser.';
   }
   if(!old.passed&&nearby&&!blocked&&trafficBlocked(rule,old)&&before.long<0)feedback=rule.type==='light'?'Feu vert : tu peux avancer doucement.':'La personne a traversé. Tu peux avancer.';
-  if(!old.passed&&approaching){
-   if(blocked){next={...next,x:previous.x,y:previous.y,speed:0};feedback=rule.type==='light'?'Feu fermé : attends le vert.':'Passage piéton : attends que la personne ait traversé.'}
+  if(approaching&&(!old.passed||previous.shoulderTolerance)){
+   if(blocked){if(previous.shoulderTolerance)state.unsafeAttempted=true;next={...next,x:previous.x,y:previous.y,speed:0};feedback=rule.type==='light'?'Feu fermé : attends le vert.':'Passage piéton : attends que la personne ait traversé.'}
    else{state.passed=true;feedback=rule.type==='light'?'Bravo ! Tu passes au vert.':'Bravo ! Le passage est libre.'}
   }
   // Recover naturally when starting just before the line after a previous blocked frame.
