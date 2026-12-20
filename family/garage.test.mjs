@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VEHICLES,CAR_PARTS,CAR_SLOTS,repairCount,DRIVE_COURSES,newDrive,newDriveProgress,validateDriveProgress,completeDrive,driveStep,onRoad} from './garage.mjs';
+import {VEHICLES,CAR_PARTS,CAR_SLOTS,repairCount,DRIVE_COURSES,newDrive,newDriveProgress,validateDriveProgress,completeDrive,driveStep,onRoad,newGarageProfile,validateGarageProfile,selectGarageVehicle,customizeGarage,recordGarageMission,configuredVehicle} from './garage.mjs';
 test('three models, nine correctly bounded assembly pieces, three difficulty levels',()=>{
  assert.equal(new Set(VEHICLES.map(v=>v.id)).size,3);
  assert.equal(CAR_PARTS.length,9);assert.equal(CAR_SLOTS.length,9);
@@ -24,6 +24,46 @@ test('stop and checkpoints required to park; saved progression is bounded',()=>{
  const stopped=driveStep({...near,speed:0},{brake:true},.05);assert.equal(stopped.stopDone,true);
  const park={...stopped,x:c.park[0],y:c.park[1],speed:0};
  assert.equal(driveStep(park,{},.05).done,false);assert.equal(driveStep({...park,checkpoint:c.checkpoints.length}, {}, .05).done,true);
- let p=newDriveProgress();for(let i=0;i<5;i++)p=completeDrive(p);assert.deepEqual(p,{level:2,completed:5});assert.throws(()=>validateDriveProgress({level:3,completed:0}));
+ let p=newDriveProgress();for(let i=0;i<5;i++)p=completeDrive(p);assert.deepEqual(p,{level:4,completed:5});assert.throws(()=>validateDriveProgress({level:5,completed:0}));
  for(const c of DRIVE_COURSES)for(const p of [...c.checkpoints,c.park,...(c.stop?[c.stop]:[])])assert.ok(onRoad(c,...p));
+});
+
+import {newRepairMission,repairStep,MUD_SPOTS,GLASS_SPOTS} from './garage-workshop.mjs';
+test('garage personalization is saved by model and preserves previous missions',()=>{
+ const initial=newGarageProfile();
+ const red=customizeGarage(initial,'city',{paint:'red',rims:'star',stripes:true});
+ const green=customizeGarage(red,'terrain',{paint:'green'});
+ assert.equal(configuredVehicle(green,'city').paint,'red');assert.equal(configuredVehicle(green,'terrain').color,'#4eaa7a');assert.equal(configuredVehicle(green,'sport').paint,'original');
+ const done=recordGarageMission(recordGarageMission(selectGarageVehicle(green,'city'),'wheel'),'wheel');assert.deepEqual(done.completed,['wheel']);assert.equal(done.selected,'city');assert.deepEqual(initial,newGarageProfile());
+ assert.throws(()=>customizeGarage(done,'city',{paint:'unknown'}));assert.throws(()=>validateGarageProfile({...done,completed:['bad']}));assert.throws(()=>selectGarageVehicle(done,'train'));
+});
+test('virtual wheel repair requires diagnosis, lift, correct component, fit, lower and test',()=>{
+ let m=newRepairMission('wheel');const a=(type,value)=>{m=repairStep(m,{type,value})};
+ a('test');assert.equal(m.done,false);a('answer','light');assert.equal(m.stage,'diagnose');a('answer','wheel');assert.equal(m.stage,'lift');a('lift');assert.equal(m.lifted,true);a('answer','battery');assert.equal(m.stage,'choose');a('answer','wheel');a('fit','light');assert.equal(m.fixed,false);a('fit','wheel');assert.equal(m.fixed,true);a('test');assert.equal(m.done,false);a('lower');assert.equal(m.lifted,false);a('test');assert.equal(m.done,true);
+});
+test('headlight and both cleaning missions only complete after all the simulated actions',()=>{
+ let m=newRepairMission('light');for(const a of [{type:'answer',value:'light'},{type:'answer',value:'light'},{type:'fit',value:'light'},{type:'test'}])m=repairStep(m,a);assert.equal(m.done,true);
+ for(const [id,tool,spots] of [['wash','sponge',MUD_SPOTS],['window','cloth',GLASS_SPOTS]]){
+  m=repairStep(newRepairMission(id),{type:'answer',value:tool});assert.equal(m.stage,'scrub');m=repairStep(m,{type:'scrub',index:0});m=repairStep(m,{type:'scrub',index:0});assert.equal(m.cleaned.length,1);m=repairStep(m,{type:'rinse'});assert.equal(m.done,false);
+  for(let i=1;i<spots.length;i++)m=repairStep(m,{type:'scrub',index:i});assert.equal(m.stage,'rinse');m=repairStep(m,{type:'rinse'});assert.equal(m.done,true);
+ }
+});
+test('new intersection and roundabout add selectable branches without permitting shortcuts across the island',()=>{
+ const cross=DRIVE_COURSES[3],round=DRIVE_COURSES[4];
+ assert.ok(onRoad(cross,600,365));assert.ok(onRoad(round,485,124));assert.equal(onRoad(round,485,250),false);assert.equal(onRoad(cross,600,250),false);
+ assert.ok(validateDriveProgress({level:2,completed:7}));assert.equal(completeDrive({level:2,completed:7}).level,3);
+});
+test('all five complete routes are physically navigable with the actual steering and pedals',()=>{
+ for(let level=0;level<DRIVE_COURSES.length;level++){
+  let s=newDrive(level),i=1,c=s.course,path=[...c.points.slice(0,-1),c.park];
+  for(let n=0;n<8000&&!s.done;n++){
+   let target=path[i],dist=Math.hypot(s.x-target[0],s.y-target[1]);
+   if(dist<22&&i<path.length-1){target=path[++i];dist=Math.hypot(s.x-target[0],s.y-target[1])}
+   const angle=Math.atan2(target[1]-s.y,target[0]-s.x),error=Math.atan2(Math.sin(angle-s.angle),Math.cos(angle-s.angle));
+   const stopDist=c.stop?Math.hypot(s.x-c.stop[0],s.y-c.stop[1]):1000;
+   const brake=(!s.stopDone&&stopDist<34)||(i===path.length-1&&dist<19)||s.speed>54;
+   s=driveStep(s,{accel:!brake,brake,left:error<-.06,right:error>.06},.05);
+  }
+  assert.ok(s.done,c.name+' cannot be completed');assert.equal(s.checkpoint,c.checkpoints.length);
+ }
 });

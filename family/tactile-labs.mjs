@@ -1,4 +1,4 @@
-import {CAR_PARTS,VEHICLES,repairCount,vehiclePartCanvas,vehicleOutlineCanvas} from './garage.mjs';
+import {CAR_PARTS,VEHICLES,repairCount,vehiclePartCanvas,vehicleOutlineCanvas,newGarageProfile,configuredVehicle} from './garage.mjs';
 import {mountFossils} from './fossil-game.mjs';
 import {museumPicture} from './dino-museum.mjs';
 import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
@@ -49,14 +49,14 @@ export function assemblyLabel(id,index,level){
  if(level===0)return TASKS[id].parts[index];
  return ({fossils:['Tête','Dos','Arrière','Avant','Arrière-bas'],mechanic:['Centre','Avant-bas','Arrière-bas','Avant','Habitacle'],body:['Tête','Poitrine','Poitrine','Sous la poitrine','Abdomen']})[id]?.[index]||'?'
 }
-export function mountTask(root,{id,finish,back,onMazeLimit,onDrive,difficulty=0,valid=()=>true}){
+export function mountTask(root,{id,finish,back,onMazeLimit,onDrive,garage=newGarageProfile(),difficulty=0,valid=()=>true}){
  if(id==='fossils'){
   const graphics=graphicsSession();
   const stop=mountFossils(root,{difficulty,finish,back,valid,picture:museumPicture,speak:text=>speakRex(text,{valid:()=>valid()&&root.isConnected}),decorate:scene=>{graphics.attach(scene,'lab.heading.fossils');const rex=document.createElement('span');rex.className='workshop-rex';rex.textContent='🦖';scene.append(rex);graphics.attach(rex,'rex.neutral')}});
   return ()=>{stop();cancelLocalSpeech();graphics.close()};
  }
 
- let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,level),selected=null,dead=false,t=taskSpec(s),order=shuffledParts(t.parts.length),vehicleIndex=0,vehicle=VEHICLES[0];const graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
+ let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,level),selected=null,dead=false,t=taskSpec(s),order=shuffledParts(t.parts.length),vehicleIndex=Math.max(0,VEHICLES.findIndex(v=>v.id===garage.selected)),vehicle=configuredVehicle(garage,VEHICLES[vehicleIndex].id);const graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
  let rex=null,voiceButton=null;
@@ -137,7 +137,7 @@ export function mountTask(root,{id,finish,back,onMazeLimit,onDrive,difficulty=0,
   assembly={wrap,tray,pieces,board,slots,help,replay,animate,drive,animations:[],completed:false};
  }
  function resetRound(){
-  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,level);t=taskSpec(s);if(id==='mechanic'){vehicleIndex=(vehicleIndex+1)%VEHICLES.length;vehicle=VEHICLES[vehicleIndex]}msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,level);t=taskSpec(s);if(id==='mechanic'){vehicleIndex=(vehicleIndex+1)%VEHICLES.length;vehicle=configuredVehicle(garage,VEHICLES[vehicleIndex].id)}msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
  }
  function refreshAssembly(){
   if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate,drive}=assembly;voiceButton.dataset.instruction=instruction();

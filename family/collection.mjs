@@ -132,7 +132,7 @@ export function mountCollection(root,{load,save,valid=()=>true,profile,initialWo
   const links=el('section');links.className='world-activity-list';
   const activity=(name,desc,fn,attr,value)=>{const b=btn(links,'',fn);b.className='world-activity';b.dataset[attr]=value;el('strong',name,b);el('span',desc,b);return b};
   const [name,desc]=WORKSHOP_LINKS[world];activity(name,desc,()=>openLab(world,WORLD_WORKSHOPS[world]),'worldLab',WORLD_WORKSHOPS[world]);
-  if(world==='vehicles'&&openGarage){activity('Découvre ta voiture','Explore ses composants avec Rex.',()=>openGarage('explore'),'garageMode','explore');activity('Piste de conduite','Suis la route, freine et gare-toi.',()=>openGarage('drive'),'garageMode','drive')}
+  if(world==='vehicles'&&openGarage){activity('Missions du garage','Répare, lave et personnalise ta voiture.',()=>openGarage('workshop'),'garageMode','workshop');activity('Découvre ta voiture','Explore ses composants avec Rex.',()=>openGarage('explore'),'garageMode','explore');activity('Piste de conduite','Suis la route, freine et gare-toi.',()=>openGarage('drive'),'garageMode','drive')}
  }
  if(world==='dinos'&&!shared&&profile==='older'){
   const modes=el('div','',scene);modes.className='museum-modes';

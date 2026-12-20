@@ -746,6 +746,36 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
  #main:has(.garage-driving)>h1,#main:has(.car-explore)>h1{display:none}
 }
 @media(max-width:540px){.garage-drive-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.drive-reverse{grid-column:1/-1}}
+
+/* Illustrated interactive garage: the model, lift, and touch targets share one scene. */
+.garage-workshop{display:grid;gap:8px;align-items:center;text-align:center;min-width:0}
+.garage-workshop-title,.garage-shop-panel h3,.garage-shop-panel p{margin:0}
+.garage-shop-scene{border:3px solid #fff9e8;border-radius:20px;overflow:hidden;background:#a7bfba;box-shadow:0 6px 12px #163c3844;min-width:0}
+.garage-shop-board{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.garage-shop-panel{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;background:#fff9e8;border-radius:18px;padding:10px;color:#163f38}
+.garage-shop-panel h3{font-size:clamp(18px,2.4vw,25px)}
+.garage-shop-panel p{font-size:clamp(14px,1.65vw,18px);font-weight:600;line-height:1.28}
+.garage-shop-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px;min-width:0}
+.garage-shop-actions button,.garage-shop-nav button{min-height:48px;line-height:1.12;padding:6px;font-weight:650;touch-action:manipulation;overflow-wrap:anywhere}
+.garage-shop-actions button[data-complete=true]::after{content:" ✓";color:#27704d}
+.garage-shop-actions button[data-mission-action=drive-now],.garage-shop-actions button[data-mission-action=test]{background:#246858;color:white}
+.garage-shop-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.garage-paint-options,.garage-rim-options{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.garage-paint-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;font-size:12px}
+.garage-paint-options button::before{content:"";width:21px;height:21px;background:var(--swatch);border:1px solid #51736d;border-radius:50%}
+.garage-shop-actions button[aria-pressed=true]{background:#d7e9cb;color:#163f38;outline:2px solid #246858}
+@media (orientation:landscape) and (min-width:650px){
+ #main:has(.garage-workshop)>h1{display:none}
+ #main:has(.garage-workshop){padding:6px 10px}
+ .garage-workshop{grid-template-columns:minmax(0,1.75fr) minmax(230px,1fr);grid-template-areas:"title picker" "shop panel" "nav nav";gap:6px}
+ .garage-workshop-title{grid-area:title}.garage-workshop>.garage-car-picker{grid-area:picker}.garage-shop-scene{grid-area:shop}.garage-shop-panel{grid-area:panel}.garage-shop-nav{grid-area:nav}
+ .garage-shop-scene{width:min(100%,106dvh);justify-self:center}.garage-shop-board{max-height:none;object-fit:fill}
+ .garage-shop-actions{grid-template-columns:minmax(0,1fr)}
+ .garage-workshop[data-shop-mode=customize] .garage-shop-actions{grid-template-columns:minmax(0,1fr)}
+ .garage-workshop[data-shop-mode=customize] .garage-shop-panel{gap:4px;padding:6px}
+ .garage-workshop[data-shop-mode=customize] .garage-paint-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .garage-workshop[data-shop-mode=customize] .garage-paint-options button{min-height:44px;padding:3px}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 
