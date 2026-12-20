@@ -36,6 +36,7 @@ jobs:
           node family/tactile-cycle.test.mjs
           node family/tactile-shuffle.test.mjs
           node --test family/fossil-game.test.mjs
+          node --test family/garage.test.mjs
           node family/family-graphics.test.mjs
           node family/graphics-production.test.mjs
           node family/family-finalization.test.mjs

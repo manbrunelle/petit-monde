@@ -1,0 +1,140 @@
+// One original vehicle drawing for the repair puzzle, interactive cutaway,
+// and the player's overhead car. No real-world repair instructions.
+export const VEHICLES=Object.freeze([
+ {id:'city',name:'Citadine',color:'#f09942',dark:'#b35b24',roof:'city'},
+ {id:'terrain',name:'Tout-terrain',color:'#4eaa7a',dark:'#28634c',roof:'terrain'},
+ {id:'sport',name:'Sportive',color:'#4195cf',dark:'#205c95',roof:'sport'}
+].map(Object.freeze));
+export const CAR_PARTS=Object.freeze([
+ ['Carrosserie','La carrosserie protège les passagers.'],
+ ['Roue avant','La roue avant est près du capot.'],['Roue arrière','La roue arrière est près du coffre.'],
+ ['Phare','Le phare éclaire la route devant la voiture.'],['Volant','Le volant permet de choisir la direction.'],
+ ['Moteur','Le moteur fournit l’énergie qui permet de faire avancer la voiture.'],
+ ['Batterie','La batterie fournit de l’électricité à différents équipements.'],
+ ['Pare-brise','Le pare-brise protège les occupants et permet de voir la route.'],
+ ['Siège','Le siège permet au passager de s’installer.']
+].map(Object.freeze));
+export const CAR_SLOTS=Object.freeze([
+ {x:50,y:44,w:72,h:62},{x:72,y:74,w:18,h:34},{x:28,y:74,w:18,h:34},
+ {x:83,y:44,w:10,h:17},{x:59,y:29,w:11,h:18},{x:74,y:37,w:15,h:20},
+ {x:65,y:51,w:10,h:16},{x:67,y:20,w:13,h:21},{x:43,y:34,w:13,h:24}
+].map(Object.freeze));
+export const repairCount=level=>[5,7,9][Math.max(0,Math.min(2,Math.trunc(level)||0))];
+const getVehicle=id=>VEHICLES.find(v=>v.id===id)||VEHICLES[0];
+function path(ctx,points,fill,stroke='#263d44',width=.85){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()
+}
+function oval(ctx,x,y,rx,ry,fill,stroke='#263d44',width=.6){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+export function drawCarPart(ctx,i,vehicle=VEHICLES[0],count=9){
+ const v=typeof vehicle==='string'?getVehicle(vehicle):vehicle;
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ if(i===0){
+  const high=v.roof==='terrain'?15:v.roof==='sport'?25:19;
+  const g=ctx.createLinearGradient(0,high,0,71);g.addColorStop(0,v.color);g.addColorStop(.65,v.color);g.addColorStop(1,v.dark);
+  // Real arch openings are drawn around the wheels; no wheels are baked into the body.
+  ctx.beginPath();ctx.moveTo(15,61);ctx.lineTo(17,44);ctx.lineTo(25,40);ctx.lineTo(34,high+7);ctx.quadraticCurveTo(45,high,55,high+2);ctx.lineTo(63,high+6);ctx.lineTo(70,36);ctx.lineTo(83,40);ctx.quadraticCurveTo(85,48,85,61);ctx.lineTo(81,69);ctx.lineTo(80,69);ctx.ellipse(72,74,8.5,17,0,Math.PI,0);ctx.lineTo(36.5,69);ctx.ellipse(28,74,8.5,17,0,Math.PI,0);ctx.lineTo(19,69);ctx.closePath();ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#263d44';ctx.lineWidth=1;ctx.stroke();
+  const glass='#c9e6ef';
+  path(ctx,[[31,39],[37,high+9],[46,high+7],[46,39]],glass);
+  path(ctx,[[48,39],[48,high+7],[58,high+9],[65,39]],count>=9?'#d8edf0':glass);
+  ctx.strokeStyle=v.dark;ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(47,40);ctx.lineTo(47,65);ctx.moveTo(65,40);ctx.lineTo(64,65);ctx.stroke();
+  ctx.fillStyle='#edf4f0';ctx.fillRect(43,44,3.8,1.3);ctx.fillRect(60,44,3.8,1.3);
+  ctx.fillStyle='#ca493e';ctx.fillRect(15.7,46,3,7);
+  if(count>=7){ctx.fillStyle='#d5e0dc';ctx.fillRect(65,39,14,17);ctx.strokeStyle='#50706d';ctx.strokeRect(65,39,14,17)}
+  if(count<9){ctx.fillStyle='#54646c';ctx.fillRect(41,32,5,7)}
+ }else if(i===1||i===2){
+  const x=i===1?72:28;oval(ctx,x,74,8,16,'#202b34');oval(ctx,x,74,5.1,10.2,'#bfc9ce');oval(ctx,x,74,2.1,4.2,'#6f8a93');
+  for(let j=0;j<5;j++){const a=j*Math.PI*2/5;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*2,74+Math.sin(a)*4);ctx.lineTo(x+Math.cos(a)*4.5,74+Math.sin(a)*9);ctx.strokeStyle='#627883';ctx.lineWidth=.9;ctx.stroke()}
+ }else if(i===3){path(ctx,[[79,39],[86,42],[86,48],[80,48]],'#fff0ab','#70868b');ctx.fillStyle='#fffdf2';ctx.fillRect(81,42,3,2)}
+ else if(i===4){oval(ctx,59,29,4.2,8.4,'#293943');oval(ctx,59,29,2.8,5.6,'#b8d7dc');ctx.strokeStyle='#293943';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(55,29);ctx.lineTo(63,29);ctx.moveTo(59,29);ctx.lineTo(59,36);ctx.stroke()}
+ else if(i===5){path(ctx,[[67,31],[79,31],[80,44],[68,44]],'#71858b');ctx.fillStyle='#aabec3';for(let j=0;j<3;j++)ctx.fillRect(69+j*3,33,2,8);ctx.fillStyle='#334a50';ctx.fillRect(71,29,6,3)}
+ else if(i===6){path(ctx,[[60,44],[69,44],[69,57],[60,57]],'#415861');ctx.fillStyle='#bf4544';ctx.fillRect(61,42,2,3);ctx.fillStyle='#26343b';ctx.fillRect(66,42,2,3);ctx.fillStyle='#e7e9df';ctx.fillRect(61,48,7,4)}
+ else if(i===7){path(ctx,[[62,11],[70,32],[66,32],[59,13]],'#9bcbdc','#3e6e7c');ctx.strokeStyle='#f6fbfb';ctx.beginPath();ctx.moveTo(62,15);ctx.lineTo(67,28);ctx.stroke()}
+ else if(i===8){path(ctx,[[39,25],[44,25],[46,36],[49,41],[39,41]],'#697f88');ctx.fillStyle='#c1cdd0';ctx.fillRect(40,26,2,11)}
+ ctx.restore()
+}
+export function vehiclePartCanvas(i,vehicle,count){
+ const p=CAR_SLOTS[i],c=document.createElement('canvas');c.width=Math.round(p.w*6);c.height=Math.round(p.h*3);c.className='garage-part-art';c.setAttribute('aria-hidden','true');
+ const ctx=c.getContext('2d');ctx.scale(c.width/p.w,c.height/p.h);ctx.translate(-p.x+p.w/2,-p.y+p.h/2);drawCarPart(ctx,i,vehicle,count);return c
+}
+export function vehicleOutlineCanvas(vehicle,count){
+ const c=document.createElement('canvas');c.width=640;c.height=320;c.className='garage-outline';c.setAttribute('aria-hidden','true');const ctx=c.getContext('2d');ctx.scale(6.4,3.2);ctx.globalAlpha=.22;for(let i=0;i<count;i++)drawCarPart(ctx,i,vehicle,count);return c
+}
+export function mountCarExplore(root,{back,valid=()=>true,speak=()=>{}}){
+ let dead=false,vehicle=VEHICLES[0],last='',selectedPart=null,stage=null;const alive=()=>!dead&&valid()&&root.isConnected;
+ const el=(tag,text,parent=root)=>{const n=document.createElement(tag);if(text)n.textContent=text;parent.append(n);return n};
+ const button=(p,t,fn)=>{const b=el('button',t,p);b.type='button';b.onclick=()=>{if(alive())fn()};return b};
+ root.classList.add('car-explore');el('h2','Découvre ta voiture');button(root,'Retour au garage',back);
+ const picker=el('div');picker.className='garage-car-picker';for(const v of VEHICLES)button(picker,v.name,()=>{vehicle=v;render()}).dataset.car=v.id;
+ stage=el('div');const info=el('p','Touche une pièce pour découvrir son rôle.');info.setAttribute('aria-live','polite');button(root,'Écouter Rex',()=>speak(last||info.textContent));
+ function choosePart(i){selectedPart=i;last=CAR_PARTS[i][1];info.textContent=last;speak(last);render()}
+ function render(){stage.replaceChildren();const board=el('div','',stage);board.className='garage-explore-board';const c=el('canvas','',board);c.width=640;c.height=320;const ctx=c.getContext('2d');ctx.scale(6.4,3.2);for(let i=0;i<CAR_PARTS.length;i++)drawCarPart(ctx,i,vehicle,9);if(selectedPart!==null){const p=CAR_SLOTS[selectedPart];ctx.strokeStyle='#fcdb4b';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(p.x-p.w/2,p.y-p.h/2,p.w,p.h,2);ctx.stroke()}c.onclick=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*100/r.width,y=(e.clientY-r.top)*100/r.height;const hits=CAR_SLOTS.map((p,i)=>({...p,i})).filter(p=>Math.abs(p.x-x)<=p.w/2&&Math.abs(p.y-y)<=p.h/2).sort((a,b)=>a.w*a.h-b.w*b.h);if(hits.length)choosePart(hits[0].i)};const buttons=el('div','',stage);buttons.className='garage-part-list';for(let i=0;i<CAR_PARTS.length;i++){const b=button(buttons,CAR_PARTS[i][0],()=>choosePart(i));b.dataset.carPart=String(i);b.setAttribute('aria-pressed',String(selectedPart===i))};picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===vehicle.id)))}
+ render();return ()=>{dead=true;root.classList.remove('car-explore')}
+}
+// Original low-speed driving missions. Geometry uses an overhead toy road.
+export const DRIVE_COURSES=[
+ {name:'Premiers mètres',points:[[100,245],[800,245]],width:108,checkpoints:[[350,245],[620,245]],park:[780,245],stop:null},
+ {name:'Le village',points:[[100,390],[700,390],[700,125]],width:102,checkpoints:[[420,390],[700,350],[700,225]],park:[700,145],stop:[540,390]},
+ {name:'Le grand circuit',points:[[110,390],[760,390],[760,100],[150,100],[150,245]],width:98,checkpoints:[[410,390],[760,300],[600,100],[280,100]],park:[150,225],stop:[760,180]}
+];
+export function newDriveProgress(){return {level:0,completed:0}}
+export function validateDriveProgress(p){if(!p||!Number.isInteger(p.level)||p.level<0||p.level>=DRIVE_COURSES.length||!Number.isInteger(p.completed)||p.completed<0||p.completed>100000)throw Error('Progression de conduite invalide');return p}
+export function completeDrive(p){validateDriveProgress(p);return {level:Math.min(DRIVE_COURSES.length-1,p.level+1),completed:Math.min(100000,p.completed+1)}}
+const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function segmentDistance(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
+export function onRoad(course,x,y){return course.points.slice(1).some((b,i)=>segmentDistance(x,y,course.points[i],b)<=course.width/2-13)}
+export function newDrive(level=0){const course=DRIVE_COURSES[Math.max(0,Math.min(DRIVE_COURSES.length-1,Math.trunc(level)||0))];return {course,x:course.points[0][0],y:course.points[0][1],angle:0,speed:0,checkpoint:0,stopDone:!course.stop,done:false,message:''}}
+export function driveStep(s,keys,delta){
+ if(s.done)return s;const dt=Math.max(0,Math.min(.05,delta)),next={...s,message:''},c=s.course;
+ const brake=keys.brake,accel=keys.accel,reverse=keys.reverse;
+ next.speed=brake?s.speed*Math.max(0,1-12*dt):Math.max(-55,Math.min(115,s.speed+(accel?115:reverse?-90:0)*dt));
+ if(!accel&&!reverse&&!brake)next.speed*=Math.max(0,1-2.5*dt);
+ if(Math.abs(next.speed)<1)next.speed=0;
+ const turn=(keys.right?1:0)-(keys.left?1:0);if(Math.abs(next.speed)>3)next.angle+=turn*dt*2.15*Math.sign(next.speed);
+ const x=s.x+Math.cos(next.angle)*next.speed*dt,y=s.y+Math.sin(next.angle)*next.speed*dt;
+ if(!onRoad(c,x,y)){next.speed=0;next.message='Reste sur la route. Tourne doucement ou recule.'}
+ else{next.x=x;next.y=y}
+ if(!next.stopDone&&distance([next.x,next.y],c.stop)<42){
+  if(Math.abs(next.speed)<4&&(brake||!accel&&!reverse)){next.stopDone=true;next.message='Bravo, arrêt respecté !'}
+  else{next.message='STOP : freine et arrête-toi.'}
+ }
+ if(!next.stopDone&&c.stop&&distance([next.x,next.y],c.stop)<20&&Math.abs(next.speed)>=4){next.x=s.x;next.y=s.y;next.speed=0;next.message='STOP : arrête-toi avant de repartir.'}
+ const cp=c.checkpoints[next.checkpoint];if(cp&&distance([next.x,next.y],cp)<43){next.checkpoint++;next.message='Point de passage validé !'}
+ if(distance([next.x,next.y],c.park)<30){if(next.checkpoint===c.checkpoints.length&&next.stopDone&&Math.abs(next.speed)<4){next.done=true;next.speed=0;next.message='Bravo, tu as terminé le parcours !'}else if(next.checkpoint===c.checkpoints.length&&next.stopDone){next.message='Freine pour te garer.'}else next.message='Passe par tous les points et respecte le stop.'}
+ return next;
+}
+export function mountDriving(root,{back,valid=()=>true,vehicle='city',load=()=>newDriveProgress(),save=()=>{},speak=()=>{}}){
+ let dead=false,running=false,frame=0,last=0,keys={},s,car=getVehicle(vehicle),progress=validateDriveProgress(load()),announced='',saveFailed=false;
+ const alive=()=>!dead&&valid()&&root.isConnected;
+ const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t)n.textContent=t;p.append(n);return n};
+ const btn=(p,t,fn)=>{const b=el('button',t,p);b.type='button';b.onclick=()=>{if(alive())fn()};return b};
+ root.classList.add('garage-driving');el('h2','Piste de conduite');const nav=el('div');nav.className='garage-drive-nav';btn(nav,'Retour au garage',back);
+ const cars=el('div');cars.className='garage-car-picker';for(const v of VEHICLES)btn(cars,v.name,()=>{car=v;draw();cars.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===v.id)))}).dataset.car=v.id;
+ const level=el('p','');level.className='garage-drive-level';const board=el('canvas');board.width=900;board.height=500;board.className='garage-drive-board';board.setAttribute('aria-label','Circuit de conduite vu du dessus');board.setAttribute('role','img');
+ const message=el('p','');message.setAttribute('aria-live','polite');message.className='garage-drive-status';
+ const actions=el('div');actions.className='garage-drive-actions';
+ const control=(name,label,cls)=>{const b=btn(actions,label,()=>{});b.dataset.drive=name;b.className=cls||'';b.style.touchAction='none';b.onpointerdown=e=>{if(!alive()||s.done)return;e.preventDefault();keys[name]=true;try{b.setPointerCapture(e.pointerId)}catch{};b.setAttribute('aria-pressed','true');start()};const release=()=>{keys[name]=false;b.setAttribute('aria-pressed','false')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;return b};
+ control('left','← Tourner à gauche','drive-left');control('right','Tourner à droite →','drive-right');control('accel','Accélérer','drive-accel');control('brake','Freiner','drive-brake');control('reverse','Reculer','drive-reverse');
+ const options=el('div');options.className='garage-drive-options';btn(options,'Écouter Rex',()=>speak(message.textContent||'Accélère et tourne. Freine dans la zone de stationnement.'));const pause=btn(options,'Pause',()=>{running?halt():start()});btn(options,'Recommencer',()=>reset(s.level));const next=btn(options,'Mission suivante',()=>{if(saveFailed)commit();if(!saveFailed)reset(progress.level)});next.hidden=true;
+ const ctx=board.getContext('2d');
+ function announce(t){if(!t||t===announced)return;announced=t;message.textContent=t;if(alive())speak(t)}
+ function draw(){
+  if(!s)return;const c=s.course;ctx.clearRect(0,0,900,500);ctx.fillStyle='#8cba79';ctx.fillRect(0,0,900,500);
+  // Village details remain outside the navigable road.
+  for(let i=0;i<36;i++){const x=28+(i*137)%845,y=24+(i*97)%452;if(!onRoad(c,x,y)){ctx.fillStyle='#6b864c';ctx.beginPath();ctx.arc(x+5,y+5,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#477844';ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a4cc80';ctx.beginPath();ctx.arc(x-4,y-5,8,0,Math.PI*2);ctx.fill()}}
+  ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();c.points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#eee3c5';ctx.lineWidth=c.width+13;ctx.stroke();ctx.strokeStyle='#66777a';ctx.lineWidth=c.width;ctx.stroke();ctx.setLineDash([17,17]);ctx.strokeStyle='#f3e8c1';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([]);
+  for(const [i,p] of c.checkpoints.entries()){ctx.fillStyle=i<s.checkpoint?'#55ce83':'#ffce57';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p[0],p[1],i===s.checkpoint?21:15,0,Math.PI*2);ctx.fill();ctx.stroke()}
+  if(c.stop){ctx.fillStyle=s.stopDone?'#45ad70':'#b74343';ctx.beginPath();ctx.arc(c.stop[0],c.stop[1],23,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('STOP',c.stop[0],c.stop[1])}
+  ctx.fillStyle='#a7d8f0';ctx.strokeStyle='#f7fcff';ctx.lineWidth=3;ctx.fillRect(c.park[0]-27,c.park[1]-27,54,54);ctx.strokeRect(c.park[0]-27,c.park[1]-27,54,54);ctx.fillStyle='#244e6a';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('P',c.park[0],c.park[1]);
+  ctx.save();ctx.translate(s.x,s.y);ctx.rotate(s.angle);ctx.fillStyle='#24333866';ctx.fillRect(-21,-10,49,25);ctx.fillStyle='#24343c';for(const x of [-16,13])for(const y of [-12,8])ctx.fillRect(x,y,9,5);ctx.fillStyle=car.color;ctx.strokeStyle=car.dark;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-22,-11,44,22,6);ctx.fill();ctx.stroke();ctx.fillStyle='#bddfe8';ctx.fillRect(-9,-8,17,16);ctx.fillStyle='#264b5b';ctx.fillRect(4,-8,4,16);ctx.fillStyle='#fff3c0';ctx.fillRect(18,-8,4,5);ctx.fillRect(18,3,4,5);ctx.fillStyle='#c84b42';ctx.fillRect(-22,-8,3,5);ctx.fillRect(-22,3,3,5);ctx.restore();
+  board.dataset.driveX=String(s.x);board.dataset.driveY=String(s.y);board.dataset.driveSpeed=String(s.speed);level.textContent=c.name+' · '+s.checkpoint+' / '+c.checkpoints.length+' points de passage';
+ }
+ function commit(){try{const candidate=completeDrive(progress);save(candidate);progress=candidate;saveFailed=false;next.textContent='Mission suivante'}catch(e){saveFailed=true;message.textContent='Sauvegarde impossible. Réessaie.';next.textContent='Réessayer la sauvegarde'}}
+ function loop(t){if(!running||!alive())return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const previous=s;s=driveStep(s,keys,dt);draw();if(s.message&&s.message!==previous.message){message.textContent=s.message;if(s.message.startsWith('STOP')||s.done||s.message.startsWith('Bravo'))announce(s.message)}if(s.done){halt();commit();next.hidden=false;return}frame=requestAnimationFrame(loop)}
+ function start(){if(running||s.done||!alive())return;running=true;last=0;pause.textContent='Pause';frame=requestAnimationFrame(loop)}
+ function halt(){running=false;cancelAnimationFrame(frame);keys={};last=0;pause.textContent='Reprendre';actions.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))}
+ function reset(level){halt();s={...newDrive(level),level};announced='';saveFailed=false;next.hidden=true;message.textContent='Suis les points jaunes. Freine pour te garer sur P. Respecte le stop s’il y en a un.';cars.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===car.id)));draw()}
+ const keymap={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'accel',ArrowDown:'brake',' ':'brake',r:'reverse'};
+ const down=e=>{if(!alive()||!keymap[e.key]||['INPUT','TEXTAREA'].includes(e.target?.tagName))return;e.preventDefault();keys[keymap[e.key]]=true;start()};
+ const up=e=>{if(keymap[e.key])keys[keymap[e.key]]=false};const hide=()=>{if(document.hidden)halt()};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',halt);document.addEventListener('visibilitychange',hide);reset(progress.level);
+ return ()=>{dead=true;halt();window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',halt);document.removeEventListener('visibilitychange',hide);root.classList.remove('garage-driving')};
+}

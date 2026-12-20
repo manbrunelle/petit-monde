@@ -705,6 +705,47 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 #startup-splash strong {font-size:clamp(23px,5vw,36px);line-height:1.2}
 #startup-splash p {margin:0;color:#e5f3ed}
 #startup-splash button {background:#fff;color:#193b3c}
+
+/* Each world has its own workshop entrance; games remain in the family style. */
+.world-activity-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;align-items:stretch}
+.world-activity{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:74px;padding:12px;background:#fff2cc;color:#214c43;border:2px solid #fff9e6;box-shadow:0 4px 0 #b9914a;border-radius:16px;text-align:center}
+.world-activity strong{font-size:clamp(16px,2.1vw,22px)}
+.world-activity span{font-size:clamp(12px,1.5vw,16px);line-height:1.2}
+.collection-stage[data-stage=explore]:has(.world-activity-list){grid-template-rows:minmax(116px,1fr) repeat(3,auto)}
+.collection-stage[data-stage=explore]>.world-activity-list{min-width:0}
+.collection-stage[data-world=vehicles] h3{margin:0;text-align:center}
+.garage-support{inset:0;display:block}
+.tactile-experience .workshop-board[data-assembly=mechanic]{width:min(100%,clamp(460px,84dvh,620px));height:auto;min-height:0;aspect-ratio:2/1}
+.garage-part-list button[aria-pressed=true]{background:#235c50;color:white}
+.garage-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garage-part-art{pointer-events:none;display:block;object-fit:contain;max-width:100%;height:auto}
+.workshop-tray .garage-part-art{width:100%;max-width:82px;height:38px}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot][data-placed=true]{z-index:var(--car-layer,1)!important}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot="0"][data-placed=true]{z-index:0!important}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot][data-placed=true] .garage-part-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.workshop-board[data-assembly=mechanic] [data-slot]:not([data-placed=true]){font-size:11px;width:clamp(44px,9%,68px);background:#fff9e8d9;border:1px dashed #647d77}
+.workshop-board[data-assembly=mechanic] [data-slot][data-hover=true]{outline:3px solid #76b96a;background:#ddf6cb}
+.garage-car-picker,.garage-drive-nav,.garage-drive-options{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0}
+.garage-car-picker button,.garage-drive-options button,.garage-drive-nav button{min-height:44px}
+.garage-car-picker button[aria-pressed=true]{background:#235c50;color:#fff}
+.car-explore,.garage-driving{display:grid;gap:8px;min-width:0;text-align:center}
+.car-explore h2,.garage-driving h2,.garage-drive-level,.garage-drive-status{margin:0}
+.garage-explore-board{background:linear-gradient(#e9f1ef 65%,#a7a9a4 65%);border:2px solid #fff;border-radius:18px;overflow:hidden;max-width:680px;margin:auto}
+.garage-explore-board canvas{display:block;width:100%;height:auto}
+.garage-part-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin:6px 0}
+.garage-part-list button{min-height:44px}
+.garage-drive-board{display:block;width:min(100%,900px);max-height:53dvh;object-fit:contain;margin:auto;background:#8cba79;border:2px solid #fff;border-radius:16px}
+.garage-drive-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;touch-action:none}
+.garage-drive-actions button{min-height:58px;padding:5px;font-weight:bold;touch-action:none;user-select:none;line-height:1.1}
+.garage-drive-actions .drive-accel{background:#408451;color:white}.garage-drive-actions .drive-brake{background:#aa443a;color:white}
+.garage-drive-actions button[aria-pressed=true]{outline:3px solid #f3cb56;transform:scale(.97)}
+.garage-drive-status{min-height:2.5em;font-weight:650}
+@media (orientation:landscape) and (min-width:650px){
+ .garage-driving{grid-template-columns:minmax(0,1fr) minmax(155px,25%);grid-template-areas:"heading picker" "nav level" "road controls" "status controls" "options options";gap:5px}
+ .garage-driving h2{grid-area:heading}.garage-driving .garage-car-picker{grid-area:picker}.garage-drive-nav{grid-area:nav}.garage-drive-level{grid-area:level}.garage-drive-board{grid-area:road;max-height:52dvh;width:100%}.garage-drive-actions{grid-area:controls;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}.garage-drive-status{grid-area:status}.garage-drive-options{grid-area:options}.garage-drive-actions .drive-reverse{grid-column:1/-1}
+ #main:has(.garage-driving)>h1,#main:has(.car-explore)>h1{display:none}
+}
+@media(max-width:540px){.garage-drive-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.drive-reverse{grid-column:1/-1}}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 
