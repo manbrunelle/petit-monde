@@ -245,6 +245,11 @@ try{
    }
    if(i%2)await canvas.tap({position:click});
    else await action.tap();
+   const nestedLab=['space','body','geography'].includes(destinations[i]);
+   if(nestedLab){
+    await page.locator('#main[data-screen=collection]').waitFor();
+    await page.locator('[data-world-lab="'+destinations[i]+'"]').tap();
+   }
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
    if(screens[i]==='collection'){
     const room=page.locator('.collection-stage[data-stage=explore]');
@@ -257,7 +262,8 @@ try{
      assert.equal(await page.locator('.collection-tools').isVisible(),false);
      if(destinations[i]==='dinos'){
       assert.equal(await room.locator('.collection-grid,.collection-discovery').count(),0);
-      assert.deepEqual(await room.locator('button').allTextContents(),['Découvre les dinosaures','Rex raconte','Quiz mélangé']);
+      assert.deepEqual(await room.locator('.museum-modes button').allTextContents(),['Découvre les dinosaures','Rex raconte','Quiz mélangé']);
+       assert.equal(await room.locator('[data-world-lab=fossils]').count(),1);
       assert.ok(await room.locator('button').evaluateAll(bs=>bs.every(b=>{
        const r=b.getBoundingClientRect();
        return r.bottom<=innerHeight+1&&r.height>=48&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
@@ -424,6 +430,7 @@ try{
    }
    const before=await saved();
    await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();
+   if(nestedLab){await page.locator('[data-world-lab="'+destinations[i]+'"]').waitFor();await page.locator('#nav').getByRole('button',{name:'Retour',exact:true}).click();}
    await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
    assert.deepEqual(await saved(),before);
    console.log('Main shell activity round trip:',destinations[i]);
