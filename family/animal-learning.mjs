@@ -1,17 +1,17 @@
 import {ANIMALS,HABITATS,animalById} from './animal-catalog.mjs';
 
 export const ANIMAL_ACTIVITIES=Object.freeze([
- {id:'traces',name:'Sur les traces',desc:'Identifier un animal grâce aux indices qu’il laisse.'},
+ {id:'traces',name:'Sur les traces',desc:'Reconnaître les indices des animaux.'},
  {id:'food',name:'À table !',desc:'Découvrir les régimes alimentaires.'},
- {id:'babies',name:'Les bébés animaux',desc:'Associer les petits à leurs parents.'},
+ {id:'babies',name:'Les bébés animaux',desc:'Associer petits et parents.'},
  {id:'habitat',name:'Chacun chez soi',desc:'Retrouver les milieux naturels.'},
- {id:'cycles',name:'Cycles de vie',desc:'Ovipares, vivipares et métamorphoses.'},
- {id:'sounds',name:'Écoute la nature',desc:'Reconnaître de véritables cris et chants.'},
- {id:'taxonomy',name:'Petit zoologiste',desc:'Classer les animaux selon leurs groupes.'},
- {id:'chain',name:'Chaîne alimentaire',desc:'Comprendre qui mange quoi et les rôles dans la nature.'},
- {id:'care',name:'Soigneur animalier',desc:'Apprendre à observer et à prendre soin des animaux.'},
- {id:'safari',name:'Safari photo',desc:'Reconnaître les espèces et leurs particularités.'},
- {id:'quiz',name:'Grand quiz',desc:'Mélanger toutes les connaissances.'}
+ {id:'cycles',name:'Cycles de vie',desc:'Œufs, naissances et métamorphoses.'},
+ {id:'sounds',name:'Écoute la nature',desc:'Reconnaître les cris et chants réels.'},
+ {id:'taxonomy',name:'Petit zoologiste',desc:'Classer les animaux par groupe.'},
+ {id:'chain',name:'Chaîne alimentaire',desc:'Comprendre qui mange quoi.'},
+ {id:'care',name:'Soigneur animalier',desc:'Observer et protéger les animaux.'},
+ {id:'safari',name:'Safari photo',desc:'Identifier les espèces et leurs indices.'},
+ {id:'quiz',name:'Grand quiz',desc:'Réviser toutes les connaissances.'}
 ]);
 const ids=new Set(ANIMAL_ACTIVITIES.map(a=>a.id));
 export const MAX_RESERVE_LEVEL=5;

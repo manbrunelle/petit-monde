@@ -1013,6 +1013,15 @@ main:has(.garage-driving){max-width:1320px;padding:8px 10px}
  .animal-question-rex{height:72px}
  .animal-header h2{font-size:20px}.animal-count{font-size:12px}
 }
+
+@media (orientation:landscape) and (min-width:650px) and (max-height:540px){
+ .animal-reserve[data-reserve-stage=activities]{gap:6px;padding:7px}
+ .animal-activity-grid{gap:6px}
+ .animal-activity-card{gap:3px;padding:6px!important;min-height:74px!important}
+ .animal-activity-card strong{font-size:14px;line-height:1.1}
+ .animal-activity-card p{font-size:12px;line-height:1.15;margin:2px 0}
+ .animal-activity-card small{font-size:11px;line-height:1.1;white-space:nowrap}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 
