@@ -66,3 +66,17 @@ for(const [q,a,b,c,detail,url] of museum){
 }
 for(const [name] of catalog)assert.equal(expeditions.filter(([q])=>q.includes(' '+name+' ?')||q.includes(' '+name+',')).length,4,name);
 console.log(museum.length+' enquêtes distinctes du musée');
+
+import {pages,pool,newRound} from './dino-museum.mjs';
+assert.equal(pages.length,catalog.length);
+assert.equal(pool.length,museum.length);
+assert.equal(new Set(pool.map(x=>x.row)).size,museum.length);
+for(const page of pages){
+ assert.equal(page.facts.length,4);
+ assert.doesNotMatch(page.speech,/\?|undefined/);
+ assert.ok(page.speech.includes(page.name)&&page.slot);
+ assert.ok(pages.some(x=>x.name===page.model&&x.model===x.name&&x.facts[3][1]===page.facts[3][1]));
+}
+const mixed=newRound('Triceratops');
+assert.notEqual(pool[mixed[0]].name,'Triceratops');
+assert.deepEqual([...mixed].sort((a,b)=>a-b),pool.map((_,i)=>i));

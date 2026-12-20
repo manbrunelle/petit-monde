@@ -236,6 +236,21 @@ try{
     await page.setViewportSize({width:1000,height:700});
     if(destinations[i]==='dinos'){
      await page.setViewportSize({width:1024,height:600});
+     await room.getByText('Découvre les dinosaures',{exact:true}).tap();
+     const book=page.locator('.dino-book');
+     await book.locator('figure img').waitFor();
+     assert.equal(await book.locator('dd').count(),4);
+     assert.equal(await book.locator('option').count(),147);
+     assert.ok(await book.evaluate(b=>b.querySelector('figure').getBoundingClientRect().left>b.querySelector('h2').getBoundingClientRect().left&&b.querySelector('button:last-child')&&b.lastElementChild.getBoundingClientRect().bottom<=innerHeight+2));
+     await book.locator('select').selectOption({label:'Diplodocus'});
+     await book.getByRole('button',{name:'Rex raconte'}).tap();
+     assert.doesNotMatch(await book.innerText(),/\?/);
+     assert.equal(await book.locator('h2').innerText(),'Diplodocus');
+     await book.getByText('Pause').tap();
+     await book.getByText('Continuer').tap();
+     assert.notEqual(await book.locator('h2').innerText(),'Diplodocus');
+     await book.getByText('Quiz mélangé').tap();
+     await page.locator('.dino-enquiry').getByText('Retour').tap();
      await room.getByRole('button',{name:/Œuf/}).tap();
      const mystery=page.locator('.collection-stage[data-stage=mystery]');
      await mystery.waitFor();
