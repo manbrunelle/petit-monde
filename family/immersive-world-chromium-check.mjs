@@ -286,7 +286,20 @@ try{
      assert.equal(await book.locator('dd').count(),4);
      await pickDino('Yuanmousaurus');
      assert.ok(await book.evaluate(b=>b.querySelector('figure').getBoundingClientRect().left>b.querySelector('h2').getBoundingClientRect().left&&b.querySelector('button:last-child')&&b.lastElementChild.getBoundingClientRect().bottom<=innerHeight+2));
-     await pickDino('Diplodocus');
+     await picker.tap();
+     const chooser=book.getByRole('dialog');
+     for(const [family,count] of [['Sauropodes',24],['Théropodes',61],['Ornithopodes',28],['Thyréophores',20],['Cératopsiens',14]]){
+      await chooser.getByRole('button',{name:family+' ('+count+')',exact:true}).tap();
+      assert.equal(await chooser.locator('.dino-list button').count(),count);
+     }
+     await chooser.getByRole('button',{name:'Triceratops',exact:true}).tap();
+     await book.getByText('Continuer',{exact:true}).tap();
+     assert.equal(await book.locator('h2').innerText(),'Achelousaurus');
+     await book.getByText('Précédent',{exact:true}).tap();
+     assert.equal(await book.locator('h2').innerText(),'Triceratops');
+     await picker.tap();
+     await chooser.getByRole('button',{name:'Tous (147)'}).tap();
+     await chooser.getByRole('button',{name:'Diplodocus',exact:true}).tap();
      await book.getByRole('button',{name:'Rex raconte'}).tap();
      assert.doesNotMatch(await book.innerText(),/\?/);
      assert.equal(await book.locator('h2').innerText(),'Diplodocus');

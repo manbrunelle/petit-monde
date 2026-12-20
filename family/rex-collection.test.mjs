@@ -68,7 +68,7 @@ for(const [name] of catalog)assert.equal(pool.filter(item=>!item.card&&item.name
 console.log(museum.length+' enquêtes distinctes du musée');
 
 import {credits} from './paleo-credits.mjs';
-import {pages,newRound,museumPicture} from './dino-museum.mjs';
+import {pages,newRound,museumPicture,sections} from './dino-museum.mjs';
 assert.equal(pages.length,catalog.length);
 assert.equal(pool.filter(item=>item.card).length,16);
 assert.equal(new Set(pool.map(x=>x.row)).size,museum.length);
@@ -96,4 +96,13 @@ for(const page of pages){
  assert.ok(page.speech.includes(page.facts[2][1].split(' · ')[0]));
  assert.ok(page.speech.includes(page.facts[3][1].toLowerCase()));
  assert.doesNotMatch(page.speech,/restes de [AEIOUY]/);
+}
+
+assert.equal(sections.length,5);
+const grouped=sections.flatMap(group=>group.items);
+assert.equal(grouped.length,147);
+assert.deepEqual(new Set(grouped),new Set(pages));
+for(const {family,example,items} of sections){
+ assert.ok(items.some(item=>item.name===example));
+ assert.ok(items.every(item=>item.facts[3][1]===family));
 }

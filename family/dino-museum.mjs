@@ -113,8 +113,15 @@ export const pages=catalog.map(([name,country,period,group,length],i)=>{
   'Imagine un dinosaure de '+distance+' de long. Voici '+name+' ! Il vivait au '+dates[period]+'. Des chercheurs ont retrouvé ses fossiles '+location+'.'
  ];
  const speech=lines[i%lines.length]+' Il fait partie des '+family.toLowerCase()+'. '+note;
- return {name,facts,note,speech};
+ return {name,facts,note,speech,family};
 });
+
+const ambassadors=['Diplodocus','Tyrannosaurus','Stegosaurus','Triceratops','Iguanodon'];
+export const sections=ambassadors.map(example=>{
+ const family=pages.find(page=>page.name===example).family;
+ return {family,example,items:pages.filter(page=>page.family===family)};
+});
+const all={family:'Tous',items:pages};
 
 export const pool=[
  ...Object.entries(introductions).flatMap(([card,rows])=>rows.map(row=>({card,row,name:subjects[card]}))),
@@ -160,13 +167,14 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   clearTimeout(timer);
   timer=setTimeout(()=>{if(!active()||version!==token)return;if(document.hidden)later(fn,ms);else fn()},ms);
  }
- function book(name,auto=false){
+ function book(name,auto=false,section=all){
   reset('book');
   name=({Neuquenosaurus:'Neuquensaurus',Pelicanimimus:'Pelecanimimus'})[name]||name;
-  const i=Math.max(0,pages.findIndex(p=>p.name===name)),page=pages[i],token=version;
+  const {items}=section;
+  const i=Math.max(0,items.findIndex(p=>p.name===name)),page=items[i],token=version;
   const live=()=>active()&&version===token;
   write('book',page.name);
-  const step=n=>book(pages[(i+n+pages.length)%pages.length].name,auto);
+  const step=n=>book(items[(i+n+items.length)%items.length].name,auto,section);
   const actions=add('div','');actions.className='dino-actions';
   button('Retour',back,actions);
   function loadPortrait(image){
@@ -189,6 +197,8 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
    const bar=add('div','',dialog);
    add('strong','Choisir un dinosaure',bar);
    button('Fermer',()=>dialog.close(),bar);
+   const filters=add('div','',dialog);filters.className='dino-filters';
+   filters.setAttribute('role','group');filters.setAttribute('aria-label','Groupes de dinosaures');
    const list=add('div','',dialog);list.className='dino-list';
    // Keep one extra row ready on either side of the visible list.
    const observer=globalThis.IntersectionObserver&&new IntersectionObserver(entries=>{
@@ -199,12 +209,29 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
     }
    },{root:list,rootMargin:'96px 0px'});
    previews=observer;
-   let current;
-   for(const entry of pages){
-    const row=button('',()=>{dialog.close();book(entry.name,auto)},list);
-    portraitLabel(row,entry.name,observer);
-    if(entry.name===page.name){current=row;row.setAttribute('aria-current','true')}
+   const tabs=new Map();
+   for(const group of [all,...sections]){
+    const tab=button('',()=>render(group),filters);
+    if(group.example){
+     const img=add('img','',tab);img.alt='';img.dataset.name=group.example;
+     loadPortrait(img);
+    }
+    add('span',group.family,tab);
+    tab.setAttribute('aria-label',group.family+' ('+group.items.length+')');
+    tabs.set(group,tab);
    }
+   function render(group){
+    observer?.disconnect();
+    list.replaceChildren();
+    for(const [g,tab] of tabs)tab.setAttribute('aria-pressed',String(g===group));
+    for(const entry of group.items){
+     const row=button('',()=>{dialog.close();book(entry.name,auto,group)},list);
+     portraitLabel(row,entry.name,observer);
+     if(entry.name===page.name)row.setAttribute('aria-current','true');
+    }
+    list.scrollTop=0;
+   }
+   render(section);
    dialog.onclose=()=>{
     observer?.disconnect();
     if(!live())return;
@@ -215,6 +242,7 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
    };
    picker.setAttribute('aria-expanded','true');
    dialog.showModal();
+   const current=list.querySelector('[aria-current]');
    current.focus({preventScroll:true});
    current.scrollIntoView({block:'center'});
   }
@@ -225,7 +253,8 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   portraitLabel(picker,page.name);
   button('Quiz mélangé',()=>quiz(),actions);
   const info=add('article','');
-  add('small',auto?'Rex raconte':'Découvre les dinosaures',info);
+  const heading=auto?'Rex raconte':'Découvre les dinosaures';
+  add('small',section===all?heading:heading+' · '+section.family,info);
   add('h2',page.name,info);
   const list=add('dl','',info);
   for(const [key,value] of page.facts){add('dt',key,list);add('dd',value,list)}
@@ -245,7 +274,7 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   add('p',page.note);
   const controls=add('div','');controls.className='dino-actions';
   button('Précédent',()=>step(-1),controls);
-  const play=button(auto?'Pause':'Rex raconte',()=>book(page.name,!auto),controls);
+  const play=button(auto?'Pause':'Rex raconte',()=>book(page.name,!auto,section),controls);
   button('Continuer',()=>step(1),controls);
   if(auto)narrate();
   function narrate(){
