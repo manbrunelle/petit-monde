@@ -300,6 +300,9 @@ try{model=createFamily({storage:localStorage,...makePinCrypto()});
  setInterval(()=>{if(!parentGate&&['settings','home','games','play','memory-setup','extra-setup','tournaments','legacy','backup','connected','school','school-parents','arcade-menu','arcade','media','collection','rex','explorer-home','coop','village','labs','graphics','world-map','journal','exercise'].includes(view)&&!model.current())choose()},1000);
 }catch(e){main.replaceChildren();title('Prototype indisponible');node('p','Un navigateur en contexte sécurisé HTTPS avec stockage local est nécessaire. Aucune donnée ancienne n’a été modifiée.');showError(e)}
 
+// Profiles (or the explicit startup error) are ready; never cover them with the loading screen.
+document.querySelector('#startup-splash')?.remove();
 // Scope limited to /family/; never replace the historical worker.
 if('serviceWorker'in navigator){const url=new URL('./sw.js',import.meta.url),scope=new URL('./',import.meta.url);navigator.serviceWorker.register(url,{scope:scope.href,updateViaCache:'none'}).then(reg=>{const check=()=>{if(!document.hidden)reg.update().catch(()=>{})};document.addEventListener('visibilitychange',check);check();const announce=()=>{if(!reg.waiting)return;let label=document.querySelector('#update-notice');if(!label){label=document.createElement('p');label.id='update-notice';label.setAttribute('role','status');document.body.append(label)}label.textContent='Mise à jour prête : ferme toutes les fenêtres Notre Univers puis rouvre l’application.'};reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',announce)});announce()}).catch(e=>console.warn('Cache familial indisponible',e))}
+
 
