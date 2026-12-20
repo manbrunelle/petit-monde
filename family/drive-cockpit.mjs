@@ -12,6 +12,25 @@ export function cockpitGuidance(s){
  if(bearing>.28)return {direction:'right',label:'Prochain point à droite →'};
  return {direction:'straight',label:'↑ Tout droit'};
 }
+export const rearCameraActive=(s,keys={})=>s.speed<-.5||!!keys.reverse&&s.speed<=1;
+export const drivingCamera=(s,rear=false)=>rear?{...s,angle:s.angle+Math.PI}:s;
+export function miniMapGeometry(course){
+ const paths=[course.points,...(course.branches||[])],points=paths.flat();
+ const pad=course.width/2+26,minX=Math.min(...points.map(p=>p[0]))-pad,maxX=Math.max(...points.map(p=>p[0]))+pad,minY=Math.min(...points.map(p=>p[1]))-pad,maxY=Math.max(...points.map(p=>p[1]))+pad;
+ const scale=Math.min(244/(maxX-minX),116/(maxY-minY)),map=(x,y)=>[135+(x-(minX+maxX)/2)*scale,83+(y-(minY+maxY)/2)*scale];
+ return {paths,map,scale};
+}
+export function drawDriveMiniMap(ctx,s,car){
+ const {paths,map,scale}=miniMapGeometry(s.course);
+ ctx.clearRect(0,0,270,150);box(ctx,2,2,266,146,13,'#153e46f5','#dcead4');
+ ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='bold 14px sans-serif';ctx.fillStyle='#fff4c6';ctx.fillText('Parcours',14,17);ctx.textAlign='right';ctx.fillText(s.checkpoint+'/'+s.course.checkpoints.length,255,17);
+ const trace=(p,color,width)=>{ctx.beginPath();p.forEach((v,i)=>{const [x,y]=map(...v);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()};
+ for(const p of paths)trace(p,'#9bafa9',Math.max(5,s.course.width*scale*.43));
+ trace(paths[0],'#ffda67',4.5);
+ s.course.checkpoints.forEach((p,i)=>{const [x,y]=map(...p);oval(ctx,x,y,i===s.checkpoint?5.8:4.2,i===s.checkpoint?5.8:4.2,i<s.checkpoint?'#82da91':'#fff1a2')});
+ const [px,py]=map(...s.course.park);box(ctx,px-8,py-8,16,16,3,'#aeddeb','#fff');ctx.font='bold 12px sans-serif';ctx.fillStyle='#153e46';ctx.textAlign='center';ctx.fillText('P',px,py);
+ const [x,y]=map(s.x,s.y);ctx.translate(x,y);ctx.rotate(s.angle);oval(ctx,0,0,10,10,'#153e46');poly(ctx,[[10,0],[-7,-6],[-4,0],[-7,6]],car.color,'#fff');ctx.restore();
+}
 export function cameraPoint(s,x,y,z=0){const dx=x-s.x,dy=y-s.y,co=Math.cos(s.angle),si=Math.sin(s.angle);return {depth:dx*co+dy*si,side:-dx*si+dy*co,z}}
 function project(p){return [W/2+p.side*FOCAL/p.depth,HORIZON+(EYE-p.z)*FOCAL/p.depth]}
 export function projectRoadPoint(s,x,y,z=0){const p=cameraPoint(s,x,y,z);return p.depth>=NEAR&&p.depth<=FAR?{x:project(p)[0],y:project(p)[1],depth:p.depth}:null}
@@ -58,7 +77,8 @@ function scenery(ctx,s,trees){
   else if(o.type==='marker'){ctx.fillStyle='#ffe16a';ctx.beginPath();ctx.moveTo(x,y-8*k);ctx.lineTo(x-6*k,y-18*k);ctx.lineTo(x+6*k,y-18*k);ctx.closePath();ctx.fill()}
  }
 }
-export function drawCockpit(ctx,s,car,{steer=0,lights=false,indicator='',trees=[]}={}){
+export function drawCockpit(ctx,s,car,{steer=0,lights=false,indicator='',trees=[],rear=false}={}){
+ const vehicleState=s;s=drivingCamera(s,rear);
  ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,HORIZON);sky.addColorStop(0,'#83c8eb');sky.addColorStop(1,'#e1f1e8');ctx.fillStyle=sky;ctx.fillRect(0,0,W,HORIZON+1);const grass=ctx.createLinearGradient(0,HORIZON,0,H);grass.addColorStop(0,'#a4bf83');grass.addColorStop(1,'#6fa36e');ctx.fillStyle=grass;ctx.fillRect(0,HORIZON,W,H-HORIZON);
  // Distant hills and clouds shift with the direction of the car rather than remaining fixed.
  const shift=((s.angle/(Math.PI*2)*360)%180+180)%180;
@@ -66,17 +86,29 @@ export function drawCockpit(ctx,s,car,{steer=0,lights=false,indicator='',trees=[
  ctx.fillStyle=grass;ctx.fillRect(0,HORIZON,W,H-HORIZON);
  for(let i=-1;i<6;i++){const x=i*205-shift*1.1,y=55+(i+1)%3*17;oval(ctx,x,y,40,12,'#f3f8f6dd');oval(ctx,x-12,y-8,20,13,'#f3f8f6dd');oval(ctx,x+12,y-5,25,15,'#f3f8f6dd')}
  roadArt(ctx,s);scenery(ctx,s,trees);
- if(lights){const beam=ctx.createLinearGradient(0,180,0,375);beam.addColorStop(0,'#fff5b900');beam.addColorStop(1,'#fff5b966');poly(ctx,[[230,190],[670,190],[830,385],[70,385]],beam)}
+ if(lights&&!rear){const beam=ctx.createLinearGradient(0,180,0,375);beam.addColorStop(0,'#fff5b900');beam.addColorStop(1,'#fff5b966');poly(ctx,[[230,190],[670,190],[830,385],[70,385]],beam)}
+ if(rear){
+  // Parking guides follow the actual reverse camera and are not automatic steering.
+  const a=s.angle,co=Math.cos(a),si=Math.sin(a),world=(d,w)=>[s.x+d*co-w*si,s.y+d*si+w*co];
+  for(const side of [-19,19]){
+   ground(ctx,s,roadQuad(world(18,side),world(47,side),2.1),'#ed6756');
+   ground(ctx,s,roadQuad(world(47,side),world(86,side),2.1),'#f8d45f');
+   ground(ctx,s,roadQuad(world(86,side),world(145,side),2.1),'#76d88b');
+  }
+  ground(ctx,s,roadQuad(world(47,-19),world(47,19),2),'#f8d45f');ground(ctx,s,roadQuad(world(86,-19),world(86,19),2),'#76d88b');
+ }
+ s=vehicleState;
  // Cabin windshield frame, coloured bonnet, dashboard and wheel.
  poly(ctx,[[0,0],[900,0],[900,42],[0,30]],'#344b54');
  poly(ctx,[[0,20],[36,25],[91,360],[0,415]],'#2f444d');poly(ctx,[[900,20],[864,25],[809,360],[900,415]],'#2f444d');
- box(ctx,359,9,182,38,10,'#253b45','#71868e');box(ctx,366,15,168,26,6,'#a9c5cb');ctx.fillStyle='#648794';ctx.fillRect(370,30,160,6);
+ if(!rear){box(ctx,359,9,182,38,10,'#253b45','#71868e');box(ctx,366,15,168,26,6,'#a9c5cb');ctx.fillStyle='#648794';ctx.fillRect(370,30,160,6)}
+ else{box(ctx,349,9,202,34,10,'#253b45','#f4e3a8');ctx.fillStyle='#fff1c7';ctx.font='bold 16px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('CAMÉRA ARRIÈRE',450,27)}
  poly(ctx,[[85,395],[270,357],[630,357],[815,395]],car.color,'#2b424b');if(car.stripes){poly(ctx,[[433,358],[446,358],[436,393],[415,393]],'#fff4d0');poly(ctx,[[455,358],[468,358],[484,393],[463,393]],'#fff4d0')}
  const dash=ctx.createLinearGradient(0,380,0,500);dash.addColorStop(0,'#475e68');dash.addColorStop(1,'#243943');poly(ctx,[[0,389],[140,384],[345,376],[555,376],[760,384],[900,389],[900,500],[0,500]],dash);
  // Readable instrument cluster; wheel is fully visible and follows analog touch steering.
  box(ctx,306,380,288,85,18,'#152c36','#75929b');
  ctx.fillStyle='#d8f6e8';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 25px sans-serif';ctx.fillText(String(Math.round(Math.abs(s.speed)*.45)),344,409);ctx.font='11px sans-serif';ctx.fillText('km/h · jeu',344,433);
- ctx.font='bold 27px sans-serif';ctx.fillText(s.speed<0?'R':Math.abs(s.speed)<1?'N':'D',555,411);
+ ctx.font='bold 27px sans-serif';ctx.fillText(rear?'R':Math.abs(s.speed)<1?'N':'D',555,411);
  if(lights){ctx.fillStyle='#a0e8ac';ctx.fillRect(542,432,25,5)}
  if(indicator&&Math.floor((s.clock||0)*2)%2===0){ctx.fillStyle='#7bee9f';ctx.font='bold 22px sans-serif';ctx.fillText(indicator==='left'?'◀':'▶',indicator==='left'?373:527,397)}
  ctx.save();ctx.translate(450,421);ctx.rotate(steer*.96);
