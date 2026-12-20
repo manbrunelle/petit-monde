@@ -923,6 +923,105 @@ main:has(.garage-driving){max-width:1320px;padding:8px 10px}
  .school-experience[data-stage=departure]>button{background:#fff9e8;color:#193b3c}
  .school-experience[data-stage=departure]>button.primary{background:#194e43;color:#fff;min-height:52px;font-size:clamp(16px,2vw,22px)}
 }
+
+/* Natural history reserve: real wildlife photographs, compact tablet controls. */
+.animal-reserve{--reserve-ink:#193f37;--reserve-paper:#fffaf0;display:grid;gap:12px;padding:12px;border-radius:20px;background:#dce7cf;color:var(--reserve-ink);min-width:0}
+.animal-reserve button{color:var(--reserve-ink);background:var(--reserve-paper);border:1px solid #aebfa5;border-radius:13px;font-weight:650;min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere;box-shadow:0 2px 3px #25413415}
+.animal-reserve h2,.animal-reserve h3,.animal-reserve p{margin:0}
+.animal-reserve .animal-header{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;min-width:0}
+.animal-header h2{flex:1;font-size:clamp(20px,2.7vw,32px);line-height:1.15;min-width:0}
+.animal-count{font-size:14px;font-weight:700;color:#315d4c;background:#f8f6df;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.animal-intro{isolation:isolate;position:relative;overflow:hidden;border-radius:15px;display:grid;grid-template-columns:78px minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:center;background:#f5f7df;padding:8px 12px;color:#183d32}
+.animal-reserve-backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.animal-reserve-backdrop>.family-graphic{width:100%;height:100%;object-fit:cover;opacity:.24;margin:0}
+.animal-rex,.animal-question-rex,.animal-result-rex{position:relative;display:grid;place-items:center;overflow:hidden;font-size:42px}
+.animal-rex{width:78px;height:78px}
+.animal-rex>.family-graphic,.animal-question-rex>.family-graphic,.animal-result-rex>.family-graphic{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#f5f7df;margin:0}
+.animal-intro p{font-size:14px;margin-top:3px;line-height:1.25}
+.animal-home-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.animal-reserve .animal-home-modes button,.animal-reserve .animal-next,.animal-reserve .animal-sound-button{background:#246858;color:white;border-color:#246858}
+.animal-habitats,.animal-species-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.animal-habitat-card,.animal-species-card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:5px!important;text-align:center;overflow:hidden}
+.animal-habitat-card .animal-photo,.animal-species-card .animal-photo{width:100%;height:clamp(80px,15dvh,145px);max-width:100%;object-fit:contain;display:block;background:#e1e9d8;border-radius:9px}
+.animal-habitat-card strong,.animal-species-card strong{display:block;font-size:clamp(14px,1.8vw,20px);line-height:1.15}
+.animal-habitat-card small,.animal-species-card small,.animal-activity-card small{display:block;font-size:12px;font-weight:600;line-height:1.15;color:#406152}
+.animal-all{justify-content:center;align-items:center;background:#f0e2b9!important;font-size:18px;padding:12px!important}
+.animal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.animal-toolbar input,.animal-toolbar select{min-width:0;max-width:100%;flex:1 1 160px}
+.animal-detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr);gap:12px;min-width:0}
+.animal-detail-visual{display:grid;gap:8px;align-content:start;min-width:0}
+.animal-detail-visual>.animal-photo{width:100%;height:clamp(168px,40dvh,350px);object-fit:contain;display:block;border-radius:16px;background:#bfd1b6}
+.animal-voice-tools,.animal-detail-footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.animal-voice-tools>button{flex:1 1 120px}
+.animal-inline-status{font-size:13px}
+.animal-inline-status:empty{display:none}
+.animal-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
+.animal-fact{background:#fffaf0;border:1px solid #b7c8b0;border-radius:10px;padding:7px}
+.animal-fact strong{display:block;font-size:13px;color:#406152}
+.animal-fact p{font-size:clamp(14px,1.6vw,18px);line-height:1.28;margin-top:2px;overflow-wrap:break-word}
+.animal-fact-wide{grid-column:1/-1}
+.animal-detail-footer>span{min-width:60px;text-align:center;font-weight:700}
+.animal-credits{font-size:12px;color:#284f3e;overflow-wrap:anywhere;max-width:100%}
+.animal-credits summary{cursor:pointer;min-height:28px}
+.animal-credits p{margin:4px 0}
+.animal-credits a{color:#23554d;text-decoration:underline}
+.animal-activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.animal-activity-card{display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;padding:9px!important;min-height:86px!important}
+.animal-activity-card strong{font-size:clamp(15px,1.9vw,20px);line-height:1.1;display:block}
+.animal-activity-card p{line-height:1.2;font-size:14px;margin:4px 0}
+.animal-round-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.animal-round-meta progress{flex:1;min-width:80px;height:12px;accent-color:#287c68}
+.animal-question-layout{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:10px;align-items:start}
+.animal-clue{display:grid;align-content:start;justify-items:stretch;gap:8px;min-width:0}
+.animal-clue>.animal-photo{width:100%;height:clamp(145px,36dvh,320px);object-fit:contain;background:#c8d6bf;border-radius:14px}
+.animal-question-rex{width:100%;height:clamp(90px,24dvh,190px);background:#f5f7df;border-radius:14px}
+.animal-question-panel{min-width:0;display:grid;gap:7px;align-content:start}
+.animal-question-panel h3{line-height:1.22;font-size:clamp(17px,2.1vw,25px)}
+.animal-question-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.animal-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.animal-answer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px!important;text-align:center;font-size:clamp(14px,1.8vw,20px);line-height:1.15}
+.animal-answer>.animal-photo{width:100%;height:clamp(58px,12dvh,112px);object-fit:contain;border-radius:8px;background:#e1e9d8}
+.animal-reserve .animal-answer[data-result=wrong]{background:#f8dbd2;color:#773e31;border-color:#b7705c}
+.animal-reserve .animal-answer[data-result=correct]{background:#c9efbc;color:#205436;border-color:#538f55}
+.animal-feedback{font-size:clamp(14px,1.65vw,18px);padding:7px;background:#fff9e8;border-radius:10px;line-height:1.25}
+.animal-feedback:empty{display:none}
+.animal-feedback[data-result=correct]{background:#d9f1ce}
+.animal-feedback[data-result=wrong]{background:#f8e4d9}
+.animal-reserve [hidden]{display:none!important}
+.animal-result{display:grid;gap:9px;justify-items:center;text-align:center;padding:15px;border-radius:16px;background:#fffaf0}
+.animal-result-rex{width:130px;height:130px}
+.animal-result-message{font-size:clamp(17px,2vw,24px);font-weight:700}
+@media (orientation:landscape) and (min-width:650px){
+ .animal-reserve{padding:9px;gap:8px}
+ .animal-habitats,.animal-species-grid{gap:7px}
+ .animal-intro{grid-template-columns:56px minmax(0,1fr) minmax(0,1.4fr);padding:6px 8px;gap:7px}
+ .animal-rex{width:56px;height:56px}
+ .animal-home-modes button{font-size:clamp(12px,1.5vw,16px);padding:5px}
+ .animal-habitat-card .animal-photo,.animal-species-card .animal-photo{height:clamp(65px,15dvh,130px)}
+ .animal-habitat-card strong,.animal-species-card strong{font-size:clamp(13px,1.6vw,18px)}
+ .animal-activity-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .animal-activity-card{min-height:80px!important;padding:7px!important}
+ .animal-activity-card p{font-size:12px}
+ .animal-activity-card small{font-size:12px}
+ .animal-reserve[data-reserve-stage=quiz] .animal-question-layout:has(.with-photos){grid-template-columns:minmax(105px,.7fr) minmax(0,2.4fr)}
+ .animal-reserve[data-reserve-stage=quiz] .animal-choices.with-photos{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:649px){
+ .animal-intro{grid-template-columns:64px minmax(0,1fr)}.animal-rex{width:64px;height:64px}.animal-home-modes{grid-column:1/-1}
+ .animal-habitats,.animal-species-grid,.animal-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .animal-detail-layout,.animal-question-layout{grid-template-columns:1fr}
+ .animal-question-rex{height:72px}
+ .animal-header h2{font-size:20px}.animal-count{font-size:12px}
+}
+
+@media (orientation:landscape) and (min-width:650px) and (max-height:540px){
+ .animal-reserve[data-reserve-stage=activities]{gap:6px;padding:7px}
+ .animal-activity-grid{gap:6px}
+ .animal-activity-card{gap:3px;padding:6px!important;min-height:74px!important}
+ .animal-activity-card strong{font-size:14px;line-height:1.1}
+ .animal-activity-card p{font-size:12px;line-height:1.15;margin:2px 0}
+ .animal-activity-card small{font-size:11px;line-height:1.1;white-space:nowrap}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 
