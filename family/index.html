@@ -705,6 +705,123 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 #startup-splash strong {font-size:clamp(23px,5vw,36px);line-height:1.2}
 #startup-splash p {margin:0;color:#e5f3ed}
 #startup-splash button {background:#fff;color:#193b3c}
+
+/* Each world has its own workshop entrance; games remain in the family style. */
+.world-activity-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;align-items:stretch}
+.world-activity{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:74px;padding:12px;background:#fff2cc;color:#214c43;border:2px solid #fff9e6;box-shadow:0 4px 0 #b9914a;border-radius:16px;text-align:center}
+.world-activity strong{font-size:clamp(16px,2.1vw,22px)}
+.world-activity span{font-size:clamp(12px,1.5vw,16px);line-height:1.2}
+.collection-stage[data-stage=explore]:has(.world-activity-list){grid-template-rows:minmax(116px,1fr) repeat(3,auto)}
+.collection-stage[data-stage=explore]>.world-activity-list{min-width:0}
+.collection-stage[data-world=vehicles] h3{margin:0;text-align:center}
+.garage-support{inset:0;display:block}
+.tactile-experience .workshop-board[data-assembly=mechanic]{width:min(100%,clamp(460px,84dvh,620px));height:auto;min-height:0;aspect-ratio:2/1}
+.garage-part-list button[aria-pressed=true]{background:#235c50;color:white}
+.garage-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.garage-part-art{pointer-events:none;display:block;object-fit:contain;max-width:100%;height:auto}
+.workshop-tray .garage-part-art{width:100%;max-width:82px;height:38px}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot][data-placed=true]{z-index:var(--car-layer,1)!important}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot="0"][data-placed=true]{z-index:0!important}
+.tactile-experience .workshop-board[data-assembly=mechanic] [data-slot][data-placed=true] .garage-part-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.workshop-board[data-assembly=mechanic] [data-slot]:not([data-placed=true]){font-size:11px;width:clamp(44px,9%,68px);background:#fff9e8d9;border:1px dashed #647d77}
+.workshop-board[data-assembly=mechanic] [data-slot][data-hover=true]{outline:3px solid #76b96a;background:#ddf6cb}
+.garage-car-picker,.garage-drive-nav,.garage-drive-options{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0}
+.garage-car-picker button,.garage-drive-options button,.garage-drive-nav button{min-height:44px}
+.garage-car-picker button[aria-pressed=true]{background:#235c50;color:#fff}
+.car-explore,.garage-driving{display:grid;gap:8px;min-width:0;text-align:center}
+.car-explore h2,.garage-driving h2,.garage-drive-level,.garage-drive-status{margin:0}
+.garage-explore-board{background:linear-gradient(#e9f1ef 65%,#a7a9a4 65%);border:2px solid #fff;border-radius:18px;overflow:hidden;max-width:680px;margin:auto}
+.garage-explore-board canvas{display:block;width:100%;height:auto}
+.garage-part-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin:6px 0}
+.garage-part-list button{min-height:44px}
+.garage-drive-board{display:block;width:min(100%,900px);max-height:53dvh;object-fit:contain;margin:auto;background:#8cba79;border:2px solid #fff;border-radius:16px}
+.garage-drive-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;touch-action:none}
+.garage-drive-actions button{min-height:58px;padding:5px;font-weight:bold;touch-action:none;user-select:none;line-height:1.1}
+.garage-drive-actions .drive-accel{background:#408451;color:white}.garage-drive-actions .drive-brake{background:#aa443a;color:white}
+.garage-drive-actions button[aria-pressed=true]{outline:3px solid #f3cb56;transform:scale(.97)}
+.garage-drive-status{min-height:2.5em;font-weight:650}
+@media (orientation:landscape) and (min-width:650px){
+ .garage-driving{grid-template-columns:minmax(0,1fr) minmax(155px,25%);grid-template-areas:"heading picker" "nav level" "road controls" "status controls" "options options";gap:5px}
+ .garage-driving h2{grid-area:heading}.garage-driving .garage-car-picker{grid-area:picker}.garage-drive-nav{grid-area:nav}.garage-drive-level{grid-area:level}.garage-drive-board{grid-area:road;max-height:52dvh;width:100%}.garage-drive-actions{grid-area:controls;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}.garage-drive-status{grid-area:status}.garage-drive-options{grid-area:options}.garage-drive-actions .drive-reverse{grid-column:1/-1}
+ #main:has(.garage-driving)>h1,#main:has(.car-explore)>h1{display:none}
+}
+@media(max-width:540px){.garage-drive-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.drive-reverse{grid-column:1/-1}}
+
+/* Illustrated interactive garage: the model, lift, and touch targets share one scene. */
+.garage-workshop{display:grid;gap:8px;align-items:center;text-align:center;min-width:0}
+.garage-workshop-title,.garage-shop-panel h3,.garage-shop-panel p{margin:0}
+.garage-shop-scene{border:3px solid #fff9e8;border-radius:20px;overflow:hidden;background:#a7bfba;box-shadow:0 6px 12px #163c3844;min-width:0}
+.garage-shop-board{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.garage-shop-panel{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;background:#fff9e8;border-radius:18px;padding:10px;color:#163f38}
+.garage-shop-panel h3{font-size:clamp(18px,2.4vw,25px)}
+.garage-shop-panel p{font-size:clamp(14px,1.65vw,18px);font-weight:600;line-height:1.28}
+.garage-shop-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px;min-width:0}
+.garage-shop-actions button,.garage-shop-nav button{min-height:48px;line-height:1.12;padding:6px;font-weight:650;touch-action:manipulation;overflow-wrap:anywhere}
+.garage-shop-actions button[data-complete=true]::after{content:" ✓";color:#27704d}
+.garage-shop-actions button[data-mission-action=drive-now],.garage-shop-actions button[data-mission-action=test]{background:#246858;color:white}
+.garage-shop-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.garage-paint-options,.garage-rim-options{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.garage-paint-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;font-size:12px}
+.garage-paint-options button::before{content:"";width:21px;height:21px;background:var(--swatch);border:1px solid #51736d;border-radius:50%}
+.garage-shop-actions button[aria-pressed=true]{background:#d7e9cb;color:#163f38;outline:2px solid #246858}
+@media (orientation:landscape) and (min-width:650px){
+ #main:has(.garage-workshop)>h1{display:none}
+ #main:has(.garage-workshop){padding:6px 10px}
+ .garage-workshop{grid-template-columns:minmax(0,1.75fr) minmax(230px,1fr);grid-template-areas:"title picker" "shop panel" "nav nav";gap:6px}
+ .garage-workshop-title{grid-area:title}.garage-workshop>.garage-car-picker{grid-area:picker}.garage-shop-scene{grid-area:shop}.garage-shop-panel{grid-area:panel}.garage-shop-nav{grid-area:nav}
+ .garage-shop-scene{width:min(100%,106dvh);justify-self:center}.garage-shop-board{max-height:none;object-fit:fill}
+ .garage-shop-actions{grid-template-columns:minmax(0,1fr)}
+ .garage-workshop[data-shop-mode=customize] .garage-shop-actions{grid-template-columns:minmax(0,1fr)}
+ .garage-workshop[data-shop-mode=customize] .garage-shop-panel{gap:4px;padding:6px}
+ .garage-workshop[data-shop-mode=customize] .garage-paint-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .garage-workshop[data-shop-mode=customize] .garage-paint-options button{min-height:44px;padding:3px}
+}
+
+/* Two synchronized driving viewpoints, with operable dashboard controls. */
+.garage-drive-board[data-view=cockpit]{background:#263e49;touch-action:none;cursor:grab}
+.garage-drive-board[data-view=cockpit]:active{cursor:grabbing}
+.garage-drive-nav [data-drive-view],.garage-drive-options [data-drive-visit]{background:#246858;color:white;font-weight:650}
+.garage-drive-options [data-drive-accessory][aria-pressed=true]{background:#246858;color:white;outline:2px solid #aee4ab}
+.garage-drive-options [data-drive-accessory]{min-width:80px}
+@media (orientation:landscape) and (min-width:650px){
+ .garage-drive-board{width:min(100%,95dvh);height:auto;max-height:none;object-fit:fill;justify-self:center}
+ .garage-drive-options{gap:4px}
+ .garage-drive-options button{padding:5px 8px;line-height:1.05;font-size:13px}
+}
+
+/* Special-vehicle workshop: one common drawing for the model, parts and targets. */
+.fleet-workshop{display:grid;gap:7px;min-width:0;text-align:center}
+.fleet-workshop h2,.fleet-workshop h3,.fleet-side p{margin:0}
+.fleet-picker,.fleet-tabs,.fleet-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-width:0}
+.fleet-picker button{display:flex;flex-direction:column-reverse;align-items:center;gap:1px;min-width:94px;min-height:44px;padding:3px 8px;line-height:1.04;font-weight:700}
+.fleet-picker canvas{display:block;width:clamp(72px,12vw,120px);height:auto;pointer-events:none}
+.fleet-tabs button,.fleet-nav button{min-height:44px}
+.fleet-picker button[aria-pressed=true],.fleet-tabs button[aria-pressed=true],.fleet-tray button[aria-pressed=true]{background:#246858;color:white}
+.fleet-content{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-items:start}
+.fleet-board-wrap{position:relative;width:100%;max-width:900px;margin:auto;border:2px solid #fff9e8;border-radius:16px;overflow:hidden;background:#a6c1b9;box-shadow:0 4px 10px #224b4144;isolation:isolate}
+.fleet-board{width:100%;height:auto;display:block;touch-action:manipulation}
+.fleet-targets{position:absolute;inset:0;pointer-events:none}
+.fleet-targets button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:2px;border:1px dashed #41645b;color:#19483e;background:#fff9e8d9;font-size:clamp(9px,1.3vw,12px);line-height:1.05;overflow-wrap:anywhere;touch-action:manipulation}
+.fleet-targets button[data-hover=true]{outline:3px solid #6db151;background:#e5f7c7}
+.fleet-side{min-width:0;display:grid;gap:6px;background:#fff9e8;color:#19463c;border-radius:16px;padding:8px}
+.fleet-side p{font-size:clamp(14px,1.6vw,18px);font-weight:600;line-height:1.2}
+.fleet-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:4px;align-items:stretch}
+.fleet-tray button{min-width:0;min-height:45px;padding:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:clamp(12px,1.4vw,16px);line-height:1.05;overflow-wrap:anywhere}
+.fleet-piece-art{display:block;width:100%;max-width:80px;height:36px;object-fit:contain;pointer-events:none}
+.fleet-drag-ghost{position:fixed;z-index:2147483645;width:106px;height:76px;max-width:none;transform:translate(-50%,-50%);border:2px solid #b68b49;background:#fff5da;border-radius:10px;pointer-events:none}
+.fleet-tray [data-fleet-drive=accel],.fleet-tray [data-fleet-action=drive],.fleet-tray [data-fleet-action=mission]{background:#246858;color:white}
+.fleet-tray [data-fleet-drive=brake]{background:#ad5146;color:white}
+@media (orientation:landscape) and (min-width:650px){
+ #main:has(.fleet-workshop)>h1{display:none}
+ #main:has(.fleet-workshop){padding:6px 10px}
+ .fleet-workshop{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-template-areas:"title picker" "tabs tabs" "game game" "nav nav";gap:5px}
+ .fleet-workshop h2{grid-area:title;font-size:clamp(19px,2.4vw,26px)}.fleet-picker{grid-area:picker}.fleet-tabs{grid-area:tabs}.fleet-content{grid-area:game;grid-template-columns:minmax(0,1.85fr) minmax(215px,1fr)}.fleet-nav{grid-area:nav}
+ .fleet-picker canvas{width:clamp(65px,10vw,110px)}
+ .fleet-board-wrap{width:min(100%,108dvh);align-self:center}
+ .fleet-tray{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fleet-tray button{min-height:44px;padding:3px}
+ .fleet-piece-art{height:30px}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 

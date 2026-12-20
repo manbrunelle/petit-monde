@@ -1,3 +1,4 @@
+import {CAR_PARTS,VEHICLES,repairCount,vehiclePartCanvas,vehicleOutlineCanvas,newGarageProfile,configuredVehicle} from './garage.mjs';
 import {mountFossils} from './fossil-game.mjs';
 import {museumPicture} from './dino-museum.mjs';
 import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
@@ -17,10 +18,11 @@ export const TASKS={
 };
 export function shuffledParts(n,random=Math.random,previous=null){const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a.every((v,i)=>v===i))a.push(a.shift());if(n>2&&previous?.length===n&&a.every((v,i)=>v===previous[i])){a.push(a.shift());if(a.every((v,i)=>v===i))a.push(a.shift())}return a}
 
-export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],observed:[],...(id==='geography'?{maze:newMaze(Math.max(0,Math.min(MAX_MAZE_LEVEL,Math.trunc(variant)||0)))}:{})}}
-export function taskDone(s){const t=TASKS[s.id];return t.kind==='route'?s.maze.position===s.maze.goal:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
+export function newTask(id,variant=0){if(!Object.hasOwn(TASKS,id))throw Error('Atelier inconnu');return {id,dug:[],placed:[],observed:[],...(id==='mechanic'?{repairLevel:Math.max(0,Math.min(2,Math.trunc(variant)||0))}:{}),...(id==='geography'?{maze:newMaze(Math.max(0,Math.min(MAX_MAZE_LEVEL,Math.trunc(variant)||0)))}:{})}}
+export function taskSpec(s){return s.id==='mechanic'?{...TASKS.mechanic,parts:CAR_PARTS.slice(0,repairCount(s.repairLevel)).map(p=>p[0])}:TASKS[s.id]}
+export function taskDone(s){const t=taskSpec(s);return t.kind==='route'?s.maze.position===s.maze.goal:t.kind==='experiment'?s.observed.length===6:s.placed.length===t.parts.length}
 export function actTask(s,a){
- const t=TASKS[s.id];if(!t||taskDone(s)||!a)return s;
+ const t=taskSpec(s);if(!t||taskDone(s)||!a)return s;
  if(a.type==='dig'&&t.kind==='dig'&&Number.isInteger(a.index)&&a.index>=0&&a.index<25&&!s.dug.includes(a.index))return {...s,dug:[...s.dug,a.index]};
  if(a.type==='place'&&['dig','assemble'].includes(t.kind)&&Number.isInteger(a.part)&&a.part>=0&&a.part<t.parts.length&&a.part===a.slot&&!s.placed.includes(a.part)&&(t.kind!=='dig'||s.dug.includes(t.buried[a.part])))return {...s,placed:[...s.placed,a.part]};
  if(a.type==='walk'&&t.kind==='route'){
@@ -36,24 +38,25 @@ const glyph={fossils:['💀','🦴','🦴','🦴','🦴'],mechanic:['🚙','⚫'
 // Functional clues let a child reason about a piece, rather than memorise a label.
 const CLUES=Object.freeze({
  fossils:['La tête contient le crâne.','La colonne relie la tête et la queue.','La queue prolonge le dos.','La patte avant est près de la tête.','La patte arrière est près de la queue.'],
- mechanic:['La carrosserie protège les passagers.','La roue avant est près du phare.','La roue arrière est à l’arrière du véhicule.','Le phare éclaire devant la voiture.','Le volant sert à diriger la voiture.'],
+ mechanic:CAR_PARTS.map(p=>p[1]),
  space:['Mercure est la plus proche du Soleil.','Vénus est la deuxième planète.','La Terre vient après Vénus.','Mars est la quatrième planète.','Jupiter, la plus grande, vient après Mars.','Saturne et ses anneaux viennent après Jupiter.','Uranus est la septième planète.','Neptune est la plus éloignée du Soleil.'],
  body:['Le cerveau se trouve dans la tête.','Les poumons sont dans la poitrine et servent à respirer.','Le cœur pompe le sang entre les poumons.','L’estomac reçoit les aliments sous la poitrine.','Les intestins occupent le bas de l’abdomen.']
 });
 export function pieceClue(id,index){return CLUES[id]?.[index]||''}
 export function assemblyLabel(id,index,level){
+ if(id==='mechanic')return level>=2?'?':CAR_PARTS[index][0];
  if(level>=2)return '?';if(id==='space')return String(index+1);
  if(level===0)return TASKS[id].parts[index];
  return ({fossils:['Tête','Dos','Arrière','Avant','Arrière-bas'],mechanic:['Centre','Avant-bas','Arrière-bas','Avant','Habitacle'],body:['Tête','Poitrine','Poitrine','Sous la poitrine','Abdomen']})[id]?.[index]||'?'
 }
-export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()=>true}){
+export function mountTask(root,{id,finish,back,onMazeLimit,onDrive,garage=newGarageProfile(),difficulty=0,valid=()=>true}){
  if(id==='fossils'){
   const graphics=graphicsSession();
   const stop=mountFossils(root,{difficulty,finish,back,valid,picture:museumPicture,speak:text=>speakRex(text,{valid:()=>valid()&&root.isConnected}),decorate:scene=>{graphics.attach(scene,'lab.heading.fossils');const rex=document.createElement('span');rex.className='workshop-rex';rex.textContent='🦖';scene.append(rex);graphics.attach(rex,'rex.neutral')}});
   return ()=>{stop();cancelLocalSpeech();graphics.close()};
  }
 
- let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,id==='geography'?level:0),selected=null,dead=false,order=shuffledParts(TASKS[id].parts.length);const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
+ let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,level),selected=null,dead=false,t=taskSpec(s),order=shuffledParts(t.parts.length),vehicleIndex=Math.max(0,VEHICLES.findIndex(v=>v.id===garage.selected)),vehicle=configuredVehicle(garage,VEHICLES[vehicleIndex].id);const graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
  let rex=null,voiceButton=null;
@@ -75,13 +78,13 @@ export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()
    catch(e){msg.textContent=e.message;return}
   }
  }
- s=next;msg.textContent=a.type==='walk'?'':a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.':'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=s.maze?finish(id,errors,assistedParts.size,s.maze):finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak('Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s=previous;msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe'&&a.type!=='walk')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
+ s=next;msg.textContent=a.type==='walk'?'':a.type==='dig'?'Un fossile découvert !':a.type==='place'?'Bien joué ! '+t.parts[a.part]+' à sa place.'+(id==='mechanic'?' '+pieceClue(id,a.part):''):'Bien joué !';if(id==='fossils'&&t.buried.every(i=>s.dug.includes(i)))phase='assemble';if(taskDone(s)){try{const nextLevel=s.maze?finish(id,errors,assistedParts.size,s.maze):finish(id,errors,assistedParts.size);if(Number.isInteger(nextLevel))level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,nextLevel));done=true;msg.textContent='Atelier terminé !';if(a.type!=='observe')speak(id==='mechanic'?'Bravo ! Ta '+vehicle.name.toLowerCase()+' est assemblée. Tu peux maintenant la conduire sur la piste.':'Bravo ! Tu as terminé cet atelier.','joy');graphics.attachAnimation(rex,'animation.00-commun.rex-bravo-boucle',{once:true}).then(ok=>{if(ok&&rex.isConnected&&done)rex.classList.add('sprite-ready')})}catch(e){s=previous;msg.textContent=e.message;render();return}}if(!done&&a.type!=='observe'&&a.type!=='walk')speak(id==='geography'?instruction():msg.textContent,a.type==='dig'?'joy':undefined);render()}
  function cancelDrag(){for(const x of stage.querySelectorAll('[data-hover]'))delete x.dataset.hover;if(!drag)return;const d=drag;drag=null;d.ghost?.remove();try{if(d.button.hasPointerCapture(d.pointer))d.button.releasePointerCapture(d.pointer)}catch{}}
  function dropTarget(x,y){const slots=[...stage.querySelectorAll('[data-slot]')].filter(b=>!b.disabled&&b.getClientRects().length);const hit=nearestDrop({x,y},slots.map(b=>{const r=b.getBoundingClientRect();return {b,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));return hit?.b||null}
  function bindPiece(b,i){
   b.style.touchAction='none';b.dataset.piece=String(i);
   b.onpointerdown=e=>{if(dead||!valid()||b.disabled||!b.isConnected||e.pointerType==='mouse'||e.button!==0||drag)return;drag={button:b,part:i,pointer:e.pointerId,x:e.clientX,y:e.clientY,ghost:null};try{b.setPointerCapture(e.pointerId)}catch{}};
-  b.onpointermove=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId||dead||!valid())return;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){const g=b.cloneNode(true);g.removeAttribute('id');g.removeAttribute('data-piece');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.disabled=true;g.style.cssText='position:fixed;z-index:10000;pointer-events:none;opacity:.92;width:100px;background:white;border:2px solid #aa8555;border-radius:12px;transform:translate(-50%,-50%);';document.body.append(g);d.ghost=g}if(d.ghost){e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const hit=dropTarget(e.clientX,e.clientY);for(const slot of stage.querySelectorAll('[data-slot]')){if(slot===hit)slot.dataset.hover='true';else delete slot.dataset.hover}}};
+  b.onpointermove=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId||dead||!valid())return;if(!d.ghost&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){const g=b.cloneNode(true);[...b.querySelectorAll('canvas')].forEach((c,j)=>g.querySelectorAll('canvas')[j]?.getContext('2d').drawImage(c,0,0));g.removeAttribute('id');g.removeAttribute('data-piece');g.setAttribute('aria-hidden','true');g.tabIndex=-1;g.disabled=true;g.style.cssText='position:fixed;z-index:10000;pointer-events:none;opacity:.92;width:100px;background:white;border:2px solid #aa8555;border-radius:12px;transform:translate(-50%,-50%);';document.body.append(g);d.ghost=g}if(d.ghost){e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const hit=dropTarget(e.clientX,e.clientY);for(const slot of stage.querySelectorAll('[data-slot]')){if(slot===hit)slot.dataset.hover='true';else delete slot.dataset.hover}}};
   b.onpointerup=e=>{const d=drag;if(!d||d.button!==b||d.pointer!==e.pointerId)return;const moved=!!d.ghost,hit=moved?dropTarget(e.clientX,e.clientY):null;cancelDrag();if(!moved||dead||!valid())return;e.preventDefault();selected=null;if(hit)update({type:'place',part:i,slot:Number(hit.dataset.slot)});else{msg.textContent='Dépose la pièce sur son emplacement.';refreshAssembly()}};
   b.onpointercancel=b.onlostpointercapture=()=>{if(drag?.button===b)cancelDrag()};
  }
@@ -110,37 +113,38 @@ export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()
   const wrap=el('section',undefined,stage);wrap.className='workshop-assembly';
   const tray=el('div',undefined,wrap);tray.className='workshop-tray';tray.setAttribute('aria-label','Pièces à placer');
   const pieces=new Map();
-  for(const i of order){const b=btn(tray,'',()=>{selected=i;if(hintPart!==i)hintPart=null;refreshAssembly()});b.dataset.piece=String(i);b.setAttribute('aria-label',t.parts[i]);const icon=el('span',glyph[id][i],b);icon.className='piece-icon';icon.setAttribute('aria-hidden','true');el('span',t.parts[i],b).className='piece-name';graphics.attach(b,'tactile.'+id+'.part.'+i);bindPiece(b,i);b.ondragstart=e=>{if(b.disabled)return e.preventDefault();selected=i;e.dataTransfer.setData('text/plain',String(i))};b.ondragend=()=>{selected=null;refreshAssembly()};pieces.set(i,b)}
-  const board=el('div',undefined,wrap);board.className='assembly-grid workshop-board';board.dataset.assembly=id;board.dataset.complete='false';
+  for(const i of order){const b=btn(tray,'',()=>{selected=i;if(hintPart!==i)hintPart=null;refreshAssembly()});b.dataset.piece=String(i);b.setAttribute('aria-label',t.parts[i]);const icon=el('span',glyph[id][i],b);icon.className='piece-icon';icon.setAttribute('aria-hidden','true');el('span',t.parts[i],b).className='piece-name';if(id==='mechanic'){icon.hidden=true;b.prepend(vehiclePartCanvas(i,vehicle,t.parts.length))}else graphics.attach(b,'tactile.'+id+'.part.'+i);bindPiece(b,i);b.ondragstart=e=>{if(b.disabled)return e.preventDefault();selected=i;e.dataTransfer.setData('text/plain',String(i))};b.ondragend=()=>{selected=null;refreshAssembly()};pieces.set(i,b)}
+  const board=el('div',undefined,wrap);board.className='assembly-grid workshop-board';board.dataset.assembly=id;board.dataset.complete='false';if(id==='mechanic')board.addEventListener('click',e=>{if(!e.isTrusted||selected===null||!e.detail)return;const hit=dropTarget(e.clientX,e.clientY);if(!hit)return;e.stopPropagation();const part=selected;selected=null;update({type:'place',part,slot:Number(hit.dataset.slot)})},true);
   const support=el('div',undefined,board);support.className='assembly-support';support.setAttribute('aria-hidden','true');
-  if(id==='body'){support.classList.add('anatomical-outline');support.style.clipPath='polygon(35% 0%,65% 0%,78% 16%,68% 23%,95% 35%,100% 65%,80% 65%,70% 43%,70% 70%,80% 100%,53% 100%,50% 77%,47% 100%,20% 100%,30% 70%,30% 43%,20% 65%,0 65%,5% 35%,32% 23%,22% 16%)';graphics.attach(support,'tactile.scene.body').then(ok=>{if(ok&&support.isConnected)support.style.clipPath='none'})}
+  if(id==='mechanic'){support.classList.add('garage-support');support.append(vehicleOutlineCanvas(vehicle,t.parts.length))}
+  else if(id==='body'){support.classList.add('anatomical-outline');support.style.clipPath='polygon(35% 0%,65% 0%,78% 16%,68% 23%,95% 35%,100% 65%,80% 65%,70% 43%,70% 70%,80% 100%,53% 100%,50% 77%,47% 100%,20% 100%,30% 70%,30% 43%,20% 65%,0 65%,5% 35%,32% 23%,22% 16%)';graphics.attach(support,'tactile.scene.body').then(ok=>{if(ok&&support.isConnected)support.style.clipPath='none'})}
   else if(id==='space'){
    support.classList.add('orbit-support');const sun=el('span','☀️',support);sun.className='orbit-sun';
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');svg.classList.add('orbit-rings');support.prepend(svg);
    for(const r of ORBITS){const ring=document.createElementNS(svg.namespaceURI,'ellipse');for(const [k,v] of Object.entries({cx:50,cy:50,rx:r.rx,ry:r.ry,fill:'none',stroke:'#9baac7','stroke-opacity':'.65','stroke-width':'.26'}))ring.setAttribute(k,v);svg.append(ring)}
   }else graphics.attach(support,'tactile.scene.'+id);
-  if(['fossils','mechanic','space','body'].includes(id)){
+  if(['fossils','space','body'].includes(id)){
    const decor=el('div',undefined,board);decor.className='assembly-landscape';decor.setAttribute('aria-hidden','true');graphics.attach(decor,'lab.heading.'+id)
   }
   const slots=t.parts.map((name,i)=>{
-   const b=btn(board,'',()=>{if(selected!==null){const p=selected;selected=null;update({type:'place',part:p,slot:i})}});b.dataset.slot=String(i);b.dataset.placed='false';
+   const b=btn(board,'',()=>{if(selected!==null){const p=selected;selected=null;update({type:'place',part:p,slot:i})}});b.dataset.slot=String(i);b.dataset.placed='false';if(id==='mechanic'){b.style.zIndex=String(i+2);b.style.setProperty('--car-layer',String(i+1))}
    const pos=assemblyPosition(id,i);b.style.left=pos.x+'%';b.style.top=pos.y+'%';b.style.setProperty('--piece-w',pos.w+'%');b.style.setProperty('--piece-h',pos.h+'%');if(id==='space')b.style.setProperty('--planet-size',PLANET_DIAMETERS[i]+'px');
    const label=el('span',assemblyLabel(id,i,level),b);label.className='slot-label';
    b.setAttribute('aria-label','Emplacement : '+(level>=2&&id!=='space'?'zone '+(i+1):id==='space'?'orbite '+(i+1):name));b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();const p=selected;selected=null;if(p!==null)update({type:'place',part:p,slot:i})};
    return b
   });
-  const control=el('div',undefined,wrap);control.className='workshop-assembly-controls';const help=btn(control,'Indice de Rex',()=>{const p=selected??[...pieces].find(([i,b])=>!b.disabled&&!s.placed.includes(i))?.[0];showHint(p)});help.className='workshop-help';const replay=btn(control,'Rejouer',resetRound);replay.hidden=true;const animate=btn(control,'Observer encore',animateAssembly);animate.hidden=true;
-  assembly={wrap,tray,pieces,board,slots,help,replay,animate,animations:[],completed:false};
+  const control=el('div',undefined,wrap);control.className='workshop-assembly-controls';const help=btn(control,'Indice de Rex',()=>{const p=selected??[...pieces].find(([i,b])=>!b.disabled&&!s.placed.includes(i))?.[0];showHint(p)});help.className='workshop-help';const replay=btn(control,'Rejouer',resetRound);replay.hidden=true;const animate=btn(control,'Observer encore',animateAssembly);animate.hidden=true;const drive=id==='mechanic'&&onDrive?btn(control,'Essayer sur la piste',()=>onDrive(vehicle.id)):null;if(drive)drive.hidden=true;
+  assembly={wrap,tray,pieces,board,slots,help,replay,animate,drive,animations:[],completed:false};
  }
  function resetRound(){
-  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,id==='geography'?level:0);msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
+  stopAssembly();routeUI?.close();routeUI=null;route?.remove();route=null;s=newTask(id,level);t=taskSpec(s);if(id==='mechanic'){vehicleIndex=(vehicleIndex+1)%VEHICLES.length;vehicle=configuredVehicle(garage,VEHICLES[vehicleIndex].id)}msg.textContent='';errors=0;failures.clear();assistedParts.clear();hintPart=null;graphics.attachAnimation(rex,null);rex.classList.remove('sprite-ready');order=shuffledParts(t.parts.length,Math.random,order);done=false;phase='dig';delete scene.dataset.completed;scene.querySelector('.scene-reward')?.remove();selected=null;resetScience();render();speak(id==='geography'?instruction():t.hint)
  }
  function refreshAssembly(){
-  if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate}=assembly;voiceButton.dataset.instruction=instruction();
+  if(!assembly)return;const {wrap,tray,pieces,board,slots,help,replay,animate,drive}=assembly;voiceButton.dataset.instruction=instruction();
   wrap.hidden=id==='fossils'&&phase==='dig'&&!done;tray.hidden=done;board.dataset.complete=String(done);
   for(const [i,b] of pieces){b.disabled=s.placed.includes(i)||id==='fossils'&&!s.dug.includes(t.buried[i]);b.draggable=!b.disabled;b.setAttribute('aria-pressed',String(selected===i));b.classList.toggle('piece-placed',s.placed.includes(i))}
-  slots.forEach((b,i)=>{const placed=s.placed.includes(i);b.disabled=placed;b.dataset.placed=String(placed);if(!placed&&hintPart===i)b.dataset.hint='true';else delete b.dataset.hint;if(placed&&!b.dataset.installed){b.dataset.installed='true';b.replaceChildren();const span=el('span',glyph[id][i],b);span.className='assembly-fallback';span.setAttribute('aria-hidden','true');b.setAttribute('aria-label','Pièce placée : '+t.parts[i]);graphics.attach(b,'tactile.'+id+'.part.'+i);if(!reduced()&&typeof b.animate==='function'){const pulse=b.animate([{scale:'.78'},{scale:'1.08',offset:.65},{scale:'1'}],{duration:320,easing:'ease-out'});assembly.animations.push(pulse)}}});
-  help.hidden=done;help.disabled=![...pieces.values()].some(b=>!b.disabled);replay.hidden=!done;animate.hidden=!done||reduced();if(done){const back=wrap.querySelector('.dig-back');if(back)back.hidden=true;if(!assembly.completed){assembly.completed=true;animateAssembly()}}
+  slots.forEach((b,i)=>{const placed=s.placed.includes(i);b.disabled=placed;b.dataset.placed=String(placed);if(!placed&&hintPart===i)b.dataset.hint='true';else delete b.dataset.hint;if(placed&&!b.dataset.installed){b.dataset.installed='true';b.replaceChildren();const span=el('span',glyph[id][i],b);span.className='assembly-fallback';span.setAttribute('aria-hidden','true');b.setAttribute('aria-label','Pièce placée : '+t.parts[i]);if(id==='mechanic'){span.hidden=true;b.append(vehiclePartCanvas(i,vehicle,t.parts.length))}else graphics.attach(b,'tactile.'+id+'.part.'+i);if(!reduced()&&typeof b.animate==='function'){const pulse=b.animate([{scale:'.78'},{scale:'1.08',offset:.65},{scale:'1'}],{duration:320,easing:'ease-out'});assembly.animations.push(pulse)}}});
+  help.hidden=done;help.disabled=![...pieces.values()].some(b=>!b.disabled);replay.hidden=!done;if(drive)drive.hidden=!done;animate.hidden=!done||reduced();if(done){const back=wrap.querySelector('.dig-back');if(back)back.hidden=true;if(!assembly.completed){assembly.completed=true;animateAssembly()}}
  }
  function render(){
   voiceButton.dataset.instruction=instruction();cancelDrag();progressBox.hidden=t.kind==='route';
