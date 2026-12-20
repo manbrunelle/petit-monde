@@ -789,6 +789,45 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
  .garage-drive-options button{padding:5px 8px;line-height:1.05;font-size:13px}
 }
 
+/* Driver-first cockpit: the windshield occupies the stage; steering and pedals stay within thumb reach. */
+.garage-drive-stage{position:relative;min-width:0;width:100%;margin:auto}
+.garage-drive-stage .garage-drive-board{width:100%;height:auto;max-height:none;object-fit:contain;display:block;margin:auto;border-radius:20px}
+.garage-drive-actions{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.garage-steering-controls,.garage-pedal-controls{display:flex;align-items:end;gap:clamp(4px,1vw,12px)}
+.garage-drive-actions button{border:2px solid #dfece8;box-shadow:0 4px 0 #172f38;min-width:58px;min-height:56px;border-radius:14px;color:#fff;background:#2c5360;font-size:clamp(14px,2.1vw,23px)}
+.garage-steering-controls button{font-size:clamp(28px,4vw,47px);width:clamp(58px,9vw,100px);height:clamp(56px,8vw,85px);line-height:1}
+.garage-pedal-controls .drive-accel{height:clamp(68px,10vw,110px);width:clamp(62px,9vw,100px);background:#357c54}
+.garage-pedal-controls .drive-brake{height:clamp(56px,7vw,80px);width:clamp(62px,9vw,100px);background:#ad5146}
+.garage-pedal-controls .drive-reverse{min-width:42px;width:clamp(42px,5vw,62px)}
+.garage-drive-hint{position:absolute;top:11%;left:50%;transform:translateX(-50%);background:#183c46f0;color:#ffefb0;border:1px solid #d4e4cc;border-radius:16px;padding:5px 13px;font-weight:800;font-size:clamp(13px,1.9vw,23px);max-width:85%;white-space:nowrap;pointer-events:none}
+.garage-driving[data-drive-view=cockpit] .garage-drive-actions{position:absolute;left:2%;right:2%;bottom:3%;pointer-events:none;touch-action:none}
+.garage-driving[data-drive-view=cockpit] .garage-drive-actions button{pointer-events:auto}
+.garage-driving[data-drive-view=map] .garage-drive-actions{margin-top:5px}
+.garage-driving .garage-drive-status{font-size:clamp(13px,1.65vw,18px);min-height:1.6em}
+main:has(.garage-driving){max-width:1320px;padding:8px 10px}
+@media (orientation:landscape) and (min-width:650px){
+ .garage-driving{grid-template-columns:1fr 1fr;grid-template-areas:"nav picker" "level level" "road road" "status status" "options options";gap:3px;align-items:center}
+ .garage-driving h2{display:none}
+ .garage-drive-stage{grid-area:road;width:min(100%,calc((100dvh - 190px) * 1.8));min-width:min(100%,490px)}
+ .garage-driving .garage-drive-board{width:100%;max-height:none}
+ .garage-drive-nav,.garage-driving .garage-car-picker{gap:4px}
+ .garage-drive-nav button,.garage-driving .garage-car-picker button,.garage-drive-options button{min-height:38px;padding:4px 8px;font-size:clamp(12px,1.6vw,15px)}
+ .garage-drive-level{font-size:clamp(13px,1.75vw,18px)}
+ .garage-drive-actions button{min-height:42px;min-width:44px}
+ .garage-steering-controls button{width:clamp(44px,7.6dvh,80px);height:clamp(44px,8.5dvh,80px)}
+ .garage-pedal-controls .drive-accel{width:clamp(50px,8dvh,85px);height:clamp(55px,10dvh,94px)}
+ .garage-pedal-controls .drive-brake{width:clamp(50px,8dvh,85px);height:clamp(44px,8dvh,78px)}
+ .garage-pedal-controls .drive-reverse{width:clamp(40px,6dvh,58px)}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .garage-driving[data-drive-view=cockpit] .garage-drive-actions{position:static;background:#24424d;border-radius:12px;padding:8px;pointer-events:auto}
+ .garage-drive-hint{font-size:12px;padding:4px 8px}
+ .garage-drive-actions{gap:6px}
+ .garage-drive-actions button{min-width:44px}
+ .garage-steering-controls button{width:48px;height:53px}
+ .garage-pedal-controls .drive-accel,.garage-pedal-controls .drive-brake{width:52px}
+}
+
 /* Special-vehicle workshop: one common drawing for the model, parts and targets. */
 .fleet-workshop{display:grid;gap:7px;min-width:0;text-align:center}
 .fleet-workshop h2,.fleet-workshop h3,.fleet-side p{margin:0}

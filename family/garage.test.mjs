@@ -68,7 +68,7 @@ test('all seven complete routes are physically navigable with the actual steerin
  }
 });
 import {trafficSignal,trafficComplete,trafficPosition} from './drive-traffic.mjs';
-import {projectRoadPoint} from './drive-cockpit.mjs';
+import {projectRoadPoint,cockpitGuidance,wheelSteering} from './drive-cockpit.mjs';
 test('red and amber lights stop the toy car at the line, green permits crossing',()=>{
  const s=newDrive(5),rule=s.course.rules[0];
  const base={...s,x:402,y:350,speed:80,traffic:{...s.traffic,[rule.id]:{elapsed:1,passed:false,waited:false}}};
@@ -126,4 +126,22 @@ test('all three fleet circuits are physically navigable with different speed lim
   const completed=finishFleetMission({...newFleetMission(id),stage:'drive'},s);assert.ok(completed.done);
  }
  assert.equal(driveStep(newFleetDrive('moto'),{reverse:true},.05).speed,0);assert.ok(FLEET_COURSES.tractor.limits.forward<FLEET_COURSES.truck.limits.forward);
+});
+
+test('cockpit guidance gives left, right, straight and parking hints without moving the car',()=>{
+ const s=newDrive(0);assert.equal(cockpitGuidance(s).direction,'straight');
+ assert.equal(cockpitGuidance({...s,angle:Math.PI/2}).direction,'left');
+ assert.equal(cockpitGuidance({...s,angle:-Math.PI/2}).direction,'right');
+ assert.equal(cockpitGuidance({...s,angle:Math.PI}).direction,'back');
+ assert.equal(cockpitGuidance({...s,x:s.course.park[0],y:s.course.park[1],checkpoint:s.course.checkpoints.length}).direction,'park');
+ assert.equal(s.angle,0);
+});
+test('analog wheel steering is proportional, centred, bounded and manual',()=>{
+ assert.equal(wheelSteering(450),0);assert.equal(wheelSteering(0),-1);assert.equal(wheelSteering(900),1);
+ assert.equal(wheelSteering(500),.4);assert.equal(wheelSteering(400),-.4);
+ const s={...newDrive(0),speed:40};const small=driveStep(s,{accel:true,steer:.25},.05),large=driveStep(s,{accel:true,steer:1},.05);
+ assert.ok(small.angle>0&&small.angle<large.angle);
+ assert.ok(driveStep(s,{accel:true,steer:-.5},.05).angle<0);
+ assert.equal(driveStep(s,{accel:true,steer:NaN},.05).angle,0);
+ assert.equal(driveStep(s,{accel:true,steer:-1,right:true},.05).angle,large.angle);
 });
