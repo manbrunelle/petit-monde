@@ -62,13 +62,12 @@ main:has(.profile-grid),main:has(.world-grid),main:has(.parent-grid){max-width:1
 main:has(.adventure-map){max-width:1120px}
 .adventure-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px;border:3px solid #9dbf9e;border-radius:28px;background:radial-gradient(ellipse at 90% 15%,#d1e8f4 0 15%,transparent 42%),radial-gradient(ellipse at 5% 90%,#f6dfab 0 20%,transparent 48%),linear-gradient(145deg,#dcebd0,#f6f1d8);overflow:hidden}
 .adventure-map .portal-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;text-align:center;min-height:180px;padding:14px;border:2px solid #9ebc9d;border-radius:24px;background:#fffdf4;color:#193b3c;box-shadow:0 5px 0 #91ae91}
-.adventure-map .portal-card:nth-child(3n+2){transform:translateY(8px)}
 .adventure-map .portal-art{width:100%;height:100px;background:#e4eedb}.adventure-map .portal-art img{object-fit:contain}
 .adventure-map .portal-label{font-size:clamp(17px,2.4vw,23px)}
 .adventure-map .portal-card small{font-size:14px}.adventure-map .portal-card:focus-visible{outline:4px solid #9c561c;outline-offset:3px}
 .adventure-map .portal-card[data-theme="sea"]{background:#e8f4fb;border-color:#94bad0}.adventure-map .portal-card[data-theme="space"]{background:#e9e9fa;border-color:#aaa9d4}.adventure-map .portal-card[data-theme="sand"]{background:#fff0d9;border-color:#d5b781}
 .map-legend{color:#36594e;font-size:15px;margin-top:12px}
-@media(max-width:680px){.adventure-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.adventure-map .portal-card{min-height:150px}.adventure-map .portal-art{height:80px}.adventure-map .portal-card:nth-child(3n+2){transform:none}}
+@media(max-width:680px){.adventure-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.adventure-map .portal-card{min-height:150px}.adventure-map .portal-art{height:80px}}
  
 .journal-counts,.journal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
 .journal-counts section,.journal-badge{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px;border:2px solid #bfd4c0;background:#fffdf4;border-radius:20px;gap:8px}.journal-counts strong{font-size:36px;color:#194e43}.journal-counts span{font-weight:650}.journal-badge h3,.journal-badge p{margin:0}.journal-badge[data-earned="true"]{background:#e2f4d0;border-color:#548a49}.journal-badge progress{width:100%;height:14px;accent-color:#347464}.journal-badge .portal-art{width:76px;height:76px;font-size:42px!important}
@@ -164,7 +163,7 @@ main img,main canvas{max-width:100%}.portal-art{max-width:100%}.portal-card,.sch
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #8a5018;outline-offset:3px}
 header nav button:focus-visible{outline-color:#ffce75}button.primary:disabled{color:#fff;background:#526b61;opacity:1}
 @media(max-width:360px){.profile-grid,.junior-world,.game-room-grid,.story-library-grid{gap:8px}.profile-grid .portal-card,.junior-world .portal-card{padding:8px}.portal-intro{padding:10px;gap:8px}.school-experience{padding:8px}.school-rex{padding:8px}.house-rooms button{min-width:0;overflow-wrap:anywhere}.game-room-grid .game-tile button{padding:6px}}
-@media(prefers-reduced-motion:reduce){.portal-card:active{transform:none}.adventure-map .portal-card:nth-child(3n+2){transform:none}}
+@media(prefers-reduced-motion:reduce){.portal-card:active{transform:none}}
 
 /* RC Prep 15 — tablet-first visual pass; keep artwork and labels in separate layout boxes. */
 body{background:radial-gradient(ellipse at top left,#d4ebce,transparent 55%),linear-gradient(135deg,#e9f4e4,#fff0cf);min-height:100vh}
@@ -619,12 +618,11 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-art :is(img,canvas,.family-graphic){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 @media(max-width:600px){.dino-choices{display:grid}.dino-choices button{max-width:none;min-height:48px}}
 
-.museum-modes{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;z-index:2}
-.museum-modes button,.dino-book button,.dino-book select{border:2px solid #09544e;border-radius:16px;background:#09544e;color:white;font-size:clamp(16px,1.8vw,22px);font-weight:700;min-height:48px;margin:0;padding:7px 16px}
+.museum-modes{position:relative;display:flex;justify-content:center;flex-wrap:wrap;z-index:2;padding:10px 0 4dvh;gap:clamp(8px,2vw,24px)}
+.museum-modes button,.dino-book button{border:2px solid #09544e;border-radius:16px;background:#09544e;color:white;font-size:clamp(16px,1.8vw,22px);font-weight:700;min-height:48px;margin:0;padding:7px 16px}
 .museum-modes button:first-child,.dino-book button:last-child{background:#ffdf80;color:#163d34}
 .dino-book{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:10px 24px;padding:clamp(10px,2vh,24px);background:linear-gradient(125deg,#fff9e8 50%,#c9efda);border-radius:24px;color:#143f36;max-width:1180px;margin:auto}
 .dino-book>.dino-actions,.dino-book>p{grid-column:1/-1}
-.dino-book select{color:#143f36;background:white;max-width:42vw}
 .dino-book h2{font-size:clamp(25px,3.8vw,50px);margin:0 0 6px;overflow-wrap:anywhere}
 .dino-book article{min-width:0;padding-left:1vw}
 .dino-book small{font-weight:bold;font-size:16px;color:#396555}
@@ -637,12 +635,11 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-book details p{margin:5px 0;user-select:text}
 .dino-book figure img.family-graphic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 .dino-book>p{margin:0;background:#fff;border-left:6px solid #efae39;padding:10px 16px;border-radius:12px;font-size:clamp(17px,2vw,24px)}
-@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{min-width:0;grid-row:2}.dino-book select{max-width:80vw}}
+@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{min-width:0;grid-row:2}}
 @media(orientation:landscape) and (min-width:701px){body[data-role=older] #main[data-screen=collection]:has(.dino-book){padding:4px;margin:0 auto;width:100%;max-width:none}}
 
 .collection-stage[data-stage=explore]:has(.museum-modes){grid-template-rows:1fr}
 .collection-landscape:has(.museum-modes) .collection-rex-guide{position:relative}
-.museum-modes{padding:10px 0 4dvh;gap:clamp(8px,2vw,24px)}
 .museum-modes button{min-height:60px;box-shadow:0 4px 0 #123a35;border:2px solid #fff9e8;padding-inline:clamp(12px,2vw,30px)}
 .dino-book button.dino-current,.dino-picker .dino-list button{display:flex;align-items:center;gap:10px;background:white;color:#133e35;text-align:left;padding:3px 12px;overflow-wrap:anywhere}
 .dino-current::after{content:'▾';color:#09544e;margin-left:auto}

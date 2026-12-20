@@ -1,4 +1,4 @@
-import {ARCADES,newArcade,validateArcade,arcadeStep} from './arcade.mjs';
+import {newArcade,validateArcade,arcadeStep} from './arcade.mjs';
 import {EXTRA,extraOptions} from './extra-games.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {GAMES,newGame,applyAction} from './games.mjs';

@@ -1,4 +1,4 @@
-import {auditCatalog,productionLots,promptLot,exportInstalled,productionBrief,referenceProtocol,productionQueue,auditIncomingPacks,planMissingBatches} from './graphics-production.mjs';
+import {auditCatalog,productionLots,exportInstalled,productionBrief,referenceProtocol,productionQueue,auditIncomingPacks,planMissingBatches} from './graphics-production.mjs';
 import {mountSprite} from './sprite-player.mjs';
 import {loadCatalog,inspectPack,inspectGraphicsSelection,graphicsStore,groupNewRecords,inspectSpriteQuality,downloadAllGraphics} from './family-graphics.mjs';
 // Review list from the 649-resource delivery audit. A priority flag is not an approval.

@@ -29,7 +29,7 @@ import {describeBackup,createBackup,sha256} from './backup.mjs';
 import {inspectLegacy,stageLegacy,getStagedLegacy,verifyStagedLegacy,migrationSummary,listStagedVoices,readStagedVoice,listStagedKeepsakes,readStagedKeepsake,prepareStagedKeepsakes} from './legacy-stage.mjs';
 import {createFamily} from './profiles.mjs';
 import {makePinCrypto} from './pin-crypto.mjs';
-import {newBoard,playMove,newJuniorCounting,juniorCountingQuestion,juniorCountingAdvance} from './core.mjs';
+import {newJuniorCounting,juniorCountingQuestion,juniorCountingAdvance} from './core.mjs';
 const main=document.querySelector('#main'),nav=document.querySelector('#nav');
 let model,view='profiles',generation=0,cleanup=()=>{},screenGraphics=graphicsSession();
 const gameStore=createGameStore(localStorage);

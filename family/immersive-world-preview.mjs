@@ -6,7 +6,7 @@ import {PROFILES,STORAGE_KEY,parsePositions,restorePosition as restoreSaved,save
 import {graphicsSession} from './graphics-binding.mjs';
 import {readMapPositions,writeData} from './backup.mjs';
 import {createPresenceMotion} from './immersive-world-presence.mjs';
-import {project,screenToWorld,zoomAt,pan,recenter,advance,constrainCamera,cameraMomentum,createWorldLayout,WORLD_SIZE,isWater,isBridge,isRoad,worldRoute,createPatrols,patrolPosition,buildingAt,followCamera} from './immersive-world-engine.mjs';
+import {project,screenToWorld,zoomAt,pan,recenter,advance,constrainCamera,cameraMomentum,createWorldLayout,WORLD_SIZE,worldRoute,createPatrols,patrolPosition,buildingAt,followCamera} from './immersive-world-engine.mjs';
 const size=WORLD_SIZE,artRequested=new URLSearchParams(location.search).get('art')==='1';
 if(artRequested)document.body.dataset.mapMode='loading-art';
 const embedded=parent!==window&&new URLSearchParams(location.search).get('embedded')==='1';
@@ -63,7 +63,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRexSoun
 addEventListener('pagehide',stopRexSound);
 document.querySelector('#enter').onclick=()=>{if(path.length||!selected)return;if(embedded&&profile!=='older'){status.textContent='Exploration libre : cette activité est réservée au grand frère.';return}if(!savePosition())return;inside=selected;if(parent!==window&&new URLSearchParams(location.search).get('embedded')==='1'){parent.postMessage({type:'immersive-enter',id:selected.id},location.origin);return;}document.querySelector('#room-name').textContent=labels[places.indexOf(inside)];document.querySelector('#interior').hidden=false;document.querySelector('#enter').hidden=true};
 document.querySelector('#exit').onclick=()=>{inside=null;document.querySelector('#interior').hidden=true;document.querySelector('#enter').hidden=false};
-function polygon(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
 function tile(x,y){const p=project({x,y});ctx.save();ctx.translate(p.x,p.y);drawTerrainTile(ctx,x,y,season,clock,reduced);ctx.restore()}
 function building(a,i){const p=project(a);ctx.save();ctx.translate(p.x,p.y);const active=selected?.id===a.id;drawLandmark(ctx,a.id,{night:nightLevel()>.35,selected:active});drawLandmarkLabel(ctx,a.id,labels[i],{selected:active});ctx.restore()}
 const season=['winter','spring','summer','autumn'][Math.floor(((new Date().getMonth()+1)%12)/3)];const seasonGround={winter:'#c9dce1',spring:'#a6d185',summer:'#b9cb77',autumn:'#c7ac72'};

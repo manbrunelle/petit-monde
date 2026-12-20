@@ -1,4 +1,4 @@
-import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,followTrail,groundRoute,roadPathFrom,closestRoad,roadDistance,pointAlong,birdFlight,walkable,destinationByPoint,onFerry} from './adventure-map-layout.mjs';
+import {DESTINATION_LAYOUT,ROAD_NODES,MAP_START,CAR_ROUTES,distance,advanceMap,followTrail,groundRoute,roadPathFrom,closestRoad,pointAlong,birdFlight,walkable,destinationByPoint,onFerry} from './adventure-map-layout.mjs';
 import {snapshot,writeData} from './backup.mjs';
 import {mountMapPairing} from './immersive-world-pairing.mjs';
 const PROFILES=['adult1','adult2','older','younger'];
