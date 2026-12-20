@@ -80,3 +80,10 @@ for(const page of pages){
 const mixed=newRound('Triceratops');
 assert.notEqual(pool[mixed[0]].name,'Triceratops');
 assert.deepEqual([...mixed].sort((a,b)=>a-b),pool.map((_,i)=>i));
+for(const page of pages){
+ assert.ok(page.speech.includes(page.name));
+ assert.ok(page.speech.includes(page.facts[0][1]));
+ assert.ok(page.speech.includes(page.facts[2][1].split(' · ')[0]));
+ assert.ok(page.speech.includes(page.facts[3][1].toLowerCase()));
+ assert.doesNotMatch(page.speech,/restes de [AEIOUY]/);
+}

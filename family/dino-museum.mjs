@@ -83,12 +83,25 @@ const extras={
  Tyrannosaurus:'À Chicago, le squelette surnommé SUE porte une copie du crâne. Le vrai crâne est exposé à part.',
  Oviraptor:'Son nom signifie « voleur d’œufs ». Pourtant, des fossiles de ses proches parents montrent des adultes installés sur leur nid comme des oiseaux.'
 };
-export const pages=catalog.map(([name,country,period,group,length])=>{
+function locationText(where){
+ if(where==='États-Unis')return 'aux États-Unis';
+ if(where==='Madagascar')return 'à Madagascar';
+ return (['Royaume-Uni','Canada','Kazakhstan','Maroc','Brésil','Niger','Zimbabwe','Japon'].includes(where)?'au ':'en ')+where;
+}
+export const pages=catalog.map(([name,country,period,group,length],i)=>{
  const [where,continent]=place[country], [family,detail]=groups[group];
  const model=Object.hasOwn(portraits,name)?name:examples[group];
  const facts=[['Époque',dates[period]],['Longueur estimée',size(length)],['Fossiles',where+' · '+continent],['Groupe',family]];
  const note=extras[name]||detail;
- const speech=name+' vivait au '+dates[period]+'. On a retrouvé ses fossiles sur le territoire actuel de ce pays, '+where+', en '+continent+'. Du museau au bout de la queue, sa longueur est estimée à '+size(length).replace(/ cm$/,' centimètres').replace(/ m$/,' mètres')+'. Il fait partie des '+family+'. '+note;
+ const location=locationText(where)+', en '+continent;
+ const distance=size(length).replace(/ cm$/,' centimètres').replace(/ m$/,length===1?' mètre':' mètres');
+ const ofName=(/^[AEIOUY]/.test(name)?'d’':'de ')+name;
+ const lines=[
+  name+' vivait au '+dates[period]+'. On a retrouvé ses fossiles '+location+'. Du museau au bout de la queue, il mesurait environ '+distance+'.',
+  'Direction l’'+continent+' ! C’est '+locationText(where)+' que l’on a découvert des restes '+ofName+'. Il vivait au '+dates[period]+' et mesurait près de '+distance+'.',
+  'Imagine un dinosaure de '+distance+' de long. Voici '+name+' ! Il vivait au '+dates[period]+'. Des chercheurs ont retrouvé ses fossiles '+location+'.'
+ ];
+ const speech=lines[i%lines.length]+' Il fait partie des '+family.toLowerCase()+'. '+note;
  return {name,facts,note,speech,model,slot:portraits[model]};
 }).sort((a,b)=>Number(b.model===b.name)-Number(a.model===a.name));
 
