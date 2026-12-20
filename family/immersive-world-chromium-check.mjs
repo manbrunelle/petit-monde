@@ -472,7 +472,7 @@ try{
      const image=new Image();image.src=icon.src;await image.decode();
      return [icon.src,image.naturalWidth,image.naturalHeight,icon.purpose];
    }));
- }),[['./famille-192.png',192,192,'any'],['./famille-512.png',512,512,'any'],['./famille-512.png',512,512,'maskable']]);
+ }),[['./famille-logo-192.png',192,192,'any'],['./famille-logo-512.png',512,512,'any'],['./famille-logo-512.png',512,512,'maskable']]);
  await page.locator('#main[data-screen=profiles] [data-profile=older]').click();
  await page.getByText('Ma carte des aventures',{exact:true}).click();
  await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
