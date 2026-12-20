@@ -70,61 +70,157 @@ const reference=catalog.flatMap(([name,country,period,group,length],i)=>{
 export const expeditions=catalog.flatMap((_,i)=>[0,1,2,3].map(k=>reference[4*((i+37*k)%catalog.length)+k]));
 export const introductions=Object.fromEntries(Object.entries(stories).map(([id,rows])=>[id,rows.map(row=>row.length===6?row:[...row,sources[id]])]));
 
-export function mountMuseum(root,id,{graphics,valid,back,earn,partner}){
- let timer,closed=false,reading=false;
- const active=()=>!closed&&valid()&&root.isConnected;
- const read=k=>{try{const n=Number(localStorage.getItem('nu-museum-older-v1-'+k));return Number.isSafeInteger(n)&&n>=0?n:0}catch{return 0}};
+const portraits={
+ Triceratops:'collection.card.tri',Diplodocus:'collection.card.diplo',Tyrannosaurus:'collection.card.trex',
+ Velociraptor:'atlas.03-dinos.velociraptor',Stegosaurus:'atlas.03-dinos.stegosaure',
+ Ankylosaurus:'atlas.03-dinos.ankylosaure',Parasaurolophus:'atlas.03-dinos.parasaurolophus',Iguanodon:'atlas.03-dinos.iguanodon'
+};
+const examples={0:'Diplodocus',1:'Tyrannosaurus',3:'Stegosaurus',4:'Triceratops',5:'Iguanodon'};
+const subjects={tri:'Triceratops',diplo:'Diplodocus',trex:'Tyrannosaurus',egg:'Oviraptor',fossil:'Stegosaurus'};
+const extras={
+ Triceratops:'Ses deux plus grandes cornes poussaient au-dessus de ses yeux. Sa collerette était un prolongement du crâne.',
+ Diplodocus:'Ses dents formaient un peigne à l’avant de sa bouche. Une nouvelle dent pouvait en remplacer une autre en 35 jours environ.',
+ Tyrannosaurus:'À Chicago, le squelette surnommé SUE porte une copie du crâne. Le vrai crâne est exposé à part.',
+ Oviraptor:'Son nom signifie « voleur d’œufs ». Pourtant, des fossiles de ses proches parents montrent des adultes installés sur leur nid comme des oiseaux.'
+};
+function locationText(where){
+ if(where==='États-Unis')return 'aux États-Unis';
+ if(where==='Madagascar')return 'à Madagascar';
+ return (['Royaume-Uni','Canada','Kazakhstan','Maroc','Brésil','Niger','Zimbabwe','Japon'].includes(where)?'au ':'en ')+where;
+}
+export const pages=catalog.map(([name,country,period,group,length],i)=>{
+ const [where,continent]=place[country], [family,detail]=groups[group];
+ const model=Object.hasOwn(portraits,name)?name:examples[group];
+ const facts=[['Époque',dates[period]],['Longueur estimée',size(length)],['Fossiles',where+' · '+continent],['Groupe',family]];
+ const note=extras[name]||detail;
+ const location=locationText(where)+', en '+continent;
+ const distance=size(length).replace(/ cm$/,' centimètres').replace(/ m$/,length===1?' mètre':' mètres');
+ const ofName=(/^[AEIOUY]/.test(name)?'d’':'de ')+name;
+ const lines=[
+  name+' vivait au '+dates[period]+'. On a retrouvé ses fossiles '+location+'. Du museau au bout de la queue, il mesurait environ '+distance+'.',
+  'Direction l’'+continent+' ! C’est '+locationText(where)+' que l’on a découvert des restes '+ofName+'. Il vivait au '+dates[period]+' et mesurait près de '+distance+'.',
+  'Imagine un dinosaure de '+distance+' de long. Voici '+name+' ! Il vivait au '+dates[period]+'. Des chercheurs ont retrouvé ses fossiles '+location+'.'
+ ];
+ const speech=lines[i%lines.length]+' Il fait partie des '+family.toLowerCase()+'. '+note;
+ return {name,facts,note,speech,model,slot:portraits[model]};
+}).sort((a,b)=>Number(b.model===b.name)-Number(a.model===a.name));
+
+export const pool=[
+ ...Object.entries(introductions).flatMap(([card,rows])=>rows.map(row=>({card,row,name:subjects[card]}))),
+ ...reference.map((row,i)=>({row,name:catalog[Math.floor(i/4)][0]}))
+];
+export function shuffle(items){
+ const copy=items.slice();
+ for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+ return copy;
+}
+export function newRound(last=''){
+ const ids=shuffle(pool.map((_,i)=>i));
+ for(let i=0;i<ids.length;i++){
+  if(pool[ids[i]].name===last){
+   const j=ids.findIndex((v,k)=>k>i&&pool[v].name!==last);
+   if(j>=0)[ids[i],ids[j]]=[ids[j],ids[i]];
+  }
+  last=pool[ids[i]].name;
+ }
+ return ids;
+}
+export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz'}){
+ let timer,closed=false,panel,version=0;
+ const read=k=>{try{return localStorage.getItem('nu-museum-older-v1-'+k)}catch{return null}};
  const write=(k,n)=>{try{localStorage.setItem('nu-museum-older-v1-'+k,String(n))}catch{}};
- let start=read(id),index=read('tour')%expeditions.length;
- const reset=()=>{clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations();root.replaceChildren()};
- function show(){
-  reset();
-  const intro=start<introductions[id].length;
-  const [prompt,answer,b,c,detail,source]=intro?introductions[id][start]:expeditions[index];
-  root.dataset.stage='mystery';
-  const panel=document.createElement('section');panel.className='dino-enquiry';root.append(panel);
-  const live=()=>active()&&panel.isConnected;
-  function add(tag,label,parent=panel){
-   const el=document.createElement(tag);el.textContent=label;parent.append(el);return el
-  }
-  function button(label,fn,parent){
-   const b=add('button',label,parent);b.type='button';b.onclick=()=>{if(live()&&b.isConnected)fn()};return b
-  }
-  const opts=[answer,b,c];
-  for(let i=2;i;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+ let deck=[];
+ try{const saved=JSON.parse(read('mixed'));if(Array.isArray(saved)&&new Set(saved).size===saved.length&&saved.every(i=>Number.isInteger(i)&&pool[i]))deck=saved}catch{}
+ const active=()=>!closed&&valid()&&root.isConnected;
+ function reset(stage){
+  version++;clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations();root.replaceChildren();
+  root.dataset.stage=stage;
+  panel=document.createElement('section');panel.className=stage==='book'?'dino-book':'dino-enquiry';root.append(panel);
+ }
+ function add(tag,label,parent=panel){
+  const el=document.createElement(tag);el.textContent=label;parent.append(el);return el
+ }
+ function button(label,fn,parent){
+  const b=add('button',label,parent);b.type='button';b.onclick=()=>{if(active()&&b.isConnected)fn()};return b
+ }
+ function later(fn,ms){
+  const token=version;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{if(!active()||version!==token)return;if(document.hidden)later(fn,ms);else fn()},ms);
+ }
+ function book(name,auto=false){
+  reset('book');
+  const i=Math.max(0,pages.findIndex(p=>p.name===name)),page=pages[i],token=version;
+  const live=()=>active()&&version===token;
+  write('book',page.name);
+  const step=n=>book(pages[(i+n+pages.length)%pages.length].name,auto);
   const actions=add('div','');actions.className='dino-actions';
   button('Retour',back,actions);
-  const say=text=>speakRex(text,{valid:live});
+  const picker=add('select','',actions);picker.setAttribute('aria-label','Choisir un dinosaure');
+  for(const entry of [...pages].sort((a,b)=>a.name.localeCompare(b.name)))add('option',entry.name,picker);
+  picker.value=page.name;picker.onchange=()=>{if(live())book(picker.value,auto)};
+  button('Quiz mélangé',()=>quiz(),actions);
+  const info=add('article','');
+  add('small',auto?'Rex raconte':'Découvre les dinosaures',info);
+  add('h2',page.name,info);
+  const list=add('dl','',info);
+  for(const [key,value] of page.facts){add('dt',key,list);add('dd',value,list)}
+  const art=add('figure','');
+  const picture=add('div','',art);
+  const caption=add('figcaption',page.name===page.model?page.name:'Même groupe · '+page.model,art);
+  graphics.attach(picture,page.slot).then(ok=>{if(!ok&&live()){picture.textContent='🦕';caption.textContent='Illustration indisponible'}});
+  add('p',page.note);
+  const controls=add('div','');controls.className='dino-actions';
+  button('Précédent',()=>step(-1),controls);
+  button(auto?'Pause':'Rex raconte',()=>book(page.name,!auto),controls);
+  button('Continuer',()=>step(1),controls);
+  if(auto){
+   const advance=ms=>{if(live())later(()=>step(1),ms)};
+   speakRex(page.speech,{valid:live,onEnd:()=>advance(3500),onError:()=>advance(20000)});
+  }
+ }
+ function quiz(selected){
+  reset('mystery');
+  if(!deck.length)deck=newRound(read('last'));
+  const entry=selected||pool[deck[0]],{card,row,name}=entry;
+  const [prompt,answer,b,c,detail,source]=row;
+  const opts=shuffle([answer,b,c]);
+  const actions=add('div','');actions.className='dino-actions';
+  button('Retour',back,actions);
   function reveal(){
-   cancelLocalSpeech();
-   if(partner){if(intro)write(id,start+1);else write('tour',(index+1)%expeditions.length);partner();return}
-   earn();
-   if(intro)write(id,++start);else write('tour',index=(index+1)%expeditions.length);
-   panel.replaceChildren(actions);actions.replaceChildren(actions.firstChild);
-   root.dataset.stage='discovery';
-   const schedule=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!live())return;if(document.hidden)schedule();else show()},14000)};
-   button(reading?'Revenir au jeu':'Rex raconte',()=>{reading=!reading;show()},actions);
+   if(partner){partner();return}
+   const position=deck.indexOf(pool.indexOf(entry));
+   if(position>=0)deck.splice(position,1);
+   write('mixed',JSON.stringify(deck));write('last',name);
+   if(card){write(card,Number(read(card)||0)+1);earn(card)}
+   reset('discovery');
+   const token=version,live=()=>active()&&version===token;
+   const nav=add('div','');nav.className='dino-actions';
+   button('Retour',back,nav);button('Voir la fiche',()=>book(name),nav);
+   button('Rex raconte',()=>book(name,true),nav);
    const art=add('div','');art.className='dino-art';
-   graphics.attach(art,intro?'collection.card.'+id:'rex.neutral');
-   const title=add('h2',reading?prompt+' '+answer:answer);title.setAttribute('aria-live','polite');
+   graphics.attach(art,card?'collection.card.'+card:portraits[name]||'rex.neutral');
+   add('h2',answer).setAttribute('aria-live','polite');
    add('p',detail);
    add('small',new URL(source).hostname.replace(/^www\./,''));
    const controls=add('div','');controls.className='dino-actions';
-   const listen=()=>{clearTimeout(timer);speakRex((reading?prompt+' ':'')+answer+'. '+detail,{valid:live,onEnd:()=>{if(live())schedule()}});timer=setTimeout(()=>{if(live())schedule()},25000)};
-   button('Écouter Rex',listen,controls);
+   const schedule=()=>{if(live())later(quiz,14000)};
+   button('Écouter Rex',()=>{clearTimeout(timer);speakRex(answer+'. '+detail,{valid:live,onEnd:schedule,onError:schedule})},controls);
    button('🦖 Fêter avec Rex',()=>{schedule();graphics.stopAnimations();graphics.attachAnimation(art,'animation.00-commun.rex-bravo-boucle',{once:true})},controls);
-   button('Continuer',show,controls);
-   if(reading)listen();else schedule();
+   button('Continuer',()=>quiz(),controls);
+   schedule();
   }
-  if(reading){reveal();return}
-  button('Écouter Rex',()=>say(prompt+' '+opts.join('. ')),actions);
-  if(!partner)button('Rex raconte',()=>{reading=true;reveal()},actions);
-  add('strong','?',panel).className='dino-secret';
+  button('Écouter Rex',()=>speakRex(prompt+' '+opts.join('. '),{valid:active}),actions);
+  if(!partner)button('Rex raconte',()=>book(name,true),actions);
+  add('strong','?').className='dino-secret';
   add('h2',prompt);
   const choices=add('div','');choices.className='dino-choices';
   const feedback=add('p','');feedback.setAttribute('role','status');
   for(const opt of opts)button(opt,()=>{if(opt===answer)reveal();else feedback.textContent='Essaie une autre piste !'},choices);
  }
- show();
+ if(mode==='quiz'){
+  const topic=id?pool.filter(item=>item.card===id):[];
+  quiz(topic.length?topic[Number(read(id)||0)%topic.length]:undefined);
+ }else book(read('book')||'Triceratops',mode==='story');
  return ()=>{closed=true;clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations()};
 }
