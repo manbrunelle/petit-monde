@@ -1,6 +1,6 @@
 import {ANIMALS,HABITATS,animalById} from './animal-catalog.mjs';
 import {ANIMAL_ACTIVITIES,newReserveProgress,validateReserveProgress,activityProgress,animalRound,markAnimal,finishAnimalRound} from './animal-learning.mjs';
-import {speakRex,cancelLocalSpeech} from './speech-local.mjs';
+import {speakRex,cancelLocalSpeech,speechErrorMessage} from './speech-local.mjs';
 
 export function mountAnimalReserve(root,{graphics,load=()=>newReserveProgress(),save=()=>{},back=null,valid=()=>true}={}){
  let dead=false,progress=validateReserveProgress(load()),audio=null,audioUrl=null,timer=0,epoch=0,mediaEpoch=0;
@@ -9,7 +9,7 @@ export function mountAnimalReserve(root,{graphics,load=()=>newReserveProgress(),
  const btn=(parent,text,fn,cls='')=>{const b=el('button',text,parent,cls);b.type='button';b.onclick=()=>{if(alive())fn()};return b};
  const stopAudio=()=>{mediaEpoch++;if(audio){audio.pause();audio.src='';audio=null}if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=null}};
  const stopMedia=()=>{clearTimeout(timer);timer=0;cancelLocalSpeech();stopAudio()};
- const speak=text=>{if(!alive())return;const token=epoch;stopAudio();return speakRex(text,{lang:'fr',valid:()=>alive()&&epoch===token})};
+ const speak=(text,onError)=>{if(!alive())return;const token=epoch;stopAudio();return speakRex(text,{lang:'fr',onError,valid:()=>alive()&&epoch===token})};
  const playSound=async(a,feedback)=>{if(!a.sound||!alive())return;cancelLocalSpeech();stopAudio();const token=mediaEpoch;try{const response=await fetch(a.sound);if(!response.ok)throw Error('Son indisponible');const blob=await response.blob();if(!alive()||token!==mediaEpoch)return;audioUrl=URL.createObjectURL(blob);audio=new Audio(audioUrl);audio.volume=.65;await audio.play()}catch{if(alive()&&token===mediaEpoch&&feedback)feedback.textContent='Son indisponible. Réessaie ou écoute Rex.'}};
  const photo=(parent,a,cls='animal-photo')=>{const img=el('img',null,parent,cls);img.src=a.photo;img.alt=a.name;img.decoding='async';img.draggable=false;return img};
  const store=next=>{save(validateReserveProgress(next));progress=next};
@@ -46,25 +46,27 @@ export function mountAnimalReserve(root,{graphics,load=()=>newReserveProgress(),
   }
   const all=btn(grid,'Toutes les espèces',()=>browse(),'animal-habitat-card animal-all');all.dataset.habitat='all';el('small','Chercher par nom ou groupe',all);
  }
- function habitat(id){const h=HABITATS[id];if(!h)return home();reset('habitat');header(h.name,home);const deck=ANIMALS.filter(a=>a.habitat===id);const tools=el('div',null,root,'animal-toolbar');el('p',h.description,tools);btn(tools,'Rex raconte ce milieu',()=>detail(deck,0,true,()=>habitat(id)));const grid=el('div',null,root,'animal-species-grid');deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,false,()=>habitat(id))))}
+ function habitat(id){const h=HABITATS[id];if(!h)return home();reset('habitat');header(h.name,home);const deck=ANIMALS.filter(a=>a.habitat===id);const tools=el('div',null,root,'animal-toolbar');el('p',h.description,tools);btn(tools,'Rex raconte ce milieu',()=>detail(deck,0,()=>habitat(id)));const grid=el('div',null,root,'animal-species-grid');deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,()=>habitat(id))))}
  function speciesTile(grid,a,go){const tile=btn(grid,'',go,'animal-species-card');tile.dataset.animal=a.id;photo(tile,a);el('strong',a.name,tile);el('small',a.group+(progress.seen.includes(a.id)?' · ✓ Découvert':''),tile);return tile}
  function browse(){
   reset('browse');header('Toutes les espèces',home);
   const tools=el('div',null,root,'animal-toolbar'),search=el('input',null,tools);search.type='search';search.placeholder='Rechercher un animal';search.setAttribute('aria-label','Rechercher un animal');
   const select=el('select',null,tools);select.setAttribute('aria-label','Groupe animal');const all=el('option','Tous les groupes',select);all.value='';for(const g of [...new Set(ANIMALS.map(a=>a.group))]){const o=el('option',g,select);o.value=g}
   const grid=el('div',null,root,'animal-species-grid animal-browser-grid');
-  function filter(){const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const deck=ANIMALS.filter(a=>(!select.value||a.group===select.value)&&(!search.value||norm(a.name).includes(norm(search.value))));grid.replaceChildren();deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,false,browse)));if(!deck.length)el('p','Aucun animal trouvé.',grid)}
+  function filter(){const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const deck=ANIMALS.filter(a=>(!select.value||a.group===select.value)&&(!search.value||norm(a.name).includes(norm(search.value))));grid.replaceChildren();deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,browse)));if(!deck.length)el('p','Aucun animal trouvé.',grid)}
   search.oninput=filter;select.onchange=filter;filter();
  }
- function storyChoose(){reset('story');header('Rex raconte les animaux',home);el('p','Choisis un milieu. Rex te racontera les animaux, un par un.');const grid=el('div',null,root,'animal-habitats');for(const [id,h] of Object.entries(HABITATS)){const deck=ANIMALS.filter(a=>a.habitat===id);const tile=btn(grid,'',()=>detail(deck,0,true,storyChoose),'animal-habitat-card');photo(tile,animalById.get(h.cover));el('strong',h.name,tile)}btn(grid,'Tous les animaux',()=>detail(ANIMALS,0,true,storyChoose),'animal-habitat-card animal-all')}
- function narration(a){return a.name+'. Groupe : '+a.group+'. Il vit dans les régions suivantes : '+a.region+'. Son régime alimentaire est '+a.diet.toLowerCase()+'. Il mange : '+a.food.toLowerCase()+'. Son petit : '+a.young.toLowerCase()+'. '+(a.repro==='Ovipare'?'Il pond des œufs.':'Ses petits naissent vivants.')+' '+a.trait+' Dans la nature : '+a.role}
- function detail(deck,index,story,go){
+ function storyChoose(){reset('story');header('Rex raconte les animaux',home);el('p','Choisis un milieu. Rex te racontera les animaux, un par un.');const grid=el('div',null,root,'animal-habitats');for(const [id,h] of Object.entries(HABITATS)){const deck=ANIMALS.filter(a=>a.habitat===id);const tile=btn(grid,'',()=>detail(deck,0,storyChoose),'animal-habitat-card');photo(tile,animalById.get(h.cover));el('strong',h.name,tile)}btn(grid,'Tous les animaux',()=>detail(ANIMALS,0,storyChoose),'animal-habitat-card animal-all')}
+ function narration(a){return a.name+'. Groupe : '+a.group+'. Milieu de vie : '+HABITATS[a.habitat].name+'. Il vit dans les régions suivantes : '+a.region+'. Son régime alimentaire est '+a.diet.toLowerCase()+'. Il mange : '+a.food.toLowerCase()+'. Son petit : '+a.young.toLowerCase()+'. '+(a.repro==='Ovipare'?'Ovipare : il pond des œufs.':'Vivipare : ses petits naissent vivants.')+' '+a.trait+' Dans la nature : '+a.role}
+ function detail(deck,index,go){
   const a=deck[index];if(!a)return go();
   reset('detail');let warning='';
   if(!progress.seen.includes(a.id)){try{store(markAnimal(progress,a.id))}catch{warning='La découverte n’a pas pu être sauvegardée.'}}
   header(a.name,go);
   const body=el('div',null,root,'animal-detail-layout');const visual=el('section',null,body,'animal-detail-visual');photo(visual,a);
-  const listen=el('div',null,visual,'animal-voice-tools');btn(listen,'Écouter Rex',()=>speak(narration(a)));
+  const listen=el('div',null,visual,'animal-voice-tools');
+  const readAll=()=>{status.textContent=warning;speak(narration(a),reason=>{if(status.isConnected)status.textContent=[warning,speechErrorMessage(reason)].filter(Boolean).join(' ')})};
+  btn(listen,'Réécouter Rex',readAll);
   if(a.sound)btn(listen,'Écouter le vrai son',()=>playSound(a,status));
   const status=el('p',warning,visual,'animal-inline-status');status.setAttribute('aria-live','polite');
   const facts=el('div',null,body,'animal-facts');
@@ -74,12 +76,12 @@ export function mountAnimalReserve(root,{graphics,load=()=>newReserveProgress(),
   const more=el('section',null,facts,'animal-fact animal-fact-wide');el('strong','Le savais-tu ?',more);el('p',a.trait,more);
   const role=el('section',null,facts,'animal-fact animal-fact-wide');el('strong','Son rôle dans la nature',role);el('p',a.role,role);
   const foot=el('div',null,root,'animal-detail-footer');
-  const prev=btn(foot,'← Précédent',()=>detail(deck,index-1,story,go));prev.disabled=index===0;el('span',(index+1)+' / '+deck.length,foot);
-  btn(foot,index+1<deck.length?'Suivant →':'Retour aux animaux',()=>index+1<deck.length?detail(deck,index+1,story,go):go());
+  const prev=btn(foot,'← Précédent',()=>detail(deck,index-1,go));prev.disabled=index===0;el('span',(index+1)+' / '+deck.length,foot);
+  btn(foot,index+1<deck.length?'Suivant →':'Retour aux animaux',()=>index+1<deck.length?detail(deck,index+1,go):go());
   const attribution=el('details',null,root,'animal-credits');el('summary','Crédits et sources',attribution);credit(attribution,a.photoCredit,'Photographie');
   if(a.soundCredit){credit(attribution,a.soundCredit,'Son réel (extrait converti en MP3)');}
   const link=el('a','Lire la référence encyclopédique (adulte)',attribution);link.href=a.reference;link.target='_blank';link.rel='noopener noreferrer';
-  if(story)speak(narration(a));
+  readAll();
  }
  function activities(){
   reset('activities');header('Ateliers de la réserve',home);
