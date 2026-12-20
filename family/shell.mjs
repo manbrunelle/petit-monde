@@ -265,7 +265,17 @@ function playSession(initial,tournament=null){
  cleanup=()=>{if(model.current()===owner){if(running)pause();else persist()}else halt();document.removeEventListener('visibilitychange',hide);cancelAnimationFrame(frame)};
  node('p','Chaque joueur déplace son palet sur sa moitié. Premier à 5. Pause et sauvegarde automatiques en quittant le jeu.',area);persist();draw();
 }
-try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasPin())setup();else{const id=model.remembered();if(id){model.select(id);home()}else choose()}
+try{model=createFamily({storage:localStorage,...makePinCrypto()});
+ // A remembered child is backup metadata, never a choice for the next launch.
+ if(!model.hasPin())setup();else choose();
+ const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let pickingFile=false;
+ document.addEventListener('click',e=>{
+  if(!e.target.matches?.('input[type=file]'))return;
+  pickingFile=true;
+  const done=()=>{pickingFile=false;e.target.removeEventListener('change',done);e.target.removeEventListener('cancel',done)};
+  e.target.addEventListener('change',done);e.target.addEventListener('cancel',done);
+ },true);
  let graphicsGate=null,closeGraphicsGate=null;
  document.addEventListener('visibilitychange',()=>{
   if(!document.hidden)return;
@@ -284,7 +294,12 @@ try{model=createFamily({storage:localStorage,...makePinCrypto()});if(!model.hasP
    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const ok=await model.unlock(pin.value);pin.value='';if(!ok||document.hidden||g!==generation){model.lock();message.textContent='Code incorrect ou session interrompue.';return}model.select(owner);finish()}catch(err){message.textContent=err.message}finally{submit.disabled=false}};
    return;
   }
-  model.lock();if(was)choose()
+  model.lock();
+  // Android may reuse the installed window without loading index.html again.
+  if(was||(installed&&!pickingFile&&owner&&view!=='profiles'))choose()
+ });
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted&&model.hasPin()){model.lock();closeGraphicsGate?.();choose()}
  });
  window.addEventListener('storage',e=>{
   // The trusted same-origin map iframe saves its own position in the family snapshot.

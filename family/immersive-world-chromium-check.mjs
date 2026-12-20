@@ -131,9 +131,22 @@ try{
  }
  console.log('Authenticated map profile:',id);
  }
+ await page.addInitScript(()=>{
+   const match=window.matchMedia.bind(window);
+   window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true}:match(q);
+ });
  await page.goto((process.env.PREVIEW_BASE||'http://127.0.0.1:8000')+'/family/index.html');
  await page.locator('#main[data-screen]').waitFor();
- if(await page.locator('#main').getAttribute('data-screen')!=='profiles')await page.locator('#nav').getByRole('button',{name:'Profils',exact:true}).click();
+ assert.equal(await page.locator('#main').getAttribute('data-screen'),'profiles');
+ await page.locator('[data-profile=older]').click();
+ await page.evaluate(()=>{
+   Object.defineProperty(document,'hidden',{configurable:true,value:true});
+   document.dispatchEvent(new Event('visibilitychange'));
+   delete document.hidden;
+   document.dispatchEvent(new Event('visibilitychange'));
+ });
+ assert.equal(await page.locator('[data-profile]').count(),4);
+ console.log('Installed window returns to profiles after backgrounding.');
  await page.locator('[data-profile=older]').click();
  await page.evaluate(async()=>{const {writeData}=await import('./backup.mjs');const {MAP_START}=await import('./adventure-map-layout.mjs');writeData(localStorage,'discovery-labs',{schema:1,done:[],tactile:['fossils']});writeData(localStorage,'illustrated-map-positions',{older:MAP_START})});
  // Real regression: a touch that changes the stored coordinate must not close
@@ -183,6 +196,7 @@ try{
    await seedPosition(entrance);
    await page.evaluate(async id=>{const {DESTINATION_LAYOUT,ROAD_NODES}=await import('./adventure-map-layout.mjs');const {snapshot,writeData}=await import('./backup.mjs');writeData(localStorage,'illustrated-map-positions',{...snapshot(localStorage)['illustrated-map-positions'],older:id==='school'?ROAD_NODES.plazaSW:id==='dinos'?ROAD_NODES.green:ROAD_NODES[DESTINATION_LAYOUT[id].road]})},destinations[i]);
    await page.reload();
+   await page.locator("#main[data-screen=profiles] [data-profile=older]").click();
    await page.getByText('Ma carte des aventures',{exact:true}).click();
    const frame=page.frameLocator('iframe'),canvas=frame.locator('canvas[data-map-mode=illustrated]');
    await canvas.waitFor({timeout:120000});
@@ -424,6 +438,15 @@ try{
  await context.setOffline(true);
  try{
  await page.reload();
+ await page.locator('#main[data-screen=profiles]').waitFor();
+ assert.deepEqual(await page.evaluate(async()=>{
+   const manifest=await (await fetch('./manifest.webmanifest')).json();
+   return Promise.all(manifest.icons.map(async icon=>{
+     const image=new Image();image.src=icon.src;await image.decode();
+     return [icon.src,image.naturalWidth,image.naturalHeight,icon.purpose];
+   }));
+ }),[['./rex-192.png',192,192,'any'],['./rex-512.png',512,512,'any'],['./rex-512.png',512,512,'maskable']]);
+ await page.locator('#main[data-screen=profiles] [data-profile=older]').click();
  await page.getByText('Ma carte des aventures',{exact:true}).click();
  await page.frameLocator('iframe').locator('canvas[data-map-mode=illustrated]').waitFor({timeout:120000});
  await page.frameLocator('iframe').locator('#center').click();
