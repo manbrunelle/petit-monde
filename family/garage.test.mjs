@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VEHICLES,CAR_PARTS,CAR_SLOTS,repairCount,DRIVE_COURSES,newDrive,newDriveProgress,validateDriveProgress,completeDrive,driveStep,onRoad,newGarageProfile,validateGarageProfile,selectGarageVehicle,customizeGarage,recordGarageMission,configuredVehicle} from './garage.mjs';
+import {VEHICLES,CAR_PARTS,CAR_SLOTS,repairCount,DRIVE_COURSES,newDrive,newDriveProgress,validateDriveProgress,completeDrive,driveStep,onRoad,driveZone,CAR_SHOULDER,newGarageProfile,validateGarageProfile,selectGarageVehicle,customizeGarage,recordGarageMission,configuredVehicle} from './garage.mjs';
 test('three models, nine correctly bounded assembly pieces, three difficulty levels',()=>{
  assert.equal(new Set(VEHICLES.map(v=>v.id)).size,3);
  assert.equal(CAR_PARTS.length,9);assert.equal(CAR_SLOTS.length,9);
@@ -12,7 +12,7 @@ test('drive responds to pedals and steering, rejects off-road positions',()=>{
  assert.ok(s.x>200&&s.speed>0);
  const before=s;s=driveStep(s,{accel:true,right:true},.05);assert.ok(s.angle>before.angle);
  const braked=driveStep(s,{brake:true},.05);assert.ok(braked.speed<s.speed);
- const edge={...s,x:300,y:285,angle:Math.PI/2,speed:80};const hit=driveStep(edge,{accel:true},.05);assert.equal(hit.y,edge.y);assert.equal(hit.speed,0);
+ const edge={...s,x:300,y:320,angle:Math.PI/2,speed:80};const hit=driveStep(edge,{accel:true},.05);assert.equal(hit.y,edge.y);assert.equal(hit.speed,0);
 });
 test('first mission can be completed using acceleration and braking',()=>{
  let s=newDrive(0);for(let n=0;n<300&&!s.done;n++)s=driveStep(s,s.x<764?{accel:true}:{brake:true},.05);
@@ -68,7 +68,7 @@ test('all seven complete routes are physically navigable with the actual steerin
  }
 });
 import {trafficSignal,trafficComplete,trafficPosition} from './drive-traffic.mjs';
-import {projectRoadPoint,cockpitGuidance,wheelSteering} from './drive-cockpit.mjs';
+import {projectRoadPoint,cockpitGuidance,wheelSteering,drivingCamera,rearCameraActive,miniMapGeometry} from './drive-cockpit.mjs';
 test('red and amber lights stop the toy car at the line, green permits crossing',()=>{
  const s=newDrive(5),rule=s.course.rules[0];
  const base={...s,x:402,y:350,speed:80,traffic:{...s.traffic,[rule.id]:{elapsed:1,passed:false,waited:false}}};
@@ -144,4 +144,29 @@ test('analog wheel steering is proportional, centred, bounded and manual',()=>{
  assert.ok(driveStep(s,{accel:true,steer:-.5},.05).angle<0);
  assert.equal(driveStep(s,{accel:true,steer:NaN},.05).angle,0);
  assert.equal(driveStep(s,{accel:true,steer:-1,right:true},.05).angle,large.angle);
+});
+
+test('car tolerates the roadside with limited speed, no forced correction and a reversible outer limit',()=>{
+ let s={...newDrive(0),x:300,y:302,speed:80,angle:0};
+ assert.equal(driveZone(s.course,s.x,s.y,CAR_SHOULDER),'shoulder');
+ const moved=driveStep(s,{accel:true},.05);assert.ok(moved.x>s.x);assert.equal(moved.y,s.y);assert.ok(moved.speed<=48);assert.match(moved.message,/Pas grave/);
+ s={...s,y:320,angle:Math.PI/2};const stopped=driveStep(s,{accel:true},.05);assert.equal(stopped.y,s.y);assert.equal(stopped.speed,0);
+ const reverse=driveStep(stopped,{reverse:true},.05);assert.ok(reverse.y<stopped.y);assert.ok(reverse.speed<0);
+ const round=newDrive(4);assert.equal(driveZone(round.course,485,250,CAR_SHOULDER),'outside');
+ const truck=newFleetDrive('truck');assert.equal(truck.shoulderTolerance,undefined);
+});
+test('red lights and STOP remain enforced on an allowed shoulder',()=>{
+ const s=newDrive(5),rule=s.course.rules[0],base={...s,x:402,y:410,speed:80,traffic:{...s.traffic,[rule.id]:{elapsed:1,passed:false,waited:false}}};
+ const halted=driveStep(base,{accel:true},.05);assert.equal(halted.x,base.x);assert.equal(halted.speed,0);
+ const stopped=newDrive(1),c=stopped.course,approach={...stopped,x:c.stop[0]-22,y:c.stop[1]+60,speed:80};
+ const hit=driveStep(approach,{accel:true},.05);assert.equal(hit.x,approach.x);assert.equal(hit.speed,0);assert.equal(hit.stopDone,false);
+});
+test('reverse camera looks behind actual car and never changes its simulated pose',()=>{
+ const s={...newDrive(0),x:360,speed:0},rear=drivingCamera(s,true);
+ assert.equal(rearCameraActive(s,{reverse:true}),true);assert.equal(rearCameraActive({...s,speed:-12},{}),true);assert.equal(rearCameraActive({...s,speed:20},{reverse:true}),false);
+ assert.equal(projectRoadPoint(rear,s.x+100,s.y),null);assert.ok(projectRoadPoint(rear,s.x-100,s.y));assert.equal(s.angle,0);
+ let moved=s;for(let i=0;i<20;i++)moved=driveStep(moved,{reverse:true},.05);assert.ok(moved.x<s.x&&moved.speed<0);
+});
+test('whole-route mini map includes every branch, checkpoint and parking point at every level',()=>{
+ for(const course of DRIVE_COURSES){const g=miniMapGeometry(course);assert.equal(g.paths.length,1+(course.branches||[]).length);for(const p of [...g.paths.flat(),...course.checkpoints,course.park]){const [x,y]=g.map(...p);assert.ok(x>=12&&x<=258&&y>=24&&y<=142,course.name)}}
 });

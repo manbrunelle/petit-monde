@@ -1,5 +1,5 @@
 import {newTraffic,advanceTraffic,trafficComplete,trafficSignal,trafficPosition} from './drive-traffic.mjs';
-import {drawCockpit, cockpitGuidance, wheelSteering} from './drive-cockpit.mjs';
+import {drawCockpit, cockpitGuidance, wheelSteering, drawDriveMiniMap, rearCameraActive} from './drive-cockpit.mjs';
 // One original vehicle drawing for the repair puzzle, interactive cutaway,
 // and the player's overhead car. No real-world repair instructions.
 export const VEHICLES=Object.freeze([
@@ -109,23 +109,42 @@ export function completeDrive(p){validateDriveProgress(p);return {level:Math.min
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function segmentDistance(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
 export function roadPaths(course){return [course.points,...(course.branches||[])]}
-export function onRoad(course,x,y){return roadPaths(course).some(points=>points.slice(1).some((b,i)=>segmentDistance(x,y,points[i],b)<=course.width/2-(course.limits?.margin??13)))}
-export function newDrive(level=0){const course=DRIVE_COURSES[Math.max(0,Math.min(DRIVE_COURSES.length-1,Math.trunc(level)||0))];return {course,x:course.points[0][0],y:course.points[0][1],angle:0,speed:0,clock:0,traffic:newTraffic(course),checkpoint:0,stopDone:!course.stop,done:false,message:''}}
+function roadDistance(course,x,y){return Math.min(...roadPaths(course).flatMap(points=>points.slice(1).map((b,i)=>segmentDistance(x,y,points[i],b))))}
+export function onRoad(course,x,y){return roadDistance(course,x,y)<=course.width/2-(course.limits?.margin??13)}
+export const CAR_SHOULDER=22;
+export function driveZone(course,x,y,tolerance=0){
+ const d=roadDistance(course,x,y);
+ if(tolerance>0){if(d<=course.width/2)return 'road';if(d<=course.width/2+tolerance)return 'shoulder';return 'outside'}
+ return d<=course.width/2-(course.limits?.margin??13)?'road':'outside';
+}
+function stopDistance(c,x,y,tolerance){
+ if(!tolerance)return distance([x,y],c.stop);
+ const a=c.points.slice(0,-1).findIndex((p,i)=>segmentDistance(...c.stop,p,c.points[i+1])<2);
+ if(a<0)return distance([x,y],c.stop);
+ const p=c.points[a],q=c.points[a+1],len=Math.hypot(q[0]-p[0],q[1]-p[1]),dx=(q[0]-p[0])/len,dy=(q[1]-p[1])/len;
+ const rx=x-c.stop[0],ry=y-c.stop[1];
+ return Math.abs(-rx*dy+ry*dx)<=c.width/2+tolerance ? Math.abs(rx*dx+ry*dy):Infinity;
+}
+export function newDrive(level=0){const course=DRIVE_COURSES[Math.max(0,Math.min(DRIVE_COURSES.length-1,Math.trunc(level)||0))];return {course,x:course.points[0][0],y:course.points[0][1],angle:0,speed:0,clock:0,shoulderTolerance:CAR_SHOULDER,traffic:newTraffic(course),checkpoint:0,stopDone:!course.stop,done:false,message:''}}
 export function driveStep(s,keys,delta){
  if(s.done)return s;const dt=Math.max(0,Math.min(.05,delta)),c=s.course;let next={...s,clock:(s.clock||0)+dt,message:''};
- const brake=keys.brake,accel=keys.accel,reverse=keys.reverse,limits=c.limits||{};
+ const brake=keys.brake,reverse=keys.reverse,accel=keys.accel&&!reverse,limits=c.limits||{},tolerance=s.shoulderTolerance||0;
  next.speed=brake?s.speed*Math.max(0,1-12*dt):Math.max(-(limits.reverse??55),Math.min(limits.forward??115,s.speed+(accel?(limits.acceleration??115):reverse?-90:0)*dt));
  if(!accel&&!reverse&&!brake)next.speed*=Math.max(0,1-2.5*dt);
  if(Math.abs(next.speed)<1)next.speed=0;
  const buttons=(keys.right?1:0)-(keys.left?1:0);const turn=buttons||Math.max(-1,Math.min(1,Number.isFinite(keys.steer)?keys.steer:0));if(Math.abs(next.speed)>3)next.angle+=turn*dt*(limits.turn??2.15)*Math.sign(next.speed);
- const x=s.x+Math.cos(next.angle)*next.speed*dt,y=s.y+Math.sin(next.angle)*next.speed*dt;
- if(!onRoad(c,x,y)){next.speed=0;next.message='Reste sur la route. Tourne doucement ou recule.'}
- else{next.x=x;next.y=y}
- if(!next.stopDone&&distance([next.x,next.y],c.stop)<42){
+ let x=s.x+Math.cos(next.angle)*next.speed*dt,y=s.y+Math.sin(next.angle)*next.speed*dt;
+ let zone=driveZone(c,x,y,tolerance);
+ if(tolerance&&(zone==='shoulder'||driveZone(c,s.x,s.y,tolerance)==='shoulder')){
+  next.speed=Math.max(-36,Math.min(48,next.speed));x=s.x+Math.cos(next.angle)*next.speed*dt;y=s.y+Math.sin(next.angle)*next.speed*dt;zone=driveZone(c,x,y,tolerance);
+ }
+ if(zone==='outside'){next.speed=0;next.message='Tu es un peu trop loin. Tourne doucement ou recule.'}
+ else{next.x=x;next.y=y;if(zone==='shoulder')next.message='Pas grave ! Reviens tranquillement sur la route.'}
+ if(!next.stopDone&&stopDistance(c,next.x,next.y,tolerance)<42){
   if(Math.abs(next.speed)<4&&(brake||!accel&&!reverse)){next.stopDone=true;next.message='Bravo, arrêt respecté !'}
   else{next.message='STOP : freine et arrête-toi.'}
  }
- if(!next.stopDone&&c.stop&&distance([next.x,next.y],c.stop)<20&&Math.abs(next.speed)>=4){next.x=s.x;next.y=s.y;next.speed=0;next.message='STOP : arrête-toi avant de repartir.'}
+ if(!next.stopDone&&c.stop&&stopDistance(c,next.x,next.y,tolerance)<20&&Math.abs(next.speed)>=4){next.x=s.x;next.y=s.y;next.speed=0;next.message='STOP : arrête-toi avant de repartir.'}
  next=advanceTraffic(s,next,dt);
  const cp=c.checkpoints[next.checkpoint];if(cp&&distance([next.x,next.y],cp)<43){next.checkpoint++;next.message='Point de passage validé !'}
  if(distance([next.x,next.y],c.park)<30){if(next.checkpoint===c.checkpoints.length&&next.stopDone&&trafficComplete(next)&&Math.abs(next.speed)<4){next.done=true;next.speed=0;next.message='Bravo, tu as terminé le parcours !'}else if(next.checkpoint===c.checkpoints.length&&next.stopDone&&trafficComplete(next)){next.message='Freine pour te garer.'}else next.message='Suis tous les points et respecte les règles de la route.'}
@@ -151,13 +170,14 @@ export function mountDriving(root,{back,valid=()=>true,vehicle=null,load=()=>new
  const btn=(p,t,fn)=>{const b=el('button',t,p);b.type='button';b.onclick=()=>{if(alive())fn()};return b};
  root.classList.add('garage-driving');el('h2','Au volant');const nav=el('div');nav.className='garage-drive-nav';btn(nav,'Retour au garage',back);const switchView=btn(nav,'Vue du dessus',()=>{view=view==='map'?'cockpit':'map';wheelPointer=null;wheelTurn=0;visualTurn=0;switchView.textContent=view==='map'?'Vue conducteur':'Vue du dessus';switchView.setAttribute('aria-pressed',String(view==='cockpit'));board.setAttribute('aria-label',view==='cockpit'?'Vue depuis le siège du conducteur, glisse le volant pour tourner':'Circuit de conduite vu du dessus');if(view==='cockpit')speak('Glisse le volant vers la gauche ou la droite pendant que tu accélères.');draw()});switchView.dataset.driveView='toggle';switchView.setAttribute('aria-pressed','true');
  const cars=el('div');cars.className='garage-car-picker';for(const v of VEHICLES)btn(cars,v.name,()=>{try{const selected=selectGarageVehicle(garage,v.id);saveGarage(selected);garage=selected;car=configuredVehicle(garage);draw();cars.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===v.id)))}catch(e){message.textContent=e.message}}).dataset.car=v.id;
- const level=el('p','');level.className='garage-drive-level';const stage=el('div');stage.className='garage-drive-stage';const board=el('canvas','',stage);board.width=900;board.height=500;board.className='garage-drive-board';board.setAttribute('aria-label','Vue depuis le siège du conducteur : glisse le volant pour tourner');board.setAttribute('role','img');
+ const level=el('p','');level.className='garage-drive-level';const frameBox=el('div');frameBox.className='garage-drive-frame';const stage=el('div','',frameBox);stage.className='garage-drive-stage';const board=el('canvas','',stage);board.width=900;board.height=500;board.className='garage-drive-board';board.setAttribute('aria-label','Vue depuis le siège du conducteur : glisse le volant pour tourner');board.setAttribute('role','img');
  const message=el('p','');message.setAttribute('aria-live','polite');message.className='garage-drive-status';
  const actions=el('div','',stage);actions.className='garage-drive-actions';
  const steering=el('div','',actions);steering.className='garage-steering-controls';const pedals=el('div','',actions);pedals.className='garage-pedal-controls';
  const control=(parent,name,label,short,cls)=>{const b=btn(parent,short,()=>{});b.dataset.drive=name;b.className=cls||'';b.setAttribute('aria-label',label);b.setAttribute('aria-pressed','false');b.style.touchAction='none';let pointer=null;b.onpointerdown=e=>{if(!alive()||s.done||pointer!==null)return;e.preventDefault();pointer=e.pointerId;keys[name]=true;try{b.setPointerCapture(e.pointerId)}catch{};b.setAttribute('aria-pressed','true');start()};const release=e=>{if(e.pointerId!==pointer)return;pointer=null;keys[name]=false;b.setAttribute('aria-pressed','false')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=release;b.resetDrivePointer=()=>{pointer=null;b.setAttribute('aria-pressed','false')};return b};
- control(steering,'left','Tourner à gauche','←','drive-left');control(steering,'right','Tourner à droite','→','drive-right');control(pedals,'reverse','Reculer','R','drive-reverse');control(pedals,'brake','Freiner','Frein','drive-brake');control(pedals,'accel','Accélérer','Gaz','drive-accel');
+ control(steering,'left','Tourner à gauche','←','drive-left');control(steering,'right','Tourner à droite','→','drive-right');control(pedals,'reverse','Reculer','Reculer','drive-reverse');control(pedals,'brake','Freiner','Frein','drive-brake');control(pedals,'accel','Accélérer','Gaz','drive-accel');
  const hint=el('div','',stage);hint.className='garage-drive-hint';hint.setAttribute('aria-hidden','true');
+ const mini=el('canvas','',stage);mini.width=270;mini.height=150;mini.className='garage-drive-minimap';mini.setAttribute('role','img');mini.setAttribute('aria-label','Plan du parcours complet, avec la voiture, les points de passage et le parking');const miniCtx=mini.getContext('2d');
  const options=el('div');options.className='garage-drive-options';
  const accessory=(name,label,fn)=>{const b=btn(options,label,fn);b.dataset.driveAccessory=name;b.setAttribute('aria-pressed','false');return b};
  const lightButton=accessory('lights','Phares',()=>{lights=!lights;lightButton.setAttribute('aria-pressed',String(lights));draw()});
@@ -172,8 +192,8 @@ btn(options,'Écouter Rex',()=>speak(message.textContent||'Accélère et tourne.
  const ctx=board.getContext('2d');
  function announce(t){if(!t||t===announced)return;announced=t;message.textContent=t;if(alive())speak(t)}
  function draw(){
-  if(!s)return;const c=s.course;const guidance=cockpitGuidance(s);hint.textContent=guidance.label;hint.dataset.direction=guidance.direction;hint.hidden=view!=='cockpit'||s.done;root.dataset.driveView=view;board.dataset.view=view;board.dataset.wheel=String(visualTurn);board.dataset.lights=String(lights);board.dataset.indicator=indicator;
-  if(view==='cockpit'){drawCockpit(ctx,s,car,{steer:visualTurn,lights,indicator,trees:courseTrees(c)})}else{ctx.clearRect(0,0,900,500);ctx.fillStyle='#8cba79';ctx.fillRect(0,0,900,500);
+  if(!s)return;const c=s.course,rear=rearCameraActive(s,keys);const guidance=rear?{direction:'reverse',label:'↶ Marche arrière'}:cockpitGuidance(s);hint.textContent=guidance.label;hint.dataset.direction=guidance.direction;hint.hidden=view!=='cockpit'||s.done;mini.hidden=view!=='cockpit';if(view==='cockpit'){drawDriveMiniMap(miniCtx,s,car);mini.dataset.x=String(s.x);mini.dataset.y=String(s.y);mini.dataset.checkpoint=String(s.checkpoint)}board.dataset.camera=view==='map'?'map':rear?'rear':'front';board.dataset.zone=driveZone(c,s.x,s.y,s.shoulderTolerance);root.dataset.driveView=view;board.dataset.view=view;board.dataset.wheel=String(visualTurn);board.dataset.lights=String(lights);board.dataset.indicator=indicator;
+  if(view==='cockpit'){drawCockpit(ctx,s,car,{steer:visualTurn,lights,indicator,trees:courseTrees(c),rear})}else{ctx.clearRect(0,0,900,500);ctx.fillStyle='#8cba79';ctx.fillRect(0,0,900,500);
   // Village details remain outside the navigable road.
   for(const [x,y] of courseTrees(c)){ctx.fillStyle='#6b864c';ctx.beginPath();ctx.arc(x+5,y+5,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#477844';ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a4cc80';ctx.beginPath();ctx.arc(x-4,y-5,8,0,Math.PI*2);ctx.fill()}
   ctx.lineJoin='round';ctx.lineCap='round';const road=()=>{ctx.beginPath();for(const points of roadPaths(c))points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))};road();ctx.strokeStyle='#eee3c5';ctx.lineWidth=c.width+13;ctx.stroke();ctx.strokeStyle='#66777a';ctx.lineWidth=c.width;ctx.stroke();ctx.setLineDash([17,17]);ctx.strokeStyle='#f3e8c1';ctx.lineWidth=3;ctx.stroke();ctx.setLineDash([]);
@@ -191,7 +211,7 @@ btn(options,'Écouter Rex',()=>speak(message.textContent||'Accélère et tourne.
  function loop(t){if(!running||!alive())return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;const previous=s;const controls={...keys,steer:wheelTurn};visualTurn=((controls.right?1:0)-(controls.left?1:0))||wheelTurn;s=driveStep(s,controls,dt);draw();if(s.message&&s.message!==previous.message){message.textContent=s.message;if(/^(STOP|Feu|Passage|La personne|Bravo)/.test(s.message)||s.done)announce(s.message)}if(s.done){halt();commit();next.hidden=false;return}frame=requestAnimationFrame(loop)}
  function start(){if(running||s.done||!alive())return;running=true;last=0;pause.textContent='Pause';frame=requestAnimationFrame(loop)}
  function halt(){running=false;cancelAnimationFrame(frame);keys={};wheelPointer=null;wheelTurn=0;visualTurn=0;last=0;pause.textContent='Reprendre';actions.querySelectorAll('button').forEach(b=>b.resetDrivePointer?.());if(s)draw()}
- function reset(level){halt();s={...newDrive(level),level};announced='';saveFailed=false;next.hidden=true;if(visit)visit.hidden=true;message.textContent=(s.course.objective?s.course.objective+' ':'')+'Maintiens Gaz, tourne le volant ou les flèches. Suis les points jaunes et gare-toi sur P.';cars.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===car.id)));draw()}
+ function reset(level){halt();s={...newDrive(level),level};announced='';saveFailed=false;next.hidden=true;if(visit)visit.hidden=true;message.textContent=(s.course.objective?s.course.objective+' ':'')+'Suis le chemin jaune. Accélère, tourne, recule ou freine.';cars.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.car===car.id)));draw()}
  const keymap={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'accel',ArrowDown:'brake',' ':'brake',r:'reverse'};
  const down=e=>{if(!alive()||!keymap[e.key]||['INPUT','TEXTAREA'].includes(e.target?.tagName))return;e.preventDefault();keys[keymap[e.key]]=true;start()};
  const up=e=>{if(keymap[e.key])keys[keymap[e.key]]=false};const hide=()=>{if(document.hidden)halt()};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',halt);document.addEventListener('visibilitychange',hide);reset(progress.level);

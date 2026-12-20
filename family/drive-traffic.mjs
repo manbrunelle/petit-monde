@@ -17,10 +17,10 @@ export function advanceTraffic(previous,next,dt){
  const traffic={...previous.traffic};let feedback=next.message;
  for(const rule of rules){
   const before=axes(rule,previous.x,previous.y);let after=axes(rule,next.x,next.y),old=traffic[rule.id]||{elapsed:null,passed:false,waited:false};
-  const nearby=Math.abs(before.wide)<previous.course.width/2+14&&before.long>-133&&before.long<25;
+  const extra=previous.shoulderTolerance||0;const nearby=Math.abs(before.wide)<previous.course.width/2+14+extra&&before.long>-133&&before.long<25;
   const elapsed=old.elapsed===null?(nearby?dt:null):old.elapsed+dt;
   const state={...old,elapsed};
-  const blocked=trafficBlocked(rule,state),zone=Math.abs(after.wide)<=previous.course.width/2+5,approaching=before.long< -10&&after.long>=-10&&zone;
+  const blocked=trafficBlocked(rule,state),zone=Math.abs(after.wide)<=previous.course.width/2+Math.max(5,extra),approaching=before.long< -10&&after.long>=-10&&zone;
   if(!old.passed&&nearby&&blocked){
    if(before.long>-75&&before.long<-8&&Math.abs(previous.speed)<4)state.waited=true;
    if(before.long>-85)feedback=rule.type==='light'?'Feu '+(trafficSignal(rule,state)==='amber'?'orange':'rouge')+' : attends le vert.':'Passage piéton : laisse traverser.';
