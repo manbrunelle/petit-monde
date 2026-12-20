@@ -221,6 +221,15 @@ try{
      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
      assert.equal(await page.locator('#main>h1').isVisible(),false);
      assert.equal(await page.locator('.collection-tools').isVisible(),false);
+     if(destinations[i]==='dinos'){
+      assert.equal(await room.locator('.collection-grid,.collection-discovery').count(),0);
+      assert.deepEqual(await room.locator('button').allTextContents(),['Découvre les dinosaures','Rex raconte','Quiz mélangé']);
+      assert.ok(await room.locator('button').evaluateAll(bs=>bs.every(b=>{
+       const r=b.getBoundingClientRect();
+       return r.bottom<=innerHeight+1&&r.height>=48&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      })));
+      continue;
+     }
      const report=await room.evaluate(root=>{
       const items=[...root.querySelectorAll('.collection-discovery')];
       const bad=items.filter(b=>{
@@ -250,8 +259,22 @@ try{
       return urls.size;
      });
      assert.equal(decoded,147);
+     const picker=book.locator('.dino-current');
+     async function pickDino(label){
+      await picker.tap();
+      const dialog=book.getByRole('dialog');
+      assert.equal(await dialog.locator('.dino-list button img').count(),147);
+      const option=dialog.getByRole('button',{name:label,exact:true});
+      await option.scrollIntoViewIfNeeded();
+      await option.locator('img').evaluate(img=>img.decode());
+      const src=await option.locator('img').getAttribute('src');
+      await option.tap();
+      await book.locator('figure img').waitFor();
+      assert.equal(await picker.locator('span').innerText(),label);
+      assert.ok(await book.evaluate((b,url)=>[...b.querySelectorAll('.dino-current img,figure img')].every(img=>img.src===url),src));
+     }
      for(const label of ['Abelisaurus','Achelousaurus']){
-      await book.locator('select').selectOption({label});
+      await pickDino(label);
       await book.locator('figure img').waitFor();
       assert.ok((await book.locator('figure img').getAttribute('alt')).startsWith(label+' ·'));
       await book.locator('summary').tap();
@@ -259,18 +282,25 @@ try{
       await book.locator('summary').tap();
      }
      assert.equal(await book.locator('dd').count(),4);
-     assert.equal(await book.locator('option').count(),147);
+     await pickDino('Yuanmousaurus');
      assert.ok(await book.evaluate(b=>b.querySelector('figure').getBoundingClientRect().left>b.querySelector('h2').getBoundingClientRect().left&&b.querySelector('button:last-child')&&b.lastElementChild.getBoundingClientRect().bottom<=innerHeight+2));
-     await book.locator('select').selectOption({label:'Diplodocus'});
+     await pickDino('Diplodocus');
      await book.getByRole('button',{name:'Rex raconte'}).tap();
      assert.doesNotMatch(await book.innerText(),/\?/);
      assert.equal(await book.locator('h2').innerText(),'Diplodocus');
+     await picker.tap();
+     await book.getByText('Fermer',{exact:true}).tap();
+     await book.getByRole('dialog').waitFor({state:'detached'});
      await book.getByText('Pause').tap();
      await book.getByText('Continuer').tap();
      assert.notEqual(await book.locator('h2').innerText(),'Diplodocus');
      await book.getByText('Quiz mélangé').tap();
      await page.locator('.dino-enquiry').getByText('Retour').tap();
-     await room.getByRole('button',{name:/Œuf/}).tap();
+     await page.evaluate(async()=>{
+      const {pool}=await import('./dino-museum.mjs');
+      localStorage.setItem('nu-museum-older-v1-mixed',JSON.stringify([pool.findIndex(x=>x.card==='egg'),pool.findIndex(x=>x.card==='tri')]));
+     });
+     await room.getByText('Quiz mélangé').tap();
      const mystery=page.locator('.collection-stage[data-stage=mystery]');
      await mystery.waitFor();
      assert.equal(await mystery.locator('img,canvas,video,.collection-figure').count(),0);

@@ -170,9 +170,46 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   const step=n=>book(pages[(i+n+pages.length)%pages.length].name,auto);
   const actions=add('div','');actions.className='dino-actions';
   button('Retour',back,actions);
-  const picker=add('select','',actions);picker.setAttribute('aria-label','Choisir un dinosaure');
-  for(const entry of [...pages].sort((a,b)=>a.name.localeCompare(b.name)))add('option',entry.name,picker);
-  picker.value=page.name;picker.onchange=()=>{if(live())book(picker.value,auto)};
+  function portraitLabel(target,label){
+   const image=add('img','',target);
+   image.alt='';image.loading='lazy';image.decoding='async';
+   add('span',label,target);
+   museumPicture(label).then(src=>{if(live()&&target.isConnected)image.src=src})
+    .catch(()=>image.remove());
+  }
+  function choose(){
+   clearTimeout(timer);
+   cancelLocalSpeech();
+   const dialog=add('dialog','');
+   dialog.className='dino-picker';
+   dialog.setAttribute('aria-label','Choisir un dinosaure');
+   const bar=add('div','',dialog);
+   add('strong','Choisir un dinosaure',bar);
+   button('Fermer',()=>dialog.close(),bar);
+   const list=add('div','',dialog);list.className='dino-list';
+   let current;
+   for(const entry of pages){
+    const row=button('',()=>{dialog.close();book(entry.name,auto)},list);
+    portraitLabel(row,entry.name);
+    if(entry.name===page.name){current=row;row.setAttribute('aria-current','true')}
+   }
+   dialog.onclose=()=>{
+    if(!live())return;
+    dialog.remove();
+    picker.setAttribute('aria-expanded','false');
+    picker.focus({preventScroll:true});
+    if(auto)narrate();
+   };
+   picker.setAttribute('aria-expanded','true');
+   dialog.showModal();
+   current.focus({preventScroll:true});
+   current.scrollIntoView({block:'center'});
+  }
+  const picker=button('',choose,actions);
+  picker.className='dino-current';
+  picker.setAttribute('aria-haspopup','dialog');
+  picker.setAttribute('aria-expanded','false');
+  portraitLabel(picker,page.name);
   button('Quiz mélangé',()=>quiz(),actions);
   const info=add('article','');
   add('small',auto?'Rex raconte':'Découvre les dinosaures',info);
@@ -197,8 +234,9 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   button('Précédent',()=>step(-1),controls);
   const play=button(auto?'Pause':'Rex raconte',()=>book(page.name,!auto),controls);
   button('Continuer',()=>step(1),controls);
-  if(auto){
-   const advance=ms=>{if(live())later(()=>step(1),ms)};
+  if(auto)narrate();
+  function narrate(){
+   const advance=ms=>{if(live()&&auto&&!panel.querySelector('dialog[open]'))later(()=>step(1),ms)};
    speakRex(page.speech,{valid:live,onEnd:()=>advance(3500),onError:()=>advance(20000)});
   }
  }
