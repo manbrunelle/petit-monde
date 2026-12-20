@@ -652,5 +652,14 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-list img{width:clamp(78px,11vw,130px);height:72px}
 .dino-picker .dino-list button[aria-current]{background:#ffdf80;border-color:#09544e}
 @media(max-width:700px){.dino-current{order:-1;width:100%}.museum-modes{flex-direction:column;align-items:center}.museum-modes button{width:90%}}
+
+.dino-picker[open]{display:flex;flex-direction:column;max-height:92dvh}
+.dino-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 4px 8px}
+.dino-book .dino-filters button{display:grid;align-content:center;justify-items:center;background:#fff;border:2px solid #b0d1bf;color:#103e36;padding:4px 1px;font-size:clamp(14px,1.65vw,18px)}
+.dino-filters img{width:80px;height:40px;object-fit:contain}
+.dino-book .dino-filters button[aria-pressed=true]{background:#ffdf80;border-color:#09544e}
+.dino-picker .dino-list{min-height:0;align-content:start}
+@media(max-width:760px){.dino-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.dino-filters img{height:28px;width:62px}}
+@media(max-height:460px){.dino-filters img{display:none}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
