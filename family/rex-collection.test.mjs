@@ -106,3 +106,5 @@ for(const {family,example,items} of sections){
  assert.ok(items.some(item=>item.name===example));
  assert.ok(items.every(item=>item.facts[3][1]===family));
 }
+
+import './animal-learning.test.mjs';

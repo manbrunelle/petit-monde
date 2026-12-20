@@ -1,3 +1,5 @@
+import {mountAnimalReserve} from './animal-reserve.mjs';
+import {newReserveProgress,validateReserveProgress,legacyReserve} from './animal-learning.mjs';
 import {mountMuseum} from './dino-museum.mjs';
 import {mountExperiment} from './discovery-lab.mjs';
 import {mountAtlas} from './atlas.mjs';
@@ -55,7 +57,7 @@ export const ENCYCLOPEDIA={
  rainbow:['Optique','Lumière','Les gouttes d’eau séparent les couleurs de la lumière.']
 };
 export const newCollection=()=>({schema:1,solo:[],shared:[]});
-export function validateCollection(s){if(s?.schema!==1||Object.keys(s).length!==3||!['solo','shared'].every(k=>Array.isArray(s[k])&&new Set(s[k]).size===s[k].length&&s[k].every(id=>CARDS.some(c=>c.id===id))))throw Error('Collection invalide');return s}
+export function validateCollection(s){if(s?.schema!==1||Object.keys(s).some(k=>!['schema','solo','shared','reserve'].includes(k))||!['solo','shared'].every(k=>Array.isArray(s[k])&&new Set(s[k]).size===s[k].length&&s[k].every(id=>CARDS.some(c=>c.id===id))))throw Error('Collection invalide');if(Object.hasOwn(s,'reserve'))validateReserveProgress(s.reserve);return s}
 export function earn(s,id,shared=false){validateCollection(s);if(!CARDS.some(c=>c.id===id))throw Error('Carte inconnue');const k=shared?'shared':'solo';return validateCollection({...s,[k]:[...new Set([...s[k],id])]})}
 export function mountCollection(root,{load,save,valid=()=>true,profile,initialWorld=null,older='Grand frère',younger='Petite sœur',loadVisits=()=>({}),saveVisits=()=>{},openLab=null,openGarage=null}){
  root.classList.add('collection-stage');const graphics=graphicsSession();let s=load()||newCollection(),dead=false,stopAtlas=()=>{};const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};
@@ -124,9 +126,16 @@ export function mountCollection(root,{load,save,valid=()=>true,profile,initialWo
    }
   });
  }
- function menu(){delete root.dataset.world;root.dataset.stage='menu';stopAtlas();stopAtlas=()=>{};root.replaceChildren();el('h2','Mes collections');btn(root,'Atlas des découvertes',()=>{stopAtlas();stopAtlas=mountAtlas(root,{back:menu,valid:()=>!dead&&valid(),profile,loadVisits,saveVisits})});btn(root,'Encyclopédie interactive',()=>encyclopedia());el('p','Explore à ton rythme, sans classement ni récompense aléatoire.');for(const [world,name] of Object.entries(WORLDS)){if(!CARDS.some(c=>c.world===world)&&(profile!=='older'||!openLab))continue;const tile=el('section',undefined);tile.className='game-tile';el('h3',name,tile);el('p',CARDS.filter(c=>c.world===world&&s.solo.includes(c.id)).length+' découvertes personnelles',tile);if(profile==='older')btn(tile,'Explorer',()=>worldMenu(world,false));if(CARDS.some(c=>c.world===world))btn(tile,'Aventure à deux',()=>worldMenu(world,true))}el('p',s.shared.length+' découvertes faites ensemble.')}
+ function menu(){stopFlow();delete root.dataset.world;root.dataset.stage='menu';stopAtlas();stopAtlas=()=>{};root.replaceChildren();el('h2','Mes collections');btn(root,'Atlas des découvertes',()=>{stopAtlas();stopAtlas=mountAtlas(root,{back:menu,valid:()=>!dead&&valid(),profile,loadVisits,saveVisits})});btn(root,'Encyclopédie interactive',()=>encyclopedia());el('p','Explore à ton rythme, sans classement ni récompense aléatoire.');for(const [world,name] of Object.entries(WORLDS)){if(!CARDS.some(c=>c.world===world)&&(profile!=='older'||!openLab))continue;const tile=el('section',undefined);tile.className='game-tile';el('h3',name,tile);el('p',CARDS.filter(c=>c.world===world&&s.solo.includes(c.id)).length+' découvertes personnelles',tile);if(profile==='older')btn(tile,'Explorer',()=>worldMenu(world,false));if(CARDS.some(c=>c.world===world))btn(tile,'Aventure à deux',()=>worldMenu(world,true))}el('p',s.shared.length+' découvertes faites ensemble.')}
  function encyclopedia(){delete root.dataset.world;root.dataset.stage='encyclopedia';root.replaceChildren();el('h2','Mon encyclopédie');btn(root,'Retour',menu);const query=el('input');query.placeholder='Rechercher une découverte';query.setAttribute('aria-label','Rechercher une découverte');const results=el('div');function render(){results.replaceChildren();const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const q=norm(query.value);for(const c of CARDS.filter(c=>norm(c.name+' '+WORLDS[c.world]).includes(q))){const tile=el('section',undefined,results);tile.className='game-tile';graphics.attach(el('h3',c.icon+' '+c.name,tile),'collection.card.'+c.id);el('p',c.fact,tile);for(const t of ENCYCLOPEDIA[c.id]||[])el('p',t,tile);btn(tile,'Écouter la fiche',()=>{const voice=globalThis.speechSynthesis?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));if(!voice){el('p','Voix locale indisponible',tile);return}const u=new SpeechSynthesisUtterance([c.name,c.fact,...(ENCYCLOPEDIA[c.id]||[])].join('. '));u.voice=voice;u.lang=voice.lang;speechSynthesis.cancel();speechSynthesis.speak(u)})}}query.oninput=render;render()}
- function worldMenu(world,shared){stopFlow();root.replaceChildren();root.dataset.world=world;root.dataset.stage='explore';const scene=el('section');scene.className='collection-landscape';graphics.attach(scene,'school.skill.'+world);el('h2',WORLDS[world],scene);const guide=el('div',undefined,scene);guide.className='collection-rex-guide';graphics.attach(guide,'rex.neutral');
+ function worldMenu(world,shared){stopFlow();root.replaceChildren();root.dataset.world=world;
+ if(world==='animals'&&!shared&&profile==='older'){
+  stopExperiment=mountAnimalReserve(root,{graphics,valid:()=>!dead&&valid(),back:initialWorld?null:menu,
+   load:()=>{const current=load()||newCollection();return legacyReserve(current.reserve||newReserveProgress(),current.solo)},
+   save:reserve=>{const current=load()||newCollection();const next=validateCollection({...current,reserve});save(next);s=next}});
+  return;
+ }
+ root.dataset.stage='explore';const scene=el('section');scene.className='collection-landscape';graphics.attach(scene,'school.skill.'+world);el('h2',WORLDS[world],scene);const guide=el('div',undefined,scene);guide.className='collection-rex-guide';graphics.attach(guide,'rex.neutral');
  if(profile!=='older'||!initialWorld)btn(root,'Retour',menu);
  if(!shared&&profile==='older'&&openLab&&WORLD_WORKSHOPS[world]){
   const links=el('section');links.className='world-activity-list';

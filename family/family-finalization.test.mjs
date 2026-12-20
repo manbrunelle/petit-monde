@@ -101,13 +101,13 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
 
 {
  const {runInNewContext}=await import('node:vm');const code=await readFile(new URL('./sw.js',import.meta.url),'utf8'),origin='https://recette.example',scope=origin+'/family/';let n=0;
- const handlers={},written=[],deleted=[];let bad=null;const mime=u=>u.endsWith('.html')?'text/html':u.endsWith('.json')?'application/json':u.endsWith('.webmanifest')?'application/manifest+json':u.endsWith('.png')?'image/png':u.endsWith('.svg')?'image/svg+xml':'text/javascript';
+ const handlers={},written=[],deleted=[];let bad=null;const mime=u=>u.endsWith('.html')?'text/html':u.endsWith('.json')?'application/json':u.endsWith('.webmanifest')?'application/manifest+json':u.endsWith('.png')?'image/png':u.endsWith('.jpg')?'image/jpeg':u.endsWith('.mp3')?'audio/mpeg':u.endsWith('.svg')?'image/svg+xml':'text/javascript';
  const response=(u,override={})=>({status:200,redirected:false,url:u,headers:{get:()=>mime(u)},...override});
  const context={URL,Request,self:{registration:{scope},addEventListener:(k,fn)=>handlers[k]=fn},fetch:async req=>bad&&req.url.endsWith('/shell.mjs')?response(req.url,bad):response(req.url),caches:{open:async()=>({put:async(req)=>written.push(req.url)}),delete:async key=>deleted.push(key)}};
  runInNewContext(code,context);const valid=context.validShellResponse,u=scope+'shell.mjs';
  assert.equal(valid(u,response(u)),true);n++;assert.equal(valid(u,response(u,{headers:{get:()=> 'text/html'}})),false);n++;assert.equal(valid(u,response(u,{redirected:true})),false);n++;assert.equal(valid(u,response(u,{status:206})),false);n++;assert.equal(valid(u,response(u,{url:origin+'/login'})),false);n++;assert.equal(valid(scope+'graphics-inventory.json',response(scope+'graphics-inventory.json')),true);n++;
  let p;handlers.install({waitUntil:x=>p=x});await p;assert.ok(written.length>50);n++;assert.equal(deleted.length,0);n++;
- bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-garage.8']);n++;
+ bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-reserve.1']);n++;
  console.log(n+' contrôles de protection du cache contre les pages de connexion réussis');
 }
 
