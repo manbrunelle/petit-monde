@@ -107,7 +107,7 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
  runInNewContext(code,context);const valid=context.validShellResponse,u=scope+'shell.mjs';
  assert.equal(valid(u,response(u)),true);n++;assert.equal(valid(u,response(u,{headers:{get:()=> 'text/html'}})),false);n++;assert.equal(valid(u,response(u,{redirected:true})),false);n++;assert.equal(valid(u,response(u,{status:206})),false);n++;assert.equal(valid(u,response(u,{url:origin+'/login'})),false);n++;assert.equal(valid(scope+'graphics-inventory.json',response(scope+'graphics-inventory.json')),true);n++;
  let p;handlers.install({waitUntil:x=>p=x});await p;assert.ok(written.length>50);n++;assert.equal(deleted.length,0);n++;
- bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-famille-profils.2']);n++;
+ bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-fouilles.1']);n++;
  console.log(n+' contrôles de protection du cache contre les pages de connexion réussis');
 }
 
@@ -132,3 +132,4 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
  const bk=createBackup(s,async t=>createHash('sha256').update(t).digest('hex'));const payload=JSON.stringify(old);await bk.restore(JSON.stringify({format:'notre-univers-family',schema:1,payload,sha256:createHash('sha256').update(payload).digest('hex')}),()=>true);
  check(snapshot(s)['map-positions'].older.x===2);check(m.get('drawing')==='legacy-giulia');check(m.get('notre-univers-immersive-preview-v1')===legacy);
 }
+

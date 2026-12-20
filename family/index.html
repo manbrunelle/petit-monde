@@ -661,5 +661,33 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-picker .dino-list{min-height:0;align-content:start}
 @media(max-width:760px){.dino-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.dino-filters img{height:28px;width:62px}}
 @media(max-height:460px){.dino-filters img{display:none}}
+
+/* Fossil mission: canvas puzzle and touch targets stay inside the tablet. */
+.fossil-experience .fossil-assembly {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
+.fossil-experience .fossil-pieces {display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:5px}
+.fossil-experience .fossil-pieces button {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:54px;padding:3px;white-space:normal;overflow-wrap:anywhere;line-height:1.05;font-size:12px;touch-action:none}
+.fossil-experience .fossil-pieces .piece-placed {opacity:.25}
+.fossil-experience .fossil-pieces canvas {width:100%;max-width:96px;height:auto;pointer-events:none}
+.fossil-experience .fossil-board {position:relative;width:100%;max-width:760px;aspect-ratio:640/340;margin:0 auto;border:1px solid #aa8555;border-radius:16px;background:radial-gradient(ellipse,#f1d8a8,#bc9461);overflow:hidden;isolation:isolate}
+.fossil-experience .fossil-board canvas {display:block;width:100%;height:100%;pointer-events:none}
+.fossil-experience .fossil-board [data-fossil-slot] {position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border:2px dashed #765336;background:#fff8e6e8;color:#654a2e;font-size:20px;line-height:1;border-radius:50%;touch-action:manipulation;z-index:1}
+.fossil-experience .fossil-board [data-fossil-slot].fossil-target-hint {outline:4px solid #ffbb25;box-shadow:0 0 0 6px #fff3a777;z-index:3}
+.fossil-experience .fossil-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:6px 0}
+.fossil-experience .fossil-options button {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:54px;padding:5px;line-height:1.1;white-space:normal;overflow-wrap:anywhere}
+.fossil-experience .fossil-options img {width:100%;height:clamp(54px,12vh,94px);object-fit:contain}
+.fossil-experience .fossil-reveal {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px auto;text-align:center}
+.fossil-experience .fossil-reveal img {max-width:140px;max-height:100px;object-fit:contain}
+.fossil-experience .fossil-reveal h3,.fossil-experience .fossil-reveal p {margin:0}
+.fossil-experience .fossil-continue {display:block;margin:8px auto}
+@media(orientation:landscape) and (min-width:650px){
+ .fossil-experience .fossil-assembly {grid-template-columns:minmax(150px,28%) minmax(0,1fr);grid-template-areas:"bones skeleton" "help help"}
+ .fossil-experience .fossil-pieces {grid-area:bones;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fossil-experience .fossil-assembly .fossil-board {grid-area:skeleton}
+ .fossil-experience .fossil-help {grid-area:help;justify-self:center}
+ .fossil-experience .fossil-pieces button {min-height:44px}
+ .fossil-experience .fossil-pieces canvas {max-width:60px}
+ .fossil-experience[data-fossil-phase=identify] .fossil-board,.fossil-experience[data-fossil-phase=done] .fossil-board {max-width:min(100%,520px)}
+}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
+
 

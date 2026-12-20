@@ -159,11 +159,23 @@ try{
     progress=JSON.parse(JSON.stringify(value));
     if(progress.tactile?.includes(id))finished.push(id);
    }}):mountTask(root,{id,finish:x=>finished.push(x),back:()=>{}});
-   if(!root.querySelector('.activity-scene')?.closest('.tactile-experience'))throw Error('Scène tactile absente '+id);if(t.kind==='dig'){const sand=root.querySelector('canvas[role=img]'),ctx=sand.getContext('2d');if(!sand||root.querySelector('[data-dig]')||ctx.getImageData(318,61,1,1).data[3]!==255)throw Error('Sable non continu');const rect=sand.getBoundingClientRect(),event=(type,x,y,buttons=1)=>sand.dispatchEvent(new PointerEvent(type,{pointerId:1,pointerType:'touch',button:0,buttons,clientX:rect.left+x*rect.width/640,clientY:rect.top+y*rect.height/420,bubbles:true}));event('pointerdown',260,61);event('pointermove',360,61);event('pointerup',360,61,0);if(ctx.getImageData(318,61,1,1).data[3]>10||root.querySelector('[data-piece="0"]').disabled)throw Error('Frottement continu non fonctionnel');if(ctx.getImageData(479,348,1,1).data[3]!==255)throw Error('Fouille dévoile tout');for(let i=0;i<13&&!root.textContent.includes('5 / 5 fossiles dégagés');i++)click('Balayer une bande de sable');if(!root.textContent.includes('5 / 5 fossiles dégagés'))throw Error('Balayage alternatif incomplet')}
-   if(['dig','assemble'].includes(t.kind))for(let i=0;i<t.parts.length;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}
-   if(['dig','assemble'].includes(t.kind)&&(!root.querySelector('[data-complete=true]')||root.querySelectorAll('[data-placed=true]').length!==t.parts.length))throw Error('Assemblage final absent '+id);
-   if(['fossils','mechanic','body'].includes(id)){const board=root.querySelector('[data-assembly='+id+']'),rect=board.getBoundingClientRect();for(const piece of board.querySelectorAll('[data-placed=true]')){const p=piece.getBoundingClientRect();if(p.width<=0||p.height<=0||p.left<rect.left-2||p.right>rect.right+2||p.top<rect.top-2||p.bottom>rect.bottom+2)throw Error('Pièce finale hors du décor '+id);if(!['transparent','rgba(0, 0, 0, 0)'].includes(getComputedStyle(piece).backgroundColor))throw Error('Carte opaque sur assemblage '+id)}}
-   if(id==='fossils'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){for(const i of [2,3,4])if(!root.querySelector('[data-slot="'+i+'"]').getAnimations().some(a=>a.effect.getTiming().iterations===3))throw Error('Articulation fossile absente '+i)}
+   if(!root.querySelector('.activity-scene')?.closest('.tactile-experience'))throw Error('Scène tactile absente '+id);if(t.kind==='dig'){
+    const sand=root.querySelector('canvas[role=img]'),ctx=sand?.getContext('2d');if(!sand||ctx.getImageData(318,61,1,1).data[3]!==255)throw Error('Sable non continu');
+    const rect=sand.getBoundingClientRect(),event=(type,x,y,buttons=1)=>sand.dispatchEvent(new PointerEvent(type,{pointerId:1,pointerType:'touch',button:0,buttons,clientX:rect.left+x*rect.width/640,clientY:rect.top+y*rect.height/420,bubbles:true}));
+    event('pointerdown',260,61);event('pointermove',360,61);event('pointerup',360,61,0);
+    if(ctx.getImageData(318,61,1,1).data[3]>10||ctx.getImageData(479,348,1,1).data[3]!==255)throw Error('Frottement continu non fonctionnel');
+    for(let i=0;i<14&&root.dataset.fossilPhase!=='assemble';i++)click('Balayer une bande de sable');
+    if(root.dataset.fossilPhase!=='assemble'||root.querySelectorAll('[data-piece]').length!==4)throw Error('Fouille incomplète');
+    for(let i=0;i<4;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}
+    if(finished.includes(id)||root.dataset.fossilPhase!=='identify')throw Error('Identification obligatoire');
+    const answers=[...root.querySelectorAll('[data-dino-answer]')];if(answers.length!==3)throw Error('Choix des dinosaures absents');
+    for(const answer of answers){if(root.dataset.fossilPhase==='done')break;answer.click()}
+    if(!finished.includes(id)||root.dataset.fossilPhase!=='done'||!root.querySelector('[data-complete=true]'))throw Error('Identification non validée');
+    click('Continuer');if(root.dataset.fossilPhase!=='dig')throw Error('Nouvelle fouille absente');
+   }
+   if(t.kind==='assemble')for(let i=0;i<t.parts.length;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}
+   if(t.kind==='assemble'&&(!root.querySelector('[data-complete=true]')||root.querySelectorAll('[data-placed=true]').length!==t.parts.length))throw Error('Assemblage final absent '+id);
+   if(['mechanic','body'].includes(id)){const board=root.querySelector('[data-assembly='+id+']'),rect=board.getBoundingClientRect();for(const piece of board.querySelectorAll('[data-placed=true]')){const p=piece.getBoundingClientRect();if(p.width<=0||p.height<=0||p.left<rect.left-2||p.right>rect.right+2||p.top<rect.top-2||p.bottom>rect.bottom+2)throw Error('Pièce finale hors du décor '+id);if(!['transparent','rgba(0, 0, 0, 0)'].includes(getComputedStyle(piece).backgroundColor))throw Error('Carte opaque sur assemblage '+id)}}
    if(id==='space'){const board=root.querySelector('[data-assembly=space]');if(board.querySelectorAll('ellipse').length!==8)throw Error('Orbites absentes');const rect=board.getBoundingClientRect();if(rect.width<=0||rect.height<=0)throw Error('Système solaire invisible');if(board.querySelectorAll('[data-placed=true]').length!==8)throw Error('Planètes manquantes');}
    if(t.kind==='route'){
     if(root.textContent.includes('Avancer sur le chemin'))throw Error('Pilotage automatique');

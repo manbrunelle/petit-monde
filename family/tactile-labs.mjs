@@ -1,3 +1,5 @@
+import {mountFossils} from './fossil-game.mjs';
+import {museumPicture} from './dino-museum.mjs';
 import {assemblyPosition,orbitFrames,ORBITS,PLANET_DIAMETERS,nearestDrop} from './assembly-layout.mjs';
 import {speakRex,cancelLocalSpeech,speechErrorMessage} from './speech-local.mjs';
 import {mountRoute,newMaze,MAX_MAZE_LEVEL} from './route-trace.mjs';
@@ -45,6 +47,12 @@ export function assemblyLabel(id,index,level){
  return ({fossils:['Tête','Dos','Arrière','Avant','Arrière-bas'],mechanic:['Centre','Avant-bas','Arrière-bas','Avant','Habitacle'],body:['Tête','Poitrine','Poitrine','Sous la poitrine','Abdomen']})[id]?.[index]||'?'
 }
 export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()=>true}){
+ if(id==='fossils'){
+  const graphics=graphicsSession();
+  const stop=mountFossils(root,{difficulty,finish,back,valid,picture:museumPicture,speak:text=>speakRex(text,{valid:()=>valid()&&root.isConnected}),decorate:scene=>{graphics.attach(scene,'lab.heading.fossils');const rex=document.createElement('span');rex.className='workshop-rex';rex.textContent='🦖';scene.append(rex);graphics.attach(rex,'rex.neutral')}});
+  return ()=>{stop();cancelLocalSpeech();graphics.close()};
+ }
+
  let level=Math.max(0,Math.min(id==='geography'?MAX_MAZE_LEVEL:2,Math.trunc(difficulty)||0)),errors=0;const failures=new Map(),assistedParts=new Set();let hintPart=null;let s=newTask(id,id==='geography'?level:0),selected=null,dead=false,order=shuffledParts(TASKS[id].parts.length);const t=TASKS[id],graphics=graphicsSession();root.classList.add('tactile-experience');root.dataset.workshop=id;
  const el=(tag,txt,p=root)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;p.append(n);return n};
  const btn=(p,txt,fn)=>{const b=el('button',txt,p);b.type='button';b.onclick=()=>{if(!dead&&valid()&&b.isConnected)fn()};return b};
@@ -159,4 +167,5 @@ export function mountTask(root,{id,finish,back,onMazeLimit,difficulty=0,valid=()
  }
  render();speak(id==='geography'?instruction():t.hint);return ()=>{dead=true;cancelLocalSpeech();root.classList.remove('tactile-experience');delete root.dataset.workshop;cancelDrag();routeUI?.close();dig?.close();stopAssembly();stopScience();graphics.close()}
 }
+
 
