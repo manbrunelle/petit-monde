@@ -5,7 +5,7 @@ export function wheelSteering(x){const offset=(x-W/2)/125;return Math.abs(offset
 export function cockpitGuidance(s){
  if(s.done)return {direction:'done',label:'Bravo !'};
  const p=s.course.checkpoints[s.checkpoint]||s.course.park,dx=p[0]-s.x,dy=p[1]-s.y;
- if(s.checkpoint===s.course.checkpoints.length&&Math.hypot(dx,dy)<33)return {direction:'park',label:'P · Freine pour te garer'};
+ if(s.checkpoint===s.course.checkpoints.length&&Math.hypot(dx,dy)<45)return {direction:'park',label:'P · Freine pour te garer'};
  const angle=Math.atan2(dy,dx)-s.angle,bearing=Math.atan2(Math.sin(angle),Math.cos(angle));
  if(Math.abs(bearing)>2.35)return {direction:'back',label:'↶ Point derrière toi'};
  if(bearing<-.28)return {direction:'left',label:'← Prochain point à gauche'};
@@ -51,7 +51,7 @@ function roadArt(ctx,s){
  for(const p of paths)for(const [x,y] of p)disk(ctx,s,x,y,c.width/2,'#616d72');
  for(const [a,b] of segments){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);for(let t=0;t<l;t+=32){const p=[a[0]+dx*t/l,a[1]+dy*t/l],end=Math.min(l,t+14),q=[a[0]+dx*end/l,a[1]+dy*end/l];ground(ctx,s,roadQuad(p,q,2.7),'#fff4cf')}}
  for(const [i,p] of c.checkpoints.entries())disk(ctx,s,...p,i===s.checkpoint?17:11,i<s.checkpoint?'#73d38a':'#ffe168');
- if(c.stop){const p=c.stop;disk(ctx,s,...p,17,s.stopDone?'#73d38a':'#d95643')}
+ for(const [i,p] of (c.stops??(c.stop?[c.stop]:[])).entries())disk(ctx,s,...p,17,(s.stopsDone?.[i]??s.stopDone)?'#73d38a':'#d95643')
  for(const rule of c.rules||[]){const [x,y]=rule.point,[dx,dy]=rule.direction;
   if(rule.type==='crossing')for(let t=-c.width/2+9;t<c.width/2-5;t+=12){const p=[x-dy*t-dx*14,y+dx*t-dy*14],q=[x-dy*t+dx*14,y+dx*t+dy*14];ground(ctx,s,roadQuad(p,q,6),'#fff9e8')}
   else{const line=[x-dx*10,y-dy*10],p=[line[0]-dy*(c.width/2-4),line[1]+dx*(c.width/2-4)],q=[line[0]+dy*(c.width/2-4),line[1]-dx*(c.width/2-4)];ground(ctx,s,roadQuad(p,q,3),'#fff9e8')}
@@ -63,7 +63,7 @@ function scenery(ctx,s,trees){
  for(const [x,y] of trees)add(x,y,'tree');
  for(const p of s.course.places||[])add(p.x,p.y+22,'house',p);
  for(const rule of s.course.rules||[]){const [x,y]=rule.point,[dx,dy]=rule.direction;add(x-dy*(s.course.width/2+12),y+dx*(s.course.width/2+12),'sign',{rule});if(rule.type==='crossing'&&trafficSignal(rule,s.traffic?.[rule.id])==='walking'){const p=trafficPosition(rule,s.traffic?.[rule.id]);add(...p,'person')}}
- if(s.course.stop){const [x,y]=s.course.stop;const roads=s.course.points;let n=roads.slice(1).findIndex((b,i)=>{const a=roads[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);return Math.abs(Math.hypot(x-a[0],y-a[1])+Math.hypot(x-b[0],y-b[1])-d)<2});if(n<0)n=0;const a=roads[n],b=roads[n+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);add(x-(b[1]-a[1])/len*(s.course.width/2+10),y+(b[0]-a[0])/len*(s.course.width/2+10),'stop')}
+ for(const [x,y] of (s.course.stops??(s.course.stop?[s.course.stop]:[]))){const roads=s.course.points;let n=roads.slice(1).findIndex((b,i)=>{const a=roads[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);return Math.abs(Math.hypot(x-a[0],y-a[1])+Math.hypot(x-b[0],y-b[1])-d)<2});if(n<0)n=0;const a=roads[n],b=roads[n+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);add(x-(b[1]-a[1])/len*(s.course.width/2+10),y+(b[0]-a[0])/len*(s.course.width/2+10),'stop')}
  const p=s.course.park;add(p[0],p[1],'park');const cp=s.course.checkpoints[s.checkpoint];if(cp)add(...cp,'marker');
  objects.sort((a,b)=>b.depth-a.depth);
  for(const o of objects){const k=Math.min(6,FOCAL/o.depth),x=o.x,y=o.y;

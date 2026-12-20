@@ -865,6 +865,11 @@ main:has(.garage-driving){max-width:1320px;padding:8px 10px}
  .garage-pedal-controls .drive-brake,.garage-pedal-controls .drive-accel{min-width:48px}
 }
 
+/* Explicit contrast: the dark cockpit's inherited white text must never hide white buttons. */
+.garage-driving :is(.garage-drive-nav,.garage-car-picker,.garage-drive-options) button{background:#f7faf4;color:#193b3c;border-color:#96aea5;font-weight:650}
+.garage-driving :is(.garage-drive-nav,.garage-car-picker,.garage-drive-options) button[aria-pressed=true],.garage-driving .garage-drive-options :is([data-drive-next],[data-drive-visit]){background:#246858;color:#fff;border-color:#a6d4ba}
+.garage-driving .garage-drive-nav [data-drive-view]{background:#246858;color:white}
+
 /* Special-vehicle workshop: one common drawing for the model, parts and targets. */
 .fleet-workshop{display:grid;gap:7px;min-width:0;text-align:center}
 .fleet-workshop h2,.fleet-workshop h3,.fleet-side p{margin:0}
