@@ -1,29 +1,30 @@
 {
-  "name": "Notre Univers — prototype",
+  "name": "Notre Univers",
   "short_name": "Notre Univers",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1f3eb",
+  "background_color": "#073b40",
   "theme_color": "#193b3c",
   "icons": [
     {
-      "src": "./famille-192.png",
+      "src": "./famille-logo-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./famille-512.png",
+      "src": "./famille-logo-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./famille-512.png",
+      "src": "./famille-logo-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./index.html"
 }

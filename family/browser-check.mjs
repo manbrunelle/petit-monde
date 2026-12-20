@@ -37,6 +37,9 @@ try{
  await cdp('Page.reload',{ignoreCache:false});
  await wait(async()=>await evaluate('document.readyState==="complete" && location.pathname.endsWith("/family/index.html") && navigator.onLine===false && document.querySelector("#main h1")?.textContent==="Configuration par un adulte"'));
  console.log('Interface familiale rechargée sans Internet');
+ const branding=await evaluate(`(async()=>{const m=await (await fetch('./manifest.webmanifest')).json();const i=await fetch('./famille-logo-512.png');return m.id==='./index.html'&&m.icons.every(x=>x.src.includes('famille-logo-'))&&i.ok&&i.headers.get('Content-Type').includes('image/png')&&!document.querySelector('#startup-splash')&&document.querySelector('link[rel=icon]').href.includes('famille-logo-')})()`,true);
+ if(!branding)throw Error('Logo et démarrage familial incohérents');
+
  console.log('3 tests hors connexion navigateur réussis');
  const ui=await evaluate(`(async()=>{
   const {createSession}=await import('./game-session.mjs'),{ORIGINAL_EXTRA:EXTRA}=await import('./extra-games.mjs'),{renderExtra,mountExtra}=await import('./extra-ui.mjs'),{qrMatrix,drawQR,makeFrames,frameCollector}=await import('./qr.mjs');
@@ -220,6 +223,43 @@ try{
  })()`,true);
  if(tactile!==9)throw Error('Tests tactiles incomplets : '+tactile);
  console.log(tactile+' tests interfaces tactiles et cycle scolaire hors connexion réussis');
+ // Trusted Chromium touch and mouse events: verify the actual gesture rather
+ // than just dispatching clicks at the destination.
+ for(const [width,height] of [[1024,600],[390,844]]){
+  await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await evaluate(`(async()=>{
+   const {mountFossils,fossilRound,FOSSIL_SPECIES,MAX_FOSSIL_LEVEL}=await import('./fossil-game.mjs');
+   const root=document.createElement('div');root.id='fossil-touch-test';root.style.cssText='position:fixed;inset:0;overflow:auto;z-index:10000;padding:8px;background:#fff';document.body.append(root);
+   const tri=FOSSIL_SPECIES.find(d=>d.name==='Triceratops'),rex=FOSSIL_SPECIES.find(d=>d.name==='Tyrannosaurus');window.fossilSpeech=[];window.fossilFinished=0;
+   window.stopFossilTest=mountFossils(root,{difficulty:MAX_FOSSIL_LEVEL,finish:()=>{window.fossilFinished++;return MAX_FOSSIL_LEVEL},back:()=>{},speak:t=>window.fossilSpeech.push(t),roundFactory:l=>({...fossilRound(l,tri,()=>.42),options:[rex,tri,...FOSSIL_SPECIES.filter(d=>d!==rex&&d!==tri).slice(0,4)]})});
+   // The test isolates assembly itself, while the preceding test covers the normal scene.
+   root.querySelector('.activity-scene').style.display='none';
+   for(let i=0;i<14&&root.dataset.fossilPhase==='dig';i++)root.querySelector('.workshop-dig button').click();
+   if(root.dataset.fossilPhase!=='assemble'||root.querySelectorAll('[data-piece]').length!==15)throw Error('15 os non dégagés');
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   const board=root.querySelector('.fossil-board'),r=board.getBoundingClientRect();
+   for(const b of board.querySelectorAll('[data-slot]')){const a=b.getBoundingClientRect();if(a.left<r.left-1||a.right>r.right+1||a.top<r.top-1||a.bottom>r.bottom+1)throw Error('Cible hors cadre')}
+  })()`,true);
+  const centers=part=>evaluate(`(()=>{const root=document.querySelector('#fossil-touch-test'),b=root.querySelector('[data-piece="'+${part}+'"]'),t=root.querySelector('[data-slot="'+${part}+'"]');b.scrollIntoView({block:'nearest'});const a=b.getBoundingClientRect(),r=t.getBoundingClientRect();return {from:{x:a.left+a.width/2,y:a.top+a.height/2},to:{x:r.left+r.width/2,y:r.top+r.height/2}}})()`);
+  const first=await centers(0);
+  if(first.from.y<0||first.to.y<0||first.from.y>height||first.to.y>height)throw Error('Source ou cible hors écran tactile '+width);
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...first.from,id:1}]});
+  for(let i=1;i<=8;i++)await cdp('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:first.from.x+(first.to.x-first.from.x)*i/8,y:first.from.y+(first.to.y-first.from.y)*i/8,id:1}]});
+  if(!await evaluate('!!document.querySelector(".fossil-drag-ghost")'))throw Error('Fossile ne suit pas le doigt');
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  if(!await evaluate(`document.querySelector('#fossil-touch-test [data-slot="0"]').hidden&&!document.querySelector('.fossil-drag-ghost')`))throw Error('Glissement tactile non validé '+width);
+  await cdp('Emulation.setTouchEmulationEnabled',{enabled:false});
+  const second=await centers(1);
+  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...second.from,button:'left',buttons:1,clickCount:1});
+  for(let i=1;i<=8;i++)await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:second.from.x+(second.to.x-second.from.x)*i/8,y:second.from.y+(second.to.y-second.from.y)*i/8,button:'left',buttons:1});
+  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...second.to,button:'left',buttons:0,clickCount:1});
+  if(!await evaluate(`document.querySelector('#fossil-touch-test [data-slot="1"]').hidden`))throw Error('Glissement souris non validé '+width);
+  await evaluate(`(()=>{const root=document.querySelector('#fossil-touch-test');for(let i=2;i<15;i++){root.querySelector('[data-piece="'+i+'"]').click();root.querySelector('[data-slot="'+i+'"]').click()}if(root.dataset.fossilPhase!=='identify'||window.fossilFinished)throw Error('Puzzle 15 non valide');root.querySelector('[data-dino-answer=Tyrannosaurus]').click();if(!window.fossilSpeech.at(-1).includes('pas de cornes')||!window.fossilSpeech.at(-1).includes('Trois cornes'))throw Error('Explication vocale incorrecte');root.querySelector('[data-dino-answer=Triceratops]').click();if(window.fossilFinished!==1||!window.fossilSpeech.at(-1).includes('Bravo')||!window.fossilSpeech.at(-1).includes('Trois cornes'))throw Error('Description finale non lue');window.stopFossilTest();root.remove()})()`);
+ }
+ await cdp('Emulation.clearDeviceMetricsOverride');
+ console.log('Fouilles : 15 pièces, glissement tactile Android simulé, souris, explications vocales et deux formats écran validés');
+
  const graphic=await evaluate(`(async()=>{
   const {exportInstalled}=await import('./graphics-production.mjs');const {loadCatalog,inspectPack,graphicsStore,resolveAsset,inspectImage}=await import('./family-graphics.mjs'),{mountScience}=await import('./science-lab.mjs');await import('../graphic-library.js');const c=await loadCatalog(),a=c.assets.find(x=>x.id==='00-commun/icone-micro'),b=c.assets.find(x=>x.id==='00-commun/icone-livre');let n=0;
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;const ctx=canvas.getContext('2d');ctx.fillStyle='red';ctx.fillRect(0,0,20,20);const blob=await new Promise(r=>canvas.toBlob(r,'image/webp'));const bytes=new Uint8Array(await blob.arrayBuffer());const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
