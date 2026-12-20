@@ -776,6 +776,18 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
  .garage-workshop[data-shop-mode=customize] .garage-paint-options{grid-template-columns:repeat(4,minmax(0,1fr))}
  .garage-workshop[data-shop-mode=customize] .garage-paint-options button{min-height:44px;padding:3px}
 }
+
+/* Two synchronized driving viewpoints, with operable dashboard controls. */
+.garage-drive-board[data-view=cockpit]{background:#263e49;touch-action:none;cursor:grab}
+.garage-drive-board[data-view=cockpit]:active{cursor:grabbing}
+.garage-drive-nav [data-drive-view],.garage-drive-options [data-drive-visit]{background:#246858;color:white;font-weight:650}
+.garage-drive-options [data-drive-accessory][aria-pressed=true]{background:#246858;color:white;outline:2px solid #aee4ab}
+.garage-drive-options [data-drive-accessory]{min-width:80px}
+@media (orientation:landscape) and (min-width:650px){
+ .garage-drive-board{width:min(100%,95dvh);height:auto;max-height:none;object-fit:fill;justify-self:center}
+ .garage-drive-options{gap:4px}
+ .garage-drive-options button{padding:5px 8px;line-height:1.05;font-size:13px}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 

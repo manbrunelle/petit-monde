@@ -24,7 +24,7 @@ test('stop and checkpoints required to park; saved progression is bounded',()=>{
  const stopped=driveStep({...near,speed:0},{brake:true},.05);assert.equal(stopped.stopDone,true);
  const park={...stopped,x:c.park[0],y:c.park[1],speed:0};
  assert.equal(driveStep(park,{},.05).done,false);assert.equal(driveStep({...park,checkpoint:c.checkpoints.length}, {}, .05).done,true);
- let p=newDriveProgress();for(let i=0;i<5;i++)p=completeDrive(p);assert.deepEqual(p,{level:4,completed:5});assert.throws(()=>validateDriveProgress({level:5,completed:0}));
+ let p=newDriveProgress();for(let i=0;i<5;i++)p=completeDrive(p);assert.deepEqual(p,{level:5,completed:5});assert.throws(()=>validateDriveProgress({level:7,completed:0}));
  for(const c of DRIVE_COURSES)for(const p of [...c.checkpoints,c.park,...(c.stop?[c.stop]:[])])assert.ok(onRoad(c,...p));
 });
 
@@ -53,7 +53,7 @@ test('new intersection and roundabout add selectable branches without permitting
  assert.ok(onRoad(cross,600,365));assert.ok(onRoad(round,485,124));assert.equal(onRoad(round,485,250),false);assert.equal(onRoad(cross,600,250),false);
  assert.ok(validateDriveProgress({level:2,completed:7}));assert.equal(completeDrive({level:2,completed:7}).level,3);
 });
-test('all five complete routes are physically navigable with the actual steering and pedals',()=>{
+test('all seven complete routes are physically navigable with the actual steering and pedals',()=>{
  for(let level=0;level<DRIVE_COURSES.length;level++){
   let s=newDrive(level),i=1,c=s.course,path=[...c.points.slice(0,-1),c.park];
   for(let n=0;n<8000&&!s.done;n++){
@@ -66,4 +66,26 @@ test('all five complete routes are physically navigable with the actual steering
   }
   assert.ok(s.done,c.name+' cannot be completed');assert.equal(s.checkpoint,c.checkpoints.length);
  }
+});
+import {trafficSignal,trafficComplete,trafficPosition} from './drive-traffic.mjs';
+import {projectRoadPoint} from './drive-cockpit.mjs';
+test('red and amber lights stop the toy car at the line, green permits crossing',()=>{
+ const s=newDrive(5),rule=s.course.rules[0];
+ const base={...s,x:402,y:350,speed:80,traffic:{...s.traffic,[rule.id]:{elapsed:1,passed:false,waited:false}}};
+ let stopped=driveStep(base,{accel:true},.05);assert.equal(stopped.x,base.x);assert.equal(stopped.speed,0);assert.equal(trafficComplete(stopped),false);
+ const amber={...base,traffic:{...base.traffic,[rule.id]:{elapsed:10,passed:false,waited:false}}};assert.equal(driveStep(amber,{accel:true},.05).speed,0);
+ const green={...base,traffic:{...base.traffic,[rule.id]:{elapsed:4,passed:false,waited:false}}};let passed=driveStep(green,{accel:true},.05);assert.ok(passed.x>base.x);assert.equal(passed.traffic[rule.id].passed,true);assert.equal(trafficSignal(rule,passed.traffic[rule.id]),'green');
+});
+test('pedestrian crossing cannot be traversed while occupied; parking requires all rules',()=>{
+ const initial=newDrive(5),rule=initial.course.rules[1],state={...initial,x:730,y:257,angle:-Math.PI/2,speed:80};
+ const occupied={...state,traffic:{...state.traffic,[rule.id]:{elapsed:1,passed:false,waited:false}}};
+ const halted=driveStep(occupied,{accel:true},.05);assert.equal(halted.y,occupied.y);assert.equal(halted.speed,0);
+ const clear={...state,traffic:{...state.traffic,[rule.id]:{elapsed:4,passed:false,waited:false}}};
+ const passed=driveStep(clear,{accel:true},.05);assert.ok(passed.y<clear.y);assert.ok(passed.traffic[rule.id].passed);
+ assert.notDeepEqual(trafficPosition(rule,{elapsed:0}),trafficPosition(rule,{elapsed:3.6}));
+ const [x,y]=initial.course.park,park={...passed,x,y,speed:0,checkpoint:initial.course.checkpoints.length};assert.equal(driveStep(park,{},.05).done,false);
+});
+test('cockpit projection follows heading and rejects locations behind the car',()=>{
+ const s=newDrive(0),ahead=projectRoadPoint(s,s.x+100,s.y),right=projectRoadPoint(s,s.x+100,s.y+25);assert.equal(ahead.x,450);assert.ok(right.x>450);assert.equal(projectRoadPoint(s,s.x-30,s.y),null);
+ const turned={...s,angle:Math.PI/2};assert.equal(projectRoadPoint(turned,s.x,s.y+100).x,450);assert.ok(projectRoadPoint(s,s.x+50,s.y).y>ahead.y);
 });
