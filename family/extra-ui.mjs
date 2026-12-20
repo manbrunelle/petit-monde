@@ -1,5 +1,5 @@
 import {graphicsSession} from './graphics-binding.mjs';
-import {MORE} from './more-games.mjs';
+
 import {EXTRA,PEOPLE,legalExtra,botExtra} from './extra-games.mjs';
 import {advance} from './game-session.mjs';
 const colors=['🔴','🔵','🟢','🟡'],symbols=['🦖','🚒','🐶','🚜','🐬','🚂','🦋','🚀','🐢','🐠','🦕','🐘','🚁','🚗','🐱','⭐'];

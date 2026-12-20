@@ -67,9 +67,7 @@ const reference=catalog.flatMap(([name,country,period,group,length],i)=>{
  make('Quelle longueur estime-t-on pour '+name+', du museau au bout de la queue ?',size(length),length<3?[size(length*4),size(length*9)]:length>10?[size(length/8),size(length/3)]:[size(length/4),size(length*3)],'Le musée de Londres indique environ '+size(length)+' pour '+name+'. '+(length>=3?'Imagine '+Math.round(length/1.5)+' grands pas de 1,50 m mis bout à bout.':'Compare avec une règle de 30 cm. Il faudrait à peu près '+Math.round(length/.3)+' règles.'))
  ];
 });
-// A new animal and a different type of investigation at each step.
-export const expeditions=catalog.flatMap((_,i)=>[0,1,2,3].map(k=>reference[4*((i+37*k)%catalog.length)+k]));
-export const introductions=Object.fromEntries(Object.entries(stories).map(([id,rows])=>[id,rows.map(row=>row.length===6?row:[...row,sources[id]])]));
+const introductions=Object.fromEntries(Object.entries(stories).map(([id,rows])=>[id,rows.map(row=>row.length===6?row:[...row,sources[id]])]));
 
 export async function museumPicture(name){
  const {pack}=credits[name];
@@ -139,13 +137,14 @@ export function newRound(last=''){
  return ids;
 }
 export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz'}){
- let timer,closed=false,panel,version=0;
+ let timer,closed=false,panel,version=0,previews;
  const read=k=>{try{return localStorage.getItem('nu-museum-older-v1-'+k)}catch{return null}};
  const write=(k,n)=>{try{localStorage.setItem('nu-museum-older-v1-'+k,String(n))}catch{}};
  let deck=[];
  try{const saved=JSON.parse(read('mixed'));if(Array.isArray(saved)&&new Set(saved).size===saved.length&&saved.every(i=>Number.isInteger(i)&&pool[i]))deck=saved}catch{}
  const active=()=>!closed&&valid()&&root.isConnected;
  function reset(stage){
+  previews?.disconnect();
   version++;clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations();root.replaceChildren();
   root.dataset.stage=stage;
   panel=document.createElement('section');panel.className=stage==='book'?'dino-book':'dino-enquiry';root.append(panel);
@@ -170,12 +169,16 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   const step=n=>book(pages[(i+n+pages.length)%pages.length].name,auto);
   const actions=add('div','');actions.className='dino-actions';
   button('Retour',back,actions);
-  function portraitLabel(target,label){
+  function loadPortrait(image){
+   museumPicture(image.dataset.name).then(src=>{
+    if(live()&&image.isConnected)image.src=src;
+   }).catch(()=>image.remove());
+  }
+  function portraitLabel(target,label,observer){
    const image=add('img','',target);
-   image.alt='';image.loading='lazy';image.decoding='async';
+   image.alt='';image.dataset.name=label;image.decoding='async';
    add('span',label,target);
-   museumPicture(label).then(src=>{if(live()&&target.isConnected)image.src=src})
-    .catch(()=>image.remove());
+   if(observer)observer.observe(image);else loadPortrait(image);
   }
   function choose(){
    clearTimeout(timer);
@@ -187,13 +190,23 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
    add('strong','Choisir un dinosaure',bar);
    button('Fermer',()=>dialog.close(),bar);
    const list=add('div','',dialog);list.className='dino-list';
+   // Keep one extra row ready on either side of the visible list.
+   const observer=globalThis.IntersectionObserver&&new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+     if(!isIntersecting||!live()||!dialog.open)continue;
+     observer.unobserve(target);
+     loadPortrait(target);
+    }
+   },{root:list,rootMargin:'96px 0px'});
+   previews=observer;
    let current;
    for(const entry of pages){
     const row=button('',()=>{dialog.close();book(entry.name,auto)},list);
-    portraitLabel(row,entry.name);
+    portraitLabel(row,entry.name,observer);
     if(entry.name===page.name){current=row;row.setAttribute('aria-current','true')}
    }
    dialog.onclose=()=>{
+    observer?.disconnect();
     if(!live())return;
     dialog.remove();
     picker.setAttribute('aria-expanded','false');
@@ -284,5 +297,5 @@ export function mountMuseum(root,id,{graphics,valid,back,earn,partner,mode='quiz
   const topic=id?pool.filter(item=>item.card===id):[];
   quiz(topic.length?topic[Number(read(id)||0)%topic.length]:undefined);
  }else book(read('book')||'Triceratops',mode==='story');
- return ()=>{closed=true;clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations()};
+ return ()=>{closed=true;previews?.disconnect();clearTimeout(timer);cancelLocalSpeech();graphics.stopAnimations()};
 }

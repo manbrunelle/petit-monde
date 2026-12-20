@@ -266,7 +266,9 @@ try{
       assert.equal(await dialog.locator('.dino-list button img').count(),147);
       const option=dialog.getByRole('button',{name:label,exact:true});
       await option.scrollIntoViewIfNeeded();
+      await option.locator('img[src]').waitFor();
       await option.locator('img').evaluate(img=>img.decode());
+      assert.ok(await dialog.locator('.dino-list img[src]').count()<147);
       const src=await option.locator('img').getAttribute('src');
       await option.tap();
       await book.locator('figure img').waitFor();

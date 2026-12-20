@@ -52,10 +52,10 @@ check(rexTopic('geometry').answer.includes('quatre angles droits'));check(rexTop
  console.log(n+' contrôles des formulations pédagogiques précises de Rex réussis');
 }
 
-import {introductions,expeditions} from './dino-museum.mjs';
+import {pool} from './dino-museum.mjs';
 import {catalog} from './dino-catalog.mjs';
-const museum=[...Object.values(introductions).flat(),...expeditions];
-assert.ok(museum.length>=500);
+const museum=pool.map(item=>item.row);
+assert.equal(museum.length,604);
 assert.equal(new Set(museum.map(row=>row[0])).size,museum.length);
 assert.equal(new Set(museum.map(row=>row[4])).size,museum.length);
 for(const [q,a,b,c,detail,url] of museum){
@@ -64,13 +64,13 @@ for(const [q,a,b,c,detail,url] of museum){
  assert.ok(!q.toLowerCase().includes(a.toLowerCase()),q);
  assert.match(url,/^https:\/\//);
 }
-for(const [name] of catalog)assert.equal(expeditions.filter(([q])=>q.includes(' '+name+' ?')||q.includes(' '+name+',')).length,4,name);
+for(const [name] of catalog)assert.equal(pool.filter(item=>!item.card&&item.name===name).length,4,name);
 console.log(museum.length+' enquêtes distinctes du musée');
 
 import {credits} from './paleo-credits.mjs';
-import {pages,pool,newRound,museumPicture} from './dino-museum.mjs';
+import {pages,newRound,museumPicture} from './dino-museum.mjs';
 assert.equal(pages.length,catalog.length);
-assert.equal(pool.length,museum.length);
+assert.equal(pool.filter(item=>item.card).length,16);
 assert.equal(new Set(pool.map(x=>x.row)).size,museum.length);
 const portraitsSeen=new Set();
 assert.equal(Object.keys(credits).length,pages.length);
