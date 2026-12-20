@@ -903,6 +903,26 @@ main:has(.garage-driving){max-width:1320px;padding:8px 10px}
  .fleet-tray button{min-height:44px;padding:3px}
  .fleet-piece-art{height:30px}
 }
+
+/* Mission explorer: reserve a real column for Rex's words, even after artwork loads. */
+.school-experience:not([data-stage=question]) .school-rex>div:not(.school-rex-figure){flex:1 1 0;min-width:0;overflow-wrap:break-word}
+.school-experience[data-stage=departure]>.school-rex{width:100%;max-width:100%;align-items:center}
+.school-experience[data-stage=departure] .school-rex-figure{flex:0 0 auto;width:clamp(72px,22vw,132px);height:clamp(72px,22vw,132px);overflow:hidden}
+.school-experience[data-stage=departure] .school-rex p{font-size:clamp(15px,2.4vw,21px)}
+.school-experience[data-stage=departure]>.school-support{justify-content:center;min-width:0}
+.school-experience[data-stage=departure]>.school-support:empty{display:none}
+@media(orientation:landscape) and (min-width:650px){
+ body[data-role=older] .school-experience:not([data-stage=question]) .school-rex-figure{flex:0 0 auto;width:clamp(76px,15vw,136px);height:clamp(76px,20dvh,140px)}
+ body[data-role=older] .school-experience:is([data-stage=classroom],[data-stage=classroom-room]) .school-rex-figure{width:80px;height:80px;flex:0 0 80px}
+ .school-experience[data-stage=departure]{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;align-items:stretch;gap:8px;padding:12px}
+ .school-experience[data-stage=departure]>.school-rex,.school-experience[data-stage=departure]>.school-support,.school-experience[data-stage=departure]>p{grid-column:1/-1}
+ .school-experience[data-stage=departure]>.school-rex{padding:10px 14px;gap:14px}
+ .school-experience[data-stage=departure]>.school-support button,.school-experience[data-stage=departure]>button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:6px 12px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+ .school-experience[data-stage=departure]>.school-support button>.family-graphic,.school-experience[data-stage=departure]>button>.family-graphic{flex:0 0 auto;width:36px;height:36px;margin:0}
+ .school-experience[data-stage=departure]>p{text-align:center;background:#fff9e8e8;color:#193b3c;border-radius:12px;padding:6px;margin:0;font-size:clamp(14px,1.8vw,18px)}
+ .school-experience[data-stage=departure]>button{background:#fff9e8;color:#193b3c}
+ .school-experience[data-stage=departure]>button.primary{background:#194e43;color:#fff;min-height:52px;font-size:clamp(16px,2vw,22px)}
+}
 </style></head><body><section id="startup-splash" aria-label="Chargement de Notre Univers"><img src="./famille-logo-512.png" alt="Les quatre visages de notre famille"><strong>Notre Univers</strong><p role="status">Chargement…</p><button id="startup-retry" type="button" hidden>Réessayer</button></section><script>setTimeout(()=>{const retry=document.getElementById('startup-retry');if(retry){retry.hidden=false;retry.onclick=()=>location.reload()}},12000);</script><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
 
