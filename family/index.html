@@ -630,11 +630,30 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .dino-book small{font-weight:bold;font-size:16px;color:#396555}
 .dino-book dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:clamp(16px,1.85vw,24px)}
 .dino-book dd{font-weight:bold;margin:0}
-.dino-book figure{margin:0;text-align:center;background:white;border-radius:24px;padding:6px;font-weight:bold}
-.dino-book figure div{position:relative;height:clamp(140px,32dvh,350px);font-size:80px}
+.dino-book figure{min-width:0;margin:0;text-align:center;background:white;border-radius:24px;padding:6px;font-weight:bold}
+.dino-book figure div{position:relative;height:clamp(130px,29dvh,350px);font-size:16px}
+.dino-book summary{cursor:pointer;color:#12534a;padding:8px;font-size:16px}
+.dino-book details[open]{overflow-wrap:anywhere;font-weight:400;font-size:15px;text-align:left;padding:6px}
+.dino-book details p{margin:5px 0;user-select:text}
 .dino-book figure img.family-graphic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1}
 .dino-book>p{margin:0;background:#fff;border-left:6px solid #efae39;padding:10px 16px;border-radius:12px;font-size:clamp(17px,2vw,24px)}
-@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{grid-row:2}.dino-book select{max-width:80vw}}
+@media(max-width:700px){.dino-book{grid-template-columns:1fr}.dino-book figure{min-width:0;grid-row:2}.dino-book select{max-width:80vw}}
 @media(orientation:landscape) and (min-width:701px){body[data-role=older] #main[data-screen=collection]:has(.dino-book){padding:4px;margin:0 auto;width:100%;max-width:none}}
+
+.collection-stage[data-stage=explore]:has(.museum-modes){grid-template-rows:1fr}
+.collection-landscape:has(.museum-modes) .collection-rex-guide{position:relative}
+.museum-modes{padding:10px 0 4dvh;gap:clamp(8px,2vw,24px)}
+.museum-modes button{min-height:60px;box-shadow:0 4px 0 #123a35;border:2px solid #fff9e8;padding-inline:clamp(12px,2vw,30px)}
+.dino-book button.dino-current,.dino-picker .dino-list button{display:flex;align-items:center;gap:10px;background:white;color:#133e35;text-align:left;padding:3px 12px;overflow-wrap:anywhere}
+.dino-current::after{content:'▾';color:#09544e;margin-left:auto}
+.dino-current img,.dino-list img{width:76px;height:46px;object-fit:contain;flex:none}
+.dino-picker{background:#fffaf0;color:#113e38;padding:12px;border:0;border-radius:20px;width:min(94vw,990px);max-width:96vw}
+.dino-picker::backdrop{background:#062c32aa}
+.dino-picker>div:first-child{display:flex;align-items:center;justify-content:space-between;font-size:21px;padding:0 4px 10px}
+.dino-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:8px;max-height:68dvh;overflow:auto;overscroll-behavior:contain;padding:5px}
+.dino-picker .dino-list button{min-height:80px;font-size:clamp(16px,1.9vw,21px);border-color:#b0d1bf}
+.dino-list img{width:clamp(78px,11vw,130px);height:72px}
+.dino-picker .dino-list button[aria-current]{background:#ffdf80;border-color:#09544e}
+@media(max-width:700px){.dino-current{order:-1;width:100%}.museum-modes{flex-direction:column;align-items:center}.museum-modes button{width:90%}}
 </style></head><body><header><strong>Notre Univers</strong><nav id="nav" aria-label="Navigation"></nav></header><main id="main"></main><footer>Prototype isolé · Pas de migration, de synchronisation ni de publication de l'application existante.</footer><script type="module" src="./shell.mjs"></script></body></html>
 
