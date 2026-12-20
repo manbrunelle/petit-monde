@@ -109,15 +109,15 @@ export function completeDrive(p){validateDriveProgress(p);return {level:Math.min
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function segmentDistance(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)}
 export function roadPaths(course){return [course.points,...(course.branches||[])]}
-export function onRoad(course,x,y){return roadPaths(course).some(points=>points.slice(1).some((b,i)=>segmentDistance(x,y,points[i],b)<=course.width/2-13))}
+export function onRoad(course,x,y){return roadPaths(course).some(points=>points.slice(1).some((b,i)=>segmentDistance(x,y,points[i],b)<=course.width/2-(course.limits?.margin??13)))}
 export function newDrive(level=0){const course=DRIVE_COURSES[Math.max(0,Math.min(DRIVE_COURSES.length-1,Math.trunc(level)||0))];return {course,x:course.points[0][0],y:course.points[0][1],angle:0,speed:0,clock:0,traffic:newTraffic(course),checkpoint:0,stopDone:!course.stop,done:false,message:''}}
 export function driveStep(s,keys,delta){
  if(s.done)return s;const dt=Math.max(0,Math.min(.05,delta)),c=s.course;let next={...s,clock:(s.clock||0)+dt,message:''};
- const brake=keys.brake,accel=keys.accel,reverse=keys.reverse;
- next.speed=brake?s.speed*Math.max(0,1-12*dt):Math.max(-55,Math.min(115,s.speed+(accel?115:reverse?-90:0)*dt));
+ const brake=keys.brake,accel=keys.accel,reverse=keys.reverse,limits=c.limits||{};
+ next.speed=brake?s.speed*Math.max(0,1-12*dt):Math.max(-(limits.reverse??55),Math.min(limits.forward??115,s.speed+(accel?(limits.acceleration??115):reverse?-90:0)*dt));
  if(!accel&&!reverse&&!brake)next.speed*=Math.max(0,1-2.5*dt);
  if(Math.abs(next.speed)<1)next.speed=0;
- const turn=(keys.right?1:0)-(keys.left?1:0);if(Math.abs(next.speed)>3)next.angle+=turn*dt*2.15*Math.sign(next.speed);
+ const turn=(keys.right?1:0)-(keys.left?1:0);if(Math.abs(next.speed)>3)next.angle+=turn*dt*(limits.turn??2.15)*Math.sign(next.speed);
  const x=s.x+Math.cos(next.angle)*next.speed*dt,y=s.y+Math.sin(next.angle)*next.speed*dt;
  if(!onRoad(c,x,y)){next.speed=0;next.message='Reste sur la route. Tourne doucement ou recule.'}
  else{next.x=x;next.y=y}

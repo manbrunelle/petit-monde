@@ -89,3 +89,41 @@ test('cockpit projection follows heading and rejects locations behind the car',(
  const s=newDrive(0),ahead=projectRoadPoint(s,s.x+100,s.y),right=projectRoadPoint(s,s.x+100,s.y+25);assert.equal(ahead.x,450);assert.ok(right.x>450);assert.equal(projectRoadPoint(s,s.x-30,s.y),null);
  const turned={...s,angle:Math.PI/2};assert.equal(projectRoadPoint(turned,s.x,s.y+100).x,450);assert.ok(projectRoadPoint(s,s.x+50,s.y).y>ahead.y);
 });
+import {FLEET_MODELS,FLEET_IDS,fleetParts,fleetAnchor,fleetCount,newFleetProfile,validateFleetProfile,recordFleetAssembly,recordFleetMission,newFleetAssembly,placeFleetPiece} from './fleet-models.mjs';
+import {FLEET_COURSES,newFleetMission,prepareFleetMission,newFleetDrive,finishFleetMission} from './fleet-workshop.mjs';
+test('each special vehicle has nine original bounded parts and distinct mechanical anatomy',()=>{
+ assert.deepEqual(FLEET_IDS,['truck','tractor','moto']);assert.deepEqual([0,1,2].map(fleetCount),[5,7,9]);
+ for(const id of FLEET_IDS){const parts=fleetParts(id,2);assert.equal(new Set(parts.map(p=>p.id)).size,9);for(const p of parts){const [x,y,w,h]=p.rect;assert.ok(x-w/2>=0&&x+w/2<=900&&y-h/2>=0&&y+h/2<=420,id+' '+p.id);const [a,b]=fleetAnchor(id,p);assert.ok(a>0&&a<900&&b>0&&b<420);assert.ok(p.clue.length>15)}}
+ const tractor=FLEET_MODELS.tractor.parts;assert.ok(tractor.find(p=>p.id==='rear-wheel').rect[2]>tractor.find(p=>p.id==='front-wheel').rect[2]);assert.ok(fleetParts('truck',2).some(p=>p.id==='second-wheel'));assert.ok(fleetParts('moto',2).some(p=>p.id==='fork'));
+});
+test('fleet assemblies require correct parts at each level, and progression is independent',()=>{
+ let profile=newFleetProfile();
+ for(const id of FLEET_IDS)for(let level=0;level<3;level++){
+  let a=newFleetAssembly(id,level),parts=fleetParts(id,level);a=placeFleetPiece(a,parts[0].id,parts[1].id);assert.equal(a.placed.length,0);assert.equal(a.errors,1);
+  for(const p of parts)a=placeFleetPiece(a,p.id,p.id);assert.ok(a.done);assert.equal(a.attempts,parts.length+1);assert.equal(placeFleetPiece(a,parts[0].id,parts[0].id),a);
+ }
+ for(let i=0;i<3;i++)profile=recordFleetAssembly(profile,'truck',5,0);
+ assert.equal(profile.vehicles.truck.level,1);assert.equal(profile.vehicles.tractor.level,0);
+ profile=recordFleetAssembly(profile,'truck',15,8);assert.equal(profile.vehicles.truck.level,0);
+ assert.throws(()=>recordFleetAssembly(profile,'tractor',4,0));assert.throws(()=>validateFleetProfile({...profile,vehicles:{truck:profile.vehicles.truck}}));
+});
+test('vehicle-specific preparations must be completed before the drive can start',()=>{
+ let truck=newFleetMission('truck');truck=prepareFleetMission(truck,{type:'answer',value:'helmet'});assert.equal(truck.stage,'prepare');
+ truck=prepareFleetMission(truck,{type:'answer',value:'crate'});assert.equal(truck.stage,'load');truck=prepareFleetMission(truck,{type:'load',index:0});truck=prepareFleetMission(truck,{type:'load',index:0});assert.equal(truck.loaded.length,1);assert.equal(prepareFleetMission(truck,{type:'drive'}).stage,'load');for(const index of [1,2])truck=prepareFleetMission(truck,{type:'load',index});assert.equal(truck.stage,'ready');
+ let moto=prepareFleetMission(newFleetMission('moto'),{type:'answer',value:'helmet'});assert.equal(moto.stage,'prepare');moto=prepareFleetMission(moto,{type:'answer',value:'light'});assert.equal(moto.stage,'ready');
+ let tractor=prepareFleetMission(newFleetMission('tractor'),{type:'answer',value:'plough'});assert.equal(tractor.stage,'ready');
+ const profile=recordFleetMission(newFleetProfile(),'tractor');assert.equal(profile.vehicles.tractor.missions,1);assert.equal(profile.vehicles.truck.missions,0);
+});
+test('all three fleet circuits are physically navigable with different speed limits',()=>{
+ for(const id of FLEET_IDS){
+  let s=newFleetDrive(id),i=1,c=s.course,path=[...c.points.slice(0,-1),c.park];
+  for(let n=0;n<8000&&!s.done;n++){
+   let t=path[i],dist=Math.hypot(s.x-t[0],s.y-t[1]);if(dist<22&&i<path.length-1){t=path[++i];dist=Math.hypot(s.x-t[0],s.y-t[1])}
+   const angle=Math.atan2(t[1]-s.y,t[0]-s.x),error=Math.atan2(Math.sin(angle-s.angle),Math.cos(angle-s.angle));const stopDist=c.stop?Math.hypot(s.x-c.stop[0],s.y-c.stop[1]):1000;
+   const brake=(!s.stopDone&&stopDist<34)||(i===path.length-1&&dist<19)||s.speed>47;s=driveStep(s,{accel:!brake,brake,left:error<-.06,right:error>.06},.05);
+  }
+  assert.ok(s.done,id);assert.equal(s.checkpoint,c.checkpoints.length);
+  const completed=finishFleetMission({...newFleetMission(id),stage:'drive'},s);assert.ok(completed.done);
+ }
+ assert.equal(driveStep(newFleetDrive('moto'),{reverse:true},.05).speed,0);assert.ok(FLEET_COURSES.tractor.limits.forward<FLEET_COURSES.truck.limits.forward);
+});
