@@ -333,6 +333,64 @@ try{
      assert.ok(report.total>=4&&!report.bad.length&&report.overflow<=2,JSON.stringify(report));
     }
     await page.setViewportSize({width:1000,height:700});
+    if(destinations[i]==='fishing'){
+     await page.setViewportSize({width:1024,height:600});
+     const launch=room.locator('[data-fishing-workshop]');
+     await launch.tap();
+     const game=page.locator('.fishing-game'),board=game.locator('canvas');
+     const stage=async id=>page.waitForFunction(id=>document.querySelector('.fish-board')?.dataset.stage===id,id,{timeout:30000});
+     const action=key=>game.locator('[data-fish-action="'+key+'"]');
+     const point=async({x,y,id=1})=>board.evaluate((cv,{x,y,id})=>{const r=cv.getBoundingClientRect(),bw=cv.clientWidth,bh=cv.clientHeight,sc=Math.min(bw/cv.width,bh/cv.height);return {x:r.left+cv.clientLeft+(bw-cv.width*sc)/2+x*sc,y:r.top+cv.clientTop+(bh-cv.height*sc)/2+y*sc,id}},{x,y,id});
+     const drag=async (start,end)=>{
+      await touch('touchStart',[await point(start)]);
+      for(let j=1;j<=6;j++)await touch('touchMove',[await point({x:start.x+(end.x-start.x)*j/6,y:start.y+(end.y-start.y)*j/6,id:start.id||1})]);
+      await touch('touchEnd',[]);
+     };
+     const hold=async (key,condition)=>{
+      const r=await action(key).boundingBox();
+      await touch('touchStart',[{x:r.x+r.width/2,y:r.y+r.height/2,id:1}]);
+      await page.waitForFunction(condition,null,{timeout:30000});
+      await touch('touchEnd',[]);
+     };
+     const fit=async()=>assert.ok(await game.evaluate(g=>[g.querySelector('canvas'),...g.querySelectorAll('button:not([hidden])')].every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth+2&&r.top>=0&&r.bottom<=innerHeight+2&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})));
+     await stage('sew');await fit();
+     await page.setViewportSize({width:800,height:480});await fit();await page.setViewportSize({width:1024,height:600});
+     const nodes=Array.from({length:6},(_,i)=>({x:110+i*740/5,y:i%2?330:144}));
+     await touch('touchStart',[await point(nodes[0])]);
+     for(let j=1;j<nodes.length;j++)await touch('touchMove',[await point(nodes[j])]);
+     await touch('touchEnd',[]);await stage('pack');
+     // A single real touch cannot fill the container in two-finger mode.
+     await drag({x:240,y:147},{x:240,y:296});assert.equal(await board.getAttribute('data-pulls'),'0');
+     async function pull(){
+      const start=[{x:240,y:147,id:1},{x:720,y:147,id:2}];
+      await touch('touchStart',await Promise.all(start.map(point)));
+      for(let j=1;j<=5;j++)await touch('touchMove',await Promise.all(start.map(a=>point({...a,y:a.y+j*30}))));
+      await touch('touchEnd',[]);
+     }
+     for(let n=0;n<3;n++)await pull();await stage('hooks');
+     await drag({x:305,y:105},{x:305,y:300});await drag({x:535,y:105},{x:535,y:300});await stage('hoist');
+     assert.ok(await action('down').isDisabled());
+     await hold('up',()=>document.querySelector('.fish-board').dataset.height==='1.000');
+     await drag({x:420,y:185},{x:760,y:185});assert.equal(await board.getAttribute('data-transfer'),'1');
+     await hold('down',()=>document.querySelector('.fish-board').dataset.stage==='sonar');
+     // Return and resume from a stage checkpoint.
+     await action('back').tap();await launch.tap();await stage('sonar');
+     await action('set-here').tap();assert.equal(await board.getAttribute('data-stage'),'sonar');assert.equal(await board.getAttribute('data-errors'),'1');
+     while(await board.getAttribute('data-scan')!=='fish')await action('search').tap();
+     await action('set-here').tap();await stage('set');await action('release').tap();await fit();
+     // Two independent control touches on the helm and throttle.
+     const gas=await action('gas').boundingBox(),right=await action('right').boundingBox();
+     await touch('touchStart',[{x:gas.x+gas.width/2,y:gas.y+gas.height/2,id:1},{x:right.x+right.width/2,y:right.y+right.height/2,id:2}]);
+     await page.waitForFunction(()=>Number(document.querySelector('.fish-board').dataset.boatX)>.025);await touch('touchEnd',[]);
+     await hold('gas',()=>document.querySelector('.fish-board').dataset.stage==='haul');
+     for(let n=0;n<3;n++)await pull();await stage('unmesh');
+     for(let n=0;n<3;n++)await drag({x:160+n*205,y:132},{x:810,y:350});await stage('repack');
+     for(let n=0;n<3;n++)await pull();await stage('done');
+     const fishing=await page.evaluate(async()=>{const {snapshot}=await import('./backup.mjs');return snapshot(localStorage).collection.fishing});
+     assert.equal(fishing.trips,1);assert.equal(fishing.streak,1);assert.equal(fishing.active,null);
+     await action('back').tap();await room.waitFor();await page.setViewportSize({width:1000,height:700});
+     console.log('Complete real touch fishing trip: sewing, paired net pulling, hooks, remote hoist, sonar, helm, fish release, rembasage, checkpoint and progression passed.');
+    }
     if(destinations[i]==='dinos'){
      await page.setViewportSize({width:1024,height:600});
      await room.getByText('Découvre les dinosaures',{exact:true}).tap();

@@ -117,7 +117,7 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
  runInNewContext(code,context);const valid=context.validShellResponse,u=scope+'shell.mjs';
  assert.equal(valid(u,response(u)),true);n++;assert.equal(valid(u,response(u,{headers:{get:()=> 'text/html'}})),false);n++;assert.equal(valid(u,response(u,{redirected:true})),false);n++;assert.equal(valid(u,response(u,{status:206})),false);n++;assert.equal(valid(u,response(u,{url:origin+'/login'})),false);n++;assert.equal(valid(scope+'graphics-inventory.json',response(scope+'graphics-inventory.json')),true);n++;
  let p;handlers.install({waitUntil:x=>p=x});await p;assert.ok(written.length>50);n++;assert.equal(deleted.length,0);n++;
- bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-world-scenes.1']);n++;
+ bad={headers:{get:()=> 'text/html'}};handlers.install({waitUntil:x=>p=x});await assert.rejects(p);n++;assert.deepEqual(deleted,['notre-univers-family-offline-1.0.0-rc-prep.37-fishing.1']);n++;
  console.log(n+' contrôles de protection du cache contre les pages de connexion réussis');
 }
 
@@ -143,3 +143,20 @@ console.log(n+' tests ciblés associations, marque-pages, Rex et sauvegardes ré
  check(snapshot(s)['map-positions'].older.x===2);check(m.get('drawing')==='legacy-giulia');check(m.get('notre-univers-immersive-preview-v1')===legacy);
 }
 
+
+// Fishing progress is part of the existing collection and backup; old snapshots still validate.
+{
+ const {newFishingProgress,checkpointFishing,newFishingTrip}=await import('./fishing-trip.mjs');
+ const {validateCollection}=await import('./collection.mjs');
+ const prior={schema:1,solo:['dog'],shared:['tri']};
+ assert.deepEqual(validateCollection(prior),prior);
+ const fishing=checkpointFishing(newFishingProgress(),{...newFishingTrip(),stage:'sonar',errors:1});
+ const next=validateCollection({...prior,fishing});
+ writeData(storage,'collection',next);
+ assert.deepEqual((await backup.inspect(await backup.pack())).collection,next);
+ assert.deepEqual(snapshot(storage).collection.solo,['dog']);
+ assert.throws(()=>validateCollection({...prior,fishing:{...fishing,level:99}}));
+ console.log('Fishing checkpoint and previous collection backup safely validated');
+}
+
+await import("./fishing-trip.test.mjs");
