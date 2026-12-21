@@ -1,3 +1,5 @@
+import {mountFishingWorkshop} from './fishing-workshop.mjs';
+import {newFishingProgress,validateFishingProgress} from './fishing-trip.mjs';
 import {mountAnimalReserve} from './animal-reserve.mjs';
 import {newReserveProgress,validateReserveProgress,legacyReserve} from './animal-learning.mjs';
 import {mountMuseum} from './dino-museum.mjs';
@@ -63,7 +65,7 @@ export const ENCYCLOPEDIA={
  rainbow:['Optique','Lumière','Les gouttes d’eau séparent les couleurs de la lumière.']
 };
 export const newCollection=()=>({schema:1,solo:[],shared:[]});
-export function validateCollection(s){if(s?.schema!==1||Object.keys(s).some(k=>!['schema','solo','shared','reserve'].includes(k))||!['solo','shared'].every(k=>Array.isArray(s[k])&&new Set(s[k]).size===s[k].length&&s[k].every(id=>CARDS.some(c=>c.id===id))))throw Error('Collection invalide');if(Object.hasOwn(s,'reserve'))validateReserveProgress(s.reserve);return s}
+export function validateCollection(s){if(s?.schema!==1||Object.keys(s).some(k=>!['schema','solo','shared','reserve','fishing'].includes(k))||!['solo','shared'].every(k=>Array.isArray(s[k])&&new Set(s[k]).size===s[k].length&&s[k].every(id=>CARDS.some(c=>c.id===id))))throw Error('Collection invalide');if(Object.hasOwn(s,'reserve'))validateReserveProgress(s.reserve);if(Object.hasOwn(s,'fishing'))validateFishingProgress(s.fishing);return s}
 export function earn(s,id,shared=false){validateCollection(s);if(!CARDS.some(c=>c.id===id))throw Error('Carte inconnue');const k=shared?'shared':'solo';return validateCollection({...s,[k]:[...new Set([...s[k],id])]})}
 export function mountCollection(root,{load,save,valid=()=>true,profile,initialWorld=null,older='Grand frère',younger='Petite sœur',loadVisits=()=>({}),saveVisits=()=>{},openLab=null,openGarage=null}){
  root.classList.add('collection-stage');const graphics=graphicsSession();let s=load()||newCollection(),dead=false,stopAtlas=()=>{};const el=(tag,t,p=root)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;p.append(n);return n};
@@ -148,6 +150,19 @@ export function mountCollection(root,{load,save,valid=()=>true,profile,initialWo
   const activity=(name,desc,fn,attr,value)=>{const b=btn(links,'',fn);b.className='world-activity';b.dataset[attr]=value;el('strong',name,b);el('span',desc,b);return b};
   const [name,desc]=WORKSHOP_LINKS[world];activity(name,desc,()=>openLab(world,WORLD_WORKSHOPS[world]),'worldLab',WORLD_WORKSHOPS[world]);
   if(world==='vehicles'&&openGarage){activity('Missions du garage','Répare, lave et personnalise ta voiture.',()=>openGarage('workshop'),'garageMode','workshop');activity('Découvre ta voiture','Explore ses composants avec Rex.',()=>openGarage('explore'),'garageMode','explore');activity('Piste de conduite','Suis la route, freine et gare-toi.',()=>openGarage('drive'),'garageMode','drive');activity('Camions, tracteurs et motos','Assemble et conduis des véhicules différents.',()=>openGarage('fleet'),'garageMode','fleet')}
+ }
+ if(world==='fishing'&&!shared&&profile==='older'){
+  const links=el('section');links.className='world-activity-list';
+  const launch=btn(links,'',()=>{
+   stopFlow();root.dataset.stage='fishing';
+   stopExperiment=mountFishingWorkshop(root,{
+    valid:()=>!dead&&valid(),back:()=>worldMenu(world,false),
+    load:()=>{const current=load()||newCollection();return current.fishing||newFishingProgress()},
+    save:fishing=>{const current=load()||newCollection();const next=validateCollection({...current,fishing});save(next);s=next}
+   });
+  });launch.dataset.fishingWorkshop='';launch.className='world-activity';
+  el('strong','Une journée de pêche avec Papa',launch);
+  el('span','Monte le filet, embarque, navigue, démaille et rembase.',launch);
  }
  if(world==='dinos'&&!shared&&profile==='older'){
   const modes=el('div','',scene);modes.className='museum-modes';
