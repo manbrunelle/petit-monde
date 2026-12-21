@@ -41,7 +41,10 @@ const classFacts={
  Amphibien:'Les amphibiens ont généralement une peau nue et beaucoup vivent une métamorphose.',
  Insecte:'Les insectes adultes possèdent six pattes et trois grandes parties du corps.',
  Annélide:'Les annélides, comme le ver de terre, ont un corps formé de segments.',
- Mollusque:'Les mollusques ont un corps mou ; beaucoup possèdent une coquille.'
+ Mollusque:'Les mollusques ont un corps mou ; beaucoup possèdent une coquille.',
+ Poisson:'Les poissons vivent dans l’eau et respirent généralement grâce à des branchies.',
+ Arachnide:'Les arachnides adultes ont généralement huit pattes, comme les araignées.',
+ Crustacé:'Les crustacés possèdent généralement un exosquelette et des pattes articulées.'
 };
 const diets={Herbivore:'Il consomme surtout des végétaux ou leurs produits.',Carnivore:'Il se nourrit surtout d’autres animaux.',Omnivore:'Il consomme des aliments d’origine végétale et animale.',Détritivore:'Il se nourrit de matière organique en décomposition.'};
 const classList=Object.keys(classFacts),dietList=Object.keys(diets);
@@ -49,7 +52,7 @@ const option=(label,animal=null)=>({label,animal});
 function rng(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
 function shuffle(list,r){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pickUnique(correct,others,n,r){
- const available=shuffle(others,r).filter((x,i,a)=>x.label!==correct.label&&a.findIndex(y=>y.label===x.label)===i);
+ const seen=new Set([correct.label]);const available=shuffle(others,r).filter(x=>{if(seen.has(x.label))return false;seen.add(x.label);return true});
  if(available.length<n-1)throw Error('Pas assez de réponses distinctes');
  const options=shuffle([correct,...available.slice(0,n-1)],r);
  return {options,correct:options.indexOf(correct)};
@@ -133,11 +136,11 @@ function scenarioQuestion(type,entry,level,r){
  if(animalById.has(correct))return {prompt,explanation,...speciesOptions(animalById.get(correct),other.map(id=>animalById.get(id)),Math.min(level>=3?4:3,other.length+1),r)};
  return {prompt,animal:animal||null,explanation,...texts(correct,other,Math.min(level>=3?4:3,other.length+1),r)};
 }
-function getPool(type,level,r){
+function getPool(type,level,r,limit=7){
  const a=type==='babies'?babies:type==='sounds'?soundAnimals:ANIMALS;
  if(type==='care'||type==='chain')return shuffle(type==='care'?care:chain,r).map(e=>scenarioQuestion(type,e,level,r));
  if(type==='cycles')return shuffle([...shuffle(a,r).slice(0,8).map(x=>fromAnimal(type,x,level,r)),...cycles.map(e=>scenarioQuestion(type,e,level,r))],r);
- return shuffle(a,r).map(x=>fromAnimal(type,x,level,r));
+ return shuffle(a,r).slice(0,limit).map(x=>fromAnimal(type,x,level,r));
 }
 export function animalRound(activity,level=0,round=0){
  if(!ids.has(activity)||!Number.isInteger(level)||level<0||level>MAX_RESERVE_LEVEL||!Number.isInteger(round)||round<0)throw Error('Niveau animalier invalide');
@@ -145,7 +148,7 @@ export function animalRound(activity,level=0,round=0){
  const count=5+Math.floor(level/2);
  if(activity==='quiz'){
   const types=shuffle(ANIMAL_ACTIVITIES.filter(a=>a.id!=='quiz').map(a=>a.id),r);
-  return Array.from({length:count},(_,i)=>getPool(types[i%types.length],level,r)[0]);
+  return Array.from({length:count},(_,i)=>getPool(types[i%types.length],level,r,1)[0]);
  }
- return getPool(activity,level,r).slice(0,count);
+ return getPool(activity,level,r,count).slice(0,count);
 }

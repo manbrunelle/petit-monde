@@ -1,3 +1,4 @@
+import {EXTRA_ANIMALS} from './animal-catalog-extra.mjs';
 // Real photographs from Wikimedia Commons; individual attribution and licenses retained.
 export const HABITATS=Object.freeze({
   "forest": {
@@ -1475,5 +1476,6 @@ export const ANIMALS=Object.freeze([
       "source": "https://commons.wikimedia.org/wiki/File:Snail1web.jpg"
     }
   }
+,...EXTRA_ANIMALS
 ]);
 export const animalById=new Map(ANIMALS.map(a=>[a.id,a]));

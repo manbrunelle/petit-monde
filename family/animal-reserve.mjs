@@ -46,15 +46,37 @@ export function mountAnimalReserve(root,{graphics,load=()=>newReserveProgress(),
   }
   const all=btn(grid,'Toutes les espèces',()=>browse(),'animal-habitat-card animal-all');all.dataset.habitat='all';el('small','Chercher par nom ou groupe',all);
  }
- function habitat(id){const h=HABITATS[id];if(!h)return home();reset('habitat');header(h.name,home);const deck=ANIMALS.filter(a=>a.habitat===id);const tools=el('div',null,root,'animal-toolbar');el('p',h.description,tools);btn(tools,'Rex raconte ce milieu',()=>detail(deck,0,()=>habitat(id)));const grid=el('div',null,root,'animal-species-grid');deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,()=>habitat(id))))}
+ const PAGE_SIZE=8;
+ function pageControls(parent,items,page,onChange){
+  const pages=Math.max(1,Math.ceil(items.length/PAGE_SIZE)),nav=el('div',null,parent,'animal-page-controls');
+  nav.setAttribute('aria-label','Pages des animaux');
+  const previous=btn(nav,'←',()=>onChange(page-1),'animal-page-prev');previous.setAttribute('aria-label','Page précédente');previous.disabled=page<=0;
+  const count=el('span',(page+1)+' / '+pages,nav);count.setAttribute('aria-live','polite');
+  const next=btn(nav,'→',()=>onChange(page+1),'animal-page-next');next.setAttribute('aria-label','Page suivante');next.disabled=page>=pages-1;
+ }
+ function habitat(id,page=0){
+  const h=HABITATS[id];if(!h)return home();reset('habitat');header(h.name,home);
+  const deck=ANIMALS.filter(a=>a.habitat===id);page=Math.max(0,Math.min(page,Math.ceil(deck.length/PAGE_SIZE)-1));
+  const tools=el('div',null,root,'animal-toolbar');el('p',deck.length+' animaux à découvrir',tools);
+  btn(tools,'Rex raconte ce milieu',()=>detail(deck,0,()=>habitat(id,page)));
+  pageControls(tools,deck,page,p=>habitat(id,p));
+  const grid=el('div',null,root,'animal-species-grid');
+  deck.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,page*PAGE_SIZE+i,()=>habitat(id,page))));
+ }
  function speciesTile(grid,a,go){const tile=btn(grid,'',go,'animal-species-card');tile.dataset.animal=a.id;photo(tile,a);el('strong',a.name,tile);el('small',a.group+(progress.seen.includes(a.id)?' · ✓ Découvert':''),tile);return tile}
- function browse(){
+ function browse(initial={search:'',group:'',page:0}){
   reset('browse');header('Toutes les espèces',home);
-  const tools=el('div',null,root,'animal-toolbar'),search=el('input',null,tools);search.type='search';search.placeholder='Rechercher un animal';search.setAttribute('aria-label','Rechercher un animal');
-  const select=el('select',null,tools);select.setAttribute('aria-label','Groupe animal');const all=el('option','Tous les groupes',select);all.value='';for(const g of [...new Set(ANIMALS.map(a=>a.group))]){const o=el('option',g,select);o.value=g}
-  const grid=el('div',null,root,'animal-species-grid animal-browser-grid');
-  function filter(){const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const deck=ANIMALS.filter(a=>(!select.value||a.group===select.value)&&(!search.value||norm(a.name).includes(norm(search.value))));grid.replaceChildren();deck.forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,i,browse)));if(!deck.length)el('p','Aucun animal trouvé.',grid)}
-  search.oninput=filter;select.onchange=filter;filter();
+  const tools=el('div',null,root,'animal-toolbar'),search=el('input',null,tools);search.type='search';search.placeholder='Rechercher un animal';search.setAttribute('aria-label','Rechercher un animal');search.value=initial.search;
+  const select=el('select',null,tools);select.setAttribute('aria-label','Groupe animal');const all=el('option','Tous les groupes',select);all.value='';for(const g of [...new Set(ANIMALS.map(a=>a.group))]){const o=el('option',g,select);o.value=g}select.value=initial.group;
+  const pager=el('div',null,tools,'animal-pager'),grid=el('div',null,root,'animal-species-grid animal-browser-grid');
+  function filter(page=0){
+   const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+   const deck=ANIMALS.filter(a=>(!select.value||a.group===select.value)&&(!search.value||norm(a.name).includes(norm(search.value))));
+   page=Math.max(0,Math.min(page,Math.ceil(deck.length/PAGE_SIZE)-1));pager.replaceChildren();pageControls(pager,deck,page,filter);grid.replaceChildren();
+   deck.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE).forEach((a,i)=>speciesTile(grid,a,()=>detail(deck,page*PAGE_SIZE+i,()=>browse({search:search.value,group:select.value,page}))));
+   if(!deck.length)el('p','Aucun animal trouvé.',grid);
+  }
+  search.oninput=()=>filter();select.onchange=()=>filter();filter(initial.page);
  }
  function storyChoose(){reset('story');header('Rex raconte les animaux',home);el('p','Choisis un milieu. Rex te racontera les animaux, un par un.');const grid=el('div',null,root,'animal-habitats');for(const [id,h] of Object.entries(HABITATS)){const deck=ANIMALS.filter(a=>a.habitat===id);const tile=btn(grid,'',()=>detail(deck,0,storyChoose),'animal-habitat-card');photo(tile,animalById.get(h.cover));el('strong',h.name,tile)}btn(grid,'Tous les animaux',()=>detail(ANIMALS,0,storyChoose),'animal-habitat-card animal-all')}
  function narration(a){return a.name+'. Groupe : '+a.group+'. Milieu de vie : '+HABITATS[a.habitat].name+'. Il vit dans les régions suivantes : '+a.region+'. Son régime alimentaire est '+a.diet.toLowerCase()+'. Il mange : '+a.food.toLowerCase()+'. Son petit : '+a.young.toLowerCase()+'. '+(a.repro==='Ovipare'?'Ovipare : il pond des œufs.':'Vivipare : ses petits naissent vivants.')+' '+a.trait+' Dans la nature : '+a.role}
