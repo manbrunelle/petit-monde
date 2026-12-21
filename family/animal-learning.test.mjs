@@ -4,10 +4,10 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {ANIMALS,HABITATS,animalById} from './animal-catalog.mjs';
 import {ANIMAL_ACTIVITIES,newReserveProgress,validateReserveProgress,legacyReserve,markAnimal,activityProgress,finishAnimalRound,animalRound} from './animal-learning.mjs';
-test('56 separate real photo assets, 7 habitats, 8 species each, credits and real recording files',async()=>{
- assert.equal(ANIMALS.length,56);assert.equal(animalById.size,56);assert.equal(Object.keys(HABITATS).length,7);
+test('280 separate real photo assets, 7 habitats, 40 animals each, credits and real recording files',async()=>{
+ assert.equal(ANIMALS.length,280);assert.equal(animalById.size,280);assert.equal(Object.keys(HABITATS).length,7);
  const hashes=new Set();let sounds=0;
- for(const id of Object.keys(HABITATS))assert.equal(ANIMALS.filter(a=>a.habitat===id).length,8);
+ for(const id of Object.keys(HABITATS))assert.equal(ANIMALS.filter(a=>a.habitat===id).length,40);
  for(const a of ANIMALS){
   assert.ok(a.photoCredit.source.startsWith('https://commons.wikimedia.org/'));assert.match(a.photoCredit.license,/CC BY|CC0|Public domain/i);assert.ok(a.photoCredit.author);
   for(const field of ['name','group','diet','young','repro','food','region','trait','trace','role','reference'])assert.ok(a[field],a.id+' '+field);
@@ -15,7 +15,7 @@ test('56 separate real photo assets, 7 habitats, 8 species each, credits and rea
   hashes.add(createHash('sha256').update(bytes).digest('hex'));
   if(a.sound){sounds++;const b=await readFile(new URL(a.sound,import.meta.url));assert.ok(b.length>1000);assert.ok(a.soundCredit.source.startsWith('https://commons.wikimedia.org/'));assert.match(a.soundCredit.license,/CC BY|CC0|Public domain/i)}
  }
- assert.equal(hashes.size,56);assert.equal(sounds,15);
+ assert.equal(hashes.size,280);assert.equal(sounds,15);
 });
 test('all eleven workshops generate varied, bounded, unambiguous exercises at every level',()=>{
  assert.equal(ANIMAL_ACTIVITIES.length,11);
@@ -32,10 +32,10 @@ test('three successes with at most two errors advance; failure breaks streak; se
  for(let i=0;i<3;i++)p=finishAnimalRound(p,'safari',{errors:i,total:5});
  assert.deepEqual(activityProgress(p,'safari'),{level:1,streak:0,rounds:3});assert.deepEqual(activityProgress(p,'food'),{level:0,streak:0,rounds:0});
  p=finishAnimalRound(p,'safari',{errors:1,total:5});p=finishAnimalRound(p,'safari',{errors:4,total:5});assert.equal(activityProgress(p,'safari').level,0);assert.equal(activityProgress(p,'safari').streak,0);assert.throws(()=>validateReserveProgress({...p,seen:['fake']}));assert.throws(()=>finishAnimalRound(p,'missing',{errors:0,total:5}));
- for(let i=0;i<30;i++)p=finishAnimalRound(p,'food',{errors:0,total:5});assert.equal(activityProgress(p,'food').level,5);
+ for(let i=0;i<30;i++)p=finishAnimalRound(p,'food',{errors:0,total:5});assert.equal(activityProgress(p,'food').level,5);for(const a of ANIMALS)p=markAnimal(p,a.id);assert.equal(p.seen.length,280);assert.equal(activityProgress(p,'food').level,5);
 });
 test('offline shell precaches every real asset and the reserve modules',async()=>{
  const sw=await readFile(new URL('./sw.js',import.meta.url),'utf8');
  for(const a of ANIMALS){assert.ok(sw.includes("'"+a.photo.slice(2)+"'"));if(a.sound)assert.ok(sw.includes("'"+a.sound.slice(2)+"'"))}
- for(const module of ['animal-learning.mjs','animal-reserve.mjs','animal-catalog.mjs'])assert.ok(sw.includes("'"+module+"'"));
+ for(const module of ['animal-learning.mjs','animal-reserve.mjs','animal-catalog.mjs','animal-catalog-extra.mjs'])assert.ok(sw.includes("'"+module+"'"));
 });
