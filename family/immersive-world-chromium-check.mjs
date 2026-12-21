@@ -388,7 +388,9 @@ try{
      for(let n=0;n<3;n++)await pull();await stage('done');
      const fishing=await page.evaluate(async()=>{const {snapshot}=await import('./backup.mjs');return snapshot(localStorage).collection.fishing});
      assert.equal(fishing.trips,1);assert.equal(fishing.streak,1);assert.equal(fishing.active,null);
-     await action('back').tap();await room.waitFor();await page.setViewportSize({width:1000,height:700});
+     await action('back').tap();
+     try{await room.waitFor({timeout:5000})}catch(e){throw Error('Retour port après sortie : '+JSON.stringify(await page.evaluate(()=>({screen:document.querySelector('#main').dataset.screen,stage:document.querySelector('.collection-stage')?.dataset.stage,buttons:[...document.querySelectorAll('#main button')].map(b=>b.textContent),text:document.querySelector('#main').innerText.slice(0,600)})))+' '+errors.join('; '))}
+     await page.setViewportSize({width:1000,height:700});
      console.log('Complete real touch fishing trip: sewing, paired net pulling, hooks, remote hoist, sonar, helm, fish release, rembasage, checkpoint and progression passed.');
     }
     if(destinations[i]==='dinos'){

@@ -144,7 +144,13 @@ export function mountFishingWorkshop(root,{load=()=>newFishingProgress(),save=()
  const panel=el('section',undefined,body);panel.className='fish-panel';const rex=el('div',undefined,panel);rex.className='fish-rex';graphics.attach(rex,'rex.neutral');const status=el('p','',panel);status.className='fish-instruction';status.setAttribute('aria-live','polite');const tools=el('div',undefined,panel);tools.className='fish-controls';
  const nav=el('div');nav.className='fish-nav';
  const btn=(p,label,fn,key)=>{const b=el('button',label,p);b.type='button';b.dataset.fishAction=key;b.onclick=()=>{if(alive())fn()};return b};
- btn(nav,'Retour au port',back,'back');btn(nav,'Écouter Rex',()=>speak(status.textContent),'voice');
+ const exit=btn(nav,'Retour au port',back,'back');
+ // A fresh tap must leave even immediately after the final multi-touch drag.
+ let exitPointer=null;
+ exit.onpointerdown=e=>{if(e.pointerType==='touch')exitPointer={id:e.pointerId,x:e.clientX,y:e.clientY}};
+ exit.onpointercancel=()=>{exitPointer=null};
+ exit.onpointerup=e=>{const d=exitPointer;exitPointer=null;if(d&&d.id===e.pointerId&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<22&&alive()){e.preventDefault();back()}};
+ btn(nav,'Écouter Rex',()=>speak(status.textContent),'voice');
  const finger=btn(nav,'Mode un doigt / souris',()=>{oneFinger=!oneFinger;resetGesture();render(false);speak(oneFinger?'Tu peux tirer chaque côté séparément.':'Prends les deux côtés du filet ensemble.')},'finger');
  const ctx=board.getContext('2d');
  function persist(){
@@ -254,5 +260,12 @@ export function mountFishingWorkshop(root,{load=()=>newFishingProgress(),save=()
  const slots={quay:'visit.05-mer.quai-port',deck:'visit.05-mer.bateau-pont',cabin:'visit.05-mer.bateau-cabine',port:'school.skill.fishing',...Object.fromEntries(FISH_SPECIES.map(v=>[v.id,v.slot]))};
  for(const [key,slot] of Object.entries(slots))graphics.resource(slot).then(async r=>{if(!r||!alive())return;const img=await createImageBitmap(r.blob);if(!alive()){img.close();return}art.set(key,img);paint()}).catch(()=>{});
  persist();render(true);raf=requestAnimationFrame(frame);
- return ()=>{dead=true;cancelAnimationFrame(raf);clearHeld();resetGesture();document.removeEventListener('visibilitychange',pause);globalThis.removeEventListener('blur',clearHeld);graphics.close();for(const image of art.values())image.close();art.clear();cancelLocalSpeech();root.classList.remove('fishing-game');delete root.dataset.fishingStage};
+ return ()=>{
+  dead=true;cancelAnimationFrame(raf);clearHeld();resetGesture();document.removeEventListener('visibilitychange',pause);globalThis.removeEventListener('blur',clearHeld);
+  root.classList.remove('fishing-game');delete root.dataset.fishingStage;
+  // Optional media never blocks navigation, even if an Android graphics/speech resource was already closed.
+  try{graphics.close()}catch{}
+  for(const image of art.values())try{image.close()}catch{}
+  art.clear();try{cancelLocalSpeech()}catch{}
+ };
 }
