@@ -353,7 +353,21 @@ try{
       await touch('touchEnd',[]);
      };
      const fit=async()=>assert.ok(await game.evaluate(g=>[g.querySelector('canvas'),...g.querySelectorAll('button:not([hidden])')].every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth+2&&r.top>=0&&r.bottom<=innerHeight+2&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})));
-     await stage('sew');await fit();
+     // The real installed Rex WebP must stay inside its own box, not spill onto labels.
+     const rexImage=game.locator('.fish-rex>img');
+     await rexImage.waitFor({timeout:120000});
+     await rexImage.evaluate(img=>img.decode());
+     const verifyReadability=async()=>assert.deepEqual(await game.evaluate(g=>{
+      const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
+      const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+      const contrast=(a,b)=>{const x=luminance(rgb(a)),y=luminance(rgb(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+      const invalid=[...g.querySelectorAll('button:not(:disabled):not([hidden])')].filter(b=>{const style=getComputedStyle(b);return !b.innerText.trim()||contrast(style.color,style.backgroundColor)<4.5}).map(b=>b.textContent);
+      const rex=g.querySelector('.fish-rex'),image=rex.querySelector('img'),bounds=rex.getBoundingClientRect(),r=image.getBoundingClientRect(),visible=getComputedStyle(rex).display!=='none';
+      const text=g.querySelector('.fish-instruction').getBoundingClientRect(),controls=g.querySelector('.fish-controls').getBoundingClientRect();
+      if(visible&&(r.left<bounds.left-1||r.right>bounds.right+1||r.top<bounds.top-1||r.bottom>bounds.bottom+1||r.bottom>text.top+1&&r.right>text.left+1&&r.left<text.right-1||controls.height>0&&r.bottom>controls.top+1))invalid.push('Rex overlaps text or controls');
+      return invalid;
+     }),[]);
+     await stage('sew');await fit();await verifyReadability();
      await page.setViewportSize({width:800,height:480});await fit();await page.setViewportSize({width:1024,height:600});
      const nodes=Array.from({length:6},(_,i)=>({x:110+i*740/5,y:i%2?330:144}));
      await touch('touchStart',[await point(nodes[0])]);
@@ -376,10 +390,17 @@ try{
      // Return and resume from a stage checkpoint.
      await action('back').tap();
      try{await room.waitFor({timeout:5000})}catch(e){throw Error('Retour port au sondeur : '+JSON.stringify(await page.evaluate(()=>({screen:document.querySelector('#main').dataset.screen,stage:document.querySelector('.collection-stage')?.dataset.stage,buttons:[...document.querySelectorAll('#main button')].map(b=>b.textContent),text:document.querySelector('#main').innerText.slice(0,600)})))+' '+errors.join('; '))}
-     await launch.tap();await stage('sonar');
+     await launch.tap();await stage('sonar');await rexImage.waitFor({timeout:120000});await rexImage.evaluate(img=>img.decode());
      await action('set-here').tap();assert.equal(await board.getAttribute('data-stage'),'sonar');assert.equal(await board.getAttribute('data-errors'),'1');
      while(await board.getAttribute('data-scan')!=='fish')await action('search').tap();
-     await action('set-here').tap();await stage('set');await action('release').tap();await fit();
+     await action('set-here').tap();await stage('set');await verifyReadability();await action('release').tap();
+     for(const [width,height] of [[800,480],[1024,600],[1280,800]]){
+      await page.setViewportSize({width,height});await fit();await verifyReadability();
+      assert.equal(await action('gas').innerText(),'Avancer');
+      assert.equal(await action('brake').innerText(),'Freiner');
+     }
+     await page.setViewportSize({width:1024,height:600});
+     console.log('Fishing control colors meet 4.5:1 contrast; Rex graphic remains contained at all three landscape tablet sizes.');
      // Two independent control touches on the helm and throttle.
      const gas=await action('gas').boundingBox(),right=await action('right').boundingBox();
      await touch('touchStart',[{x:gas.x+gas.width/2,y:gas.y+gas.height/2,id:1},{x:right.x+right.width/2,y:right.y+right.height/2,id:2}]);

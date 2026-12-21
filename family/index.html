@@ -1056,15 +1056,17 @@ main:has(.garage-driving){max-width:1320px;padding:8px 10px}
 .fish-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(178px,25%);align-items:center;gap:8px;min-height:0}
 .fish-board{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:48/25;object-fit:contain;touch-action:none;user-select:none;-webkit-user-select:none;border:3px solid #214c60;background:#214c60;border-radius:16px;box-shadow:0 4px 12px #16394d40}
 .fish-panel{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-width:0;padding:9px;background:#fff9e8;border:1px solid #b1c8cc;border-radius:16px;min-height:0}
-.fish-rex{height:clamp(48px,12vh,106px);width:100%;display:grid;place-items:center}
-.fish-rex>img{width:100%;height:100%;object-fit:contain}
+.fish-rex{height:clamp(48px,12vh,106px);width:100%;flex:0 0 auto;position:relative;overflow:hidden;display:block;min-width:0;min-height:0;pointer-events:none}
+.fish-rex>img.family-graphic{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0;pointer-events:none}
 .fish-instruction{font-size:clamp(14px,1.65vw,19px);font-weight:700;line-height:1.22;margin:0;text-align:center;min-height:2em}
 .fish-controls{width:100%;display:flex;flex-direction:column;gap:6px;min-width:0}
 .fishing-game button{color:#193f49;background:#fff9e8;border:2px solid #9dbdc3;border-radius:12px;box-shadow:0 2px 0 #92b3bb;min-height:44px;padding:7px 8px;font-size:clamp(13px,1.5vw,17px);font-weight:750;white-space:normal;overflow-wrap:normal;touch-action:manipulation}
 .fishing-game button:disabled{opacity:.55;box-shadow:none}
-.fish-controls button:not(:disabled){background:#e8f4e3;border-color:#76aa89}
-.fish-controls [data-fish-action=set-here],.fish-controls [data-fish-action=gas],.fish-controls [data-fish-action=release],.fish-controls [data-fish-action=next]{background:#287b66;color:#fff;border-color:#2a7f69}
-.fish-controls [data-fish-action=brake]{background:#c75649;color:#fff;border-color:#a14136}
+/* Specific action colors must win over the generic enabled-button rule. */
+.fish-controls button:where(:not(:disabled)){background:#e8f4e3;color:#193f49;border-color:#76aa89}
+.fish-controls button:is([data-fish-action=set-here],[data-fish-action=gas],[data-fish-action=release],[data-fish-action=next]):not(:disabled){background:#226b58;color:#fff;border-color:#175341}
+.fish-controls button[data-fish-action=brake]:not(:disabled){background:#ae473b;color:#fff;border-color:#87352c}
+.fish-controls button:is([data-fish-action=gas],[data-fish-action=brake]){font-size:clamp(15px,1.8vw,20px);min-height:48px}
 .fish-controls .fish-hold{touch-action:none;user-select:none;-webkit-user-select:none}
 .fish-hold[data-held=true]{background:#f8d57a!important;color:#163f48!important;transform:translateY(2px);box-shadow:none}
 .fish-remote,.fish-steering{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
