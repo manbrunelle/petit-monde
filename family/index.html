@@ -713,6 +713,9 @@ header .profiles-switch>span>span>img.family-graphic{position:absolute;inset:0;w
 .world-activity span{font-size:clamp(12px,1.5vw,16px);line-height:1.2}
 .collection-stage[data-stage=explore]:has(.world-activity-list){grid-template-rows:minmax(116px,1fr) repeat(3,auto)}
 .collection-stage[data-stage=explore]>.world-activity-list{min-width:0}
+/* Keep the spatial entrance recognizable even before the optional illustrated pack arrives. */
+.collection-stage[data-world=space][data-stage=explore]{background:radial-gradient(circle at 20% 19%,#fff5ce 0 1px,transparent 2px),radial-gradient(circle at 76% 32%,#f1f8ff 0 1.5px,transparent 2.5px),radial-gradient(circle at 85% 12%,#fff5ce 0 1px,transparent 2px),radial-gradient(circle at 12% 65%,#edf7ff 0 1px,transparent 2px),radial-gradient(ellipse at 60% 40%,#283e70,#101b36 75%);background-size:100% 100%}
+
 .collection-stage[data-world=vehicles] h3{margin:0;text-align:center}
 .garage-support{inset:0;display:block}
 .tactile-experience .workshop-board[data-assembly=mechanic]{width:min(100%,clamp(460px,84dvh,620px));height:auto;min-height:0;aspect-ratio:2/1}
