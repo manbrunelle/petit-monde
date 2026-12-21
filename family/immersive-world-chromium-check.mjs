@@ -264,23 +264,25 @@ try{
     }
     await reserve.locator('[data-habitat=forest]').tap();
     const habitat=page.locator('.animal-reserve[data-reserve-stage=habitat]');
-    const seen=new Set();
-    for(let n=1;n<=5;n++){
-     assert.equal(await habitat.locator('.animal-page-controls span').innerText(),n+' / 5');
-     const ids=await habitat.locator('[data-animal]').evaluateAll(bs=>bs.map(b=>b.dataset.animal));
-     assert.equal(ids.length,8);for(const id of ids){assert.ok(!seen.has(id));seen.add(id)}
-     await habitat.locator('.animal-photo').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<100))throw Error('Photo animale manquante')});
-     if(n<5)await habitat.getByRole('button',{name:'Page suivante'}).tap();
-    }
-    assert.equal(seen.size,40);assert.ok(await habitat.getByRole('button',{name:'Page suivante'}).isDisabled());
-    await habitat.locator('[data-animal]').first().tap();
+    const slideshow=habitat.locator('.animal-species-grid');
+    assert.equal(await habitat.locator('[data-animal]').count(),40);assert.equal(await habitat.locator('.animal-page-controls').count(),0);
+    const report=await slideshow.evaluate(async grid=>{
+     const cards=[...grid.querySelectorAll('[data-animal]')],ids=new Set(cards.map(b=>b.dataset.animal)),seen=new Set();
+     const visible=()=>{const r=grid.getBoundingClientRect();return cards.filter(b=>{const a=b.getBoundingClientRect();return a.left>=r.left-2&&a.right<=r.right+2&&a.top>=r.top-2&&a.bottom<=r.bottom+2})};
+     const first=visible(),rows=new Set(first.map(b=>Math.round(b.getBoundingClientRect().top))).size,columns=new Set(first.map(b=>Math.round(b.getBoundingClientRect().left))).size;
+     const stride=cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(grid).columnGap);
+     for(let i=0;i<4;i++){grid.scrollLeft=Math.min(i*4*stride,grid.scrollWidth-grid.clientWidth);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const shown=visible();await Promise.all(shown.map(b=>b.querySelector('img').decode()));for(const b of shown){if(b.querySelector('img').naturalWidth<100)throw Error('Photo animale manquante');seen.add(b.dataset.animal)}}
+     return {count:ids.size,seen:seen.size,first:first.length,rows,columns,left:grid.scrollLeft,last:visible().includes(cards.at(-1)),lastId:cards.at(-1).dataset.animal};
+    });
+    assert.equal(report.count,40);assert.equal(report.seen,40);assert.equal(report.first,12);assert.equal(report.rows,3);assert.equal(report.columns,4);assert.ok(report.last&&report.left>0);
+    await habitat.locator('[data-animal="'+report.lastId+'"]').tap();
     const detail=page.locator('.animal-reserve[data-reserve-stage=detail]');
     await detail.locator('.animal-detail-visual img').evaluate(img=>img.decode());assert.equal(await detail.locator('.animal-fact').count(),8);
     await detail.locator('.animal-back').tap();
-    assert.equal(await habitat.locator('.animal-page-controls span').innerText(),'5 / 5');
+    assert.ok(Math.abs(await slideshow.evaluate(g=>g.scrollLeft)-report.left)<=3);
     await habitat.locator('.animal-back').tap();await reserve.waitFor();
     await page.setViewportSize({width:1000,height:700});
-    console.log('Animal reserve map entrance, 40 distinct forest animals, return and real photos passed.');
+    console.log('Animal reserve map entrance, 12 visible cards, 40 continuous-scroll forest animals, saved position and real photos passed.');
    }
    if(screens[i]==='collection'&&destinations[i]!=='animals'){
     const room=page.locator('.collection-stage[data-stage=explore]');
