@@ -251,7 +251,38 @@ try{
     await page.locator('[data-world-lab="'+destinations[i]+'"]').tap();
    }
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
-   if(screens[i]==='collection'){
+   if(destinations[i]==='animals'){
+    const reserve=page.locator('.animal-reserve[data-reserve-stage=home]');
+    await reserve.waitFor();
+    assert.match(await reserve.locator('.animal-count').innerText(),/280 découverts/);
+    assert.equal(await reserve.locator('[data-habitat]').count(),8);
+    await reserve.locator('.animal-photo').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<100))throw Error('Photo de couverture manquante')});
+    for(const [width,height] of [[1024,600],[1280,800]]){
+     await page.setViewportSize({width,height});
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+     assert.ok(await reserve.locator('.animal-habitat-card,.animal-home-modes button').evaluateAll(bs=>bs.every(b=>{const r=b.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth+2&&r.bottom<=innerHeight+2&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})));
+    }
+    await reserve.locator('[data-habitat=forest]').tap();
+    const habitat=page.locator('.animal-reserve[data-reserve-stage=habitat]');
+    const seen=new Set();
+    for(let n=1;n<=5;n++){
+     assert.equal(await habitat.locator('.animal-page-controls span').innerText(),n+' / 5');
+     const ids=await habitat.locator('[data-animal]').evaluateAll(bs=>bs.map(b=>b.dataset.animal));
+     assert.equal(ids.length,8);for(const id of ids){assert.ok(!seen.has(id));seen.add(id)}
+     await habitat.locator('.animal-photo').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));if(imgs.some(img=>img.naturalWidth<100))throw Error('Photo animale manquante')});
+     if(n<5)await habitat.getByRole('button',{name:'Page suivante'}).tap();
+    }
+    assert.equal(seen.size,40);assert.ok(await habitat.getByRole('button',{name:'Page suivante'}).isDisabled());
+    await habitat.locator('[data-animal]').first().tap();
+    const detail=page.locator('.animal-reserve[data-reserve-stage=detail]');
+    await detail.locator('.animal-detail-visual img').evaluate(img=>img.decode());assert.equal(await detail.locator('.animal-fact').count(),8);
+    await detail.locator('.animal-back').tap();
+    assert.equal(await habitat.locator('.animal-page-controls span').innerText(),'5 / 5');
+    await habitat.locator('.animal-back').tap();await reserve.waitFor();
+    await page.setViewportSize({width:1000,height:700});
+    console.log('Animal reserve map entrance, 40 distinct forest animals, return and real photos passed.');
+   }
+   if(screens[i]==='collection'&&destinations[i]!=='animals'){
     const room=page.locator('.collection-stage[data-stage=explore]');
     await room.locator('.collection-landscape>img').waitFor();
     await page.waitForFunction(()=>[...document.querySelectorAll('.collection-discovery')].every(b=>b.querySelector('img')?.naturalWidth>0));
