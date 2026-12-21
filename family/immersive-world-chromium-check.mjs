@@ -374,7 +374,9 @@ try{
      await drag({x:420,y:185},{x:760,y:185});assert.equal(await board.getAttribute('data-transfer'),'1');
      await hold('down',()=>document.querySelector('.fish-board').dataset.stage==='sonar');
      // Return and resume from a stage checkpoint.
-     await action('back').tap();await launch.tap();await stage('sonar');
+     await action('back').tap();
+     try{await room.waitFor({timeout:5000})}catch(e){throw Error('Retour port au sondeur : '+JSON.stringify(await page.evaluate(()=>({screen:document.querySelector('#main').dataset.screen,stage:document.querySelector('.collection-stage')?.dataset.stage,buttons:[...document.querySelectorAll('#main button')].map(b=>b.textContent),text:document.querySelector('#main').innerText.slice(0,600)})))+' '+errors.join('; '))}
+     await launch.tap();await stage('sonar');
      await action('set-here').tap();assert.equal(await board.getAttribute('data-stage'),'sonar');assert.equal(await board.getAttribute('data-errors'),'1');
      while(await board.getAttribute('data-scan')!=='fish')await action('search').tap();
      await action('set-here').tap();await stage('set');await action('release').tap();await fit();
