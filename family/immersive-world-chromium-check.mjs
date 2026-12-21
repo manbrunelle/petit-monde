@@ -248,7 +248,24 @@ try{
    const nestedLab=['space','body','geography'].includes(destinations[i]);
    if(nestedLab){
     await page.locator('#main[data-screen=collection]').waitFor();
-    await page.locator('[data-world-lab="'+destinations[i]+'"]').tap();
+    const world=destinations[i], room=page.locator('.collection-stage[data-world="'+world+'"][data-stage=explore]');
+    const landscape=room.locator('.collection-landscape>img');
+    await landscape.waitFor({timeout:120000});
+    const actual=await landscape.evaluate(async img=>{
+     await img.decode();
+     const bytes=await (await fetch(img.src)).arrayBuffer();
+     const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+     return {width:img.naturalWidth,height:img.naturalHeight,sha};
+    });
+    const expected=await page.evaluate(async world=>{
+     const {graphicsSession}=await import('./graphics-binding.mjs'),g=graphicsSession();
+     try{const r=await g.resource('lab.heading.'+world);return {width:r.asset.width,height:r.asset.height,sha:r.sha256}}finally{g.close()}
+    },world);
+    assert.deepEqual(actual,expected,world+' entrance must display its own full landscape');
+    const workshop=room.locator('[data-world-lab="'+world+'"]');
+    assert.ok(await workshop.evaluate(b=>{const r=b.getBoundingClientRect();return r.height>=44&&r.top>=0&&r.bottom<=innerHeight+2&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
+    console.log('Correct decoded world landscape and reachable workshop:',world);
+    await workshop.tap();
    }
    await page.locator('#main[data-screen='+screens[i]+']').waitFor();
    if(destinations[i]==='animals'){

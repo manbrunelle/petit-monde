@@ -5,7 +5,7 @@ import {validateBookmarks,bookmark,setBookmark,readingPage} from './bookmarks.mj
 import {createBackup,writeData,writeDataMany,snapshot,DATA_KEY} from './backup.mjs';
 import {startAdventure} from './adventures.mjs';
 import {newCollection} from './collection.mjs';
-import {CARDS} from './collection.mjs';
+import {CARDS,WORLDS,WORLD_BACKDROPS} from './collection.mjs';
 import {GAMES} from './games.mjs';
 import {STORY_PLOTS,originalStory,GENRES} from './media-enrich.mjs';
 import {describeBackup} from './backup.mjs';
@@ -26,6 +26,16 @@ import {auditCatalog} from './graphics-production.mjs';
 let n=0;const check=x=>{assert.ok(x);n++};const throws=f=>{assert.throws(f);n++};
 const c=JSON.parse(await readFile(new URL('./graphics-inventory.json',import.meta.url),'utf8')),audit=auditCatalog(c);check(audit.boundSlots===686);check(audit.boundAssets===649);
 for(const card of CARDS)check(!!c.slots['collection.card.'+card.id]);
+assert.deepEqual(Object.keys(WORLD_BACKDROPS).sort(),Object.keys(WORLDS).sort());
+for(const [world,slot] of Object.entries(WORLD_BACKDROPS)){
+ const asset=c.assets.find(a=>a.id===c.slots[slot]);
+ assert.equal(asset?.type,'background',world+' must use illustrated scenery');n++;
+}
+assert.equal(c.slots[WORLD_BACKDROPS.space],'08-espace/observatoire');
+assert.equal(c.slots[WORLD_BACKDROPS.body],'09-corps/atelier-corps');
+assert.equal(c.slots[WORLD_BACKDROPS.geography],'10-geographie/carte-village');
+assert.equal(c.slots['school.skill.space'],'02-ecole/fleche-direction');n+=4;
+
 for(const game of GAMES)check(!!c.slots['games.card.'+game]);
 for(const k of Object.keys(SKILLS))check(!!c.slots['school.skill.'+k]);
 const id='a'.repeat(32);let b={};check(bookmark(b,'older',id).page===0);b=setBookmark(b,'older',id,{page:7});b=setBookmark(b,'older',id,{favorite:true});check(bookmark(b,'older',id).page===7&&bookmark(b,'older',id).favorite);check(bookmark(b,'younger',id).page===0&&!bookmark(b,'younger',id).favorite);b=setBookmark(b,'younger',id,{page:2});check(readingPage(b,'older',{id,pages:[1,2,3]})===2);check(readingPage(b,'older',{id,pages:[]})===0);throws(()=>setBookmark(b,'adult1',id,{page:3}));throws(()=>setBookmark(b,'older',id,{page:80}));throws(()=>validateBookmarks({older:{bad:{page:0,favorite:false}}}));
